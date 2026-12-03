@@ -40,8 +40,9 @@ const proposal={schemaVersion:'aftercheck.agent-intent.v1',operationId:'sepolia-
 const operation=await createIntent(policy,proposal);
 await save('operation-before-acquisition.json',operation);
 const client=createTradingClient({apiKey:key,maxRequests:plan.grant.allocated.TRADING_API,timeoutMs:15000,fetchImpl:budget.fetch('TRADING_API')});
+const rpc=new RpcClient(endpoint,{fetchImpl:budget.fetch('PUBLIC_RPC'),timeoutMs:12000,totalTimeoutMs:120000});
 let record={operation,quote:null,prepared:null,preflightState:null,evaluatedAt:now(),registrations:[],executionEvidence:null};
-try{const result=await getQuote(operation,client,{preparationMode:plan.preparationMode??'SIMULATED'});record=result.record;errors.push(...result.errors);}catch(e){errors.push(safeCode(e));}
+try{const result=await getQuote(operation,client,{preparationMode:plan.preparationMode??'SIMULATED',...(plan.rpcScope==='PREFLIGHT_V2'?{rpc}:{})});record=result.record;errors.push(...result.errors);}catch(e){errors.push(safeCode(e));}
 await save('outcome-record.json',record);
 const files=await outcomePackageFiles(record);
 for(const [name,text]of Object.entries(files)){
@@ -53,7 +54,6 @@ const quote=record.quote?inspectQuote(record.quote):null;
 // Discovery can use the retained earlier public pool candidate even when the API
 // route is unavailable; this is labeled separately and never qualifies a route.
 const pool=quote?.pool??plan.fallbackPool,fee=quote?.fee??plan.fallbackFee;
-const rpc=new RpcClient(endpoint,{fetchImpl:budget.fetch('PUBLIC_RPC'),timeoutMs:12000,totalTimeoutMs:120000});
 const observations=[];
 async function observe(key,method,params){
   const observation={key,method,params};
@@ -61,6 +61,9 @@ async function observe(key,method,params){
   observations.push(observation);await save('public-observations.json',{schemaVersion:'aftercheck.public-qualification-observations.v1',source,tree,chainId:11155111,provider:'Ethereum Sepolia PublicNode',purpose:'Read-only feasibility and deployment qualification, no execution evidence',poolSource:quote?.pool?'ACTUAL_API_ROUTE':'EARLIER_RETAINED_PUBLIC_CANDIDATE',pool,fee,observations});
   return observation.result;
 }
+if(plan.rpcScope==='PREFLIGHT_V2'){
+ await save('public-observations.json',{schemaVersion:'aftercheck.public-qualification-observations.v1',source,tree,chainId:11155111,provider:'Ethereum Sepolia PublicNode',purpose:'Read-only v2 preflight, no execution evidence',preflightStateDigest:record.preflightState?.digest??null,observations});
+}else{
 const chain=await observe('chain.identity','eth_chainId',[]);
 if(chain==='0xaa36a7'&&plan.rpcScope==='PREPARED_SIMULATION'){
  const block=await observe('block.observed','eth_getBlockByNumber',['latest',false]);
@@ -116,6 +119,8 @@ if(chain==='0xaa36a7'&&plan.rpcScope==='PREPARED_SIMULATION'){
   await observe('chain.after','eth_chainId',[]);
  }
 }else errors.push('QUALIFICATION_CHAIN_UNAVAILABLE_OR_WRONG');
+}
 const assessment=await evaluateRecord(record),ledger=await budget.snapshot();
-await save('summary.json',{schemaVersion:'aftercheck.live-qualification-summary.v1',source,tree,phase:plan.phase,startedAt:started,finishedAt:now(),feasibilityOnly:true,executionAuthority:'NONE',quoteAcquired:record.quote!==null,quoteView:quote,prepared:record.prepared!==null,preparedSemantics:record.prepared?decodeOutcomeRouter(record.prepared.transaction.data,record.prepared.transaction.from):null,preflight:assessment.preflight,outcome:assessment.outcome,errors,apiAttempts:client.attempts,rpcAttempts:observations.length,budget:{prior:plan.grant.previouslyConsumed,used:{TRADING_API:ledger.attempts.filter(a=>a.resource==='TRADING_API').length,PUBLIC_RPC:ledger.attempts.filter(a=>a.resource==='PUBLIC_RPC').length},allocated:plan.grant.allocated,ceiling:plan.grant.ceiling},redactions:'No response text silently rewritten. Credential-bearing or reusable-signature fields are rejected by transport and publication gates.'});
-console.log(`Qualification recorded: quote=${record.quote!==null}; preflight=${assessment.preflight.decision}; api=${client.attempts.length}; rpc=${observations.length}; public execution=0.`);
+const rpcAttempts=ledger.attempts.filter(a=>a.resource==='PUBLIC_RPC').length;
+await save('summary.json',{schemaVersion:'aftercheck.live-qualification-summary.v1',source,tree,phase:plan.phase,startedAt:started,finishedAt:now(),feasibilityOnly:true,executionAuthority:'NONE',quoteAcquired:record.quote!==null,quoteView:quote,prepared:record.prepared!==null,preparedSemantics:record.prepared?decodeOutcomeRouter(record.prepared.transaction.data,record.prepared.transaction.from,record.preflightState?.schemaVersion==='aftercheck.preflight-state.v2'?{allowApiMetadata:true}:undefined):null,preflight:assessment.preflight,outcome:assessment.outcome,errors,apiAttempts:client.attempts,rpcAttempts,budget:{prior:plan.grant.previouslyConsumed,used:{TRADING_API:ledger.attempts.filter(a=>a.resource==='TRADING_API').length,PUBLIC_RPC:rpcAttempts},allocated:plan.grant.allocated,ceiling:plan.grant.ceiling},redactions:'No response text silently rewritten. Credential-bearing or reusable-signature fields are rejected by transport and publication gates.'});
+console.log(`Qualification recorded: quote=${record.quote!==null}; preflight=${assessment.preflight.decision}; api=${client.attempts.length}; rpc=${rpcAttempts}; public execution=0.`);

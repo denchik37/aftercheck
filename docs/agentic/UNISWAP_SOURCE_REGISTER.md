@@ -1,6 +1,39 @@
 # Uniswap integration source register — 2026-12-03
 
-Status: public documentation and pinned source inspection. This research made **zero authenticated Trading API requests and zero blockchain RPC requests**. No live quote, liquidity, account allowance, runtime code or transaction execution is claimed. Public retrieval of the OpenAPI documentation is not a quote request.
+The initial source-research checkpoint below made **zero authenticated Trading API
+requests and zero blockchain RPC requests**. Subsequent authorized live work is
+recorded in [LIVE_QUALIFICATION.md](LIVE_QUALIFICATION.md), with unchanged raw
+captures and exact acquisition revisions. That continuation rechecked the official
+quote, swap, supported-chain and Permit2 references on 3 December 2026.
+
+## Accepted live qualification amendments
+
+- The observed pair is Sepolia test USDC→WETH through fee-500 V3 pool
+  `0x3289680dd4d6c10bb19b899729cda5eef58aeff1`.
+- Actual embedded quote calldata contains swap plus native sweep. Requesting the
+  official `/swap` endpoint without optional SAFE mode returns the admitted single
+  V3 command. Aftercheck retains original bytes and does not remove a command.
+- Actual API native value `0x00` is a byte-form integer, accepted by exact integer
+  normalization while retaining source text. The initial malformed classification
+  and its source-specific replay are preserved.
+- The observed API appends exactly 22 bytes, tag `756e69780000` plus quote ID,
+  outside canonical ABI data. Explicit public-v2 decoding validates the canonical
+  command prefix and trailer separately; full bytes remain in action binding.
+  [Source review and controlled execution](PUBLIC_PROFILE_SOURCES.md) justify the
+  narrow inert-metadata interpretation. No formal future API trailer guarantee is
+  claimed. Default legacy decoding still rejects trailing data.
+- [Public runtime comparison](PUBLIC_PROFILE_SOURCES.md) independently reproduces
+  router, public Permit2, pool/factory and token identities, including the USDC
+  linked SignatureChecker. The initial Permit2 mismatch and metadata exceptions
+  are retained. [Versioned token-boundary evidence](PUBLIC_TOKEN_BOUNDARY.md)
+  supplies per-action implementation continuity and explicit provider assumptions.
+- The API returned a deadline one second above a requested boundary. Requests now
+  leave five seconds of headroom and the actual returned deadline must still fit
+  the frozen owner policy.
+
+The remaining sections preserve the earlier research checkpoint and source URLs.
+Its outstanding-live-access statements are historical; current readiness and
+request consumption are maintained in the linked live record.
 
 ## Consequential qualification result
 

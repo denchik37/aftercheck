@@ -1,0 +1,594 @@
+{
+  "schemaVersion": "aftercheck.public-runtime-proof.v1",
+  "status": "REJECTED",
+  "evidenceClass": "PUBLIC_RPC_OBSERVATION",
+  "chainId": 11155111,
+  "block": {
+    "number": "0xbb2700",
+    "hash": "0x8511ddec085d84b384c174ff7c40b154b3dfe074e7d39aa50db1d459e05ea63a"
+  },
+  "route": {
+    "pool": "0x3289680dd4d6c10bb19b899729cda5eef58aeff1",
+    "fee": 500,
+    "tickSpacing": 10,
+    "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+    "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14"
+  },
+  "source": {
+    "routerRevision": "802fe4c18f47300e0f183e2a42e9146ec2ea9fc3",
+    "tokenReference": "docs/evidence/sepolia-token-semantics.json",
+    "trust": "REVIEWED_LOCAL_BUILD_AND_PROVIDER_OBSERVATIONS"
+  },
+  "checks": [
+    {
+      "key": "capture.structure",
+      "status": "MATCHED"
+    },
+    {
+      "key": "chain.identity",
+      "status": "MATCHED"
+    },
+    {
+      "key": "block.observed",
+      "status": "MATCHED"
+    },
+    {
+      "key": "block.canonical",
+      "status": "MATCHED"
+    },
+    {
+      "key": "route.identity",
+      "status": "MATCHED"
+    },
+    {
+      "key": "build.identity",
+      "status": "MATCHED"
+    },
+    {
+      "key": "router",
+      "status": "MATCHED"
+    },
+    {
+      "key": "permit2",
+      "status": "CONFLICT",
+      "code": "SOURCE_RUNTIME_COMPARISON_FAILED"
+    },
+    {
+      "key": "factory",
+      "status": "MATCHED"
+    },
+    {
+      "key": "pool",
+      "status": "MATCHED"
+    },
+    {
+      "key": "factory.pool",
+      "status": "MATCHED"
+    },
+    {
+      "key": "pool.factory",
+      "status": "MATCHED"
+    },
+    {
+      "key": "pool.token0",
+      "status": "MATCHED"
+    },
+    {
+      "key": "pool.token1",
+      "status": "MATCHED"
+    },
+    {
+      "key": "pool.fee",
+      "status": "MATCHED"
+    },
+    {
+      "key": "pool.tickSpacing",
+      "status": "MATCHED"
+    },
+    {
+      "key": "tokenIn.decimals",
+      "status": "MATCHED"
+    },
+    {
+      "key": "tokenOut.decimals",
+      "status": "MATCHED"
+    },
+    {
+      "key": "pool.maxLiquidityPerTick",
+      "status": "MATCHED"
+    },
+    {
+      "key": "tokenImplementation.address",
+      "status": "MATCHED"
+    },
+    {
+      "key": "tokenImplementation.storage",
+      "status": "MATCHED"
+    },
+    {
+      "key": "tokenIn",
+      "status": "MATCHED"
+    },
+    {
+      "key": "tokenImplementation",
+      "status": "MATCHED"
+    },
+    {
+      "key": "tokenOut",
+      "status": "MATCHED"
+    }
+  ],
+  "proofs": {
+    "router": {
+      "label": "Sepolia Universal Router 2.1.2",
+      "comparison": "COMPILER_IMMUTABLE_RELOCATIONS_AND_EXACT_REMAINDER",
+      "runtimeSha256": "0x4d44a2be9695bcbc36c3727389084742db1be51695198c365dd9f991f9382831",
+      "compiledRuntimeSha256": "0xfe2ecf0c148aef086acb940ff1371535f0a43f5b984899ce878a07befce94f2f",
+      "maskedRuntimeSha256": "0xfe2ecf0c148aef086acb940ff1371535f0a43f5b984899ce878a07befce94f2f",
+      "variables": [
+        {
+          "name": "_cachedDomainSeparator",
+          "expected": "0x8898c3e016d5e42e310bddb54384896bd0c337cbbd5cb03965a88cf95800b3e3",
+          "positions": [
+            {
+              "length": 32,
+              "start": 18182
+            }
+          ]
+        },
+        {
+          "name": "_cachedChainId",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000aa36a7",
+          "positions": [
+            {
+              "length": 32,
+              "start": 18371
+            }
+          ]
+        },
+        {
+          "name": "_cachedThis",
+          "expected": "0x0000000000000000000000007e4f6c5e954da5c61b3423d81e2277431ac043f3",
+          "positions": [
+            {
+              "length": 32,
+              "start": 18135
+            }
+          ]
+        },
+        {
+          "name": "_hashedName",
+          "expected": "0xa11b775f1048ec545859d88137f90763cf7eee88ee2eace12b317c4eb4f76c80",
+          "positions": [
+            {
+              "length": 32,
+              "start": 18261
+            }
+          ]
+        },
+        {
+          "name": "_hashedVersion",
+          "expected": "0xad7c5bef027816a800da1736444fb58a807ef4c9603b7848673f7e3a68eb14a5",
+          "positions": [
+            {
+              "length": 32,
+              "start": 18299
+            }
+          ]
+        },
+        {
+          "name": "_name",
+          "expected": "0x556e6976657273616c526f75746572000000000000000000000000000000000f",
+          "positions": [
+            {
+              "length": 32,
+              "start": 1375
+            }
+          ]
+        },
+        {
+          "name": "_version",
+          "expected": "0x3200000000000000000000000000000000000000000000000000000000000001",
+          "positions": [
+            {
+              "length": 32,
+              "start": 1419
+            }
+          ]
+        },
+        {
+          "name": "SPOKE_POOL",
+          "expected": "0x0000000000000000000000005ef6c01e11889d86803e0b23e3cb3f9e9d97b662",
+          "positions": [
+            {
+              "length": 32,
+              "start": 1160
+            },
+            {
+              "length": 32,
+              "start": 9644
+            },
+            {
+              "length": 32,
+              "start": 9975
+            }
+          ]
+        },
+        {
+          "name": "V3_POSITION_MANAGER",
+          "expected": "0x0000000000000000000000001238536071e1c677a632429e3655c799b22cda52",
+          "positions": [
+            {
+              "length": 32,
+              "start": 1227
+            },
+            {
+              "length": 32,
+              "start": 4972
+            },
+            {
+              "length": 32,
+              "start": 10632
+            }
+          ]
+        },
+        {
+          "name": "V4_POSITION_MANAGER",
+          "expected": "0x000000000000000000000000429ba70129df741b2ca2a85bc3a2a3328e5c09b4",
+          "positions": [
+            {
+              "length": 32,
+              "start": 2053
+            },
+            {
+              "length": 32,
+              "start": 5258
+            }
+          ]
+        },
+        {
+          "name": "WETH9",
+          "expected": "0x000000000000000000000000fff9976782d46cc05630d1f6ebab18b2324d6b14",
+          "positions": [
+            {
+              "length": 32,
+              "start": 6749
+            },
+            {
+              "length": 32,
+              "start": 12200
+            },
+            {
+              "length": 32,
+              "start": 12536
+            }
+          ]
+        },
+        {
+          "name": "PERMIT2",
+          "expected": "0x000000000000000000000000000000000022d473030f116ddee9f6b43ac78ba3",
+          "positions": [
+            {
+              "length": 32,
+              "start": 3930
+            },
+            {
+              "length": 32,
+              "start": 11898
+            },
+            {
+              "length": 32,
+              "start": 14413
+            }
+          ]
+        },
+        {
+          "name": "UNISWAP_V2_FACTORY",
+          "expected": "0x000000000000000000000000b7f907f7a9ebc822a80bd25e224be42ce0a698a0",
+          "positions": [
+            {
+              "length": 32,
+              "start": 12909
+            },
+            {
+              "length": 32,
+              "start": 13369
+            },
+            {
+              "length": 32,
+              "start": 17016
+            }
+          ]
+        },
+        {
+          "name": "UNISWAP_V2_PAIR_INIT_CODE_HASH",
+          "expected": "0x96e8ac4277198ff8b6f785478aa9a39f403cb768dd02cbee326c3e7da348845f",
+          "positions": [
+            {
+              "length": 32,
+              "start": 12943
+            },
+            {
+              "length": 32,
+              "start": 13336
+            },
+            {
+              "length": 32,
+              "start": 16983
+            }
+          ]
+        },
+        {
+          "name": "UNISWAP_V3_FACTORY",
+          "expected": "0x0000000000000000000000000227628f3f023bb0b980b67d528571c95c6dac1c",
+          "positions": [
+            {
+              "length": 32,
+              "start": 8241
+            }
+          ]
+        },
+        {
+          "name": "UNISWAP_V3_POOL_INIT_CODE_HASH",
+          "expected": "0xe34f199b19b2b4f47f68442619d555527d244f78a3297ea89325f843f87b8b54",
+          "positions": [
+            {
+              "length": 32,
+              "start": 8305
+            }
+          ]
+        },
+        {
+          "name": "poolManager",
+          "expected": "0x000000000000000000000000e03a1074c86cfedd5c142c4f04f1a1536e203543",
+          "positions": [
+            {
+              "length": 32,
+              "start": 1654
+            },
+            {
+              "length": 32,
+              "start": 2189
+            },
+            {
+              "length": 32,
+              "start": 5163
+            },
+            {
+              "length": 32,
+              "start": 6847
+            },
+            {
+              "length": 32,
+              "start": 11440
+            },
+            {
+              "length": 32,
+              "start": 20357
+            },
+            {
+              "length": 32,
+              "start": 20476
+            },
+            {
+              "length": 32,
+              "start": 20726
+            },
+            {
+              "length": 32,
+              "start": 21062
+            },
+            {
+              "length": 32,
+              "start": 23462
+            },
+            {
+              "length": 32,
+              "start": 23823
+            }
+          ]
+        }
+      ]
+    },
+    "factory": {
+      "label": "Official Uniswap V3 factory artifact",
+      "comparison": "PUBLISHED_ARTIFACT_ZERO_PUSH32_RELOCATIONS_AND_EXACT_REMAINDER",
+      "runtimeSha256": "0xf4e0ac5ddb8b0ed6b47df04645557d13af2a8b7a1bc9583acd08b0788440928b",
+      "artifactRuntimeSha256": "0x95c34fe1e6b26c79ae42800041a3e2bdb6a978d19297cd74001ac6b316a48d8d",
+      "maskedRuntimeSha256": "0x95c34fe1e6b26c79ae42800041a3e2bdb6a978d19297cd74001ac6b316a48d8d",
+      "substitutions": [
+        {
+          "start": 1361,
+          "length": 32,
+          "value": "0x0000000000000000000000000227628f3f023bb0b980b67d528571c95c6dac1c"
+        }
+      ],
+      "limitation": "Published npm artifact omits compiler immutableReferences; only its independently known NoDelegateCall original-address word is substituted."
+    },
+    "pool": {
+      "label": "Official Uniswap V3 pool artifact",
+      "comparison": "PUBLISHED_ARTIFACT_ZERO_PUSH32_RELOCATIONS_AND_EXACT_REMAINDER",
+      "runtimeSha256": "0x599dcec0f812863fc9160404704f8d9d789431d62eb7e561fe22cdf48fbc376e",
+      "artifactRuntimeSha256": "0x3ef71385c2a22b945bead7904f24b25db877de9db51d1401f2f9daea07ea5c0c",
+      "maskedRuntimeSha256": "0x3ef71385c2a22b945bead7904f24b25db877de9db51d1401f2f9daea07ea5c0c",
+      "substitutions": [
+        {
+          "start": 2258,
+          "length": 32,
+          "value": "0x0000000000000000000000001c7d4b196cb0c7b01d743fbc6116a902379c7238"
+        },
+        {
+          "start": 3072,
+          "length": 32,
+          "value": "0x000000000000000000000000000000000000000000000000000000000000000a"
+        },
+        {
+          "start": 3311,
+          "length": 32,
+          "value": "0x00000000000000000000000000000000000000000000000000000000000001f4"
+        },
+        {
+          "start": 4551,
+          "length": 32,
+          "value": "0x000000000000000000000000fff9976782d46cc05630d1f6ebab18b2324d6b14"
+        },
+        {
+          "start": 4853,
+          "length": 32,
+          "value": "0x0000000000000000000000001c7d4b196cb0c7b01d743fbc6116a902379c7238"
+        },
+        {
+          "start": 6603,
+          "length": 32,
+          "value": "0x00000000000000000000000000000000000000000000000000000000000001f4"
+        },
+        {
+          "start": 6658,
+          "length": 32,
+          "value": "0x00000000000000000000000000000000000000000000000000000000000001f4"
+        },
+        {
+          "start": 6740,
+          "length": 32,
+          "value": "0x0000000000000000000000001c7d4b196cb0c7b01d743fbc6116a902379c7238"
+        },
+        {
+          "start": 6789,
+          "length": 32,
+          "value": "0x000000000000000000000000fff9976782d46cc05630d1f6ebab18b2324d6b14"
+        },
+        {
+          "start": 7822,
+          "length": 32,
+          "value": "0x0000000000000000000000001c7d4b196cb0c7b01d743fbc6116a902379c7238"
+        },
+        {
+          "start": 7924,
+          "length": 32,
+          "value": "0x000000000000000000000000fff9976782d46cc05630d1f6ebab18b2324d6b14"
+        },
+        {
+          "start": 8174,
+          "length": 32,
+          "value": "0x0000000000000000000000000000000000005e8b2285f864419ac400be907196"
+        },
+        {
+          "start": 8315,
+          "length": 32,
+          "value": "0x0000000000000000000000000227628f3f023bb0b980b67d528571c95c6dac1c"
+        },
+        {
+          "start": 8829,
+          "length": 32,
+          "value": "0x0000000000000000000000000227628f3f023bb0b980b67d528571c95c6dac1c"
+        },
+        {
+          "start": 9150,
+          "length": 32,
+          "value": "0x0000000000000000000000001c7d4b196cb0c7b01d743fbc6116a902379c7238"
+        },
+        {
+          "start": 9284,
+          "length": 32,
+          "value": "0x000000000000000000000000fff9976782d46cc05630d1f6ebab18b2324d6b14"
+        },
+        {
+          "start": 10457,
+          "length": 32,
+          "value": "0x0000000000000000000000000227628f3f023bb0b980b67d528571c95c6dac1c"
+        },
+        {
+          "start": 10493,
+          "length": 32,
+          "value": "0x000000000000000000000000000000000000000000000000000000000000000a"
+        },
+        {
+          "start": 10529,
+          "length": 32,
+          "value": "0x000000000000000000000000fff9976782d46cc05630d1f6ebab18b2324d6b14"
+        },
+        {
+          "start": 10565,
+          "length": 32,
+          "value": "0x00000000000000000000000000000000000000000000000000000000000001f4"
+        },
+        {
+          "start": 11259,
+          "length": 32,
+          "value": "0x0000000000000000000000003289680dd4d6c10bb19b899729cda5eef58aeff1"
+        },
+        {
+          "start": 15650,
+          "length": 32,
+          "value": "0x0000000000000000000000001c7d4b196cb0c7b01d743fbc6116a902379c7238"
+        },
+        {
+          "start": 15979,
+          "length": 32,
+          "value": "0x000000000000000000000000fff9976782d46cc05630d1f6ebab18b2324d6b14"
+        },
+        {
+          "start": 19295,
+          "length": 32,
+          "value": "0x0000000000000000000000000000000000005e8b2285f864419ac400be907196"
+        },
+        {
+          "start": 19350,
+          "length": 32,
+          "value": "0x0000000000000000000000000000000000005e8b2285f864419ac400be907196"
+        },
+        {
+          "start": 19402,
+          "length": 32,
+          "value": "0x000000000000000000000000000000000000000000000000000000000000000a"
+        },
+        {
+          "start": 19452,
+          "length": 32,
+          "value": "0x000000000000000000000000000000000000000000000000000000000000000a"
+        }
+      ],
+      "maximumLiquidityPerTick": "1917569901783203986719870431555990",
+      "limitation": "The npm artifact omits compiler immutable references; this comparison uses decoded all-zero PUSH32 sites and the known pool immutable value set, alongside independently read pool metadata."
+    },
+    "tokenIn": {
+      "comparison": "EXACT_RETAINED_AUTHENTICATED_RUNTIME",
+      "runtimeSha256": "0x846efa39d1689bdcffea1cdabe788d0b6f81050c0667ad6444e722aed27f7e86",
+      "bytes": 1798,
+      "reference": "docs/evidence/sepolia-token-semantics.json",
+      "sourceQualification": "RECOMPILED_FULL_RUNTIME_MATCH"
+    },
+    "tokenImplementation": {
+      "comparison": "EXACT_RETAINED_AUTHENTICATED_RUNTIME",
+      "runtimeSha256": "0xeb2726ec3ac0cb69704b0d37e7076470f47e87c6eaac452f173d58c607b4265f",
+      "bytes": 23464,
+      "reference": "docs/evidence/sepolia-token-semantics.json",
+      "sourceQualification": "RECOMPILED_EXECUTABLE_PREFIX_WITH_RECORDED_METADATA_ONLY_MISMATCH"
+    },
+    "tokenOut": {
+      "comparison": "EXACT_RETAINED_AUTHENTICATED_RUNTIME",
+      "runtimeSha256": "0x9bbda01ae25d1f2b4171918cc6280a5769d6d6fc5500ed01e2143697902df4e1",
+      "bytes": 3124,
+      "reference": "docs/evidence/sepolia-token-semantics.json",
+      "sourceQualification": "RECOMPILED_FULL_RUNTIME_MATCH"
+    }
+  },
+  "runtimeHashes": {
+    "router": "0x4d44a2be9695bcbc36c3727389084742db1be51695198c365dd9f991f9382831",
+    "factory": "0xf4e0ac5ddb8b0ed6b47df04645557d13af2a8b7a1bc9583acd08b0788440928b",
+    "pool": "0x599dcec0f812863fc9160404704f8d9d789431d62eb7e561fe22cdf48fbc376e",
+    "tokenIn": "0x846efa39d1689bdcffea1cdabe788d0b6f81050c0667ad6444e722aed27f7e86",
+    "tokenImplementation": "0xeb2726ec3ac0cb69704b0d37e7076470f47e87c6eaac452f173d58c607b4265f",
+    "tokenOut": "0x9bbda01ae25d1f2b4171918cc6280a5769d6d6fc5500ed01e2143697902df4e1"
+  },
+  "limitations": [
+    "RPC observations are provider dependent, not state or consensus proofs.",
+    "Proxy implementation is established at the named block boundary, not at an arbitrary transaction boundary.",
+    "This comparison does not establish liquidity, allowances, account eligibility, simulation or actual execution.",
+    "The capture cannot add a supported deployment to the verifier registry."
+  ],
+  "networkRequests": 0,
+  "sourceCaptureSha256": "0x0ea580b779a44ffe738d63a881ddd05cf8a1be68e37d0123c7cfadcd0ee1c95e",
+  "sourceCaptureSchema": "aftercheck.public-qualification-observations.v1",
+  "normalization": "Added actual acquisition provenance and fixed reviewed USDC/WETH route fields; original observations and capture bytes unchanged."
+}

@@ -23,6 +23,8 @@ const FEE_TIERS = new Set([100, 500, 3000, 10000]);
 // A single command, a six-field V3 input, one 43-byte path and <=1 hop price.
 const EMPTY_HOP_BYTES = 580;
 const ONE_HOP_BYTES = 612;
+const API_METADATA_BYTES = 22;
+const API_METADATA_TAG = '756e69780000';
 
 export interface OutcomeRouterAction {
   tokenIn: string;
@@ -43,6 +45,21 @@ export interface OutcomeRouterDecode {
   supported: boolean;
   reason: string | null;
   action: OutcomeRouterAction | null;
+  /** Present only for the explicitly admitted outer Trading API trailer. It is
+   * not executable command data. The original complete calldata remains bound. */
+  apiMetadata?: OutcomeRouterApiMetadata;
+}
+
+export interface OutcomeRouterApiMetadata {
+  format: 'UNISWAP_QUOTE_ID_V1';
+  quoteId: string;
+  suffix: string;
+}
+
+export interface OutcomeRouterDecodeOptions {
+  /** Only a separately qualified public profile may opt in. Legacy/local
+   * profiles retain the exact original canonical-calldata requirement. */
+  allowApiMetadata?: boolean;
 }
 
 export interface OutcomeRouterEncoding {
@@ -106,12 +123,28 @@ export function encodeOutcomeRouter(input: OutcomeRouterEncoding): string {
  * form with exactly one byte 0x00. Reserved command bits, allow-revert, permit
  * commands, no-deadline calls, split/multihop routes and router payment are not
  * admitted. Fixed offsets bound work and eliminate dynamic-offset aliasing.
+ * An explicit public-profile opt-in additionally admits the observed exact
+ * 22-byte outer API tag/quote-ID trailer. The canonical prefix is still checked
+ * independently; no returned transaction bytes or preparation digest is edited.
  */
-export function decodeOutcomeRouter(data: string, sender: string): OutcomeRouterDecode {
+export function decodeOutcomeRouter(data: string, sender: string, options: OutcomeRouterDecodeOptions = {}): OutcomeRouterDecode {
   try {
-    if (typeof data !== 'string' || (data.length !== 2 + EMPTY_HOP_BYTES * 2 && data.length !== 2 + ONE_HOP_BYTES * 2)
+    const sizes = options.allowApiMetadata === true
+      ? [EMPTY_HOP_BYTES, ONE_HOP_BYTES, EMPTY_HOP_BYTES + API_METADATA_BYTES, ONE_HOP_BYTES + API_METADATA_BYTES]
+      : [EMPTY_HOP_BYTES, ONE_HOP_BYTES];
+    if (typeof data !== 'string' || !sizes.some(size => data.length === 2 + size * 2)
       || !/^0x[0-9a-fA-F]+$/.test(data)) fail('Malformed, oversized or noncanonical Universal Router calldata');
-    const hex = data.toLowerCase();
+    let hex = data.toLowerCase();
+    let apiMetadata: OutcomeRouterApiMetadata | undefined;
+    if (hex.length === 2 + (EMPTY_HOP_BYTES + API_METADATA_BYTES) * 2 || hex.length === 2 + (ONE_HOP_BYTES + API_METADATA_BYTES) * 2) {
+      const suffix = hex.slice(-API_METADATA_BYTES * 2);
+      if (!suffix.startsWith(API_METADATA_TAG)) fail('Unsupported Universal Router outer API metadata tag');
+      const id = suffix.slice(API_METADATA_TAG.length);
+      apiMetadata = {format: 'UNISWAP_QUOTE_ID_V1',
+        quoteId: `${id.slice(0, 8)}-${id.slice(8, 12)}-${id.slice(12, 16)}-${id.slice(16, 20)}-${id.slice(20)}`,
+        suffix: '0x' + suffix};
+      hex = hex.slice(0, -API_METADATA_BYTES * 2);
+    }
     if (hex.slice(0, 10) !== OUTCOME_EXECUTE_SELECTOR) fail('Only deadline-bearing Universal Router execute is supported');
     const body = hex.slice(10);
     const w = (index: number): string => body.slice(index * 64, (index + 1) * 64);
@@ -144,7 +177,7 @@ export function decodeOutcomeRouter(data: string, sender: string): OutcomeRouter
     return {supported: true, reason: null, action: {tokenIn: encoded.tokenIn, tokenOut: encoded.tokenOut,
       recipient, recipientEncoded: encoded.recipient, payer, amountInRaw: encoded.amountInRaw,
       amountOutMinimumRaw: encoded.amountOutMinimumRaw, fee: encoded.fee, deadline: encoded.deadline,
-      minHopPriceX36: encoded.minHopPriceX36}};
+      minHopPriceX36: encoded.minHopPriceX36}, ...(apiMetadata ? {apiMetadata} : {})};
   } catch (error) {
     return {supported: false, reason: error instanceof Error ? error.message : 'Malformed or unsupported Universal Router calldata', action: null};
   }

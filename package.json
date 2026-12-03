@@ -20,6 +20,7 @@
     "build:browser": "node scripts/build-browser.mjs",
     "check:browser": "node scripts/build-browser.mjs --check",
     "outcome": "node --disable-warning=ExperimentalWarning --experimental-strip-types bin/outcome.mjs",
+    "outcome:journal": "node --disable-warning=ExperimentalWarning --experimental-strip-types bin/outcome-journal.mjs",
     "demo:outcomes": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/outcome-demo.mjs"
   },
   "devDependencies": {

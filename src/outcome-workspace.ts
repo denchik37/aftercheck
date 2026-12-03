@@ -7,6 +7,7 @@ import {
 import {decodeOutcomeRouter, OUTCOME_PROFILE} from './outcome-router.ts';
 import {inspectQuote} from './outcome-quote.ts';
 import {qualifiedOutcomeDeployment} from './outcome-deployments.ts';
+import {PUBLIC_OUTCOME_PROFILE_REVISION, SEPOLIA_USDC, SEPOLIA_WETH} from './outcome-token-boundary.ts';
 import {
   parseOutcomeRecord, evaluateRecord, exportOutcomePackage, replayOutcomePackage,
   type OutcomeRecord
@@ -108,20 +109,56 @@ function verifiedLocalUnits(): {tokenIn: string; tokenOut: string; decimals: 18}
   // qualification of retained observations, not authentication of their origin.
   return {tokenIn: deployment.tokenIn, tokenOut: deployment.tokenOut, decimals: 18};
 }
+function publicDeploymentForRecord(): ReturnType<typeof qualifiedOutcomeDeployment> {
+  if (!record) return null;
+  const {policy, intent} = record.operation;
+  const state = record.preflightState, evidence = record.executionEvidence;
+  const explicitPublic = (state?.schemaVersion === 'aftercheck.preflight-state.v2' && state.profileRevision === PUBLIC_OUTCOME_PROFILE_REVISION) ||
+    (evidence?.schemaVersion === 'aftercheck.execution-evidence.v2' && evidence.profileRevision === PUBLIC_OUTCOME_PROFILE_REVISION);
+  if (!explicitPublic) return null;
+  const deployment = qualifiedOutcomeDeployment(policy.chainId, policy.router, 'PUBLIC_V2', PUBLIC_OUTCOME_PROFILE_REVISION);
+  return deployment?.environment === 'PUBLIC_TESTNET' && deployment.profileId === OUTCOME_PROFILE &&
+    intent.chainId === policy.chainId && policy.tokenIn === deployment.tokenIn && policy.tokenOut === deployment.tokenOut &&
+    intent.tokenIn === deployment.tokenIn && intent.tokenOut === deployment.tokenOut ? deployment : null;
+}
+interface DisplayUnits {
+  kind: 'LOCAL_EVM' | 'PUBLIC_TESTNET'; tokenIn: string; tokenOut: string;
+  inputDecimals: 6 | 18; outputDecimals: 18;
+}
+function verifiedDisplayUnits(): DisplayUnits | null {
+  const local = verifiedLocalUnits();
+  if (local) return {kind: 'LOCAL_EVM', tokenIn: local.tokenIn, tokenOut: local.tokenOut, inputDecimals: 18, outputDecimals: 18};
+  const deployment = publicDeploymentForRecord(), state = record?.preflightState;
+  if (!deployment || !reports || state?.schemaVersion !== 'aftercheck.preflight-state.v2' ||
+    state.profileRevision !== PUBLIC_OUTCOME_PROFILE_REVISION || deployment.tokenIn !== SEPOLIA_USDC ||
+    deployment.tokenOut !== SEPOLIA_WETH) return null;
+  // USDC precision is stored metadata: matching its implementation alone cannot
+  // establish decimals. The shared evaluator must also verify the exact two
+  // hash-bound decimals reads, their freshness, canonicality and identities.
+  // These units describe captured preflight precision, never a later block.
+  const required = ['tokenInRuntime', 'tokenOutRuntime', 'tokenImplementation', 'tokenDecimals'];
+  if (!required.every(id => reports!.preflight.checks.some(check => check.id === id && check.result === 'PASS')) ||
+    reports.preflight.checks.some(check => ['stateIntegrity', 'stateFreshness', 'state'].includes(check.id) && check.result !== 'PASS')) return null;
+  return {kind: 'PUBLIC_TESTNET', tokenIn: deployment.tokenIn, tokenOut: deployment.tokenOut, inputDecimals: 6, outputDecimals: 18};
+}
 interface ComparisonCell {value: string; note?: string; display?: string; decimal?: string;}
 function cell(text: string | null | undefined, note?: string): ComparisonCell { return {value: text ?? 'Unavailable', note}; }
 function amountCell(raw: string | null | undefined, token: string | null | undefined, note: string): ComparisonCell {
-  const units = verifiedLocalUnits();
+  const units = verifiedDisplayUnits();
   if (!units || raw === null || raw === undefined || (token !== units.tokenIn && token !== units.tokenOut)) return cell(raw, note);
-  const decimal = rawToDecimal(raw, units.decimals);
-  return {...cell(raw, note), decimal, display: `${decimal} ${token === units.tokenIn ? 'input' : 'output'} ${decimal === '1' ? 'token' : 'tokens'}`};
+  const decimal = rawToDecimal(raw, token === units.tokenIn ? units.inputDecimals : units.outputDecimals);
+  return {...cell(raw, note), decimal, display: units.kind === 'PUBLIC_TESTNET'
+    ? `${decimal} ${token === units.tokenIn ? 'USDC' : 'WETH'}`
+    : `${decimal} ${token === units.tokenIn ? 'input' : 'output'} ${decimal === '1' ? 'token' : 'tokens'}`};
 }
 function renderComparison(): void {
   const table = el('comparison-rows'); table.replaceChildren();
-  const units = verifiedLocalUnits();
+  const units = verifiedDisplayUnits();
   set('comparison-unit-label', units ? 'EXACT TOKEN + RAW UNITS' : 'EXACT RAW UNITS');
   set('precision-provenance', units
-    ? 'Token units use 18 decimals from the controlled token source and matched runtime observations. These are local test tokens. Policy checks remain in raw integers.'
+    ? units.kind === 'LOCAL_EVM'
+      ? 'Token units use 18 decimals from the controlled token source and matched runtime observations. These are local test tokens. Policy checks remain in raw integers.'
+      : 'Token units use captured preflight precision: USDC 6 decimals; WETH 18 decimals. Hash-bound metadata, runtime and implementation observations match the reviewed public profile. These units do not establish precision at a later execution block. Replay makes no new observation; policy checks remain in raw integers.'
     : 'Token precision is unverified for this record. Amounts are shown only in exact raw units.');
   if (!record || !reports) {
     set('comparison-note', 'Amounts use token base units. No current policy comparison or observed outcome is available.');
@@ -131,7 +168,7 @@ function renderComparison(): void {
   const {policy: p, intent: i} = record.operation;
   const actual = reports.outcome.effects;
   const tx = record.prepared?.transaction;
-  const prepared = tx ? decodeOutcomeRouter(tx.data, tx.from).action : null;
+  const prepared = tx ? decodeOutcomeRouter(tx.data, tx.from, publicDeploymentForRecord() ? {allowApiMetadata: true} : undefined).action : null;
   const observed = record.executionEvidence;
   const observedTx = observed?.transaction;
   const findings = observed ? reports.outcome.checks : reports.preflight.checks;
@@ -199,14 +236,16 @@ function render(): void {
   for (const id of ['download-package', 'download-operation', 'download-record']) button(id).disabled = !ready;
   for (const id of ['external-tx-hash', 'execution-file']) input(id).disabled = !ready || (id === 'execution-file' && !record?.registrations.length);
   button('register-transaction').disabled = !ready;
-  button('refresh-quote').disabled = !record?.quote;
+  const executionAssociated = !!record?.registrations.length || !!record?.executionEvidence;
+  button('refresh-quote').disabled = !record?.quote || executionAssociated;
+  button('refresh-quote').title = executionAssociated ? 'The registered execution keeps its original quote and prepared action. It cannot be refreshed.' : '';
   const quote = record?.quote ? inspectQuote(record.quote) : null;
-  button('prepare-action').disabled = !quote?.transaction || !!record?.prepared;
+  button('prepare-action').disabled = !quote?.transaction || !!record?.prepared || executionAssociated;
   button('prepare-action').textContent = record?.prepared ? 'Prepared action retained' : 'Inspect prepared transaction';
   const latest = record?.registrations.at(-1);
   el('replacement-control').hidden = !latest;
   set('revision-label', ready ? `FROZEN · REVISION ${record!.operation.policy.revision}` : `NEW REVISION ${draftRevision}`);
-  set('quote-command', 'npm run outcome -- quote operation.json output/quoted');
+  set('quote-command', 'npm run outcome -- quote outcome-record.json output/quoted');
   set('collect-command', latest ? 'npm run outcome -- collect outcome-record.json output/observed' : 'npm run outcome -- register outcome-record.json 0xHASH output/registered\nnpm run outcome -- collect output/registered/outcome-record.json output/observed');
   set('execution-reference', latest ? `${record!.registrations.length} registration(s) · Latest: ${latest.transactionHash}${latest.replaces ? ` · Replaces ${latest.replaces}` : ''}` : 'No execution reference.');
   updateLifecycle(); renderComparison();
@@ -264,7 +303,9 @@ function render(): void {
     ['Policy provenance', describe(policy.provenance)], ['Recorded', stamp(policy.createdAt)], ['Expires', stamp(policy.expiresAt)],
     ['Chronology', describe(outcome.chronology)], ['Agent identity', `${intent.agentId} · supplied, unauthenticated label`],
     ['Policy digest', current.operation.policyDigest], ['Intent digest', current.operation.intentDigest],
-    ['Token display precision', verifiedLocalUnits() ? `18 decimals · LOCAL_SOURCE_RUNTIME_QUALIFIED · ControlledAssets.sol · runtime ${CONTROLLED_TOKEN_RUNTIME}` : 'Unverified; raw units only'],
+    ['Token display precision', verifiedDisplayUnits()?.kind === 'PUBLIC_TESTNET'
+      ? `USDC 6 decimals · WETH 18 decimals · CAPTURED_PREFLIGHT_PRECISION · profile ${PUBLIC_OUTCOME_PROFILE_REVISION} · not a later execution-block metadata claim`
+      : verifiedLocalUnits() ? `18 decimals · LOCAL_SOURCE_RUNTIME_QUALIFIED · ControlledAssets.sol · runtime ${CONTROLLED_TOKEN_RUNTIME}` : 'Unverified; raw units only'],
     ['Evaluator', outcome.evaluatorVersion], ['Execution evidence', outcome.evidenceDigest ?? 'Not collected']
   ]);
   set('operation-json', pretty(current.operation));
@@ -356,6 +397,7 @@ async function normalizeImport(text: string, base: OutcomeRecord | null): Promis
   if (Object.hasOwn(obj, 'operation')) return parseOutcomeRecord(parsed);
   if (obj.schemaVersion === 'aftercheck.quote-evidence.v1') {
     if (!base) throw new TypeError('OUTCOME_QUOTE_REQUIRES_FROZEN_OPERATION');
+    if (base.registrations.length || base.executionEvidence) throw new TypeError('OUTCOME_EXECUTION_REFRESH_FORBIDDEN');
     const quote = await parseQuoteEvidence(parsed, base.operation);
     if (base.quote && quote.revision <= base.quote.revision) throw new TypeError('OUTCOME_QUOTE_REVISION_MUST_INCREASE');
     return {...base, quote, prepared: null, preflightState: null, evaluatedAt: quote.acquiredAt, registrations: [], executionEvidence: null};
@@ -416,7 +458,15 @@ async function importFile(id: string): Promise<void> {
       throw new TypeError('OUTCOME_EXECUTION_IMPORT_BINDING_MISMATCH');
     }
     await accept(next, ticket, 'Imported and independently recomputed. Quote freshness and state reflect the retained evaluation time.');
-  } catch (error) { showError(error, ticket); }
+  } catch (error) {
+    if (error instanceof Error && error.message === 'OUTCOME_EXECUTION_REFRESH_FORBIDDEN' && base) {
+      await accept(base, ticket, 'Quote refresh refused. The existing external transaction association and evidence remain available.');
+      if (ticket === sequence) {
+        set('operation-error', 'OUTCOME_EXECUTION_REFRESH_FORBIDDEN. This execution remains bound to its original quote and prepared action.');
+        el('operation-error').hidden = false;
+      }
+    } else showError(error, ticket);
+  }
 }
 input('operation-file').addEventListener('change', () => { void importFile('operation-file'); });
 input('execution-file').addEventListener('change', () => { void importFile('execution-file'); });
@@ -459,8 +509,11 @@ button('new-operation').addEventListener('click', () => {
 
 button('refresh-quote').addEventListener('click', async () => {
   if (!record) return;
+  if (record.registrations.length || record.executionEvidence) {
+    set('operation-status', 'Quote refresh refused. The registered execution retains its original action and evidence.'); return;
+  }
   const base = record, ticket = begin('Clearing the retained quote and its dependent action and observations…');
-  try { await accept(blank(base.operation), ticket, 'Quote refresh started. The previous quote, prepared action, registrations and observations are cleared. Run the local quote command and import the new record.', false); }
+  try { await accept(blank(base.operation), ticket, 'Quote refresh started before execution registration. The previous quote and prepared action are no longer active. Run the local quote command and import the new record. Use the local operation journal to retain the complete revision history.', false); }
   catch (error) { showError(error, ticket); }
 });
 button('prepare-action').addEventListener('click', async () => {

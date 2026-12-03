@@ -1,4 +1,5 @@
 import type {QualifiedDeployment} from './outcome-reconcile.ts';
+import {PUBLIC_OUTCOME_PROFILE_REVISION, USDC_PROXY_IMPLEMENTATION_SLOT} from './outcome-token-boundary.ts';
 
 /** Trusted evaluator registry. Imported packages cannot add runtime qualifications. */
 export const QUALIFIED_OUTCOME_DEPLOYMENTS: readonly QualifiedDeployment[] = [{
@@ -20,13 +21,46 @@ export const QUALIFIED_OUTCOME_DEPLOYMENTS: readonly QualifiedDeployment[] = [{
     "tokenOut": "0x1800a7cdac5f13cef7268a967e03e1cff17d72779cf38ab29ef178c3a8b0ac15",
     "pool": "0x2b85506a41fa3fb65505a5ce32fc8e1870138644aea7b8ca1260467cf2a5b3b2"
   }
+}, {
+  chainId: 11155111,
+  router: '0x7e4f6c5e954da5c61b3423d81e2277431ac043f3',
+  factory: '0x0227628f3f023bb0b980b67d528571c95c6dac1c',
+  permit2: '0x000000000022d473030f116ddee9f6b43ac78ba3',
+  tokenIn: '0x1c7d4b196cb0c7b01d743fbc6116a902379c7238',
+  tokenOut: '0xfff9976782d46cc05630d1f6ebab18b2324d6b14',
+  pool: '0x3289680dd4d6c10bb19b899729cda5eef58aeff1',
+  fee: 500,
+  profileId: 'uniswap-universal-router-2.1.2-v3-single-exact-in',
+  profileRevision: PUBLIC_OUTCOME_PROFILE_REVISION,
+  environment: 'PUBLIC_TESTNET',
+  // Full deployed-runtime pins from independently reproduced source comparisons.
+  // The token implementation/library metadata exceptions remain documented;
+  // outcome verification compares complete actual code, without masking bytes.
+  runtimeHashes: {
+    router: '0x4d44a2be9695bcbc36c3727389084742db1be51695198c365dd9f991f9382831',
+    factory: '0xf4e0ac5ddb8b0ed6b47df04645557d13af2a8b7a1bc9583acd08b0788440928b',
+    permit2: '0x6d20e2ac68e651c195d261e36a41022a5f1572f653e57d8cd2ee6af4f4971c82',
+    tokenIn: '0x846efa39d1689bdcffea1cdabe788d0b6f81050c0667ad6444e722aed27f7e86',
+    tokenOut: '0x9bbda01ae25d1f2b4171918cc6280a5769d6d6fc5500ed01e2143697902df4e1',
+    pool: '0x599dcec0f812863fc9160404704f8d9d789431d62eb7e561fe22cdf48fbc376e'
+  },
+  tokenInProxy: {
+    schemaVersion: 'aftercheck.usdc-proxy-profile.v1',
+    implementation: '0xda317c1d3e835dd5f1be459006471acaa1289068',
+    implementationSlot: USDC_PROXY_IMPLEMENTATION_SLOT,
+    implementationRuntimeHash: '0xeb2726ec3ac0cb69704b0d37e7076470f47e87c6eaac452f173d58c607b4265f',
+    signatureChecker: '0x36939d5a1ca73901058f3fa2ba0b7546e7144d7a',
+    signatureCheckerRuntimeHash: '0xbab3386ca1c930bf704954390d5411b3d30a82f3b8be4a1810f8ef17f499bd04'
+  }
 }];
 
-for(const deployment of QUALIFIED_OUTCOME_DEPLOYMENTS){Object.freeze(deployment.runtimeHashes);Object.freeze(deployment);}
+for(const deployment of QUALIFIED_OUTCOME_DEPLOYMENTS){Object.freeze(deployment.runtimeHashes);if(deployment.tokenInProxy)Object.freeze(deployment.tokenInProxy);Object.freeze(deployment);}
 Object.freeze(QUALIFIED_OUTCOME_DEPLOYMENTS);
 
-export function qualifiedOutcomeDeployment(chainId: number, router: string): QualifiedDeployment | null {
-  return QUALIFIED_OUTCOME_DEPLOYMENTS.find(item => item.chainId === chainId && item.router === router.toLowerCase()) ?? null;
+/** v1 records keep their original interpretation when a public profile is added. */
+export function qualifiedOutcomeDeployment(chainId: number, router: string, publicCapability?: 'PUBLIC_V2', publicRevision?: string): QualifiedDeployment | null {
+  return QUALIFIED_OUTCOME_DEPLOYMENTS.find(item => item.chainId === chainId && item.router === router.toLowerCase()
+    && (item.environment === 'LOCAL_EVM' || (publicCapability === 'PUBLIC_V2' && item.profileRevision === publicRevision))) ?? null;
 }
 
 export const SEPOLIA_CANDIDATE = Object.freeze({chainId:11155111,router:'0x7e4f6c5e954da5c61b3423d81e2277431ac043f3',factory:'0x0227628f3f023bb0b980b67d528571c95c6dac1c',permit2:'0x000000000022d473030f116ddee9f6b43ac78ba3',routerVersion:'2.1.2',qualification:'DOCUMENTED_ADDRESS_ONLY'});

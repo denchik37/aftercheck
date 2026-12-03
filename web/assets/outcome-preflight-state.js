@@ -3,7 +3,9 @@ import { chainId, hash32, requireRecord } from "./values.js";
 import { quantity } from "./evidence-core.js";
 import { canonicalJson } from "./json-codec.js";
 import { detach, exactFields, dataHex, digestBytes, outcomeDigest, timestamp, immutable } from "./outcome-contracts.js";
+import { proxyPreflightRequests, proxyAddressResult, runtimeMatches, PUBLIC_OUTCOME_PROFILE_REVISION } from "./outcome-token-boundary.js";
 const word = (value) => value.slice(2).padStart(64, '0');
+const requestParams = (r, blockHash) => [r.prefix, ...(r.extraParams ?? []), { blockHash, requireCanonical: true }];
 export function preflightStateRequests(operation, deployment) {
     const { account, tokenIn } = operation.intent;
     return [
@@ -11,7 +13,8 @@ export function preflightStateRequests(operation, deployment) {
         ...['router', 'factory', 'permit2', 'tokenIn', 'tokenOut', 'pool'].map(key => ({ key: `${key}.code`, method: 'eth_getCode', prefix: deployment[key] })),
         { key: 'token.allowance', method: 'eth_call', prefix: { to: tokenIn, data: '0xdd62ed3e' + word(account) + word(deployment.permit2) } },
         { key: 'permit2.allowance', method: 'eth_call', prefix: { to: deployment.permit2, data: '0x927da105' + word(account) + word(tokenIn) + word(deployment.router) } },
-        { key: 'token.balance', method: 'eth_call', prefix: { to: tokenIn, data: '0x70a08231' + word(account) } }
+        { key: 'token.balance', method: 'eth_call', prefix: { to: tokenIn, data: '0x70a08231' + word(account) } },
+        ...(deployment.tokenInProxy ? proxyPreflightRequests(deployment, account).map(r => ({ key: r.key, method: r.method, prefix: r.params[0], ...(r.params.length > 1 ? { extraParams: r.params.slice(1) } : {}) })) : [])
     ];
 }
 export async function sealPreflightState(input) {
@@ -20,20 +23,23 @@ export async function sealPreflightState(input) {
 }
 export async function parsePreflightState(input) {
     const p = requireRecord(detach(input), 'preflight state');
-    exactFields(p, ['schemaVersion', 'chainId', 'acquiredAt', 'block', 'canonicalBlockHash', 'state', 'errors', 'digest']);
-    if (p.schemaVersion !== 'aftercheck.preflight-state.v1')
+    const v2 = p.schemaVersion === 'aftercheck.preflight-state.v2';
+    exactFields(p, ['schemaVersion', 'chainId', 'acquiredAt', 'block', 'canonicalBlockHash', 'state', 'errors', 'digest', ...(v2 ? ['profileRevision'] : [])]);
+    if ((!v2 && p.schemaVersion !== 'aftercheck.preflight-state.v1') || (v2 && p.chainId !== 11155111))
         throw new TypeError('OUTCOME_UNSUPPORTED_STATE_SCHEMA');
+    if (v2 && p.profileRevision !== PUBLIC_OUTCOME_PROFILE_REVISION)
+        throw new TypeError('OUTCOME_UNSUPPORTED_PUBLIC_PROFILE_REVISION');
     chainId(p.chainId);
     timestamp(p.acquiredAt);
     requireRecord(p.block, 'state block');
     if (p.canonicalBlockHash !== null)
         hash32(p.canonicalBlockHash);
-    if (!Array.isArray(p.state) || p.state.length > 16 || !Array.isArray(p.errors) || p.errors.length > 16)
+    if (!Array.isArray(p.state) || p.state.length > (v2 ? 26 : 16) || !Array.isArray(p.errors) || p.errors.length > (v2 ? 26 : 16))
         throw new TypeError('OUTCOME_STATE_LIMIT');
     for (const raw of p.state) {
         const row = requireRecord(raw, 'state observation');
         exactFields(row, ['key', 'method', 'params'], ['result', 'error']);
-        if (typeof row.key !== 'string' || !/^[a-zA-Z0-9.]{1,64}$/.test(row.key) || !['eth_getCode', 'eth_call'].includes(row.method) || !Array.isArray(row.params) || row.params.length !== 2 || (Object.hasOwn(row, 'result') === Object.hasOwn(row, 'error')))
+        if (typeof row.key !== 'string' || !/^[a-zA-Z0-9.]{1,64}$/.test(row.key) || !(v2 ? ['eth_getCode', 'eth_call', 'eth_getStorageAt'] : ['eth_getCode', 'eth_call']).includes(row.method) || !Array.isArray(row.params) || row.params.length !== (row.method === 'eth_getStorageAt' ? 3 : 2) || (Object.hasOwn(row, 'result') === Object.hasOwn(row, 'error')))
             throw new TypeError('OUTCOME_INVALID_STATE');
         if (row.result !== undefined)
             dataHex(row.result);
@@ -54,8 +60,9 @@ export async function parsePreflightState(input) {
 /** Explicit injected read-only transport; never called by offline evaluation. */
 export async function collectPreflightState(client, operationInput, deploymentInput, now = () => Math.floor(Date.now() / 1000)) {
     const operation = detach(operationInput), deployment = detach(deploymentInput);
+    const publicV2 = deployment.environment === 'PUBLIC_TESTNET' && deployment.tokenInProxy !== undefined;
     let calls = 0;
-    const call = async (method, params) => { if (++calls > 16)
+    const call = async (method, params) => { if (++calls > (publicV2 ? 26 : 16))
         throw new Error('RPC_BUDGET_EXHAUSTED'); return client.call(method, params); };
     if (quantity(await call('eth_chainId', [])) !== BigInt(operation.intent.chainId))
         throw new Error('OUTCOME_CHAIN_MISMATCH');
@@ -63,10 +70,9 @@ export async function collectPreflightState(client, operationInput, deploymentIn
     const block = { hash: hash32(rawBlock.hash), number: rawBlock.number, parentHash: hash32(rawBlock.parentHash), timestamp: rawBlock.timestamp };
     quantity(block.number);
     quantity(block.timestamp);
-    const context = { blockHash: hash32(block.hash), requireCanonical: true };
     const state = [];
     for (const req of preflightStateRequests(operation, deployment)) {
-        const row = { key: req.key, method: req.method, params: [req.prefix, context] };
+        const row = { key: req.key, method: req.method, params: requestParams(req, hash32(block.hash)) };
         try {
             row.result = dataHex(await call(req.method, row.params));
         }
@@ -93,7 +99,7 @@ export async function collectPreflightState(client, operationInput, deploymentIn
     catch {
         errors.push({ stage: 'chainAfter', code: 'CHAIN_ID_CONFLICT' });
     }
-    return sealPreflightState({ schemaVersion: 'aftercheck.preflight-state.v1', chainId: operation.intent.chainId, acquiredAt: now(), block, canonicalBlockHash, state, errors });
+    return sealPreflightState({ schemaVersion: publicV2 ? 'aftercheck.preflight-state.v2' : 'aftercheck.preflight-state.v1', chainId: operation.intent.chainId, acquiredAt: now(), block, canonicalBlockHash, state, errors, ...(publicV2 ? { profileRevision: deployment.profileRevision } : {}) });
 }
 export async function assessPreflightState(input, operation, deployment, evaluatedAt, deadline) {
     const findings = [];
@@ -104,6 +110,10 @@ export async function assessPreflightState(input, operation, deployment, evaluat
     }
     const s = await parsePreflightState(input);
     try {
+        if ((deployment.tokenInProxy !== undefined) !== (s.schemaVersion === 'aftercheck.preflight-state.v2'))
+            throw new Error('STATE_PROFILE_VERSION_CONFLICT');
+        if (deployment.tokenInProxy && s.profileRevision !== deployment.profileRevision)
+            throw new Error('STATE_PROFILE_REVISION_CONFLICT');
         if (s.chainId !== operation.intent.chainId || s.errors.some(e => e.code === 'CHAIN_ID_CONFLICT'))
             throw new Error('STATE_CHAIN_CONFLICT');
         const blockHash = hash32(s.block.hash);
@@ -132,7 +142,8 @@ export async function assessPreflightState(input, operation, deployment, evaluat
             const e = expected.find(r => r.key === key), r = rows.get(key);
             if (!r)
                 return null;
-            if (r.method !== e.method || canonicalJson(r.params).toLowerCase() !== canonicalJson([e.prefix, { blockHash, requireCanonical: true }]).toLowerCase())
+            const actual = canonicalJson(r.params), wanted = canonicalJson(requestParams(e, blockHash));
+            if (r.method !== e.method || (s.schemaVersion === 'aftercheck.preflight-state.v2' ? actual !== wanted : actual.toLowerCase() !== wanted.toLowerCase()))
                 throw new Error('STATE_REQUEST_CONFLICT');
             return r.result === undefined ? null : dataHex(r.result);
         };
@@ -153,6 +164,41 @@ export async function assessPreflightState(input, operation, deployment, evaluat
             if (hash !== deployment.runtimeHashes[key])
                 throw new Error('STATE_RUNTIME_CONFLICT');
             findings.push({ id: `${key}Runtime`, result: 'PASS', reason: 'Runtime matches the independently pinned execution profile.' });
+        }
+        if (deployment.tokenInProxy) {
+            const profile = deployment.tokenInProxy;
+            const slot = get('token.proxy.slot'), getter = get('token.proxy.implementation'), implementation = get('token.implementation.code'), library = get('token.signatureChecker.code');
+            if (slot === null || getter === null || implementation === null || library === null)
+                unknown('tokenImplementation', 'Current hash-bound USDC implementation and linked signature-checker observations are incomplete.');
+            else {
+                if (proxyAddressResult(slot) !== profile.implementation || proxyAddressResult(getter) !== profile.implementation
+                    || !await runtimeMatches(implementation, profile.implementationRuntimeHash) || !await runtimeMatches(library, profile.signatureCheckerRuntimeHash))
+                    throw new Error('STATE_TOKEN_IMPLEMENTATION_CONFLICT');
+                findings.push({ id: 'tokenImplementation', result: 'PASS', reason: 'The current hash-bound proxy implementation, legacy storage slot, getter and linked signature-checker runtimes match the reviewed source profile.' });
+            }
+            const admin = get('token.proxy.admin');
+            if (admin === null)
+                unknown('tokenProxyCaller', 'USDC proxy admin observation is unavailable.');
+            else
+                findings.push({ id: 'tokenProxyCaller', result: proxyAddressResult(admin) === deployment.permit2 ? 'VIOLATION' : 'PASS', reason: 'Permit2 must not be the USDC proxy admin because the admin cannot enter the implementation fallback.' });
+            const eligibility = ['token.paused', 'token.blacklist.account', 'token.blacklist.permit2', 'token.blacklist.pool'].map(key => ({ key, value: get(key) }));
+            for (const row of eligibility) {
+                if (row.value === null) {
+                    unknown(row.key, 'Current USDC pause or relevant blacklist observation is unavailable.');
+                    continue;
+                }
+                if (row.value.length !== 66 || (BigInt(row.value) !== 0n && BigInt(row.value) !== 1n))
+                    throw new Error('STATE_TOKEN_BOOLEAN_CONFLICT');
+                findings.push({ id: row.key, result: BigInt(row.value) === 0n ? 'PASS' : 'VIOLATION', reason: 'Captured USDC transfer eligibility requires unpaused state and unblacklisted account, immediate Permit2 caller and pool; later changes remain possible.' });
+            }
+            const inputDecimals = get('tokenIn.decimals'), outputDecimals = get('tokenOut.decimals');
+            if (inputDecimals === null || outputDecimals === null)
+                unknown('tokenDecimals', 'Current hash-bound token decimal observations are incomplete; display remains in exact raw units.');
+            else {
+                if (inputDecimals.length !== 66 || outputDecimals.length !== 66 || BigInt(inputDecimals) > 255n || BigInt(outputDecimals) > 255n)
+                    throw new Error('STATE_TOKEN_DECIMALS_ABI_CONFLICT');
+                findings.push({ id: 'tokenDecimals', result: BigInt(inputDecimals) === 6n && BigInt(outputDecimals) === 18n ? 'PASS' : 'VIOLATION', required: '6/18', observed: `${BigInt(inputDecimals)}/${BigInt(outputDecimals)}`, reason: 'Captured USDC and WETH decimals match the reviewed public profile. USDC decimal storage is observed at this block rather than inferred from runtime alone; financial checks continue to use exact raw integers.' });
+            }
         }
         const allowance = get('token.allowance'), permit = get('permit2.allowance'), balance = get('token.balance'), amount = BigInt(operation.intent.amountInRaw);
         for (const [key, value] of [['token.allowance', allowance], ['token.balance', balance]])

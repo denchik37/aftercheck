@@ -7,6 +7,7 @@ import {
   OUTCOME_TX_KEYS, OUTCOME_RECEIPT_KEYS, OUTCOME_LOG_KEYS, OUTCOME_BLOCK_KEYS, OUTCOME_FINALITY_KEYS,
   type OutcomeEvidence, type OutcomeEvidencePayload, type QualifiedDeployment, type OutcomeStateObservation
 } from './outcome-reconcile.ts';
+import {tokenBoundaryRequests, cleanTokenBoundaryResult, type TokenBoundaryDeployment, type TokenBoundaryObservation} from './outcome-token-boundary.ts';
 
 export interface OutcomeCollectionAttempt {
   number: number; stage: string; method: string; sent: boolean; success: boolean; code?: string;
@@ -81,9 +82,10 @@ export async function collectOutcomeEvidence(client: RpcReader, transactionHash:
   const maxRequests = options.maxRequests ?? 32;
   if (!Number.isSafeInteger(maxRequests) || maxRequests < 1 || maxRequests > 32) throw new TypeError('OUTCOME_INVALID_RPC_BUDGET');
   const capturedAt = timestamp(options.acquiredAt ?? Math.floor(Date.now() / 1000));
-  const e: OutcomeEvidencePayload = {schemaVersion: 'aftercheck.execution-evidence.v1', environment: options.environment,
+  const e: OutcomeEvidencePayload = {schemaVersion: deployment.tokenInProxy ? 'aftercheck.execution-evidence.v2' : 'aftercheck.execution-evidence.v1', environment: options.environment,
     chainId: deployment.chainId, transactionHash: target, acquiredAt: capturedAt, rpcChainId: null,
-    transaction: null, receipt: null, block: null, canonicalBlockHash: null, finalizedBlock: null, state: [], collectionErrors: []};
+    transaction: null, receipt: null, block: null, canonicalBlockHash: null, finalizedBlock: null, state: [], collectionErrors: [],
+    ...(deployment.tokenInProxy ? {tokenBoundary:null,profileRevision:deployment.profileRevision} : {})};
   let requests = 0, attempts = 0;
   async function request(stage: string, method: string, params: unknown[]): Promise<{result?: unknown; error?: string}> {
     const attempt: OutcomeCollectionAttempt = {number: ++attempts, stage, method, sent: false, success: false};
@@ -144,6 +146,21 @@ export async function collectOutcomeEvidence(client: RpcReader, transactionHash:
         catch {observation.error = 'MALFORMED_STATE_RESULT';}
       }
       e.state.push(observation);
+    }
+    if (deployment.tokenInProxy && e.block !== null) {
+      e.tokenBoundary = {schemaVersion:'aftercheck.token-boundary.v1', observations:[]};
+      try {
+        for (const boundaryRequest of tokenBoundaryRequests(deployment as TokenBoundaryDeployment, e.block)) {
+          const observation: TokenBoundaryObservation = {...boundaryRequest};
+          const response = await request(`tokenBoundary.${boundaryRequest.key}`, boundaryRequest.method, boundaryRequest.params);
+          if (response.error !== undefined) observation.error = response.error;
+          else {
+            try {observation.result = cleanTokenBoundaryResult(boundaryRequest.method, response.result);}
+            catch {observation.error = 'MALFORMED_BOUNDARY_RESULT';}
+          }
+          e.tokenBoundary.observations.push(observation);
+        }
+      } catch {e.collectionErrors.push({stage:'tokenBoundary',code:'TOKEN_BOUNDARY_UNAVAILABLE'});}
     }
   }
   // Finality is an independent provider observation. It is never inferred from

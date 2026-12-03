@@ -1,9 +1,27 @@
 # Interfaces for the next two features
 
-**Design note, 3 December 2026.** Feature 1 supplies operation-specific checks and
-portable records. Continuous conformance monitoring and shared capital reservations
-are not implemented. This note identifies interfaces they can consume without
-adding infrastructure to the current verifier.
+**Interface checkpoint, 3 December 2026.** Feature 1 supplies operation-specific
+checks, portable records and a bounded local lifecycle journal. Continuous
+conformance monitoring and shared capital reservations are not implemented. The
+ports below are implemented; the later service responsibilities remain design.
+
+## Implemented F1 extension ports
+
+| Checkpoint | Concrete interface and invariant | Implementation |
+|---|---|---|
+| E1: operation and policy | Logical operation ID, immutable intent revision, separate owner policy ID/revision/digest and proposal digest. Material changes require explicit revisions and preserved snapshots. | `outcome-contracts.ts`; `operationReferences`, `captureOperationRecord` in `outcome-lineage.ts` |
+| E2: environment/account/asset | Environment, genesis, local/fork instance and fork-origin context; distinct account and ERC-20 asset digest domains. Coincident chain IDs and addresses cannot merge different contexts. | `parseOutcomeEnvironment`, `environmentIdentity`, `accountReference`, `assetReference` |
+| E3: profile/assessment | Source-reviewed profile and router version, interpreter/evaluator identity, selected full registry-entry digest and immutable assessment/outcome references. Public v2 requires the exact source-owned profile revision; legacy v1/null-state public records retain their earlier interpretation. | `operationReferences`; `outcome-deployments.ts`, `outcome-router.ts`, `outcome-token-boundary.ts` |
+| E4: executable debit | `maxExecutableDebitRaw` derives from the complete admitted action and registered runtime semantics. Owner cap, agent request and observed debit remain separate. Unsupported or incomplete semantics return no bound. | `maximumExecutableDebit`, using the shared `decodeOutcomeRouter` |
+| E5: attempt/lifecycle | Immutable snapshots and hash-linked local events, one attempt, current-head comparison, idempotency, external handoff, uncertainty, registrations, pending/observed outcome and invalidation. An imported record does not acquire invented chronology. | `createOperationJournal`, `captureOperationRecord`, `recordExternalHandoff`, `recordSubmissionUncertain`, `invalidateOperationObservation`; `outcome-journal-file.ts` |
+| E6: refresh/staleness | Pre-attempt revisions preserve earlier snapshots. Possible handoff freezes the action even without a hash. Registered CLI/browser records refuse quote refresh; stale asynchronous responses cannot replace newer state. | Journal transitions; `outcome-agent.ts`, `bin/outcome.mjs`, `outcome-workspace.ts` |
+| E7: settlement facts | Binding, observed execution/debit/gas, completeness, finality, current invalidation and unresolved exposure. Always no release instruction; never infer incorporation in a later balance snapshot. | `settlementFacingFacts`; `assertUniqueTransactionAssociations` scans only the supplied coordination domain |
+
+The detailed contracts, bounded file storage, replay semantics and operator commands
+are in [LINEAGE.md](LINEAGE.md). The prospective owner-account workflow is in
+[TESTNET_PREPARATION.md](TESTNET_PREPARATION.md). Actual live acquisition and profile
+qualification evidence, including limitations, are in
+[LIVE_QUALIFICATION.md](LIVE_QUALIFICATION.md).
 
 ## Feature 2: live integration conformance
 
@@ -15,15 +33,22 @@ The existing surface includes:
   approval prerequisites and retained request/response source evidence.
 - Structured transport errors/attempt records, protocol reason codes, and
   operation-specific compatibility findings.
-- A dated official source register and a concrete distinction between documented
-  candidate deployments, synthetic tests and actually qualified local runtimes.
+- A dated official source register and distinct documented candidates, actual
+  API/RPC observations, source-matched runtime profiles, local executions and
+  synthetic tests.
+- The exact public profile revision and selected registry-entry digest, with a
+  separate interpreter identity for the public API metadata extension. F2 reuses
+  this decoder and compatibility output instead of creating another financial
+  interpreter.
 
 A later conformance service can run explicitly budgeted public probes against
 these interfaces and compare observed API contracts, generated routes, runtime
 identities and supported calldata semantics with a pinned accepted baseline.
 Persist request/response provenance and make schema/version changes reviewable.
-An observation that changes compatibility should invalidate the affected profile
-or leave it unqualified until review; successful HTTP alone is insufficient.
+An observation that changes compatibility should block new use of the affected
+profile until review while retaining the historical profile revision and evidence.
+Previously recorded assessments must not be rewritten. Successful HTTP alone is
+insufficient, and an API's default route may still contain unsupported commands.
 
 Do not silently expand the command allowlist, update router/SDK versions, treat
 synthetic fixtures as live probes, or keep granting advisory ALLOW after a decoder
@@ -33,25 +58,28 @@ is currently running or claimed.
 
 ## Feature 3: shared capital reservations
 
-The current records expose the necessary identifiers: operation/revision, agent
-label, principal account, chain, input asset, frozen proposed spend, policy cap,
-intent/policy digests, quote/prepared identity, execution references/replacements,
-and reconciliation status. Financial values remain exact raw-unit strings.
+The E1–E7 ports expose the identities, complete prepared debit bound and observed
+facts needed by a future cooperative coordinator. Financial values remain exact
+raw-unit strings. A current balance observation, owner maximum, agent proposal,
+prepared bound, observed debit and reservation are different accounting values.
 
 The current caller-owned registration list deduplicates matching registrations
 and records explicit replacements. It cannot atomically coordinate two agents,
 two processes, separate packages or unrelated wallet activity. A supplied agent
-label is not authentication. Advisory ALLOW does not reserve balance.
+label is not authentication. The local journal's exclusive file lock protects one
+append history; it does not allocate shared capacity. Advisory ALLOW does not
+reserve balance or prevent another wallet application from spending.
 
 ### Proposed reservation states
 
 | State | Future transition rule |
 |---|---|
 | Proposed | Immutable operation exists; no shared capital is reserved. |
-| Reserved | An authenticated coordinator atomically allocates input capacity for the operation revision/account/asset. |
+| Reserved | One authoritative coordinator atomically allocates capacity within the shared environment/account/asset lane, under authenticated actor and operation scope. |
 | Prepared | The exact action is bound to the same reservation; material instruction changes require a new or explicitly amended reservation. |
 | Execution uncertain/pending | A transaction may have been sent. Keep capacity reserved while inclusion, replacement or cancellation is unresolved. A timeout is not evidence of non-execution. |
-| Reconciled | An independently retrieved included transaction is bound and reconciled; atomically settle actual spend and release only the proven unused amount under the policy. |
+| Observed/reconciled | Retain independently bound execution, debit, coverage and finality facts. A matched executed policy violation can consume capital. Receipt success or financial PASS alone cannot release a hold. |
+| Incorporated/settled | Under the coordinator's policy, accept a sufficiently canonical/final balance snapshot that incorporates the observed debit; atomically adopt the snapshot and close only the accounted hold. Avoid subtracting the same debit again from the already updated balance. |
 | Cancelled/expired | Release only when the coordinator's rules establish that the operation cannot still consume the capacity. Time expiry alone must account for already submitted or replaceable transactions. |
 | Mismatch/conflict | Preserve the reservation and escalate; an unrelated successful receipt cannot settle the intended operation. |
 
@@ -59,18 +87,27 @@ The coordinator will need authenticated principal/agent authority, idempotency
 keys, atomic updates, account/asset-scoped concurrency control, persisted uncertain
 states, replacement lineage and explicit recovery after process crashes. It must
 define how external wallet transfers and approvals invalidate available capacity,
-how finality/reorgs affect settlement, and when a reservation expires. Token and gas
-budgets require separate policies; they cannot be inferred from a single input cap.
+how finality/reorgs invalidate settlement observations, and when a reservation can
+safely expire. Replacements, missing hashes and uncertain submissions retain
+unresolved exposure. Token and gas budgets require separate policies; they cannot
+be inferred from a single input cap.
 
-A practical future identity key is `(chainId, account, tokenIn, operationId,
-intentDigest)`, with a coordinator-issued idempotency key and authenticated actor
-context. This is a proposed interface, not a current database key or global
-uniqueness guarantee. Feature 1's portable package remains useful as the immutable
-reconciliation input, while atomic shared accounting remains the coordinator's
-separate responsibility.
+Capacity belongs to a lane such as `(environmentId, accountKey, inputAssetKey)`.
+Agent IDs, operation IDs and intent revisions identify claims against that same
+capacity; they must not create independent balances. Domain-wide transaction
+association and reservation changes require one atomic authority. The F1 helper
+only rejects duplicate associations among the journals actually supplied to it.
+
+These are proposed coordination rules, not a current database key or global
+uniqueness guarantee. F3 remains advisory and cooperative: the wallet, signer,
+token allowances and external executor retain actual spending authority. Feature
+1's package and journal provide immutable reconciliation inputs without claiming
+that coordination or capital release has occurred.
 
 Current implementation anchors: [developer interface](../../src/outcome-agent.ts),
 [immutable contracts and registration history](../../src/outcome-contracts.ts),
 [qualified deployment registry](../../src/outcome-deployments.ts),
 [quote conformance](../../src/outcome-quote.ts), and
-[portable operation record](../../src/outcome-package.ts).
+[portable operation record](../../src/outcome-package.ts),
+[extension ports](../../src/outcome-lineage.ts), and
+[durable local append adapter](../../src/outcome-journal-file.ts).

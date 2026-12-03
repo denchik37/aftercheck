@@ -27,7 +27,12 @@ function checkGrant(value: RequestGrant): void {
 /** One local ledger per grant. A held lock fails closed; it is never timed out or removed automatically. */
 export class RequestBudget {
   readonly path:string; readonly grant:RequestGrant;
-  constructor(path:string,grant:RequestGrant){checkGrant(grant);this.path=resolve(path);this.grant=JSON.parse(JSON.stringify(grant));}
+  constructor(path:string,grant:RequestGrant){
+    checkGrant(grant);this.path=resolve(path);
+    const snapshot=JSON.parse(JSON.stringify(grant)) as RequestGrant;
+    for(const key of ['ceiling','previouslyConsumed','allocated'] as const)Object.freeze(snapshot[key]);
+    this.grant=Object.freeze(snapshot);Object.freeze(this);
+  }
   async #withLedger<T>(change:(ledger:Ledger)=>T):Promise<T>{
     await mkdir(dirname(this.path),{recursive:true});
     let lock;try{lock=await open(this.path+'.lock','wx',0o600);}catch{throw new Error('BUDGET_LEDGER_BUSY');}
@@ -42,7 +47,7 @@ export class RequestBudget {
       }catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;ledger={schemaVersion:'aftercheck.request-budget.v1',grant:this.grant,attempts:[]};}
       const result=change(ledger);
       const temp=this.path+'.next';
-      const fd=await open(temp,'w',0o600);try{await fd.writeFile(canonicalJson(ledger)+'\n');await fd.sync();}finally{await fd.close();}
+      const fd=await open(temp,'wx',0o600);try{await fd.writeFile(canonicalJson(ledger)+'\n');await fd.sync();}finally{await fd.close();}
       await rename(temp,this.path);
       return result;
     }finally{await lock.close();await (await import('node:fs/promises')).unlink(this.path+'.lock');}
@@ -79,4 +84,18 @@ export class RequestBudget {
       catch{await this.finish(sequence,'TRANSPORT_FAILED');throw new Error('QUALIFICATION_TRANSPORT_FAILED');}
     };
   }
+}
+
+/** CLI/reference-agent boundary: all public calls share an explicit durable grant.
+ * A new path is not a new allowance; the operator must assign disjoint grants. */
+export async function requestBudgetFromEnvironment(env:NodeJS.ProcessEnv=process.env):Promise<RequestBudget>{
+  const grantPath=env.AFTERCHECK_REQUEST_GRANT_FILE,ledgerPath=env.AFTERCHECK_REQUEST_LEDGER_FILE;
+  if(!grantPath)throw new Error('AFTERCHECK_REQUEST_GRANT_FILE_REQUIRED');
+  if(!ledgerPath)throw new Error('AFTERCHECK_REQUEST_LEDGER_FILE_REQUIRED');
+  const path=resolve(grantPath),info=await lstat(path);
+  if(!info.isFile()||info.isSymbolicLink()||info.size>16_384)throw new Error('BUDGET_INVALID_GRANT_FILE');
+  const grant=requireRecord(parseJson(await readFile(path,'utf8')),'request grant') as unknown as RequestGrant;
+  const budget=new RequestBudget(ledgerPath,grant);
+  await budget.snapshot();
+  return budget;
 }

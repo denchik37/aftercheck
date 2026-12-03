@@ -5,15 +5,18 @@ instruction and evidence record. It connects a frozen owner policy, an agent's
 proposal, a quote, the exact prepared financial action, an external transaction
 and independently recomputed findings. It is not an onchain enforcement contract.
 
-The implementation has a complete **controlled local-EVM lifecycle** and a working
-browser/Node interface. Live Uniswap Trading API acquisition is implemented against
-the verified official contract, but no credential or authorized public RPC was
-available in this session. A public Sepolia pair, real API route and public runtime
-profile remain unqualified. The new interface has not been deployed.
+The implementation preserves the complete **controlled local-EVM lifecycle** and
+the browser/Node interface. It also provides a local operation journal, explicit
+public-profile versioning and no-network prospective test-account templates. The
+later bounded Uniswap Trading API/public RPC qualification has its own retained
+successes, failures and limitations in [LIVE_QUALIFICATION.md](LIVE_QUALIFICATION.md).
+Source/runtime qualification and current per-action eligibility are separate:
+an observed route does not establish wallet readiness or authorize execution.
 
 See [READINESS.md](READINESS.md) for the actual release levels and source identities,
 [ACCEPTANCE.md](ACCEPTANCE.md) for executed validation, and [DEMO.md](DEMO.md) for
-the complete local presentation. Earlier event/submission records remain historical.
+the complete local presentation. Deployment status belongs to that source-bound
+readiness record. Earlier event/submission records remain historical.
 
 ## Use the application
 
@@ -50,8 +53,12 @@ The operation workspace supports:
 
 The four sample buttons load actual retained **LOCAL_EVM** executions. Their quotes
 are real local QuoterV2 simulations, not Trading API responses. Editing a policy
-creates a different revision. Quote refresh clears its superseded preparation,
-assessment and execution association. Invalid input clears old findings and export
+creates a different revision. Before an execution association, quote refresh
+supersedes the current preparation and assessment. After registration, refresh and
+quote-only replacement are refused while the existing evidence remains available.
+Use the [local journal](LINEAGE.md) to preserve all earlier snapshots and to record
+possible external handoff even when no hash is known. Such an attempt stays frozen
+through timeout or quote expiry. Other invalid input clears old findings and export
 availability; asynchronous completion cannot restore an older PASS.
 
 ## Developer interface
@@ -65,13 +72,17 @@ import {
   evaluatePreflight, registerExecution, verifyOutcome,
   exportOutcomePackage, replayOutcomePackage, collectAgentOutcome
 } from './src/outcome-agent.ts';
+import {requestBudgetFromEnvironment} from './src/outcome-request-budget.ts';
 
 // policy and proposal are caller-supplied strict objects described in SCHEMAS.md.
 // The proposal omits policyId/policyDigest; createIntent assigns that binding.
 const operation = await createIntent(policy, proposal);
+// The owner-authorized grant and cumulative ledger are supplied locally.
+const budget = await requestBudgetFromEnvironment();
 const client = createTradingClient({
   apiKey: process.env.AFTERCHECK_UNISWAP_API_KEY!,
   maxRequests: 3,
+  fetchImpl: budget.fetch('TRADING_API'),
   agentInfo: {
     decision_origin: 'human_mediated',
     integration_name: 'Aftercheck integration',
@@ -90,15 +101,25 @@ const replayed = await replayOutcomePackage(portable);
 ```
 
 `getQuote` is limited to Sepolia. It records exact `/quote` and approval-inspection
-bodies, uses an embedded transaction when supplied, or requests an unsigned `/swap`
-when appropriate. Missing permit preparation stays incomplete. An imported body
-cannot grant deployment support. Configuring a key does not qualify public runtime
-identities or turn an unsupported route into an advisory approval.
+bodies, uses an admitted embedded transaction when available, or requests an
+unsigned `/swap` under the selected preparation mode. It never rewrites returned
+calldata to remove an unsupported command. `SIMULATED` is the ordinary mode;
+`UNSIGNED_INSPECTION` requests construction without simulation and cannot produce
+advisory ALLOW. Missing permit/approval prerequisites remain explicit. An imported
+body cannot grant deployment support. Configuring a key does not qualify public
+runtime identities or turn an unsupported route into an advisory approval.
+
+For refresh, pass both `previousQuote` and `previousRecord`. The adapter rejects
+registered execution, conflicting operation bindings or conflicting prior quote
+before acquisition. The CLI supplies those arguments automatically and checks
+registration before reading credentials. The caller must consult and persist its
+journal for possible handoff without a known hash; the current record alone cannot
+represent that unresolved attempt.
 
 | Function | Contract and boundary |
 |---|---|
 | `createIntent(policy, proposal)` | Normalize, digest and freeze policy/intent before acquisition; returns `Operation`. |
-| `getQuote(operation, client, options?)` | Bounded read-only acquisition; returns record, attempt ledger and safe errors. |
+| `getQuote(operation, client, options?)` | Bounded read-only acquisition with previous-record refresh guard and explicit simulated/unsigned-inspection mode; returns record, attempt ledger and safe errors. |
 | `prepareExecution(operation, quote, transaction, preparedAt, acquisition?)` | Bind exact financial transaction fields and retained preparation source. |
 | `evaluatePreflight(operation, quote, prepared, options)` | Pure deterministic advisory checks at the supplied time. |
 | `registerExecution(operation, prepared, hash, registeredAt, history?, replaces?)` | Explicit, idempotent association and replacement history. No submission. |
@@ -111,6 +132,15 @@ Use the strict [schemas](SCHEMAS.md), [architecture](ARCHITECTURE.md) and actual
 [entry-point types](../../src/outcome-agent.ts) when integrating. Financial amounts
 are canonical raw decimal strings. Times are Unix seconds. Supplied agent IDs and
 decision-origin fields are labels, not authenticated identities.
+
+The additive [`outcome-lineage.ts`](../../src/outcome-lineage.ts) interface exposes
+environment-scoped account/asset identity, the selected profile/interpreter,
+immutable assessment references, complete prepared debit bound, attempt history
+and settlement-facing facts. Its separate file adapter and `outcome:journal` CLI
+provide durable local appends. See [LINEAGE.md](LINEAGE.md) for all functions,
+expected-head/idempotency rules and the distinction between historical reports and
+current invalidation. The [E1–E7 mapping](NEXT_FEATURES.md) identifies the stable
+ports available to future F2/F3 consumers.
 
 ## CLI and reference agent
 
@@ -130,18 +160,41 @@ accept an operation, record or complete package where indicated by `--help`.
 `preflight` explicitly assesses freshness now; `replay` uses captured evaluation
 time and makes no new freshness, chain-state or finality observation.
 
+To prepare a fresh disposable-account operation using explicit owner values:
+
+```bash
+npm run outcome -- create-testnet owner-parameters.json output/prospective
+npm run outcome -- inspect-quote output/prospective/outcome-record.json output/inspected
+```
+
+`create-testnet` reads no credentials and performs no network work. It uses actual
+policy/proposal schemas and freezes fresh local instructions before their quote.
+The account, recipient, input, owner cap/minimum, freshness and validity duration
+are required parameters; no wallet address or financial threshold is guessed.
+It refuses a nonempty output directory. `inspect-quote` is a separately authorized
+read-only acquisition step and remains incomplete without simulation and external
+prerequisites. [TESTNET_PREPARATION.md](TESTNET_PREPARATION.md) documents exact
+parameters, PowerShell usage and the owner-controlled continuation.
+
 Store credentials through the local environment, outside command history/source:
 `AFTERCHECK_UNISWAP_API_KEY` for acquisition and `AFTERCHECK_RPC_URL` for authorized
 read-only collection. The CLI has no approval, signing or broadcasting commands.
 The client has fixed endpoints, a configurable timeout/response cap, no automatic
 retry and a lifetime maximum of 25 requests. One CLI quote invocation has a stricter
-three-request ceiling. Attempts and sanitized failures are exported. Independent
-processes do not share a global quota; the operator must track the session budget.
+three-request ceiling. Public quote/collect commands require
+`AFTERCHECK_REQUEST_GRANT_FILE` and `AFTERCHECK_REQUEST_LEDGER_FILE`; reuse the
+same durable ledger across processes so a restart does not reset cumulative usage.
+The grant is an explicit local record of the authorized budget, not permission to
+increase it. Attempts, sanitized failures and budget facts are exported. The
+actual live authorization and cumulative usage are recorded in
+[LIVE_QUALIFICATION.md](LIVE_QUALIFICATION.md).
 
 Exit codes for final outcomes are **0 PASS, 2 VIOLATION, 3 UNKNOWN/incomplete,
 1 invalid input**. Quote/preflight return 0 for ALLOW_ADVISORY, 2 for DENY, and 3
 for unavailable/unsupported. Negative demonstration cases intentionally exit
 nonzero. A failed new input does not make earlier output current.
+Creation and journal command success denotes artifact creation or persistence,
+not financial PASS.
 
 The separate deterministic reference agent records an actual proposal, acquires
 a genuine quote when configured, consumes the advisory decision and refuses to
@@ -167,6 +220,14 @@ source semantics. The exact local router/factory/Permit2/pool/plain-token runtim
 are fixed by evaluator source. Legacy, EIP-2930 and EIP-1559 transaction envelopes
 are admitted with appropriate receipt/fee checks; delegated/blob execution is not.
 
+Public qualification uses the explicit v2 preflight/evidence capability and exact
+immutable source profile revision. The reviewed public entry additionally pins
+proxy implementation and linked-library identities; required current and
+transaction-boundary observations remain separate. Only this public extension
+admits the reviewed API metadata trailer with its quote-ID binding and distinct
+interpreter identity. The exact original calldata is retained and compared in
+full. Local and historical v1 decoding/report semantics are preserved.
+
 Split/multihop routes, UniswapX, V4, wrap/unwrap, subplans, additional sweep/permit
 commands, allow-revert, dynamic router-balance payers, arbitrary token behavior
 and contract/delegated senders remain unsupported. `protocols: ["V3"]` does not
@@ -186,9 +247,18 @@ Markdown files are for review. Offline replay verifies integrity and recomputes
 findings rather than accepting a saved verdict. Integrity hashes authenticate
 neither the provider nor historical consent.
 
-The next external checkpoint is a real bounded Trading API response, then pinned
-public runtime/token/pool qualification. External testnet execution and deployment
-each require separate owner authorization. The [integration continuation](UNISWAP_INTEGRATION.md)
-states the exact sequence and fail-closed fallback. The [next-features contract](NEXT_FEATURES.md)
-defines future conformance monitoring and shared reservations without claiming
-those services already exist.
+The journal is a separate portable history. Its current facts can invalidate an
+earlier observation without altering that snapshot's historical v1 report. Retain
+both when later consumers need attempt uncertainty, replacements or reorg history.
+Financial PASS is never a capital release instruction, and receipt success does
+not establish incorporation in a later accepted balance snapshot.
+
+Use the latest [live qualification report](LIVE_QUALIFICATION.md) for the actual
+route, runtime evidence, request usage and remaining prerequisites. Prepare a new
+owner-account operation through [TESTNET_PREPARATION.md](TESTNET_PREPARATION.md)
+and acquire its own fresh quote; an earlier probe or expired calldata cannot serve
+as its prospective preparation. External testnet execution and deployment each
+require their applicable owner authorization. The
+[integration continuation](UNISWAP_INTEGRATION.md) records the qualification path,
+and [NEXT_FEATURES.md](NEXT_FEATURES.md) defines future conformance monitoring and
+cooperative shared reservations without claiming those services already exist.

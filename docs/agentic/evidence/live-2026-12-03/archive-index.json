@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "aftercheck.live-artifact-index.v1",
+  "captures": [
+    {
+      "phase": "phase-01",
+      "source": "c6dd1f64a9a1d94911638909d25663acea4e198a",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47198552715",
+      "artifactId": 15769509532,
+      "archiveSha256": "00e5995a8350a1df05b273b5fae4b4d5ef177c36d1ae0e9db05076a73fc6a0af",
+      "archiveBytes": 96045,
+      "publishedArtifactFilesUnchanged": true
+    },
+    {
+      "phase": "phase-02",
+      "source": "4e14a875f106f27a3fa5667684e4eab9725afeed",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47200732177",
+      "artifactId": 15772271229,
+      "archiveSha256": "81a55eeb10d9be2c3bf6310496e0589f6b51b7c1178060faf85de84f82689775",
+      "archiveBytes": 29888,
+      "publishedArtifactFilesUnchanged": true
+    },
+    {
+      "phase": "phase-03",
+      "source": "fab9755140b3eba3a2681aeda60df4d269537b23",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47201462182",
+      "artifactId": 15773231649,
+      "archiveSha256": "63ddf878261a00dd50a549d681e787b38946cc2f2555b1eb7fc031badf8749bf",
+      "archiveBytes": 33044,
+      "publishedArtifactFilesUnchanged": true
+    }
+  ],
+  "limitations": [
+    "Original source identities and supplied reports retained unchanged.",
+    "Phase02 original report requires acquisition source4e14a875; corrected byte-form-zero parsing changes its interpretation on currentsource.",
+    "No public-chain execution was authorized or performed."
+  ]
+}

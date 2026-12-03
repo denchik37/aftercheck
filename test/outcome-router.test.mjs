@@ -221,3 +221,56 @@ test('Malformed and oversized calldata fail safely without attacker text in erro
   const attack = '<script>alert(1)</script>';
   assert.ok(!decodeOutcomeRouter(attack, sender).reason.includes(attack));
 });
+
+const metadataId = '01a23daf28f58000a0fb8e54e5230100';
+const metadata = '756e69780000' + metadataId;
+const publicOptions = {allowApiMetadata: true};
+
+test('public metadata opt-in admits only the canonical command prefix plus exact outer quote-ID trailer', () => {
+  for (const data of [golden, encodeOutcomeRouter(options({minHopPriceX36: '700000000000000000000000000000000000'}))]) {
+    const complete = data + metadata, retained = complete;
+    const expected = decodeOutcomeRouter(data, sender);
+    const decoded = decodeOutcomeRouter(complete, sender, publicOptions);
+    assert.equal(decoded.supported, true);
+    assert.deepEqual(decoded.action, expected.action);
+    assert.deepEqual(decoded.apiMetadata, {format: 'UNISWAP_QUOTE_ID_V1',
+      quoteId: '01a23daf-28f5-8000-a0fb-8e54e5230100', suffix: '0x' + metadata});
+    assert.equal(complete, retained, 'Caller retains full prepared bytes');
+    assert.equal(decodeOutcomeRouter(complete, sender).supported, false, 'Legacy decoder never opts in implicitly');
+    assert.equal(decodeOutcomeRouter(complete, sender, {allowApiMetadata: false}).supported, false);
+    assert.equal(decodeOutcomeRouter(complete, sender, {allowApiMetadata: 'true'}).supported, false);
+    assert.deepEqual(decodeOutcomeRouter(data, sender, publicOptions), expected, 'No optional metadata field invented on canonical input');
+    assert.deepEqual(decodeOutcomeRouter('0x' + complete.slice(2).toUpperCase(), sender, publicOptions), decoded);
+  }
+});
+
+test('wrong, shortened, extended and duplicated metadata tags or quote IDs cannot qualify', () => {
+  const invalid = [
+    golden + metadata.slice(2), golden + metadata + '00', golden + metadata + metadata,
+    golden + '00'.repeat(22), golden + '756e69780001' + metadataId,
+    golden + '756e69780000' + metadataId.slice(2),
+    golden + '756e69780000' + metadataId + '00',
+    golden + metadata.slice(0, -1) + 'g', golden + metadata.slice(0, -1),
+    golden + metadata.slice(0, -2) + '0000', golden + word(0n) + metadata
+  ];
+  for (const data of invalid) {
+    const result = decodeOutcomeRouter(data, sender, publicOptions);
+    assert.equal(result.supported, false);
+    assert.equal(result.action, null);
+    assert.equal(Object.hasOwn(result, 'apiMetadata'), false);
+  }
+});
+
+test('metadata opt-in never relaxes command flags, offsets, lengths, payment or padding', () => {
+  const malformed = [
+    replaceWord(0, 128n), replaceWord(1, 0n), replaceWord(3, 2n), replaceWord(5, 2n),
+    replaceWord(4, '04' + '0'.repeat(62)), replaceWord(4, '80' + '0'.repeat(62)),
+    replaceWord(7, 342n), replaceWord(12, 0n), replaceWord(11, 160n), replaceWord(13, 320n),
+    replaceWord(14, 65n), replaceWord(17, 1n), replaceWord(16, goldenWords[16].slice(0, -1) + '1')
+  ];
+  for (const data of malformed) assert.equal(decodeOutcomeRouter(data + metadata, sender, publicOptions).supported, false);
+  const withOnePrice = encodeOutcomeRouter(options({minHopPriceX36: '1'}));
+  assert.equal(decodeOutcomeRouter(replaceWord(17, 0n, withOnePrice) + metadata, sender, publicOptions).supported, false);
+  // Metadata-looking bytes cannot be included in the declared input length.
+  assert.equal(decodeOutcomeRouter(replaceWord(7, 342n) + metadata, sender, publicOptions).supported, false);
+});

@@ -59,7 +59,7 @@ test('static publication includes only reviewed browser modules, genuine evidenc
   const approvedModules = ['browser-engine', 'json-codec', 'evidence-core', 'verify-core', 'uniswap',
     'policy', 'values', 'report', 'amounts', 'browser-export', 'browser-workspace', 'token-precision',
     'outcome-workspace','outcome-contracts','outcome-router','outcome-api-json','outcome-quote','outcome-package',
-    'outcome-engine','outcome-deployments','outcome-preflight-state','outcome-reconcile'];
+    'outcome-engine','outcome-deployments','outcome-preflight-state','outcome-reconcile','outcome-token-boundary'];
   const approvedAssets = approvedModules.map(name => 'assets/' + name + '.js');
   const outcomeCases=[['accepted','accepted'],['violation','policy-violation'],['mismatch','execution-mismatch'],['unknown','reserve-unknown']];
   const outcomeFiles=outcomeCases.map(([name])=>'evidence/outcome-'+name+'.json');

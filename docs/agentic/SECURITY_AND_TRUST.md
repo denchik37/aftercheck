@@ -41,18 +41,66 @@ responses are observations, not authenticated consensus/state proofs. Hashes pro
 consistency of retained bytes, not source identity, historical consent or economic
 safety. Offline replay makes no new observation.
 
-The exact controlled runtime registry is supplied by reviewed evaluator source.
-It is not supplied by the imported operation. Source-to-runtime comparisons,
-immutable substitutions and plain-token source inspection justify only the
-qualified local deployment. Empty sender code at the retained block is a scoped
-EOA observation, not a proof of all historical account behavior. Ordinary Transfer
-events from arbitrary ERC-20 implementations are not sufficient balance proofs.
+The trusted runtime registry is supplied by reviewed evaluator source, not by an
+imported operation. The local profile retains its original source/runtime and
+plain-token scope. Public qualification is a separate v2 capability requiring an
+exact immutable source-owned profile revision and the additional reviewed
+implementation/library identities and observations. Legacy v1/null-state public
+records do not acquire that capability when the registry expands. A profile
+reference hashes the complete selected entry and interpreter/evaluator identity;
+its hash is still a consistency reference, not an external audit.
+
+For the proxy-token path, matching the proxy shell at block end is insufficient.
+The evaluator requires the reviewed token-boundary observations and excludes
+unsupported implementation changes. It does not infer a transaction-boundary
+reserve or allowance from ordinary block-end reads. See
+[PUBLIC_TOKEN_BOUNDARY.md](PUBLIC_TOKEN_BOUNDARY.md) for the exact provider and
+source assumptions, and [LIVE_QUALIFICATION.md](LIVE_QUALIFICATION.md) for actual
+source/runtime comparisons and current limits. Empty sender code at the retained
+block is a scoped EOA observation, not proof of all historical account behavior.
+Ordinary Transfer events from arbitrary ERC-20 implementations are insufficient
+balance proofs.
+
+## Local lifecycle and accounting boundaries
+
+The additive operation journal retains full immutable snapshots and hash-linked
+local events. The file adapter checks the current head under a local lock, flushes
+the replacement before atomic rename and rejects unrelated or truncated histories.
+Idempotency prevents an identical retry from renewing an earlier decision. These
+properties do not authenticate the actor, supplied environment, recorded time or
+an external handoff. A copied or manually replaced file is outside the local lock's
+coordination scope. The duplicate-transaction helper sees only the journals
+explicitly supplied to it.
+
+Before recording possible external handoff, the journal recomputes preflight at
+the supplied handoff time and requires an established prepared debit. The caller
+must persist the event before contacting its separately authorized executor.
+After possible handoff, uncertainty or registration, the attempt's intent, quote
+and prepared action stay frozen. A timeout, quote expiry or missing hash cannot
+establish that no transaction was sent. The ordinary quote/inspection CLI also
+refuses registered records before reading credentials or creating a transport.
+Callers must retain the journal when a possible handoff exists without a hash;
+the bare current Outcome Record cannot express that fact.
+
+Observation invalidation preserves the historical package and report while
+current settlement facts become unknown/conflicted and expose no settled debit.
+Replacement candidates remain unresolved until adequate reconciliation. A bound,
+coherent policy violation can still expose consumed input. Neither financial PASS,
+receipt success nor expiry is a capital release instruction. No F1 component
+establishes that a later accepted balance snapshot incorporates the debit. Future
+F3 must perform its own authenticated, atomic cooperative accounting; Aftercheck
+does not enforce wallet spending. See [LINEAGE.md](LINEAGE.md) and
+[NEXT_FEATURES.md](NEXT_FEATURES.md).
 
 ## Fail-closed boundaries
 
-- The new decoder rejects unsupported schemas/versions, trailing/noncanonical
-  calldata, unknown/extra/flagged commands, invalid paths, wrong payer semantics,
-  router-balance sentinels, native value and unsupported recipient/account paths.
+- The decoder rejects unsupported schemas/versions, arbitrary trailing or
+  noncanonical calldata, unknown/extra/flagged commands, invalid paths, wrong payer
+  semantics, router-balance sentinels, native value and unsupported
+  recipient/account paths. Only the selected public v2 profile may admit the exact
+  reviewed 22-byte API metadata trailer. Its quote ID must match the retained
+  quote; complete original bytes remain bound. This adds no sweep command support
+  and leaves legacy/local decoding unchanged.
 - Required financial constraints remain in the policy. Missing reserve or
   transaction-boundary allowance evidence remains UNKNOWN; it is never dropped
   to obtain PASS. A favorable quote does not excuse a weaker encoded minimum.
@@ -61,7 +109,9 @@ events from arbitrary ERC-20 implementations are not sufficient balance proofs.
   inputs are bounded at 8,000,000 bytes; Trading transport bodies at 1,000,000 bytes.
 - Import/evaluation is data-only. Imported URLs are not automatically fetched;
   imported strings are rendered as text. Browser revision counters invalidate
-  stale work, and invalid edits/imports clear results and disable exports.
+  stale work, and invalid edits/imports clear results and disable exports. A
+  forbidden quote refresh of registered execution preserves the original record
+  and evidence instead of erasing the association.
 - Package replay recomputes findings. Updating a forged report and its integrity
   hashes cannot make a different supplied verdict pass the semantic comparison.
 
@@ -82,11 +132,22 @@ exception: it signs/sends only through its newly spawned loopback Anvil process,
 chain 31337, with disposable test assets. It is outside every verifier/browser
 import path. These tests do not authorize any public transaction.
 
-No live Trading API credential or authorized public RPC endpoint was available
-for this implementation session. There were **zero actual Trading API requests
-and zero public blockchain RPC requests**. The controlled quotes are actual local
-QuoterV2 simulations and are labeled accordingly. A live API response, usable
-Sepolia pair and exact public runtime/route still need qualification.
+The earlier controlled-lifecycle checkpoint used no live Trading API or public RPC
+and its quotes remain labeled actual local QuoterV2 simulations. The later bounded
+live qualification is recorded separately in
+[LIVE_QUALIFICATION.md](LIVE_QUALIFICATION.md), with actual request counts,
+source-bound evidence and failures. Per-process request caps do not reset the
+owner's cumulative authorization; live work must use its recorded durable grant
+and ledger. No retained live quote or successful read authorizes public execution.
+
+The no-network testnet template generator requires an explicit disposable account,
+recipient, owner minimum/cap and validity choices. It generates fresh local
+instructions before a new operation acquires its own quote; it does not invent an
+account or relabel an earlier probe as prospective evidence. `inspect-quote` can
+inspect unsigned preparation without a spending signature, but its missing
+simulation blocks advisory ALLOW. Current allowances and balances must still be
+observed and external prerequisites handled by the owner-controlled application.
+See [TESTNET_PREPARATION.md](TESTNET_PREPARATION.md).
 
 ## Optional stronger provenance: design only
 
@@ -114,6 +175,9 @@ Implementation references: [strict contracts](../../src/outcome-contracts.ts),
 [identity/receipt reconciliation](../../src/outcome-reconcile.ts),
 [preflight state](../../src/outcome-preflight-state.ts),
 [Trading transport](../../src/outcome-trading-api.ts), and
-[package re-evaluation](../../src/outcome-package.ts). The linked EIP specifications
+[package re-evaluation](../../src/outcome-package.ts),
+[journal](../../src/outcome-lineage.ts),
+[local persistence](../../src/outcome-journal-file.ts), and
+[public token boundary](../../src/outcome-token-boundary.ts). The linked EIP specifications
 were consulted on 3 December 2026; the optional signature/commitment profile above
 is a design proposal.

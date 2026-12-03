@@ -3,7 +3,8 @@ import {hash32, address, requireRecord} from './values.ts';
 import {quantity} from './evidence-core.ts';
 import {decodeOutcomeRouter} from './outcome-router.ts';
 import {qualifiedOutcomeDeployment} from './outcome-deployments.ts';
-import {assessPreflightState} from './outcome-preflight-state.ts';
+import {assessPreflightState,parsePreflightState} from './outcome-preflight-state.ts';
+import {parseApiJson} from './outcome-api-json.ts';
 import {inspectQuote, validateQuotePrivacy,validatePreparedAcquisition,preparationSimulationRequested} from './outcome-quote.ts';
 import {
   parseOperation, parseQuoteEvidence, parsePreparedExecution, parseExecutionReference, checkArtifactBinding,
@@ -55,7 +56,9 @@ export async function evaluatePreflight(operationInput:unknown,quoteInput:unknow
   if(quote.source==='SYNTHETIC_FIXTURE'){unsupported=true;unknown('sourceQualification','Synthetic quotes exercise tests; they are not an execution-qualified quote source.');}
   if(quote.source==='LOCAL_EVM_SIMULATION'&&i.chainId!==31337){conflict=true;unknown('environment','Local quote cannot establish a public-chain proposal.');}
   if(quote.source==='UNISWAP_TRADING_API'&&i.chainId===31337){conflict=true;unknown('environment','The Trading API does not quote this disposable local chain.');}
-  const deployment=qualifiedOutcomeDeployment(i.chainId,p.router);
+  const stateObject=snapshots.state===null?null:requireRecord(snapshots.state,'preflight state');
+  const publicState=stateObject?.schemaVersion==='aftercheck.preflight-state.v2'?await parsePreflightState(stateObject):null;
+  const deployment=qualifiedOutcomeDeployment(i.chainId,p.router,publicState?'PUBLIC_V2':undefined,publicState?.profileRevision);
   if(!deployment){unsupported=true;unknown('deployment','This router, pool and token runtime combination has not been qualified in the evaluator registry.');}
   else check('pool',view.pool===deployment.pool&&view.fee===deployment.fee&&view.tokenIn===deployment.tokenIn&&view.tokenOut===deployment.tokenOut,'Quote uses the qualified one-pool, fee-tier and token profile.');
   if(snapshots.prepared===null){missing=true;unknown('preparedAction','Exact prepared calldata is unavailable. A quote-only assessment is incomplete.');return finish();}
@@ -70,8 +73,14 @@ export async function evaluatePreflight(operationInput:unknown,quoteInput:unknow
   if(swapAcquired&&preparationSimulationRequested(prepared)===false){missing=true;unknown('preparationSimulation','This exact API action was built for unsigned inspection with simulation disabled. Refresh through the normal simulated workflow after externally resolving prerequisites before any handoff.');}
   if(swapAcquired)check('quotePreparedCorrespondence',true,'Exact /swap response uses the retained quote and matches the prepared financial-action fields.');
   else if(view.transaction!==null)check('quotePreparedCorrespondence',canonicalJson(view.transaction)===canonicalJson(tx),'Prepared financial-action fields equal the retained quote transaction.');
-  const decoded=decodeOutcomeRouter(tx.data,tx.from);
+  else if(deployment?.environment==='PUBLIC_TESTNET'){missing=true;unknown('preparationSource','The public prepared action lacks both an exact retained API /swap acquisition and an embedded quote transaction. Local sealing and quote metadata cannot establish API preparation correspondence or simulation.');}
+  const decoded=decodeOutcomeRouter(tx.data,tx.from,deployment?.environment==='PUBLIC_TESTNET'?{allowApiMetadata:true}:undefined);
   if(!decoded.supported||!decoded.action){unsupported=true;unknown('routerSemantics',decoded.reason??'Unsupported router calldata.');return finish();}
+  if(decoded.apiMetadata){
+    const body=requireRecord(parseApiJson(quote.responseText),'quote response'),sourceQuote=requireRecord(body.quote,'source quote');
+    if(quote.source!=='UNISWAP_TRADING_API'||typeof sourceQuote.quoteId!=='string'||sourceQuote.quoteId.toLowerCase()!==decoded.apiMetadata.quoteId){conflict=true;unknown('quoteMetadata','The complete API calldata metadata does not match the retained quote identity.');}
+    else check('quoteMetadata',true,'The retained 22-byte API metadata trailer matches the original quote ID and remains part of exact prepared-action binding.');
+  }
   const a=decoded.action;
   check('preparedTokens',a.tokenIn===p.tokenIn&&a.tokenOut===p.tokenOut&&a.tokenIn===i.tokenIn&&a.tokenOut===i.tokenOut,'Decoded token path matches the owner and proposal.');
   check('preparedInput',a.amountInRaw===i.amountInRaw&&BigInt(a.amountInRaw)<=BigInt(p.maxInputRaw),'Decoded input exactly equals the proposal and respects the cap.',p.maxInputRaw,a.amountInRaw);
@@ -136,7 +145,7 @@ export async function verifyOutcome(operationInput:unknown,quoteInput:unknown|nu
   if(reference===null)throw new TypeError('OUTCOME_EVIDENCE_REQUIRES_REGISTRATION');
   if(evidence.transactionHash!==reference.transactionHash||evidence.chainId!==reference.chainId)throw new TypeError('OUTCOME_REGISTERED_TRANSACTION_MISMATCH');
   const binding=comparePreparedTransaction(prepared,evidence);base.binding=binding.binding;base.bindingDifferences=binding.differences;
-  const result=await reconcileExecution(evidence,policy,qualifiedOutcomeDeployment(evidence.chainId,policy.router));
+  const result=await reconcileExecution(evidence,policy,qualifiedOutcomeDeployment(evidence.chainId,policy.router,evidence.schemaVersion==='aftercheck.execution-evidence.v2'?'PUBLIC_V2':undefined,evidence.profileRevision));
   if(result.coverage!=='CONFLICTED'&&evidence.block!==null&&['SUCCEEDED','REVERTED'].includes(result.execution)){
     let blockTime:bigint;
     try{blockTime=quantity(evidence.block.timestamp);}catch{blockTime=-1n;}

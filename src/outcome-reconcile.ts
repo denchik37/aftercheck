@@ -3,22 +3,28 @@ import {quantity} from './evidence-core.ts';
 import {canonicalJson} from './json-codec.ts';
 import {dataHex, detach, digestBytes, exactFields, immutable, outcomeDigest, timestamp, type Finding} from './outcome-contracts.ts';
 import {decodeOutcomeRouter, OUTCOME_PROFILE, OUTCOME_PRICE_PRECISION, SEPOLIA_OUTCOME_ROUTER} from './outcome-router.ts';
+import {assessTokenBoundary, parseUsdcProxyProfile, validateTokenBoundary, SEPOLIA_USDC, SEPOLIA_WETH, PUBLIC_OUTCOME_PROFILE_REVISION,
+  type UsdcProxyProfile, type TokenBoundaryEvidence, type TokenBoundaryDeployment} from './outcome-token-boundary.ts';
 
 export interface OutcomeStateObservation {key: string; method: 'eth_call' | 'eth_getCode'; params: unknown[]; result?: string; error?: string;}
 export interface OutcomeEvidencePayload {
-  schemaVersion: 'aftercheck.execution-evidence.v1';
+  schemaVersion: 'aftercheck.execution-evidence.v1' | 'aftercheck.execution-evidence.v2';
   environment: 'LOCAL_EVM' | 'PUBLIC_TESTNET' | 'SYNTHETIC_FIXTURE';
   chainId: number; transactionHash: string; acquiredAt: number; rpcChainId: string | null;
   transaction: Record<string, unknown> | null; receipt: Record<string, unknown> | null;
   block: Record<string, unknown> | null; canonicalBlockHash: string | null;
   finalizedBlock: Record<string, unknown> | null; state: OutcomeStateObservation[];
   collectionErrors: {stage: string; code: string}[];
+  tokenBoundary?: TokenBoundaryEvidence | null;
+  profileRevision?: string;
 }
 export interface OutcomeEvidence extends OutcomeEvidencePayload {digest: string;}
 export interface QualifiedDeployment {
   chainId: number; router: string; factory: string; permit2: string; tokenIn: string; tokenOut: string;
   pool: string; fee: number; profileId: typeof OUTCOME_PROFILE; environment: 'LOCAL_EVM' | 'PUBLIC_TESTNET';
   runtimeHashes: {router: string; factory: string; permit2: string; tokenIn: string; tokenOut: string; pool: string;};
+  tokenInProxy?: UsdcProxyProfile;
+  profileRevision?: string;
 }
 export interface OutcomeReconciliationPolicy {
   chainId: number; account: string; recipient: string; tokenIn: string; tokenOut: string;
@@ -71,9 +77,13 @@ function validateRawRecord(input: unknown, keys: string[], label: string): void 
 }
 function validatePayload(input: unknown): OutcomeEvidencePayload {
   const p = requireRecord(input, 'execution evidence');
-  exactFields(p, ['schemaVersion','environment','chainId','transactionHash','acquiredAt','rpcChainId','transaction','receipt','block','canonicalBlockHash','finalizedBlock','state','collectionErrors']);
-  if (p.schemaVersion !== 'aftercheck.execution-evidence.v1' || !['LOCAL_EVM','PUBLIC_TESTNET','SYNTHETIC_FIXTURE'].includes(p.environment as string)) throw new TypeError('OUTCOME_UNSUPPORTED_EVIDENCE_SCHEMA');
+  const v2 = p.schemaVersion === 'aftercheck.execution-evidence.v2';
+  exactFields(p, ['schemaVersion','environment','chainId','transactionHash','acquiredAt','rpcChainId','transaction','receipt','block','canonicalBlockHash','finalizedBlock','state','collectionErrors', ...(v2 ? ['tokenBoundary','profileRevision'] : [])]);
+  if ((!v2 && p.schemaVersion !== 'aftercheck.execution-evidence.v1') || !['LOCAL_EVM','PUBLIC_TESTNET','SYNTHETIC_FIXTURE'].includes(p.environment as string)) throw new TypeError('OUTCOME_UNSUPPORTED_EVIDENCE_SCHEMA');
   if (![31337, 11155111].includes(chainId(p.chainId)) || (p.environment === 'LOCAL_EVM' && p.chainId !== 31337) || (p.environment === 'PUBLIC_TESTNET' && p.chainId !== 11155111)) throw new TypeError('OUTCOME_UNSUPPORTED_EVIDENCE_CHAIN');
+  if (v2 && (p.chainId !== 11155111 || p.environment === 'LOCAL_EVM')) throw new TypeError('OUTCOME_UNSUPPORTED_EVIDENCE_CHAIN');
+  if (v2 && p.profileRevision !== PUBLIC_OUTCOME_PROFILE_REVISION) throw new TypeError('OUTCOME_UNSUPPORTED_PUBLIC_PROFILE_REVISION');
+  if (v2 && p.tokenBoundary !== null) validateTokenBoundary(p.tokenBoundary);
   hash32(p.transactionHash); timestamp(p.acquiredAt);
   if (p.rpcChainId !== null) quantity(p.rpcChainId);
   if (p.canonicalBlockHash !== null) hash32(p.canonicalBlockHash);
@@ -120,7 +130,7 @@ export async function parseOutcomeEvidence(input: unknown): Promise<OutcomeEvide
 /** This object must come from the caller's reviewed registry, never package claims. */
 export function parseQualifiedDeployment(input: QualifiedDeployment): QualifiedDeployment {
   const p = requireRecord(detach(input), 'qualified deployment');
-  exactFields(p, ['chainId','router','factory','permit2','tokenIn','tokenOut','pool','fee','profileId','environment','runtimeHashes']);
+  exactFields(p, ['chainId','router','factory','permit2','tokenIn','tokenOut','pool','fee','profileId','environment','runtimeHashes'], ['tokenInProxy','profileRevision']);
   if (p.profileId !== OUTCOME_PROFILE || !['LOCAL_EVM','PUBLIC_TESTNET'].includes(p.environment as string)) throw new TypeError('OUTCOME_UNQUALIFIED_DEPLOYMENT');
   const id = chainId(p.chainId);
   if ((p.environment === 'LOCAL_EVM' && id !== 31337) || (p.environment === 'PUBLIC_TESTNET' && id !== 11155111)) throw new TypeError('OUTCOME_UNQUALIFIED_DEPLOYMENT_CHAIN');
@@ -133,6 +143,11 @@ export function parseQualifiedDeployment(input: QualifiedDeployment): QualifiedD
   }
   if (new Set(RUNTIME_KEYS.map(key => out[key])).size !== RUNTIME_KEYS.length || ![100,500,3000,10000].includes(p.fee as number)) throw new TypeError('OUTCOME_UNQUALIFIED_DEPLOYMENT_IDENTITIES');
   if (out.environment === 'PUBLIC_TESTNET' && out.router !== SEPOLIA_OUTCOME_ROUTER) throw new TypeError('OUTCOME_UNQUALIFIED_PUBLIC_ROUTER');
+  if (out.environment === 'PUBLIC_TESTNET') {
+    if (out.tokenIn !== SEPOLIA_USDC || out.tokenOut !== SEPOLIA_WETH || out.fee !== 500) throw new TypeError('OUTCOME_UNQUALIFIED_PUBLIC_TOKEN_PAIR');
+    if (out.profileRevision !== PUBLIC_OUTCOME_PROFILE_REVISION) throw new TypeError('OUTCOME_UNSUPPORTED_PUBLIC_PROFILE_REVISION');
+    out.tokenInProxy = parseUsdcProxyProfile(p.tokenInProxy);
+  } else if (p.tokenInProxy !== undefined || p.profileRevision !== undefined) throw new TypeError('OUTCOME_PROXY_PROFILE_ENVIRONMENT_MISMATCH');
   return immutable(out);
 }
 
@@ -292,7 +307,8 @@ export async function reconcileExecution(evidenceInput: unknown, policyInput: Ou
     const transactionType = quantity(tx.type);
     if (transactionType >= 3n || (tx.authorizationList !== undefined && (!Array.isArray(tx.authorizationList) || tx.authorizationList.length !== 0))) unsupported('UNSUPPORTED_ACCOUNT_EXECUTION');
     if (receipt.type !== undefined && quantity(receipt.type) !== transactionType) conflict('RECEIPT_TRANSACTION_TYPE_CONFLICT');
-    const decoded = decodeOutcomeRouter(dataHex(tx.input), owner);
+    const publicV2 = d.environment === 'PUBLIC_TESTNET' && e.schemaVersion === 'aftercheck.execution-evidence.v2' && e.profileRevision === d.profileRevision;
+    const decoded = decodeOutcomeRouter(dataHex(tx.input), owner, publicV2 ? {allowApiMetadata:true} : undefined);
     if (!decoded.supported || decoded.action === null) unsupported('UNSUPPORTED_ROUTER_CALL');
     const action = decoded.action!;
     if (action.tokenIn !== d.tokenIn || action.tokenOut !== d.tokenOut || action.fee !== d.fee) unsupported('UNQUALIFIED_TOKEN_PAIR_OR_FEE');
@@ -311,6 +327,16 @@ export async function reconcileExecution(evidenceInput: unknown, policyInput: Ou
     if (addressResult(getState('factory.pool')) !== d.pool || addressResult(getState('pool.factory')) !== d.factory
       || addressResult(getState('pool.token0')) !== token0 || addressResult(getState('pool.token1')) !== token1
       || u(words(getState('pool.fee'), 1)[0], 24) !== BigInt(d.fee)) conflict('POOL_FACTORY_IDENTITY_CONFLICT');
+    if (d.tokenInProxy !== undefined) {
+      if (e.schemaVersion !== 'aftercheck.execution-evidence.v2') missing('TOKEN_BOUNDARY_SCHEMA_REQUIRED');
+      if (e.profileRevision !== d.profileRevision) unsupported('PUBLIC_PROFILE_REVISION_MISMATCH');
+      const boundary = await assessTokenBoundary(e.tokenBoundary, d as TokenBoundaryDeployment, e.block!);
+      if (boundary.status === 'MISSING') missing(boundary.reason);
+      if (boundary.status === 'CONFLICTED') conflict(boundary.reason);
+      if (boundary.status === 'UNSUPPORTED') unsupported(boundary.reason);
+      result.limitations.push('USDC implementation continuity is conditional on complete honest-provider blockHash-scoped upgrade logs and parent/containing-block code and implementation observations. Reviewed proxy, implementation and linked signature-checker semantics exclude silent implementation changes; these observations are not a cryptographic state proof.');
+      result.limitations.push('Successful ordinary USDC transferFrom under the fixed reviewed implementation establishes pause and blacklist eligibility at that invocation. Later administrative state and transaction-boundary account reserves are not inferred.');
+    }
     result.support = 'SUPPORTED';
     const allLogs = logs(receipt), swaps = allLogs.filter(log => log.topics[0] === SWAP), transfers = allLogs.filter(log => log.topics[0] === TRANSFER);
     if (swaps.length === 0 || transfers.length < 2) missing('REQUIRED_EVENTS_MISSING');
@@ -339,6 +365,10 @@ export async function reconcileExecution(evidenceInput: unknown, policyInput: Ou
     let approvals = 0;
     for (const log of allLogs) {
       if (log.topics[0] === SWAP || log.topics[0] === TRANSFER) continue;
+      // Reviewed FiatTokenV2_2 transferFrom updates allowance without emitting
+      // Approval. The one-command public path cannot produce any extra event.
+      // Keep the existing local plain-token Approval behavior in its v1 profile.
+      if (d.tokenInProxy !== undefined) unsupported('UNSUPPORTED_PUBLIC_TOKEN_EVENT');
       if (log.topics[0] !== APPROVAL || ++approvals > 1 || log.address !== d.tokenIn || log.topics.length !== 3
         || abiAddress(log.topics[1].slice(2)) !== owner || abiAddress(log.topics[2].slice(2)) !== d.permit2
         || !(output[0].index < log.index && log.index < swap.index)) unsupported('UNSUPPORTED_EXTRA_EVENT');

@@ -15,7 +15,12 @@ try{
     record={...record,registrations:await registerExecution(record.operation,record.prepared,args[2],now(),record.registrations),executionEvidence:null};
     if(process.env.AFTERCHECK_RPC_URL){
       const {RpcClient}=await import('../src/rpc.ts');
-      try{record=await collectAgentOutcome(record,new RpcClient(process.env.AFTERCHECK_RPC_URL));}
+      try{
+        const loopback=['127.0.0.1','[::1]','localhost'].includes(new URL(process.env.AFTERCHECK_RPC_URL).hostname);
+        const budget=loopback?null:await(await import('../src/outcome-request-budget.ts')).requestBudgetFromEnvironment();
+        try{record=await collectAgentOutcome(record,new RpcClient(process.env.AFTERCHECK_RPC_URL,budget?{fetchImpl:budget.fetch('PUBLIC_RPC')}:{}));}
+        finally{if(budget)ledger.requestBudget=await budget.snapshot();}
+      }
       catch(error){ledger.errors.push(safeCode(error));}
     }else ledger.errors.push('AFTERCHECK_RPC_URL_REQUIRED');
   }else{
@@ -26,10 +31,16 @@ try{
     record={operation,quote:null,prepared:null,preflightState:null,evaluatedAt:now(),registrations:[],executionEvidence:null};
     const key=process.env.AFTERCHECK_UNISWAP_API_KEY;
     if(key){
-      const client=createTradingClient({apiKey:key,maxRequests:3,agentInfo:{decision_origin:'human_mediated',integration_name:'Aftercheck deterministic reference',version:'1.0.0'}});
-      try{const acquired=await getQuote(operation,client);record=acquired.record;ledger.errors.push(...acquired.errors);}
+      let client;
+      try{
+        const budget=await(await import('../src/outcome-request-budget.ts')).requestBudgetFromEnvironment();
+        client=createTradingClient({apiKey:key,maxRequests:3,fetchImpl:budget.fetch('TRADING_API'),agentInfo:{decision_origin:'human_mediated',integration_name:'Aftercheck deterministic reference',version:'1.0.0'}});
+        const rpc=process.env.AFTERCHECK_RPC_URL?new(await import('../src/rpc.ts')).RpcClient(process.env.AFTERCHECK_RPC_URL,{fetchImpl:budget.fetch('PUBLIC_RPC')}):undefined;
+        try{const acquired=await getQuote(operation,client,{rpc});record=acquired.record;ledger.errors.push(...acquired.errors);}
+        finally{ledger.requestBudget=await budget.snapshot();}
+      }
       catch(error){ledger.errors.push(safeCode(error));}
-      ledger.tradingAttempts=client.attempts;
+      ledger.tradingAttempts=client?.attempts??[];
     }else ledger.errors.push('AFTERCHECK_UNISWAP_API_KEY_REQUIRED');
   }
   const files=await outcomePackageFiles(record);

@@ -47,9 +47,19 @@ def sha256(data):
 
 
 def exact_decimal_18(raw):
-    padded = raw.zfill(19)
-    fraction = padded[-18:].rstrip("0")
-    return padded[:-18] + ("." + fraction if fraction else "")
+    return exact_decimal(raw, 18)
+
+
+def exact_decimal(raw, decimals):
+    padded = raw.zfill(decimals + 1)
+    fraction = padded[-decimals:].rstrip("0")
+    return padded[:-decimals] + ("." + fraction if fraction else "")
+
+
+def reseal_state(record):
+    """Independent Python canonical digest for an explicitly altered test input."""
+    payload = {key: value for key, value in record["preflightState"].items() if key != "digest"}
+    record["preflightState"]["digest"] = "0x" + sha256(canonical(payload).removesuffix("\n").encode())
 
 
 class StaticOnly(SimpleHTTPRequestHandler):
@@ -125,6 +135,7 @@ def main():
     parser.add_argument("--local", action="store_true", help="Explicit loopback mode; no deployed site is accessed")
     parser.add_argument("--out", type=Path, default=ROOT / "output/outcome-browser")
     parser.add_argument("--chromium", default=os.environ.get("AFTERCHECK_CHROMIUM_EXECUTABLE"))
+    parser.add_argument("--live-package", type=Path, help="Retained public unsigned-inspection package to import offline; never performs acquisition")
     args = parser.parse_args()
     out = args.out.resolve()
     if (out == ROOT or ROOT in out.parents) and out != ROOT / "output" and ROOT / "output" not in out.parents:
@@ -147,6 +158,31 @@ def main():
         manifest = json.loads((WEB / "assets/browser-build.json").read_text())
         summary["browserSourceDigest"] = manifest["sourceDigest"]
         fixtures = {}
+        live_package = None
+        live_package_bytes = None
+        if args.live_package:
+            live_package_bytes = args.live_package.resolve().read_bytes()
+            require(len(live_package_bytes) <= 8_000_000, "Retained public package exceeds test import limit")
+            live_package = json.loads(live_package_bytes)
+            live_record = live_package["record"]
+            require(live_package["schemaVersion"] == "aftercheck.outcome-package.v1", "Public import must be a complete outcome package")
+            require(live_record["operation"]["intent"]["chainId"] == 11155111, "Public package chain differs from Sepolia")
+            require(live_record["quote"]["source"] == "UNISWAP_TRADING_API", "Public package lacks retained API provenance")
+            require(live_record["preflightState"]["schemaVersion"] == "aftercheck.preflight-state.v2", "Public import must exercise current v2 preflight state")
+            require(live_record["preflightState"]["profileRevision"] == "sepolia-usdc-weth-500-2026-12-03.v1", "Public import uses another source profile revision")
+            require(live_record["executionEvidence"] is None and live_record["registrations"] == [], "Unsigned inspection must not claim public execution")
+            require(live_package["outcome"]["verdict"] == "UNKNOWN", "Unsigned inspection cannot have a settled financial verdict")
+            require(live_package["preflight"]["decision"] in ("UNKNOWN", "AWAITING_REQUIRED_INPUT", "DENY", "UNSUPPORTED"), "Unsigned inspection cannot authorize handoff")
+            transaction = live_record["prepared"]["transaction"]
+            require((len(transaction["data"]) - 2) // 2 == 602, "Public package must retain the full 602-byte observed API action")
+            retained_quote = json.loads(live_record["quote"]["responseText"])["quote"]
+            expected_suffix = "756e69780000" + retained_quote["quoteId"].replace("-", "").lower()
+            require(transaction["data"].endswith(expected_suffix), "Public prepared bytes lost their quote-ID metadata")
+            acquisition = live_record["prepared"]["acquisition"]
+            require(json.loads(acquisition["requestText"])["simulateTransaction"] is False, "Public import must retain unsigned inspection mode")
+            require(json.loads(acquisition["responseText"])["swap"]["data"] == transaction["data"], "Prepared action differs from exact retained API response bytes")
+            summary["retainedPublicPackage"] = {"file": args.live_package.name, "sha256": sha256(live_package_bytes),
+                "preflight": live_package["preflight"]["decision"], "preparedBytes": 602, "profileRevision": live_record["preflightState"]["profileRevision"], "execution": "NOT_OBSERVED"}
         for name, (verdict, binding) in CASES.items():
             package = json.loads((WEB / f"evidence/outcome-{name}.json").read_text())
             require(package["schemaVersion"] == "aftercheck.outcome-package.v1", "Samples must be complete, verified packages")
@@ -283,6 +319,19 @@ def main():
 
             local_import(page, fixtures["accepted"])
             await_record(page)
+            expect(page.locator("#refresh-quote")).to_be_disabled()
+            local_import(page, fixtures["accepted"]["record"]["quote"], "forbidden-refresh.json")
+            expect(page.locator("#operation-error")).to_contain_text("OUTCOME_EXECUTION_REFRESH_FORBIDDEN")
+            await_record(page)
+            expect(page.locator("#outcome-verdict")).to_have_text("PASS")
+            preserved_path = downloaded(page, out, device + "-preserved-execution.json", "#download-record")
+            preserved = json.loads(preserved_path.read_text())
+            require(preserved["registrations"] == fixtures["accepted"]["record"]["registrations"] and preserved["executionEvidence"] == fixtures["accepted"]["record"]["executionEvidence"], "Rejected quote refresh erased execution evidence")
+            checked("registered execution blocks quote refresh and keeps original association and evidence")
+            before_execution = json.loads(json.dumps(fixtures["accepted"]["record"]))
+            before_execution.update(registrations=[], executionEvidence=None)
+            local_import(page, before_execution)
+            await_record(page)
             page.locator("#refresh-quote").click()
             await_record(page)
             expect(page.locator("#outcome-verdict")).to_have_text("UNKNOWN")
@@ -294,7 +343,7 @@ def main():
             refreshed = json.loads(refreshed_path.read_text())
             require(all(refreshed[key] is None for key in ("quote", "prepared", "preflightState", "executionEvidence")) and refreshed["registrations"] == [], "Refresh retained stale dependent artifacts")
             require(refreshed["operation"] == fixtures["accepted"]["record"]["operation"], "Refresh changed frozen instructions")
-            checked("quote refresh preserves owner instructions and clears every dependent action and observation")
+            checked("pre-execution quote refresh preserves instructions and removes stale active preparation")
 
             unprepared = json.loads(json.dumps(fixtures["accepted"]["record"]))
             unprepared.update(prepared=None, preflightState=None, registrations=[], executionEvidence=None)
@@ -360,6 +409,59 @@ def main():
             expect(page.locator("#outcome-verdict")).to_have_text("UNKNOWN")
             expect(page.locator('[data-condition="reserve"] .badge')).to_have_text("UNKNOWN")
             checked("late asynchronous file completion cannot restore superseded PASS")
+
+            if live_package is not None and device in ("desktop", "mobile"):
+                local_import(page, live_package_bytes, "retained-public-inspection.json")
+                await_record(page)
+                expect(page.locator("#mode-label")).to_have_text("RETAINED UNISWAP TRADING API QUOTE")
+                expect(page.locator("#preflight-decision")).to_have_text(live_package["preflight"]["decision"].replace("_", " "))
+                expect(page.locator("#outcome-verdict")).to_have_text("UNKNOWN")
+                expect(page.locator("#execution-status")).to_have_text("UNKNOWN")
+                expect(page.locator("#execution-binding")).to_have_text("UNAVAILABLE")
+                imported_prepared = json.loads(page.locator("#prepared-json").text_content())
+                require(imported_prepared == live_package["record"]["prepared"], "Browser changed the complete public preparation or exact calldata")
+                imported_reports = json.loads(page.locator("#assessments-json").text_content())
+                require(imported_reports == {"preflight": live_package["preflight"], "outcome": live_package["outcome"]}, "Browser public reports differ from retained package recomputation")
+                expect(page.locator("#precision-provenance")).to_contain_text("Token units use captured preflight precision: USDC 6 decimals; WETH 18 decimals.")
+                for condition, raw, decimals, symbol in [
+                    ("input", live_package["record"]["operation"]["policy"]["maxInputRaw"], 6, "USDC"),
+                    ("output", live_package["record"]["operation"]["policy"]["minOutputRaw"], 18, "WETH")]:
+                    value_cell = page.locator(f'[data-condition="{condition}"] td').nth(1)
+                    expect(value_cell.locator(".cell-value")).to_have_text(raw)
+                    expect(value_cell.locator(".cell-display")).to_have_attribute("data-decimal", exact_decimal(raw, decimals))
+                    expect(value_cell.locator(".cell-display")).to_have_text(exact_decimal(raw, decimals) + " " + symbol)
+                imported_path = downloaded(page, out, device + "-public-inspection.json")
+                require(json.loads(imported_path.read_text()) == live_package, "Public browser export changed the retained complete package")
+                summary["replays"].append(replay(imported_path, out, "UNKNOWN"))
+                page.evaluate("window.scrollTo(0, 0)")
+                screenshot = out / (device + "-public-inspection.png")
+                page.screenshot(path=screenshot)
+                summary["screenshots"].append(screenshot.name)
+                checked("retained public v2 unsigned inspection imports offline, preserves all 602 calldata bytes and exact reports, displays captured USDC/WETH precision with raw values, downloads and replays identically without claiming execution")
+
+                # Deliberately altered negative inputs are tests, never new live
+                # provider observations. They are not exported as public evidence.
+                for mutation in ("missing-state", "missing-decimals", "stale-state", "runtime-conflict"):
+                    altered = json.loads(json.dumps(live_package["record"]))
+                    if mutation == "missing-state":
+                        altered["preflightState"] = None
+                    elif mutation == "missing-decimals":
+                        altered["preflightState"]["state"] = [item for item in altered["preflightState"]["state"] if item["key"] != "tokenIn.decimals"]
+                        reseal_state(altered)
+                    elif mutation == "stale-state":
+                        altered["evaluatedAt"] = altered["preflightState"]["acquiredAt"] + altered["operation"]["policy"]["quoteMaxAgeSeconds"] + 1
+                    else:
+                        for item in altered["preflightState"]["state"]:
+                            if item["key"] == "tokenIn.code":
+                                item.pop("error", None)
+                                item["result"] = "0x6000"
+                        reseal_state(altered)
+                    local_import(page, altered, "negative-test-" + mutation + ".json")
+                    await_record(page)
+                    expect(page.locator(".cell-display")).to_have_count(0)
+                    expect(page.locator("#precision-provenance")).to_contain_text("unverified")
+                    require(page.locator("#preflight-decision").text_content() != "ALLOW ADVISORY", "Negative public state mutation retained advisory allowance")
+                    checked("explicit public test mutation " + mutation + " falls back to exact raw-only values and cannot authorize handoff")
             require(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Page overflows after interactive changes")
             require(not unexpected, "Unexpected network requests: " + str(unexpected))
             require(not summary["offlineRequests"], "Local evaluation attempted network requests")

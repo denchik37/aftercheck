@@ -13,9 +13,18 @@ The working demonstration uses **four actual isolated local-EVM executions** wit
 official Universal Router **2.1.2**, Permit2 and a V3 pool. It shows a matched PASS,
 a successful swap violating the owner's wider minimum, a changed-recipient
 execution mismatch, and a required reserve that remains UNKNOWN. Quotes in those
-examples are actual local QuoterV2 simulations. **No live Trading API request or
-public RPC request was made for this upgrade; the public Sepolia profile remains
-unqualified. The new feature has not been deployed.**
+examples are actual local QuoterV2 simulations.
+
+The [live qualification continuation](docs/agentic/LIVE_QUALIFICATION.md) now
+retains genuine Sepolia USDC→WETH Trading API responses, exact unsigned calldata,
+bounded PublicNode observations and independently reproduced public runtime
+identities. The explicit public v2 profile includes USDC proxy continuity and the
+observed quote-ID trailer; default SAFE sweep output remains unsupported.
+[Durable operation lineage](docs/agentic/LINEAGE.md) and an
+[owner-input preparation command](docs/agentic/TESTNET_PREPARATION.md) expose
+stable coordination interfaces. **No public swap was submitted and the new
+feature has not been deployed.** Live feasibility does not establish an
+owner-controlled prospective public-testnet outcome.
 
 ```bash
 npm ci --ignore-scripts
