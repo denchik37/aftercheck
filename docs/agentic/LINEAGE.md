@@ -228,8 +228,10 @@ invalid event transitions and supplied references that differ from independent
 recomputation. Hashes establish content consistency, not source authentication.
 
 `parseOperationJournal` replays the history without network calls. Original
-Outcome Package v1 files remain independently readable and reproduce their
-original reports. Exporting only a current v1 package omits the journal's earlier
+Controlled Outcome Package v1 files remain independently readable and reproduce
+their original reports. The live phase 02 malformed-quote report requires its exact
+acquisition source `4e14a875` after the parser correction; see the explicit
+[compatibility exception](LIVE_QUALIFICATION.md). Exporting only a current v1 package omits the journal's earlier
 snapshots; retain the separate journal when that history matters. Neither an
 import nor a re-export fabricates missing handoff or chronology evidence.
 

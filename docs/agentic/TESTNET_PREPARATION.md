@@ -31,6 +31,28 @@ Choose the owner minimum before acquiring this operation's quote.
 | `maxGasCostWei` | Optional actual gas-cost ceiling; estimates do not establish it before execution |
 | `approvalRequirement` | Optional `EXISTING_PERMIT2_ALLOWANCE` policy requirement for transaction-boundary provenance; omitted by default |
 
+This is a copyable **incomplete skeleton**, not a valid owner instruction or a
+ready-to-run file. Replace every `null` with an explicit owner value before using
+it. Identifiers, addresses and raw amounts are strings; the two durations are
+integers. The generator rejects the incomplete skeleton rather than substituting
+an account or financial policy.
+
+```json
+{
+  "schemaVersion": "aftercheck.testnet-parameters.v1",
+  "operationId": null,
+  "policyId": null,
+  "agentId": null,
+  "account": null,
+  "recipient": null,
+  "amountInRaw": null,
+  "maxInputRaw": null,
+  "minOutputRaw": null,
+  "quoteMaxAgeSeconds": null,
+  "validForSeconds": null
+}
+```
+
 All financial integers stay exact strings. A proposal exceeding the supplied
 owner maximum remains a denied proposal; the generator does not raise the cap or
 clamp the amount. The selected input cannot exceed the supported Permit2 uint160
@@ -44,18 +66,16 @@ it can make the final outcome UNKNOWN unless the stronger transaction-boundary
 allowance-provenance condition is established. Reserve and actual gas conditions
 likewise remain visible when their evidence is unavailable.
 
-## Generate, inspect and retain
+## Generate before acquisition
 
 ```bash
 npm run outcome -- create-testnet owner-parameters.json output/prospective
-npm run outcome -- inspect-quote output/prospective/outcome-record.json output/inspected
 ```
 
 PowerShell:
 
 ```powershell
 npm.cmd run outcome -- create-testnet owner-parameters.json output/prospective
-npm.cmd run outcome -- inspect-quote output/prospective/outcome-record.json output/inspected
 ```
 
 Generation writes `policy.json`, `proposal.json`, their immutable `operation.json`,
@@ -66,19 +86,83 @@ The output directory must be new or empty, so generation cannot overwrite an
 earlier frozen instruction set. Use new logical operation identifiers for a new
 operation and retain any previous attempt in its existing journal.
 
-The separate `inspect-quote` command uses the configured local Trading API key and
-can retain an unsigned API-built transaction without simulation. It keeps all
-approval and permit prerequisites. Its explicit missing-simulation finding means
-it cannot establish advisory ALLOW. It does not rewrite returned calldata,
-execute API-proposed approvals or lower the owner minimum.
+## Use the existing configured workflow
+
+The existing GitHub Actions secret is the preferred acquisition path; there is no
+need to obtain, paste into the browser or publish a new key. The current active
+plan is the **spent phase 04 feasibility plan** and must not be rerun.
+
+Published source `4f599c40955634999b84d8f7b6e813e9a443b607` implements an owner-plan selector in
+[`qualification-operation.mjs`](../../scripts/qualification-operation.mjs).
+It reuses the strict `createTestnetOperation` generator, saves the original
+`operation-before-acquisition.json`, then calls the same normal simulated
+acquisition adapter used by the CLI. The owner mode requires `SIMULATED` and
+`PREFLIGHT_V2`. It retains the existing one-shot branch, cumulative ledger,
+secret-isolation and publication-review gates. This owner mode passed offline checks and complete CI. It has not been run for an
+actual owner account.
+Its local prospective timestamps and labels do not authenticate consent.
+
+Before a completed plan is placed in this **public repository**, the selected
+account, recipient, policy values and captured evidence must be acceptable for
+public disclosure. Review the final source and complete the plan on a new,
+unused `qualification/f1-sepolia-*` branch. A push changing the active plan on
+that branch can trigger real bounded acquisition, so do not publish a draft or
+reuse the old branch/grant.
+
+The following complete-shape plan is deliberately **incomplete and not runnable**.
+Replace every `null` and `REPLACE_...` field, including every value inside
+`ownerParameters`. `branch` must equal the actual new reviewed branch. Use a new
+phase/grant ID, retain the original ceilings, and confirm cumulative usage before
+assigning the grant. The 11 API / 75 RPC prior counts below are the confirmed
+phase 04 checkpoint; they must include any later attempts before a future run.
+
+```json
+{
+  "schemaVersion": "aftercheck.live-owner-plan.v1",
+  "branch": "qualification/f1-sepolia-REPLACE_WITH_UNUSED_SUFFIX",
+  "phase": "REPLACE_WITH_NEW_PHASE",
+  "grant": {
+    "assignment": "f1-live-2026-12-03",
+    "grant": "REPLACE_WITH_NEW_GRANT_ID",
+    "ceiling": {"TRADING_API": 25, "PUBLIC_RPC": 150},
+    "previouslyConsumed": {"TRADING_API": 11, "PUBLIC_RPC": 75},
+    "allocated": {"TRADING_API": 3, "PUBLIC_RPC": 25}
+  },
+  "priorEvidence": "https://github.com/denchik37/aftercheck/actions/runs/47206741362",
+  "purpose": "Owner-supplied read-only Sepolia preparation; no execution authority.",
+  "preparationMode": "SIMULATED",
+  "rpcScope": "PREFLIGHT_V2",
+  "ownerParameters": {
+    "schemaVersion": "aftercheck.testnet-parameters.v1",
+    "operationId": null,
+    "policyId": null,
+    "agentId": null,
+    "account": null,
+    "recipient": null,
+    "amountInRaw": null,
+    "maxInputRaw": null,
+    "minOutputRaw": null,
+    "quoteMaxAgeSeconds": null,
+    "validForSeconds": null
+  }
+}
+```
+
+This acquisition grant allocates at most 3 API / 25 RPC requests. It grants no
+public transaction or approval authority. Keep the actual resulting source SHA,
+ledger, unchanged original operation, quote, prepared action, captured state and
+reports. A failed or denied acquisition remains part of the evidence.
+
+## Already configured local-client alternative
 
 Live commands require `AFTERCHECK_UNISWAP_API_KEY` and the owner-authorized
 `AFTERCHECK_REQUEST_GRANT_FILE`/`AFTERCHECK_REQUEST_LEDGER_FILE` pair. Current
 preflight-state collection also requires an explicitly authorized
 `AFTERCHECK_RPC_URL`. Set these in the local environment, keep credentials out of
 files and command history, and reuse the cumulative ledger across processes.
-The paths identify a grant and durable accounting file; they do not authorize a
-larger budget. The no-network generator needs none of these variables.
+The grant file contains the standalone `grant` object shown above, not the whole
+owner plan or `active.json`. The paths identify that grant and a durable accounting
+file; they do not authorize a larger budget. The no-network generator needs none of these variables.
 
 After the actual owner-controlled account has the separately authorized external
 prerequisites, acquire a fresh simulated quote through the ordinary command:
@@ -92,6 +176,39 @@ route or whole command stream does not fit the admitted profile. Inspect the
 actual decision and its reasons; never interpret HTTP success as execution
 readiness. API calls remain subject to the applicable cumulative authorization
 budget. These commands do not grant an additional request budget.
+
+`inspect-quote` is an optional additional acquisition, not a mandatory step before
+normal acquisition:
+
+```bash
+npm run outcome -- inspect-quote output/prospective/outcome-record.json output/inspected
+```
+
+It can retain unsigned API-built calldata without simulation while preserving
+approval and permit prerequisites. Its missing-simulation finding prevents
+advisory ALLOW. It does not rewrite bytes, execute proposed approvals or lower the
+owner minimum. A complete inspection with public preflight costs another
+allocation of up to 3 API / 25 RPC requests. Do not run both modes without
+accounting for both acquisitions.
+
+## Actual deadline limitation and observation budget
+
+The actual phase 04 record was DENY. The `/swap` request specified deadline
+`1796335026`, but returned calldata encoded `1796335032`, beyond the frozen
+expiry `1796335031`. Requested five-second headroom did **not** solve that observed
+behavior. Neither workflow mode nor an HTTP 200 response guarantees the custom
+deadline will be honored. A fresh owner's explicit validity window may still
+block a returned action. Inspect its actual deadline and preserve the decision;
+do not retrofit the policy or alter the returned bytes.
+
+At the confirmed phase 04 checkpoint, 14 API / 75 public RPC requests remain.
+One fresh complete owner preflight needs 25 RPC requests and one complete
+post-execution observation needs 31: **56 RPC requests**, leaving 19 before
+other reads or failures. Adding a separate inspection to that baseline would
+need another 25; a later full finality collection would need another 31. Neither
+fits the 19-call headroom. Plan the required observations and grants before
+running, including when to make the first post-execution collection. See
+[CONTINUATION.md](CONTINUATION.md) for the current accounted continuation.
 
 ## External account prerequisites
 

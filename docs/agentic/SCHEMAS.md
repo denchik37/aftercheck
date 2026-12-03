@@ -110,7 +110,10 @@ The outer Outcome Package remains v1. The inner v2 schemas make the public exten
 explicit, so old readers reject an unknown inner version. Current readers preserve
 legacy v1/null-state public records as unqualified instead of selecting a newer
 public registry entry. Local v1 record/report fields and historical export layouts
-remain unchanged. The public revision and selected complete entry digest are also
+remain unchanged. The live phase 02 malformed-quote report is a source-specific
+parser-fix exception, documented in [LIVE_QUALIFICATION.md](LIVE_QUALIFICATION.md);
+its original bytes are preserved and current mismatched reports reject.
+The public revision and selected complete entry digest are also
 retained by the additive profile reference below; an imported package cannot
 install a trusted registry entry.
 

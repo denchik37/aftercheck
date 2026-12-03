@@ -20,11 +20,13 @@ approval, broadcast, custody or recovery capability.
 | Phase 01 | [`c6dd1f64`](https://github.com/denchik37/aftercheck/commit/c6dd1f64a9a1d94911638909d25663acea4e198a), [run](https://github.com/denchik37/aftercheck/actions/runs/47198552715) | 2 / 28 | Genuine Sepolia quote and approval inspection; pending permit prerequisite; block-bound deployment observations |
 | Phase 02 | [`4e14a875`](https://github.com/denchik37/aftercheck/commit/4e14a875f106f27a3fa5667684e4eab9725afeed), [run](https://github.com/denchik37/aftercheck/actions/runs/47200732177) | 2 / 17 | Genuine embedded calldata exposed byte-form `0x00` value normalization bug; account and linked-library observations retained |
 | Phase 03 | [`fab97551`](https://github.com/denchik37/aftercheck/commit/fab9755140b3eba3a2681aeda60df4d269537b23), [run](https://github.com/denchik37/aftercheck/actions/runs/47201462182) | 3 / 5 | Exact unsigned `/swap` response retained; one V3 command plus API metadata; direct public simulation returned `RPC_REMOTE_ERROR` |
+| Phase 04 | [`6c9246c1`](https://github.com/denchik37/aftercheck/commit/6c9246c1e20b3dc45c61b72f04702fbcef003c50), [run](https://github.com/denchik37/aftercheck/actions/runs/47206741362) | 3 / 25 | Genuine quote and full supported action; public-v2 runtime/state checks pass; original deadline violation produces DENY |
 
-At this source checkpoint, confirmed cumulative use is **8 of 25 API requests**
-and **50 of 150 public RPC requests**. Phase 04 allocates at most 3 additional
-API and 25 RPC requests for the implemented public v2 preflight. Allocation is
-not reported as consumption. Its actual result will be appended after execution.
+Confirmed cumulative use is **11 of 25 API requests** and **75 of 150 public
+RPC requests**. Remaining capacity is **14 API / 75 RPC**. All ten retained API
+requests returned HTTP 200; the earlier one-request credential check is counted
+separately. Of the 75 public RPC attempts, 74 succeeded and one phase 03 call returned
+an explicit RPC error. See the [reconciled accounting](evidence/live-2026-12-03/request-accounting.json).
 No public transaction or approval was submitted and no additional provider
 expenditure was authorized.
 
@@ -53,7 +55,9 @@ unit is explicitly illustrative; it is not an owner-approved financial floor.
 | Pool | `0x3289680dd4d6c10bb19b899729cda5eef58aeff1`, fee `500` (0.05%) |
 | Input amount | `1000000` raw; observed USDC precision 6 |
 | Phase 01–03 quoted output | `21125952288670` raw; observed WETH precision 18 |
-| API encoded minimum | `21020322527226` raw |
+| Phase 04 quoted output | `21125897313699` raw = `0.000021125897313699` WETH |
+| Phase 01–03 API minimum | `21020322527226` raw |
+| Phase 04 API minimum | `21020267827130` raw = `0.000021020267827130` WETH |
 | Route | CLASSIC, one V3 pool, wallet payer, zero native value |
 
 The quote request pins the router header and V3 protocol, exact input, recipient
@@ -80,10 +84,38 @@ compares canonical data and the complete tagged data from identical initial
 state; both exact token effects and all three receipt events must agree. Gas
 cost equality is not claimed. See [source review](PUBLIC_PROFILE_SOURCES.md).
 
-The Phase 03 API returned a deadline one second later than requested. The
-adapter now requests five seconds of headroom inside the original expiry and
-still checks the actual returned deadline against the frozen owner policy.
-Headroom is not permission to extend that policy.
+The Phase 03 API returned a deadline one second later than requested. Five seconds
+of request headroom were added, but the actual Phase 04 response still did not honor
+the requested boundary: request `1796335026`, encoded deadline `1796335032`, original
+policy expiry `1796335031`. The retained preflight therefore returns **DENY**.
+The [official field documentation](https://developers.uniswap.org/docs/api-reference/create_swap_transaction)
+describes an absolute Unix deadline; this capture is evidence of a mismatch with
+that requested behavior, not a basis for claiming the cause inside the service.
+A future shorter owner validity window may remain incompatible. The adapter does
+not change policy expiry or rewrite the returned transaction. No additional public
+request was made just to obtain a favorable result.
+
+## Latest exact public preflight
+
+Phase 04 froze its illustrative operation before quote acquisition and retained the
+original twenty artifact files plus publication manifest. Source and artifact
+identity are in the archive index; the action's prepared digest is
+`0x6c57cd74242cbeab538f60fb950cc0c41a95de828d47a408aba32e80bf4a046e` and full calldata
+digest is `0x7887a8f83eaa46b9cd25ec0130f86de5a38c1d57403c4134b9e9db4bf2e3a99c`.
+The canonical observed block is `12265421` (`0xbb27cd`), hash
+`0xbed8ee11171cf8fdff4fa36a3caec5e02600db15ac8192995c9e9766de7c33e7`.
+
+All 25 reads completed. Current sender code, six core runtimes, USDC implementation
+and linked library, proxy caller/admin restriction, pause/blacklist conditions,
+input balance and USDC 6/WETH 18 precision checks passed. Input balance was
+`2818215990` raw; both allowance layers were zero. There was no simulation request
+in this unsigned inspection and no transaction registration or receipt.
+
+The complete original action is decoder-supported. Its deadline check is VIOLATION;
+its simulation, permit/allowance prerequisites and stronger transaction-boundary
+approval policy remain UNKNOWN. The coherent policy violation survives those
+unknowns, so preflight is DENY. The execution outcome remains unavailable/unknown
+and partial because no execution occurred. These are separate conclusions.
 
 ## Public runtime and token qualification
 
@@ -117,7 +149,7 @@ cryptographic state proof or arbitrary balance attribution.
 
 ## Compatibility, replay and current limits
 
-The four original controlled v1 packages and original live Phase 01/03 packages
+The four original controlled v1 packages and original live Phase 01/03/04 packages
 replay unchanged with the new registry gates. Phase 02 is an explicit exception:
 its original malformed-quote report requires acquisition source `4e14a875` after
 the actual `0x00` parser bug was corrected. Current replay rejects a supplied
@@ -127,13 +159,16 @@ report that differs from recomputation; original bytes remain untouched.
 npm ci --ignore-scripts
 npm run verify
 npm run demo:outcomes
-node --import ./scripts/offline-guard.mjs --experimental-strip-types bin/outcome.mjs replay docs/agentic/evidence/live-2026-12-03/phase-03/outcome-package.json output/live-replay
+node --import ./scripts/offline-guard.mjs --experimental-strip-types bin/outcome.mjs replay docs/agentic/evidence/live-2026-12-03/phase-04/outcome-package.json output/live-replay
 ```
 
 The last command returns exit 3 for the retained incomplete result. PowerShell
 uses the same `node` command and `npm.cmd` for npm. Replay performs no acquisition.
 For the original Phase 02 report, use a separate checkout at its exact source and
-the unchanged package path. Do not edit the supplied report to make it pass.
+run that checkout's CLI with an absolute path to the unchanged phase 02 package
+in this later evidence archive. That archive path did not yet exist at the
+acquisition revision; alternatively, copy the package without modifying it.
+Do not edit the supplied report to make it pass.
 
 Durable [lineage and settlement ports](LINEAGE.md), the
 [owner-input generator](TESTNET_PREPARATION.md), and the actual
@@ -147,3 +182,31 @@ controlled test account, original owner policy, freshly acquired action and
 separately authorized external prerequisites/execution. No feasibility package
 is ready-to-broadcast owner calldata. Public execution and deployed application
 acceptance are not established by these read-only or controlled-local results.
+
+## Source and execution-review failures retained
+
+The earlier phase 03 Verify CI run
+[47201462006](https://github.com/denchik37/aftercheck/actions/runs/47201462006)
+passed its Node and browser jobs but failed the controlled EVM job: an actual
+Anvil inclusion timestamp was one second earlier than the host-recorded preparation.
+The verifier correctly rejected that chronology. The harness correction explicitly
+schedules the next real local block after the frozen times; it does not rewrite
+observations or relax the verifier. A separate actual Anvil negative control
+reproduces the skew before verifying corrected inclusion.
+
+The phase 04 Outcome browser run exposed a contradictory harness assertion: it
+expected a visible refresh-refusal alert and then required that alert to be hidden.
+The corrected assertion requires the exact visible error and equality of the
+entire original bound record. These failures and final correction results remain
+separate source-bound records. They consume no additional public request budget.
+
+## Final engineering acceptance
+
+The later correction source `4f599c40955634999b84d8f7b6e813e9a443b607` passed
+[complete Verify CI](https://github.com/denchik37/aftercheck/actions/runs/47208404405) and independent clean local acceptance: 602 Node tests,
+one actual clock regression, four actual controlled swaps, four fresh complete
+package replays, and 59 browser checks/eight downloaded-package replays. All public
+capture bytes and financial evaluator semantics remained unchanged by the harness
+repair. The [full acceptance record](ACCEPTANCE.md) separates earlier source-proof
+and historical-browser runs from final-source checks. No extra public request
+was consumed by verification.

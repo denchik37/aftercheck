@@ -1,0 +1,479 @@
+[
+  {
+    "label": "Universal Router 2.1.2",
+    "comparison": "COMPILER_IMMUTABLE_RELOCATIONS_AND_EXACT_REMAINDER",
+    "runtimeSha256": "0x94785211717a7af79c4d63c877b3fe2e36b4b3b81a22a0f06dd321f5f0bf4f3b",
+    "compiledRuntimeSha256": "0xfe2ecf0c148aef086acb940ff1371535f0a43f5b984899ce878a07befce94f2f",
+    "maskedRuntimeSha256": "0xfe2ecf0c148aef086acb940ff1371535f0a43f5b984899ce878a07befce94f2f",
+    "variables": [
+      {
+        "name": "_cachedDomainSeparator",
+        "expected": "0x3d8a88c798782ac3da4f321b83ffc2097e13586efe3a7188af1efeda867e5de2",
+        "positions": [
+          {
+            "length": 32,
+            "start": 18182
+          }
+        ]
+      },
+      {
+        "name": "_cachedChainId",
+        "expected": "0x0000000000000000000000000000000000000000000000000000000000007a69",
+        "positions": [
+          {
+            "length": 32,
+            "start": 18371
+          }
+        ]
+      },
+      {
+        "name": "_cachedThis",
+        "expected": "0x000000000000000000000000dc64a140aa3e981100a9beca4e685f962f0cf6c9",
+        "positions": [
+          {
+            "length": 32,
+            "start": 18135
+          }
+        ]
+      },
+      {
+        "name": "_hashedName",
+        "expected": "0xa11b775f1048ec545859d88137f90763cf7eee88ee2eace12b317c4eb4f76c80",
+        "positions": [
+          {
+            "length": 32,
+            "start": 18261
+          }
+        ]
+      },
+      {
+        "name": "_hashedVersion",
+        "expected": "0xad7c5bef027816a800da1736444fb58a807ef4c9603b7848673f7e3a68eb14a5",
+        "positions": [
+          {
+            "length": 32,
+            "start": 18299
+          }
+        ]
+      },
+      {
+        "name": "_name",
+        "expected": "0x556e6976657273616c526f75746572000000000000000000000000000000000f",
+        "positions": [
+          {
+            "length": 32,
+            "start": 1375
+          }
+        ]
+      },
+      {
+        "name": "_version",
+        "expected": "0x3200000000000000000000000000000000000000000000000000000000000001",
+        "positions": [
+          {
+            "length": 32,
+            "start": 1419
+          }
+        ]
+      },
+      {
+        "name": "SPOKE_POOL",
+        "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "positions": [
+          {
+            "length": 32,
+            "start": 1160
+          },
+          {
+            "length": 32,
+            "start": 9644
+          },
+          {
+            "length": 32,
+            "start": 9975
+          }
+        ]
+      },
+      {
+        "name": "V3_POSITION_MANAGER",
+        "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "positions": [
+          {
+            "length": 32,
+            "start": 1227
+          },
+          {
+            "length": 32,
+            "start": 4972
+          },
+          {
+            "length": 32,
+            "start": 10632
+          }
+        ]
+      },
+      {
+        "name": "V4_POSITION_MANAGER",
+        "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "positions": [
+          {
+            "length": 32,
+            "start": 2053
+          },
+          {
+            "length": 32,
+            "start": 5258
+          }
+        ]
+      },
+      {
+        "name": "WETH9",
+        "expected": "0x000000000000000000000000e7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "positions": [
+          {
+            "length": 32,
+            "start": 6749
+          },
+          {
+            "length": 32,
+            "start": 12200
+          },
+          {
+            "length": 32,
+            "start": 12536
+          }
+        ]
+      },
+      {
+        "name": "PERMIT2",
+        "expected": "0x000000000000000000000000cf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "positions": [
+          {
+            "length": 32,
+            "start": 3930
+          },
+          {
+            "length": 32,
+            "start": 11898
+          },
+          {
+            "length": 32,
+            "start": 14413
+          }
+        ]
+      },
+      {
+        "name": "UNISWAP_V2_FACTORY",
+        "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "positions": [
+          {
+            "length": 32,
+            "start": 12909
+          },
+          {
+            "length": 32,
+            "start": 13369
+          },
+          {
+            "length": 32,
+            "start": 17016
+          }
+        ]
+      },
+      {
+        "name": "UNISWAP_V2_PAIR_INIT_CODE_HASH",
+        "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "positions": [
+          {
+            "length": 32,
+            "start": 12943
+          },
+          {
+            "length": 32,
+            "start": 13336
+          },
+          {
+            "length": 32,
+            "start": 16983
+          }
+        ]
+      },
+      {
+        "name": "UNISWAP_V3_FACTORY",
+        "expected": "0x0000000000000000000000009fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "positions": [
+          {
+            "length": 32,
+            "start": 8241
+          }
+        ]
+      },
+      {
+        "name": "UNISWAP_V3_POOL_INIT_CODE_HASH",
+        "expected": "0xe34f199b19b2b4f47f68442619d555527d244f78a3297ea89325f843f87b8b54",
+        "positions": [
+          {
+            "length": 32,
+            "start": 8305
+          }
+        ]
+      },
+      {
+        "name": "poolManager",
+        "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "positions": [
+          {
+            "length": 32,
+            "start": 1654
+          },
+          {
+            "length": 32,
+            "start": 2189
+          },
+          {
+            "length": 32,
+            "start": 5163
+          },
+          {
+            "length": 32,
+            "start": 6847
+          },
+          {
+            "length": 32,
+            "start": 11440
+          },
+          {
+            "length": 32,
+            "start": 20357
+          },
+          {
+            "length": 32,
+            "start": 20476
+          },
+          {
+            "length": 32,
+            "start": 20726
+          },
+          {
+            "length": 32,
+            "start": 21062
+          },
+          {
+            "length": 32,
+            "start": 23462
+          },
+          {
+            "length": 32,
+            "start": 23823
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Local Permit2",
+    "comparison": "COMPILER_IMMUTABLE_RELOCATIONS_AND_EXACT_REMAINDER",
+    "runtimeSha256": "0xf578fda2d594228f0b1e63acfd5c6f4c6ee88e4c167f7e39600eceee636ebad9",
+    "compiledRuntimeSha256": "0x0805eefe8acc2489efda85fa7587679fff8baf0a67a7f6897eb2eda5ddaa1516",
+    "maskedRuntimeSha256": "0x0805eefe8acc2489efda85fa7587679fff8baf0a67a7f6897eb2eda5ddaa1516",
+    "variables": [
+      {
+        "name": "_CACHED_DOMAIN_SEPARATOR",
+        "expected": "0x25651a2597b6c240d74b7038440de5bd61410d1305da0cc019c20b3616e39289",
+        "positions": [
+          {
+            "length": 32,
+            "start": 7645
+          }
+        ]
+      },
+      {
+        "name": "_CACHED_CHAIN_ID",
+        "expected": "0x0000000000000000000000000000000000000000000000000000000000007a69",
+        "positions": [
+          {
+            "length": 32,
+            "start": 7607
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Plain input test token",
+    "comparison": "COMPILER_IMMUTABLE_RELOCATIONS_AND_EXACT_REMAINDER",
+    "runtimeSha256": "0x1800a7cdac5f13cef7268a967e03e1cff17d72779cf38ab29ef178c3a8b0ac15",
+    "compiledRuntimeSha256": "0x1800a7cdac5f13cef7268a967e03e1cff17d72779cf38ab29ef178c3a8b0ac15",
+    "maskedRuntimeSha256": "0x1800a7cdac5f13cef7268a967e03e1cff17d72779cf38ab29ef178c3a8b0ac15",
+    "variables": []
+  },
+  {
+    "label": "Plain output test token",
+    "comparison": "COMPILER_IMMUTABLE_RELOCATIONS_AND_EXACT_REMAINDER",
+    "runtimeSha256": "0x1800a7cdac5f13cef7268a967e03e1cff17d72779cf38ab29ef178c3a8b0ac15",
+    "compiledRuntimeSha256": "0x1800a7cdac5f13cef7268a967e03e1cff17d72779cf38ab29ef178c3a8b0ac15",
+    "maskedRuntimeSha256": "0x1800a7cdac5f13cef7268a967e03e1cff17d72779cf38ab29ef178c3a8b0ac15",
+    "variables": []
+  },
+  {
+    "label": "Official Uniswap V3 factory artifact",
+    "comparison": "PUBLISHED_ARTIFACT_ZERO_PUSH32_RELOCATIONS_AND_EXACT_REMAINDER",
+    "runtimeSha256": "0xe17cd35f3cd404c82eca81b97f6dba87c57ce18c7a3d3fa96623983c45837ac4",
+    "artifactRuntimeSha256": "0x95c34fe1e6b26c79ae42800041a3e2bdb6a978d19297cd74001ac6b316a48d8d",
+    "maskedRuntimeSha256": "0x95c34fe1e6b26c79ae42800041a3e2bdb6a978d19297cd74001ac6b316a48d8d",
+    "substitutions": [
+      {
+        "start": 1361,
+        "length": 32,
+        "value": "0x0000000000000000000000009fe46736679d2d9a65f0992f2272de9f3c7fa6e0"
+      }
+    ],
+    "limitation": "Published npm artifact omits compiler immutableReferences; only its independently known NoDelegateCall original-address word is substituted."
+  },
+  {
+    "label": "Official Uniswap V3 pool artifact",
+    "comparison": "PUBLISHED_ARTIFACT_ZERO_PUSH32_RELOCATIONS_AND_EXACT_REMAINDER",
+    "runtimeSha256": "0x521b387375c1fce9bcb2eafce014f91d2dc31e6b275900688e7151e152ad66b1",
+    "artifactRuntimeSha256": "0x3ef71385c2a22b945bead7904f24b25db877de9db51d1401f2f9daea07ea5c0c",
+    "maskedRuntimeSha256": "0x3ef71385c2a22b945bead7904f24b25db877de9db51d1401f2f9daea07ea5c0c",
+    "substitutions": [
+      {
+        "start": 2258,
+        "length": 32,
+        "value": "0x0000000000000000000000005fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      {
+        "start": 3072,
+        "length": 32,
+        "value": "0x000000000000000000000000000000000000000000000000000000000000000a"
+      },
+      {
+        "start": 3311,
+        "length": 32,
+        "value": "0x00000000000000000000000000000000000000000000000000000000000001f4"
+      },
+      {
+        "start": 4551,
+        "length": 32,
+        "value": "0x000000000000000000000000e7f1725e7734ce288f8367e1bb143e90bb3f0512"
+      },
+      {
+        "start": 4853,
+        "length": 32,
+        "value": "0x0000000000000000000000005fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      {
+        "start": 6603,
+        "length": 32,
+        "value": "0x00000000000000000000000000000000000000000000000000000000000001f4"
+      },
+      {
+        "start": 6658,
+        "length": 32,
+        "value": "0x00000000000000000000000000000000000000000000000000000000000001f4"
+      },
+      {
+        "start": 6740,
+        "length": 32,
+        "value": "0x0000000000000000000000005fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      {
+        "start": 6789,
+        "length": 32,
+        "value": "0x000000000000000000000000e7f1725e7734ce288f8367e1bb143e90bb3f0512"
+      },
+      {
+        "start": 7822,
+        "length": 32,
+        "value": "0x0000000000000000000000005fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      {
+        "start": 7924,
+        "length": 32,
+        "value": "0x000000000000000000000000e7f1725e7734ce288f8367e1bb143e90bb3f0512"
+      },
+      {
+        "start": 8174,
+        "length": 32,
+        "value": "0x0000000000000000000000000000000000005e8b2285f864419ac400be907196"
+      },
+      {
+        "start": 8315,
+        "length": 32,
+        "value": "0x0000000000000000000000009fe46736679d2d9a65f0992f2272de9f3c7fa6e0"
+      },
+      {
+        "start": 8829,
+        "length": 32,
+        "value": "0x0000000000000000000000009fe46736679d2d9a65f0992f2272de9f3c7fa6e0"
+      },
+      {
+        "start": 9150,
+        "length": 32,
+        "value": "0x0000000000000000000000005fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      {
+        "start": 9284,
+        "length": 32,
+        "value": "0x000000000000000000000000e7f1725e7734ce288f8367e1bb143e90bb3f0512"
+      },
+      {
+        "start": 10457,
+        "length": 32,
+        "value": "0x0000000000000000000000009fe46736679d2d9a65f0992f2272de9f3c7fa6e0"
+      },
+      {
+        "start": 10493,
+        "length": 32,
+        "value": "0x000000000000000000000000000000000000000000000000000000000000000a"
+      },
+      {
+        "start": 10529,
+        "length": 32,
+        "value": "0x000000000000000000000000e7f1725e7734ce288f8367e1bb143e90bb3f0512"
+      },
+      {
+        "start": 10565,
+        "length": 32,
+        "value": "0x00000000000000000000000000000000000000000000000000000000000001f4"
+      },
+      {
+        "start": 11259,
+        "length": 32,
+        "value": "0x000000000000000000000000272b0e2394e4664f0417a2de209e880d7123c196"
+      },
+      {
+        "start": 15650,
+        "length": 32,
+        "value": "0x0000000000000000000000005fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      {
+        "start": 15979,
+        "length": 32,
+        "value": "0x000000000000000000000000e7f1725e7734ce288f8367e1bb143e90bb3f0512"
+      },
+      {
+        "start": 19295,
+        "length": 32,
+        "value": "0x0000000000000000000000000000000000005e8b2285f864419ac400be907196"
+      },
+      {
+        "start": 19350,
+        "length": 32,
+        "value": "0x0000000000000000000000000000000000005e8b2285f864419ac400be907196"
+      },
+      {
+        "start": 19402,
+        "length": 32,
+        "value": "0x000000000000000000000000000000000000000000000000000000000000000a"
+      },
+      {
+        "start": 19452,
+        "length": 32,
+        "value": "0x000000000000000000000000000000000000000000000000000000000000000a"
+      }
+    ],
+    "maximumLiquidityPerTick": "1917569901783203986719870431555990",
+    "limitation": "The npm artifact omits compiler immutable references; this comparison uses decoded all-zero PUSH32 sites and the known pool immutable value set, alongside independently read pool metadata."
+  }
+]

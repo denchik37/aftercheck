@@ -1,5 +1,70 @@
 # Outcome Contracts browser acceptance
 
+## Live continuation acceptance — 3 December 2026
+
+The final corrected application passed at public functional source
+`4f599c40955634999b84d8f7b6e813e9a443b607`, tree
+`002c1c7fbe811949e298b8e7201bcc01d942ed57`, from a clean detached checkout.
+The [original browser summary](evidence/live-2026-12-03/verification-4f599c4/outcome-browser/summary.json)
+records all 59 checks, actual downloads, source/hash identities and network ledger.
+[Complete functional CI](https://github.com/denchik37/aftercheck/actions/runs/47208404405)
+also passed, including its separate browser run.
+
+| Actual local measurement | Result |
+|---|---|
+| Browser | Chromium 152.0.7977.0, pinned npm fallback described below |
+| Source graph digest | `21eb936e347aad97cf5471e4769dee761a89058260e19a6ef401779f94addda7` |
+| Reproducible assets | 24 assets, 294,087 bytes |
+| Browser checks | **59 passed** at 1360, 390 and 320 px; live-package checks at desktop/mobile |
+| Actual downloaded-package CLI comparisons | **8 passed**, complete canonical reports and package bytes |
+| Offline operation requests / page errors / dialogs | **0 / 0 / 0** |
+| Original screenshots | **11**, plus one separately recorded public-results capture |
+| Genuine phase 04 package | Unchanged SHA256 `6bd90f4374f54dad2ac6bd3761b9056e0514700149b6b6733455a26c846a2df3` |
+
+The retained public action imports and replays as **DENY / unavailable binding /
+UNKNOWN outcome**, with no observed execution. All 602 calldata bytes remain intact.
+Captured USDC 6/WETH 18 precision appears alongside raw values only when the explicit
+public-v2 state, runtime, implementation and decimal checks qualify it. Missing,
+stale or conflicting state falls back to raw values and cannot authorize handoff.
+The additional synthetic browser mutations are test inputs, not public evidence.
+
+Registered execution rejects quote refresh while retaining the complete original
+record. The original source `6c9246c1` browser test failed because it expected that
+refusal alert to be both visible and hidden. The corrected harness checks its exact
+visible text and full-record equality. The old failure remains retained; no UI
+alert was suppressed and no execution association was erased.
+
+| View | Original final-source capture |
+|---|---|
+| Genuine public inspection and financial comparison | [Desktop result](evidence/live-2026-12-03/verification-4f599c4/outcome-browser/desktop-public-results.png) |
+| Genuine public inspection overview | [Desktop](evidence/live-2026-12-03/verification-4f599c4/outcome-browser/desktop-public-inspection.png), [mobile](evidence/live-2026-12-03/verification-4f599c4/outcome-browser/mobile-public-inspection.png) |
+| Controlled result comparison | [Desktop](evidence/live-2026-12-03/verification-4f599c4/outcome-browser/desktop-comparison.png), [mobile](evidence/live-2026-12-03/verification-4f599c4/outcome-browser/mobile-comparison.png), [320px](evidence/live-2026-12-03/verification-4f599c4/outcome-browser/narrow-comparison.png) |
+
+These captures were opened and visually inspected. Exact numbers remain intact
+when wrapped; mobile table scrolling stays inside its container. The additional
+public result screenshot has [separate provenance](evidence/live-2026-12-03/verification-4f599c4/additional-public-ui-capture.json).
+Its first supplementary capture attempt expected `NOT OBSERVED` where the actual
+report enum is `UNKNOWN`; only the capture-script assertion was corrected. No
+application text or retained package was changed.
+
+The historical browser separately passed 46 checks/18 exported-package CLI replays
+at source `6c9246c1` before the harness correction. Its relevant application sources
+are unchanged; that is a prior-source observation, not a relabeled final-source
+local run. Final `4f599c4` CI independently reran the complete browser job.
+The four fresh final-source EVM packages also passed separate CLI replay; those
+are distinct from the browser's preserved sample downloads.
+
+```bash
+python scripts/test-outcome-workspace.py --local --out output/outcome-browser --live-package docs/agentic/evidence/live-2026-12-03/phase-04/outcome-package.json
+```
+
+Use the already prepared pinned browser through `--chromium /tmp/chromium` only
+where that path exists; ordinary CI installs its own pinned Playwright browser.
+All screens here are local. This acceptance does not claim that Outcome Contracts
+is deployed at the historical public Aftercheck origin. The older records below
+remain unchanged historical observations.
+
+
 ## Final clean acceptance — 3 December 2026
 
 The final application and refreshed controlled packages passed from a detached,

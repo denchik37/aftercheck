@@ -11,8 +11,8 @@ quote, swap, supported-chain and Permit2 references on 3 December 2026.
 - The observed pair is Sepolia test USDC→WETH through fee-500 V3 pool
   `0x3289680dd4d6c10bb19b899729cda5eef58aeff1`.
 - Actual embedded quote calldata contains swap plus native sweep. Requesting the
-  official `/swap` endpoint without optional SAFE mode returns the admitted single
-  V3 command. Aftercheck retains original bytes and does not remove a command.
+  official `/swap` endpoint without optional SAFE mode returned the admitted single
+  V3 command in phases 03–04. Future responses still require complete-action review. Aftercheck retains original bytes and does not remove a command.
 - Actual API native value `0x00` is a byte-form integer, accepted by exact integer
   normalization while retaining source text. The initial malformed classification
   and its source-specific replay are preserved.
@@ -27,15 +27,17 @@ quote, swap, supported-chain and Permit2 references on 3 December 2026.
   linked SignatureChecker. The initial Permit2 mismatch and metadata exceptions
   are retained. [Versioned token-boundary evidence](PUBLIC_TOKEN_BOUNDARY.md)
   supplies per-action implementation continuity and explicit provider assumptions.
-- The API returned a deadline one second above a requested boundary. Requests now
-  leave five seconds of headroom and the actual returned deadline must still fit
-  the frozen owner policy.
+- The API returned a deadline one second above a requested boundary. Phase 04
+  still exceeded the frozen expiry despite five seconds of requested headroom:
+  requested 1796335026, returned 1796335032, expiry 1796335031. The original decision
+  is DENY. Requested deadline customization is not assumed to be honored; the
+  actual returned deadline must still fit the unchanged owner policy.
 
 The remaining sections preserve the earlier research checkpoint and source URLs.
 Its outstanding-live-access statements are historical; current readiness and
 request consumption are maintained in the linked live record.
 
-## Consequential qualification result
+## Historical source-research checkpoint
 
 Ethereum Sepolia is officially listed as a Trading API testnet, with Universal Router 2.1.2 at `0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3`. Availability of a particular ERC-20 pair, one-pool route, fee tier and acceptable command sequence remains **unqualified until a real bounded quote and calldata are captured**. Do not equate protocol filtering with one-hop conformance.
 

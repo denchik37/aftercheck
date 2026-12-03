@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "aftercheck.public-prepublication-review.v1",
+  "recordKind": "SANITIZED_TRANSCRIPTION_OF_ACTUALLY_OBSERVED_REVIEW_RESULTS",
+  "recordedDate": "2026-12-03",
+  "evidenceClass": "SYNTHETIC_OFFLINE_REVIEW",
+  "historicalSource": {
+    "state": "UNCOMMITTED_WORKING_TREE",
+    "exactTreeHashCaptured": false,
+    "exactPreFixSourceSnapshotRetained": false,
+    "exactPreFixFileHashesCaptured": false,
+    "limitation": "The original before results were actually observed during prepublication review, but cannot be independently replayed as an exact historical source tree. No source hash or historical run is reconstructed."
+  },
+  "extraUsdcApproval": {
+    "inputTransformation": {
+      "fixture": "test/outcome-public-boundary.test.mjs public fixture, based on test/helpers/outcome-evidence-fixture.mjs",
+      "insertedEvent": "USDC Approval",
+      "owner": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "spender": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "amountRaw": "999",
+      "insertedLogIndex": "0x18",
+      "shiftedInputTransferLogIndex": "0x19",
+      "shiftedSwapLogIndex": "0x1a"
+    },
+    "observedBefore": {
+      "support": "SUPPORTED",
+      "coverage": "COMPLETE",
+      "amountInRaw": "500",
+      "amountOutRaw": "350",
+      "allSevenPolicyChecks": "PASS",
+      "reasonCodes": [
+        "FINALITY_UNAVAILABLE"
+      ]
+    },
+    "observedAfter": {
+      "support": "UNSUPPORTED",
+      "coverage": "PARTIAL",
+      "effects": null,
+      "checks": [],
+      "reasonCodes": [
+        "FINALITY_UNAVAILABLE",
+        "UNSUPPORTED_PUBLIC_TOKEN_EVENT"
+      ]
+    },
+    "sourceReason": "The authenticated USDC transferFrom updates allowance directly and emits Transfer through _transfer. The admitted single V3 exact-input command cannot produce an Approval event. Historical local-token handling is separate."
+  },
+  "missingPreparationSource": {
+    "inputTransformation": "Use a synthetic API acquisition with no embedded swapTransaction, complete synthetic preflight state using retained runtime bytes, then reseal the identical prepared transaction without its acquisition field. The quote-ID trailer still matches.",
+    "observedBefore": {
+      "embeddedTransaction": null,
+      "retainedSwapAcquisition": null,
+      "withAcquisitionDecision": "ALLOW_ADVISORY",
+      "withoutAcquisitionDecision": "ALLOW_ADVISORY",
+      "sourceChecks": [
+        {
+          "id": "quoteMetadata",
+          "result": "PASS"
+        }
+      ],
+      "nonPassChecks": []
+    },
+    "observedAfter": {
+      "withAcquisitionDecision": "ALLOW_ADVISORY",
+      "withoutAcquisitionDecision": "AWAITING_REQUIRED_INPUT",
+      "preparationSource": "UNKNOWN",
+      "quoteMetadata": "PASS"
+    },
+    "sourceReason": "Neither local sealing nor a matching metadata trailer establishes that an API produced or simulated the exact prepared transaction."
+  },
+  "postFixFileHashesCapturedDuringOriginalReview": {
+    "src/outcome-engine.ts": "c2de6f20ebe3fcbe1292dc7a33b3c7283c9c6a4dbc85161476b96881944bb7bf",
+    "src/outcome-reconcile.ts": "80365f064ecb72625f56c2515ac287d5c81db6bb7839fab5c3cbc9f93b022faf"
+  },
+  "reviewHarnessRepeatFailures": [
+    {
+      "failure": "Duplicate prepareExecution declaration after the test helper acquired its own import",
+      "classification": "REVIEW_SCRIPT_FAILURE",
+      "resolution": "Use distinct module aliases"
+    },
+    {
+      "failure": "UNSUPPORTED_JSON_VALUE after new required decimal rows were absent from the copied synthetic state",
+      "classification": "REVIEW_SCRIPT_FAILURE",
+      "resolution": "Include the already retained decimal results"
+    }
+  ],
+  "correctedFunctionalSource": "4f599c40955634999b84d8f7b6e813e9a443b607",
+  "repeatableProbe": "replay-review.mjs",
+  "repeatableProbeScope": "Replays the same categories of adversarial input against the checked-out implementation. It does not roll source backward or claim to reproduce an unretained pre-fix tree.",
+  "publicApiRequests": 0,
+  "publicRpcRequests": 0
+}

@@ -226,7 +226,10 @@ proxy implementation and linked-library identities; required current and
 transaction-boundary observations remain separate. Only this public extension
 admits the reviewed API metadata trailer with its quote-ID binding and distinct
 interpreter identity. The exact original calldata is retained and compared in
-full. Local and historical v1 decoding/report semantics are preserved.
+full. Local v1 and historical-inspector decoding/report semantics are preserved.
+The original live phase 02 malformed-quote report is the documented parser-fix
+exception: replay that unchanged package at its exact acquisition source `4e14a875`,
+as described in [LIVE_QUALIFICATION.md](LIVE_QUALIFICATION.md).
 
 Split/multihop routes, UniswapX, V4, wrap/unwrap, subplans, additional sweep/permit
 commands, allow-revert, dynamic router-balance payers, arbitrary token behavior

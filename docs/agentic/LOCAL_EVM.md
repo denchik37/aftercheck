@@ -169,3 +169,37 @@ The local chain provides no public consensus finality. Receipt-scoped verificati
 does not establish an arbitrary transaction-boundary account reserve. The test is
 not an audit, custody system, transaction-enforcement system or production financial
 assurance.
+
+
+## Live-qualification continuation: actual clock and metadata checks
+
+The original phase 03 CI run correctly rejected a transaction included one second
+before the host-recorded preparation. The isolated harness now schedules its next
+actual Anvil block at or after all frozen preparation times and strictly after
+the parent, waiting at most five seconds for actual host time. It records that plan
+before sending and verifies the mined timestamp. No verifier check, evidence time
+or owner expiry is relaxed. The separate real Anvil regression deliberately
+reproduces the early inclusion and then proves coherent actual scheduling.
+
+Final public source `4f599c40955634999b84d8f7b6e813e9a443b607` passed that regression,
+four new actual controlled swaps and independent complete-package replay. The
+[original execution record](evidence/live-2026-12-03/verification-4f599c4/execution-record.json)
+and [fresh replay record](evidence/live-2026-12-03/verification-4f599c4/fresh-package-replay-summary.json)
+are separate from the unchanged earlier example files. The controlled run counts
+283 explicit harness reads, including 80 outcome collection reads; these are local,
+not public RPC or Trading API usage.
+
+A separate experiment executes canonical calldata and the full 602-byte observed
+API metadata format from identical local initial state, requiring equal exact
+token effects and three receipt events. Its input/output are local disposable
+tokens; it does not claim the public API transaction was submitted. Gas equality
+is not asserted. See the [earlier independently executed proof](evidence/live-2026-12-03/verification-6c9246c/metadata-suffix-Q5Xi5J/result.json)
+and [final complete CI](https://github.com/denchik37/aftercheck/actions/runs/47208404405).
+
+```bash
+node --experimental-strip-types --test scripts/outcome-local-evm/local-clock.test.mjs
+node --experimental-strip-types scripts/outcome-local-evm/run-metadata-suffix.mjs
+```
+
+These commands use only the separately authorized disposable local execution
+harness. They never add signing or broadcast authority to the verifier.

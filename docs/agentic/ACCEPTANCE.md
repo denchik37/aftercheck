@@ -1,160 +1,105 @@
-# Outcome Contracts acceptance
+# Outcome Contracts acceptance — live qualification continuation
 
-**Product upgrade dated 3 December 2026.** This record separates implemented
-behavior, executed checks, real controlled observations and unqualified public
-integration. Final source/run links are maintained in [READINESS.md](READINESS.md).
+**3 December 2026.** Source-bound live observations, controlled execution,
+synthetic adversarial tests and deployed behavior remain distinct. The
+[earlier controlled acceptance record](ACCEPTANCE_CONTROLLED_2026-12-03.md)
+is preserved verbatim. Current source, request totals and release levels are in
+[READINESS.md](READINESS.md).
 
-## Executed foundation and regression checks
+## Delivery gates
 
-The authenticated baseline was main
-`0f837b3188ac9c888cb38f50939cf351653753dc`. Fresh installation, baseline verification
-and the retained historical demo passed: **346 tests, 346 pass, zero failures or
-skips**. The baseline GitHub Verify and Optional CRE runs are linked in readiness.
+| Gate | Current evidence and status | Remaining boundary |
+|---|---|---|
+| G0 — Baseline | **Verified.** Authenticated main/PR/source inspection; fresh 513-test prior-feature baseline; current official API/source review; genuine route and provider observations | Historical facts do not grant new execution authority |
+| G1 — F1 semantic freeze | **Verified in implemented scope.** Full quote/action identity, explicit public profile revision, qualified debit bound, assessment references, durable attempt journal and settlement facts | Append new profile revisions; do not silently reinterpret old records |
+| G2 — Controlled loop | **Verified controlled.** Four real fresh local swaps, independent integer expectations, negative/unknown cases and offline replay | Clock-skew regression, corrected four-swap run and clean browser rerun passed at `4f599c40` |
+| G3 — Release candidate | **Verified engineering release candidate.** Genuine quote, supported public action semantics and integrated application/CLI | OB-08 public execution and actual hosted release remain separate gates |
 
-The complete functional source checkpoint is
-`f7f91857ae4e0c912d29f6959262f04ee04c7164`, tree
-`1241753a9d19079a90d7fc5c50a8773497157bdf`. Its working-source verification completed
-**513 tests, 513 pass, zero failures or skips** with Node 24.22.3. TypeScript and
-deterministic browser-asset reproduction also passed. The retained complete
-controlled replay passed for all four independent cases. The same revision then
-passed fresh-install verification and actual EVM execution from a detached clean
-checkout. After refreshing all retained packages, clean checkpoint
-`ded5bf1c0a2084da25f54aed074c2fa135a43ce4` passed 513/513 again; its
-[actual log](evidence/final-records-verify.txt) is retained. Exact-source GitHub CI
-is separate evidence, not inferred from those local runs.
+## F1 acceptance matrix
 
-| New focused suite | Executed tests | Material coverage |
-|---|---:|---|
-| Router command decoder | 24 | Independent encoding, all 2.1.2 fields, canonical layout, flags, extra commands, payer/recipient/path constraints, exact arithmetic. |
-| Trading API transport/parser | 20 | Official-contract fixtures, fractional metadata, malformed/duplicate JSON, auth/rate errors, deadlines, cancellation, bounded streaming, attempts, credentials/signatures. |
-| Immutable contracts | 19 | Raw uint256 boundaries, schemas, identities, digest binding, async snapshots, revisions, replacement/idempotency and stale preparation. |
-| Preflight and outcome engine | 31 | Stronger owner minimum versus encoded floor, unsupported/missing/conflicting data, expiry, chronological consistency, quote/state identity and policy verdicts. |
-| Outcome collection | 17 | Read-only budget, independent transaction fetch, hash-bound state, RPC errors, chain/canonical rechecks and attempt ledger. |
-| Receipt reconciliation | 35 | Runtime and pool binding, exact transfer/Swap semantics, ordering, revert/pending/conflict, finality, fee/type coherence and reserve uncertainty. |
-| Portable package | 15 | Retained inputs, manifest/report recomputation, tampering, oversized/malicious input and separate offline process replay. |
-| Agent interface and CLI | 6 | Acquisition/preparation connection, unresolved permits, four actual CLI replays, reference-agent refusal and unavailable observation clearing stale PASS. |
-| **Added tests** | **167** | Existing 346 regression tests remain in the full 513-test command. |
+| ID | Requirement | Evidence / status | Material qualification |
+|---|---|---|---|
+| OB-01 | Strict policy/intent, exact raw units, frozen revisions | **Verified.** Existing immutable schemas plus environment/profile/assessment references and append-only journal tests | Locally recorded identity/time does not authenticate consent |
+| OB-02 | Actual Trading API acquisition | **Verified live scoped.** Original phase01–04 requests/responses, router header, times and ledgers retained | Earlier mainnet credential check has no retained raw response and is not public-profile evidence |
+| OB-03 | Complete prepared-action semantics | **Verified live scoped and controlled.** Genuine 602-byte `/swap` action plus actual full-byte local EVM execution | Embedded `0x0004` sweep form, other commands/paths remain unsupported |
+| OB-04 | Financial preflight | **Verified.** Original caps, recipients, tokens, encoded protection, freshness, deadline, prerequisite and public-state checks; actual latest deadline DENY retained | Inspection does not establish simulated readiness; no favorable public account result claimed |
+| OB-05 | Execution binding and attempts | **Verified controlled / adversarial.** Exact chain/from/to/value/data, retained metadata, replacements, uncertainty, stale revisions and duplicate-domain associations | No global coordinator or network-wide deduplication claim |
+| OB-06 | Controlled execution | **Verified controlled.** Four actual swaps with receipts and prepared-action binding | Anvil clock-race repair verified with actual negative-control and corrected transactions; public execution not substituted |
+| OB-07 | Supported post-outcome reconciliation | **Verified controlled; public safeguards tested with synthetic observations.** Independent raw expectations, success with violation, reserve UNKNOWN, conflicts, proxy continuity and extra-event rejection | No actual public matching execution package yet; receipt evidence is not a full state proof |
+| OB-08 | Prospective public-testnet lifecycle | **Blocked on indispensable owner inputs and external authority.** | Need actual account/policy, freshly compatible exact action, external execution, coherent collection and replay |
+| OB-09 | Portable independent replay | **Verified for retained controlled/live records.** Recomputed reports, hashes and offline CLI; eight actual browser downloads and four fresh controlled packages replayed at `4f599c40` | Phase 02's original malformed-quote report requires its exact source; preserved parser-fix exception is explicit |
+| OB-10 | Browser and agent integration | **Verified local application and shared agent/CLI interfaces.** Shared adapter/engine, full preparation/evidence journey, stale association protection | Local application acceptance is separate from deployment |
+| OB-11 | Authority/privacy/resources | **Verified scoped.** No verifier signing/broadcast, single-use grants, durable ledger, explicit publication review, retained secret-free captures | Engineering review is not an independent security audit |
+| OB-12 | Existing regression | **Verified at public source `4f599c40`.** 602 tests and complete CI; earlier independently executed historical/CRE demos and browser 46/18 at `6c9246c1`; original four local v1 packages preserved | Original live phase 02 parser behavior remains exact-source only |
 
-These are executable contract-shaped API tests. **No valid live Trading API
-response was acquired**, so live response compatibility, Sepolia route shape and
-credential-specific provider behavior remain unverified.
+## Executed evidence and failures
 
-## Actual controlled execution
+[The live archive](evidence/live-2026-12-03/archive-index.json) preserves acquisition
+sources and byte-identical artifacts, including unfavorable original assessments.
+The latest package is a real read-only probe, with no registered transaction.
+Its supported decoder/preflight-runtime findings do not make its execution outcome
+supported or complete: no execution was observed.
 
-The isolated harness deploys pinned public contracts on a fresh loopback Anvil,
-chain 31337. It freezes each policy and intent before its own real QuoterV2
-simulation, retains the exact prepared transaction and preflight before sending,
-then independently collects the transaction/receipt/state observations.
+The independently reproduced public-source comparison passes 24/24 checks. The
+initial Permit2 mismatch is retained alongside the exact public compiler-input
+reproduction that resolved it. USDC implementation/library reproduction has an
+explicit metadata-only exception; financial evaluation pins the complete actual
+runtime bytes. See [PUBLIC_PROFILE_SOURCES.md](PUBLIC_PROFILE_SOURCES.md).
 
-| Case | Expected raw output, independently calculated | Actual controlled behavior |
-|---|---:|---|
-| Accepted | 996999005991991025 | ALLOW_ADVISORY; exact action MATCH; SUCCEEDED; PASS. |
-| Owner minimum violation | 996997017979937173 | DENY before execution; explicit negative-test override; MATCH and SUCCEEDED; VIOLATION against owner minimum 1000000000000000000. |
-| Changed recipient | 996995029973829448 | Original advisory ALLOW; external test transaction changes calldata; MISMATCH; bound outcome UNKNOWN; separate actual-policy VIOLATION. |
-| Required reserve | 996993041973667825 | Reserve requirement frozen before execution; UNKNOWN advisory with explicit test override; MATCH and SUCCEEDED; reserve UNKNOWN and PARTIAL outcome evidence. |
+Two concrete false-positive paths were independently reproduced and repaired:
 
-All four inputs are `1000000000000000000`; their encoded minimum is
-`990000000000000000`. The independent oracle uses the pool's actual pre-swap
-square-root price/liquidity and exact integer AMM arithmetic, checks no initialized
-tick crossing, compares the real Quoter result, and reads actual before/after token
-balances. Independent ABI encoding is compared with the prepared bytes. Expected
-outputs are not copied from the verifier or derived by changing the owner policy
-after a transaction.
+- A public USDC Approval log was incorrectly admitted by inherited local behavior.
+  The public profile now rejects all events outside its exact two Transfers and
+  one Swap; unsupported effects remain null.
+- A matching metadata trailer could coexist with missing retained API preparation
+  correspondence. That absence now produces `preparationSource: UNKNOWN` and
+  `AWAITING_REQUIRED_INPUT`, even when other synthetic state is favorable.
 
-The trusted runtime registry pins all six local contracts. Source/runtime
-comparison checks compiled bytes and declared immutable substitutions. The V3 npm
-artifacts lack compiler immutable-reference metadata; their narrower relocation
-comparison is identified explicitly. See [LOCAL_EVM.md](LOCAL_EVM.md), the
-[runtime evidence](../../examples/outcomes/runtime-source-comparison.json), and
-[independent expectations](../../examples/outcomes/accepted/independent-expectations.json).
-Local consensus and arbitrary transaction-boundary account reserves are not proved.
+The public proxy boundary requires both sides of the containing block, linked
+library identities and an exact block-scoped upgrade query. Missing observations,
+conflicts and upgrade-and-restore never qualify effects. These are source/EVM and
+honest-complete-provider assumptions, not cryptographic state proof.
 
-## Browser and independent replay
+Final verification also preserves the real phase 03 CI chronology failure and the
+phase 04 browser-harness assertion failure. Their remedies affect isolated test
+execution and assertions; the verifier's chronology, financial and uncertainty
+requirements stay intact. Final source-specific logs and artifact hashes are retained in the
+[verification archive](evidence/live-2026-12-03/verification-4f599c4/README.md).
 
-Actual Chromium tests exercise all four sample packages at desktop, 390 px and
-320 px. They verify complete financial values and verdict dimensions, edits and
-new revisions, quote refresh, invalid imports, inert imported text, replacement
-history, stale asynchronous races and actual downloads. Downloaded packages are
-recomputed by a separate Node process and compared as full canonical reports and
-complete package objects.
+## Final executed checks
 
-The first local Outcome run passed **46 checks and six actual downloaded-package
-replays**. The historical transaction-workspace regression passed **46 checks and
-18 actual downloaded ZIP replays**. Both recorded zero offline-interaction
-requests, runtime errors and dialogs. Desktop/mobile screenshots were opened and
-visually inspected. [BROWSER_ACCEPTANCE.md](BROWSER_ACCEPTANCE.md) records exact
-versions, source digests, the normal-browser download failure and the working
-pinned npm Chromium fallback. The final clean rerun after fixture/precision updates
-also passed **46 checks, six downloaded-package replays, zero offline requests,
-errors or dialogs**, with nine actual screenshots. Its source is the clean
-`ded5bf1c` checkpoint above; [the complete summary](evidence/browser-final-summary.json)
-and [screenshots](BROWSER_ACCEPTANCE.md#final-clean-acceptance--3-december-2026)
-are committed for review.
+Functional source `4f599c40955634999b84d8f7b6e813e9a443b607`, tree `002c1c7fbe811949e298b8e7201bcc01d942ed57`,
+passed [complete Verify CI](https://github.com/denchik37/aftercheck/actions/runs/47208404405). Independent local checks used a fresh clean
+checkout and recorded all 548 tracked source hashes. Actual results:
 
-The new browser uses fixed same-origin sample URLs and no live API key. After
-loading assets/samples, the browser harness disables network access for evaluation,
-imports and exports. Node replay disables fetch and common HTTP/HTTPS/net/DNS entry
-points through `offline-guard.mjs`. This guard is not an operating-system sandbox.
-No live quote, public RPC, signing or broadcasting is required for retained replay.
+| Check | Result and source |
+|---|---|
+| TypeScript, reproducible assets, complete Node suite | 602/602, no failures or skips at `4f599c40` |
+| Actual local chronology regression | One deliberately early actual inclusion reproduced; corrected real inclusion passed at `4f599c40` |
+| Fresh controlled operations | Four actual swaps, independent integer/balance expectations, original reports matched at `4f599c40` |
+| Fresh controlled packages | Four complete exports independently replayed offline; exits 0/2/3/3 |
+| Outcome browser | 59 checks, eight complete actual download/CLI comparisons, zero offline requests/errors/dialogs at `4f599c40` |
+| Earlier independent historical regression | Historical/outcome/CRE demos and historical browser 46 checks/18 replays at `6c9246c1`; those dependencies unchanged |
+| Earlier independent source/metadata review | 14 proof tests, 24/24 runtime checks, linked-library match and full 602-byte metadata format executed on local EVM at `6c9246c1` |
+| Final functional CI | All three jobs SUCCESS; repeats complete regression/browser/EVM and actual metadata/clock experiments |
 
-## Adversarial review and observed repairs
+The original phase 03 and phase 04 Verify failures remain linked in the live record;
+final success does not erase their failed results. Independent local and CI
+execution evidence retain their own transaction hashes, times and source SHA.
 
-The implementation was reviewed across strict schema boundaries, immutable
-snapshots, prepared identity, trusted runtime qualification, receipt reconstruction,
-chronology, finality, fee envelopes, transport, DOM handling and exports. It is an
-engineering review, not an independent security audit.
+## Reproduction
 
-Two final transport probes reproduced privacy gaps with fake material: a key
-echoed in a JSON property name could be retained, and a plural signature field
-could escape the original request filter. Both were fixed before publication.
-Regressions cover escaped key names, nested arrays, plural aliases, pre-transmission
-rejection, response refusal and sanitized attempt logs; the focused API suite
-passed 20/20 afterward.
+```bash
+npm ci --ignore-scripts --no-audit --no-fund
+npm run verify
+npm run demo
+npm run demo:outcomes
+npm run cre:demo
+node --import ./scripts/offline-guard.mjs --experimental-strip-types bin/outcome.mjs replay docs/agentic/evidence/live-2026-12-03/phase-04/outcome-package.json output/live-replay
+```
 
-Development failures were preserved in the session logs and resolved where
-applicable:
-
-- A direct V3 factory byte comparison failed because the published artifact has
-  a constructor-set self-address. The final explicit relocation comparison checks
-  allowed immutable values and all remaining bytes; it does not pretend the npm
-  artifact contains missing compiler metadata.
-- After evaluator hardening, old supplied fixture reports correctly failed semantic
-  replay. The capture/export script regenerated them from retained actual inputs;
-  no report-validation check was relaxed.
-- The old static publication allowlist rejected the added application assets.
-  It now explicitly admits the new modules and four byte-identical example packages
-  while preserving checks on the historical capture and standalone viewer.
-- The combined two-workflow generated assets exceeded the earlier single-workflow
-  budget. The reviewed combined cap is now 320,000 bytes; each page loads its own
-  graph. Static publication retains an explicit allowlist and 3 MiB cap.
-- The normal Playwright Chromium download returned HTTP 403. The local browser
-  run used pinned `@sparticuz/chromium@152.0.0`, observed Chromium 152.0.7977.0,
-  in an isolated test directory. No browser dependency was added to the app.
-
-## Confidentiality, dependency and provenance review
-
-The reviewed public delta contains original Aftercheck implementation, neutral
-terminology and attributed public dependencies. The final engineering scan found
-no protected references, real credential patterns or personal workspace paths in
-the intended publication. Deliberately fake credential/provider inputs remain
-identified negative test fixtures. The API key never enters browser modules or
-outcome exports. The local harness does not print private keys or accept a public
-endpoint. New CI has read-only repository permission and no wallet/API secrets.
-
-The verification core adds no runtime npm dependency. The optional local execution
-toolchain has its own pinned lockfile and preserved upstream GPL/AGPL/BUSL/MIT
-notices; 125 compiler-imported source entries record hashes and available SPDX
-labels. The V2 interface's repository license is documented separately because
-that file has no SPDX line. Two trailing spaces in verbatim upstream license
-copies are preserved; the code/document whitespace check excludes those copies.
-See [third-party notices](../../scripts/outcome-local-evm/THIRD_PARTY_NOTICES.md) and
-[AI assistance disclosure](../../AI_USAGE.md).
-
-## Release limits
-
-Engineering foundation and the complete controlled lifecycle are supported by
-their executed evidence. Public-testnet demonstration and hosted release are
-separate gates. The remaining work is a genuine bounded Trading API quote,
-qualified public pair/runtime/route, separately authorized external test execution,
-and a separately authorized deployment with exact-source public acceptance.
-Nothing here establishes an audit, custody, prevention or assurance for real funds.
+The last command intentionally exits 3 for the incomplete operation while
+reproducing the captured DENY preflight. It performs no network request and does
+not refresh quote, allowance, expiry or finality. Use the exact source 4e14a875 for
+phase 02's original supplied malformed-quote report. Actual browser-download
+commands and screenshots are recorded in [BROWSER_ACCEPTANCE.md](BROWSER_ACCEPTANCE.md).

@@ -1,0 +1,13 @@
+{
+  "source": {
+    "commit": "4f599c40955634999b84d8f7b6e813e9a443b607",
+    "workingTreeDirty": false,
+    "files": {
+      "local-clock.mjs": "6f57a2836399d5770e03b6926442e2cbfdb6810d27fc060817befcdbbc93f674",
+      "local-clock.test.mjs": "e2b6a4ac032d50747b9013d1bfd997c1ad415add80cecc6d65fbbe1c13c9a974"
+    }
+  },
+  "environment": "LOCAL_EVM",
+  "preparationRecordedAt": 1796333831,
+  "purpose": "Actual clock-skew regression using disposable local ETH, not a financial-outcome demonstration"
+}

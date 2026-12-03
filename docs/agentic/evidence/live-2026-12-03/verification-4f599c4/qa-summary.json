@@ -1,0 +1,81 @@
+{
+  "sourceCommit": "4f599c40955634999b84d8f7b6e813e9a443b607",
+  "sourceTree": "002c1c7fbe811949e298b8e7201bcc01d942ed57",
+  "finishedAtUtc": "2026-12-03T21:38:27.182632+00:00",
+  "workingTreeClean": true,
+  "trackedFilesUnchanged": true,
+  "trackedFilesHashed": 548,
+  "freshRootInstall": true,
+  "freshHarnessInstall": true,
+  "freshLocalCompilation": true,
+  "verify": {
+    "passed": 602,
+    "failed": 0,
+    "skipped": 0
+  },
+  "actualLocalClockRegression": {
+    "passed": 1,
+    "failed": 0
+  },
+  "localEvmFourCases": "PASS",
+  "outcomeBrowser": {
+    "checks": 59,
+    "completeOfflineCliReplays": 8,
+    "result": "PASS",
+    "offlineRequests": 0,
+    "pageErrors": 0
+  },
+  "phase04": {
+    "preflight": "DENY",
+    "outcome": "UNKNOWN",
+    "execution": "NOT_OBSERVED",
+    "fullPreparedBytes": 602,
+    "packageSha256": "6bd90f4374f54dad2ac6bd3761b9056e0514700149b6b6733455a26c846a2df3",
+    "originalCaptureUnmodified": true
+  },
+  "priorSourceEvidence": {
+    "source": "6c9246c1e20b3dc45c61b72f04702fbcef003c50",
+    "sourceTree": "e78c30de4b18515702417fede7b82429f4298708",
+    "evidenceDirectory": "final-qa-6c9246c",
+    "historicalDemo": "PASS",
+    "outcomeDemo": "PASS",
+    "creDemo": "PASS",
+    "runtimeProof": "MATCHED_REVIEWED_RUNTIME_SOURCES, 24/24",
+    "signatureLibraryProof": "MATCHED_REVIEWED_READ_ONLY_LIBRARY",
+    "runtimeProofTests": "14/14",
+    "metadataSuffixActualExecution": "PASS",
+    "historicalBrowser": "46 checks, 18 complete offline CLI replay comparisons PASS",
+    "qualification": "Those stages were executed at the prior source; their evaluator/browser/build dependencies are unchanged as recorded separately. They were not rerun at the final source."
+  },
+  "preservedFailures": [
+    "Original 6c Outcome browser expected its deliberately visible frozen-refresh alert to be hidden. The amended harness retains the exact visible alert, completed evaluation, and unchanged original record assertions.",
+    "Prior phase03 CI Anvil block timestamp preceded recorded preparation by one second. The unchanged verifier rejected it; the final local harness schedules actual block time."
+  ],
+  "publicApiAndRpcRequestsByQa": 0,
+  "additionalPublicScreenshot": {
+    "path": "outcome-browser/desktop-public-results.png",
+    "screenshotSha256": "344bf6c0c701a9075018462ca1cabc87d383e1587e2fe3df0f780b9832400bbf",
+    "sourceCommit": "4f599c40955634999b84d8f7b6e813e9a443b607",
+    "packageSha256": "6bd90f4374f54dad2ac6bd3761b9056e0514700149b6b6733455a26c846a2df3",
+    "scope": "Additional offline visual capture; does not increase the 59 primary browser checks. Original overview screenshots preserved.",
+    "executionDisplay": "UNKNOWN",
+    "executionEvidence": "NOT_OBSERVED"
+  },
+  "additionalCaptureNote": "The first supplementary screenshot script expected the label NOT OBSERVED, but the report/UI correctly display UNKNOWN. That attempt and exact observed assertion are preserved separately; the corrected capture checked the retained report enum. Application and primary QA remain unchanged.",
+  "freshActualCapturePackageReplays": {
+    "result": "PASS",
+    "count": 4,
+    "exitCodes": [
+      0,
+      2,
+      3,
+      3
+    ],
+    "fullOriginalPreflightAndOutcomeParity": true,
+    "independentExactAmountParity": true,
+    "completeReplayPackageByteParity": true,
+    "newEvmExecutions": 0,
+    "note": "These four fresh final-source actual-capture packages are separate from the eight browser downloads of existing samples plus phase04.",
+    "summary": "fresh-package-replay-summary.json"
+  }
+}

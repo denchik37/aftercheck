@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "aftercheck.additional-public-ui-capture.v1",
+  "sourceCommit": "4f599c40955634999b84d8f7b6e813e9a443b607",
+  "sourceTree": "002c1c7fbe811949e298b8e7201bcc01d942ed57",
+  "workingTreeClean": true,
+  "recordedAtUtc": "2026-12-03T21:39:48.603275+00:00",
+  "browserVersion": "152.0.7977.0",
+  "viewport": {
+    "width": 1360,
+    "height": 1200
+  },
+  "packageSha256": "6bd90f4374f54dad2ac6bd3761b9056e0514700149b6b6733455a26c846a2df3",
+  "screenshot": "outcome-browser/desktop-public-results.png",
+  "screenshotSha256": "344bf6c0c701a9075018462ca1cabc87d383e1587e2fe3df0f780b9832400bbf",
+  "captureScriptSha256": "c8c19e4850d504d87fa354305a3d24cc29076e22382026df64fb767df710fb7e",
+  "purpose": "Additional actual viewport screenshot of unchanged retained phase04; no source, policy, evidence or UI text changed.",
+  "preflight": "DENY",
+  "outcome": "UNKNOWN",
+  "execution": "NOT_OBSERVED",
+  "preparedBytes": 602,
+  "renderedTokenValues": [
+    "1 USDC",
+    "1 USDC",
+    "1 USDC",
+    "0.000000000000000001 WETH",
+    "0.00002102026782713 WETH"
+  ],
+  "precisionProvenance": "Token units use captured preflight precision: USDC 6 decimals; WETH 18 decimals. Hash-bound metadata, runtime and implementation observations match the reviewed public profile. These units do not establish precision at a later execution block. Replay makes no new observation; policy checks remain in raw integers.",
+  "offlineRequests": [],
+  "pageErrors": [],
+  "publicApiRequests": 0,
+  "publicRpcRequests": 0,
+  "requests": [
+    {
+      "url": "http://127.0.0.1:33505/outcomes.html",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/workspace.css",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/outcomes.css",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/outcome-workspace.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/json-codec.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/amounts.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/outcome-contracts.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/outcome-router.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/outcome-quote.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/outcome-deployments.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/outcome-token-boundary.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/outcome-package.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/values.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/outcome-api-json.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/outcome-preflight-state.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/outcome-reconcile.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/outcome-engine.js",
+      "method": "GET",
+      "offline": false
+    },
+    {
+      "url": "http://127.0.0.1:33505/assets/evidence-core.js",
+      "method": "GET",
+      "offline": false
+    }
+  ],
+  "executionStatusValue": "UNKNOWN",
+  "executionEvidenceStatus": "NOT_OBSERVED",
+  "executionFieldNote": "The execution field describes absent execution evidence. The actual imported report and displayed execution status are UNKNOWN, as preserved above."
+}

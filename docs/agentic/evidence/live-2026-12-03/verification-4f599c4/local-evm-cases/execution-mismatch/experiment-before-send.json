@@ -1,0 +1,14 @@
+{
+  "caseId": "execution-mismatch",
+  "environment": "LOCAL_EVM",
+  "submittedBy": "ISOLATED_TEST_HARNESS",
+  "noVerifierExecutionAuthority": true,
+  "policyFrozenBeforeQuote": true,
+  "quoteSource": "LOCAL_EVM_QUOTERV2_ETH_CALL",
+  "observedPreflight": "ALLOW_ADVISORY",
+  "expectedPreflight": "ALLOW_ADVISORY",
+  "deliberatelyProceedsAfterDenial": false,
+  "deliberatelyProceedsAfterUnknown": false,
+  "deliberatelyChangesPreparedRecipient": true,
+  "actualRecipient": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+}

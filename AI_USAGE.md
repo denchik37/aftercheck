@@ -61,7 +61,7 @@ implementation and verification are recorded here and in actual Git history.
 
 ChatGPT reviewed current public ETHGlobal submission/partner requirements and the already verified Aftercheck repository, then assisted in drafting `docs/ETHGLOBAL_SUBMISSION_HANDOFF.md` and updating the README, submission, CRE, and readiness references. The planned 2:58 master is editorial guidance using user-prepared real footage and human narration; **no new video was rendered, uploaded or submitted** in this documentation update. This does not establish independent human audit or resolve the Classic prior-design eligibility question.
 
-## 3 December 2026 — Outcome Contracts assistance
+## 3 December 2026 — earlier controlled Outcome Contracts checkpoint
 
 This independently dated product upgrade was implemented with AI engineering
 assistance for source research, TypeScript contracts/evaluation, CLI and browser
@@ -78,7 +78,131 @@ source identities and remaining qualification gaps are recorded in
 [readiness](docs/agentic/READINESS.md).
 
 The implementation used original Aftercheck code and attributed public libraries
-and contract sources. No live Trading API request, public-chain transaction or
-new deployment was performed. Controlled local transactions used disposable test
-assets under the owner's explicit authorization. This update does not relabel
+and contract sources. At this earlier checkpoint, no live Trading API request,
+public-chain transaction or new deployment was performed. Controlled local
+transactions used disposable test assets under the owner's explicit authorization.
+This update does not relabel
 any earlier work as new event-submission development.
+
+## 3 December 2026 — subsequent live qualification and shared-contract work
+
+ChatGPT assisted with the later bounded live Trading API/public RPC qualification,
+source/runtime review, implementation, executable checks and documentation.
+Parallel AI work covered reviewed router semantics and public source reproduction,
+proxy-token boundary evidence, additive operation lineage and operator interfaces,
+browser usability and integration QA. These were cooperating AI reviews, not
+independent human audits. The existing deterministic reference agent remains an
+example consumer of the verifier; development assistance does not turn it into an
+independently operated production agent.
+
+Materially affected areas include:
+
+- Public-profile version selection, complete calldata interpretation, quote/value
+  normalization, current preflight observations and transaction-boundary
+  reconciliation in `src/outcome-*.ts`.
+- The bounded acquisition workflow, durable request accounting, retained evidence
+  review and source/runtime comparison tools under `.github/workflows/` and
+  `scripts/`, including attributed public compiler inputs and source artifacts.
+- Environment-scoped references, complete prepared debit bounds, local journal
+  persistence, uncertainty/invalidation, settlement-facing facts and their CLI.
+- The no-network prospective testnet generator, CLI refresh guards, static browser
+  workspace and exact raw-unit display with scoped public precision.
+- Focused adversarial, integration, replay, local execution and browser checks;
+  the dated technical documentation and developer-feedback supplement.
+
+### Actual acquisition and source metadata
+
+The existing repository secret was mapped only into the authorized bounded
+acquisition step. Its value is not part of the retained request bodies, logs,
+source, packages or browser configuration. Publication review and independent
+offline replay run without that secret. A successful provider request establishes
+an observation, not provider authentication, consent or successful execution.
+
+| Retained phase | Acquisition source revision | Workflow evidence |
+|---|---|---|
+| 01 | `c6dd1f64a9a1d94911638909d25663acea4e198a` | [Run 47198552715](https://github.com/denchik37/aftercheck/actions/runs/47198552715) |
+| 02 | `4e14a875f106f27a3fa5667684e4eab9725afeed` | [Run 47200732177](https://github.com/denchik37/aftercheck/actions/runs/47200732177) |
+| 03 | `fab9755140b3eba3a2681aeda60df4d269537b23` | [Run 47201462182](https://github.com/denchik37/aftercheck/actions/runs/47201462182) |
+| 04 | `6c9246c1e20b3dc45c61b72f04702fbcef003c50` | [Run 47206741362](https://github.com/denchik37/aftercheck/actions/runs/47206741362) |
+
+Phase 04's acquisition tree is `e78c30de4b18515702417fede7b82429f4298708`.
+Its actual three HTTP-200 API responses and twenty-five successful public RPC
+reads bring confirmed cumulative consumption to 11 API / 75 public RPC requests.
+The complete 602-byte public action, runtime/implementation/library observations
+and captured 6/18 token precision passed their relevant checks. The overall
+preflight remained DENY: encoded deadline `1796335032` exceeded the frozen expiry
+`1796335031` despite a requested deadline of `1796335026`. The previous headroom
+change did not resolve that behavior. Unsigned construction, zero allowances and
+UNKNOWN required approval provenance were retained, without claiming readiness or
+changing the owner-policy fields. See the
+[actual phase 04 summary](docs/agentic/evidence/live-2026-12-03/phase-04/summary.json).
+
+The [evidence index](docs/agentic/evidence/live-2026-12-03/archive-index.json),
+per-phase source/tree summaries, request ledgers and publication manifests retain
+the acquisition and file-integrity metadata. They keep the original artifact
+bytes, including unfavorable findings. The phase 02 native-value parser defect
+and phase 03 unsupported trailer were discovered from genuine responses rather
+than invented fixtures. The initial failed Permit2 runtime comparison is also
+retained alongside the corrected source reproduction.
+
+Historical replay limitations are explicit: the original phase 02
+malformed-quote report requires its original source after the value-parser fix;
+current replay rejects a supplied report that differs from recomputation. The
+new registry capability does not silently qualify old v1/null-state public records.
+See [LIVE_QUALIFICATION.md](docs/agentic/LIVE_QUALIFICATION.md) for the actual
+compatibility boundaries, request counts and source-qualified results.
+
+Public source reuse retains its licenses, notices, compiler settings, immutable
+checks and documented metadata limitations. The
+[public source register](docs/agentic/PUBLIC_PROFILE_SOURCES.md),
+[token-boundary model](docs/agentic/PUBLIC_TOKEN_BOUNDARY.md) and
+[third-party notices](scripts/outcome-local-evm/THIRD_PARTY_NOTICES.md) describe that
+reuse. AI-generated code and passing checks are not substituted for authentic
+public source or actual captured runtime bytes.
+
+### Boundaries at this continuation checkpoint
+
+Phase 04's acquisition and artifact review completed. Final functional source
+`4f599c40955634999b84d8f7b6e813e9a443b607`, tree `002c1c7fbe811949e298b8e7201bcc01d942ed57`,
+passed independent clean local verification and [complete CI](https://github.com/denchik37/aftercheck/actions/runs/47208404405): 602 tests,
+actual controlled execution/clock regression, 59 browser checks and eight complete
+download/CLI replays. Four fresh controlled packages also replayed independently.
+Evidence/documentation publication is recorded by the current PR head. The successful
+qualification workflow is not a substitute for the complete CI, local-EVM or
+browser gates. Final source SHA, CI/browser results and any hosted release must
+be recorded from their actual outputs in [readiness](docs/agentic/READINESS.md)
+and [acceptance](docs/agentic/ACCEPTANCE.md).
+
+The published correction implements `aftercheck.live-owner-plan.v1`
+selection in `scripts/qualification-operation.mjs`, reusing the strict testnet
+generator and normal simulated acquisition. Three focused offline checks use
+explicitly synthetic owner-input shapes; no real owner plan has run and this
+addition is published at the final functional source above. The original generated operation
+is saved before acquisition. The existing secret, one-shot branch, budget ledger
+and publication gates are reused. The owner must explicitly accept account,
+policy and capture disclosure before a completed plan enters this public
+repository; neither the plan nor its timestamps authenticate consent.
+
+A separate [phase 03 CI run, 47201462006](https://github.com/denchik37/aftercheck/actions/runs/47201462006),
+at source `fab9755140b3eba3a2681aeda60df4d269537b23`, failed its local-EVM coverage
+expectation in job `144594382911`: expected COMPLETE, observed CONFLICTED. The
+retained failure artifact `15771363181` has SHA-256
+`9d23537446829d2ba29d449bd68e3a442792aca922f0dd4c92f87b469ced6c1f`.
+AI-assisted investigation identified an actual chronology conflict: the harness
+recorded host time `1796331552`, while the included Anvil block timestamp was
+`1796331551`. The verifier correctly refused to call an action recorded after
+inclusion prospective. A harness-only timing correction and actual deterministic Anvil reproduction
+passed at the final functional source. Evaluator chronology was not relaxed.
+The separate browser-harness assertion repair also passed; its original failure
+is preserved. A supplementary screenshot script initially expected the wrong
+label (`NOT OBSERVED` instead of actual report enum `UNKNOWN`); that capture-only
+assertion was corrected without modifying application or evidence.
+
+The live phases used a public reference address only for read-only feasibility.
+No owner-controlled wallet, owner-approved financial minimum or externally signed
+prospective swap was fabricated. No public approval, spending signature or
+transaction was submitted. Controlled EVM execution continued to use disposable
+local assets under its separate authorization. The owner remains responsible for
+the real test-account selection and policy, applicable external execution/release
+authorization and any human contribution or event disclosure. This later product
+work does not amend earlier submission history or establish sponsor eligibility.

@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "agentId": "aftercheck-deterministic-local-simulator",
+    "amountInRaw": "1000000000000000000",
+    "chainId": 31337,
+    "createdAt": 1796333883,
+    "decisionOrigin": "deterministic_simulator",
+    "expiresAt": 1796337483,
+    "operationId": "local-policy-violation",
+    "policyDigest": "0x46faf4dbaa24e17bcdf95ae0a15af1343bf4d7567d04f258a6ad205f3eb9a5ef",
+    "policyId": "local-policy-violation",
+    "purpose": "Deliberately execute a denied proposal in disposable test assets to establish successful execution with a wider-policy violation.",
+    "recipient": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "revision": 1,
+    "schemaVersion": "aftercheck.agent-intent.v1",
+    "tokenIn": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "tokenOut": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512"
+  },
+  "intentDigest": "0xf390b7c8acd4a3cc0259c69383917ddf54e1e1bbf59327004265b9eb4d1749b9",
+  "policy": {
+    "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "chainId": 31337,
+    "createdAt": 1796333883,
+    "expiresAt": 1796337483,
+    "maxInputRaw": "1000000000000000000",
+    "minOutputRaw": "1000000000000000000",
+    "policyId": "local-policy-violation",
+    "profileId": "uniswap-universal-router-2.1.2-v3-single-exact-in",
+    "provenance": "RECORDED_PROSPECTIVELY_LOCAL",
+    "quoteMaxAgeSeconds": 300,
+    "recipient": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "revision": 1,
+    "router": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+    "schemaVersion": "aftercheck.outcome-policy.v1",
+    "tokenIn": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "tokenOut": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512"
+  },
+  "policyDigest": "0x46faf4dbaa24e17bcdf95ae0a15af1343bf4d7567d04f258a6ad205f3eb9a5ef",
+  "schemaVersion": "aftercheck.operation.v1"
+}
