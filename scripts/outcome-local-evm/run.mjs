@@ -15,6 +15,7 @@ import {collectPreflightState} from '../../src/outcome-preflight-state.ts';
 import {collectOutcomeEvidence} from '../../src/outcome-collect.ts';
 import {evaluatePreflight, verifyOutcome} from '../../src/outcome-engine.ts';
 import {expectedRouterImmutables, expectedPermitImmutables, verifyCompiledRuntime, verifyPublishedFactoryRuntime, verifyPublishedPoolRuntime} from './runtime-proof.mjs';
+import {scheduleLocalInclusion} from './local-clock.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = resolve(root, '../..');
@@ -25,7 +26,7 @@ const sha256Hex = hex => '0x' + createHash('sha256').update(Buffer.from(hex.slic
 const now = () => Math.floor(Date.now() / 1000);
 const sourceFiles = [
   ...(await readdir(resolve(repositoryRoot, 'src'))).filter(name => name.endsWith('.ts')).map(name => `src/${name}`),
-  ...['run.mjs','runtime-proof.mjs','compile.mjs','setup.mjs','package.json','package-lock.json','contracts/ControlledAssets.sol'].map(name => `scripts/outcome-local-evm/${name}`)
+  ...['run.mjs','local-clock.mjs','runtime-proof.mjs','compile.mjs','setup.mjs','package.json','package-lock.json','contracts/ControlledAssets.sol'].map(name => `scripts/outcome-local-evm/${name}`)
 ].sort();
 const sourceHashes = async () => Object.fromEntries(await Promise.all(sourceFiles.map(async file => [file, '0x' + createHash('sha256').update(await readFile(resolve(repositoryRoot, file))).digest('hex')])));
 const startingSourceHashes = await sourceHashes();
@@ -194,7 +195,9 @@ try {
     const experiment = {caseId, environment: 'LOCAL_EVM', submittedBy: 'ISOLATED_TEST_HARNESS', noVerifierExecutionAuthority: true, policyFrozenBeforeQuote: true, quoteSource: 'LOCAL_EVM_QUOTERV2_ETH_CALL', observedPreflight: preflight.decision, expectedPreflight: ownerMinimum > FLOOR || ownerMinimum > amountOut ? 'DENY' : caseId === 'reserve-unknown' ? 'UNKNOWN' : 'ALLOW_ADVISORY', deliberatelyProceedsAfterDenial: preflight.decision === 'DENY', deliberatelyProceedsAfterUnknown: preflight.decision === 'UNKNOWN', deliberatelyChangesPreparedRecipient: mismatch, actualRecipient: mismatch ? alternateRecipient : account};
     await save(resolve(caseDir, 'experiment-before-send.json'), experiment);
     const actualCalldata = mismatch ? encodeOutcomeRouter({...action, recipient: alternateRecipient}) : calldata;
-    assert.equal(await rpc('eth_chainId', []), '0x7a69');
+    const clockPlan = await scheduleLocalInclusion(rpc, Math.max(operation.policy.createdAt,
+      operation.intent.createdAt, quote.acquiredAt, prepared.preparedAt));
+    await save(resolve(caseDir, 'clock-before-send.json'), clockPlan);
     const sent = await signer.sendTransaction({to: routerAddress, data: actualCalldata, value: 0n, gasLimit: 700000n});
     const mined = await sent.wait();
     assert.equal(mined.status, 1, 'Real local EVM execution succeeded');
@@ -208,6 +211,7 @@ try {
     const outcome = await verifyOutcome(operation, quote, prepared, executionHistory.at(-1), executionEvidence);
     await save(resolve(caseDir, 'execution-evidence.json'), executionEvidence);
     await save(resolve(caseDir, 'outcome.json'), outcome);
+    assert.equal(Number(BigInt(executionEvidence.block.timestamp)), clockPlan.scheduledTimestamp, 'Actual inclusion uses the scheduled local block timestamp');
     assert.equal(outcome.execution, 'SUCCEEDED');
     assert.equal(outcome.support, 'SUPPORTED');
     assert.equal(outcome.coverage, caseId === 'reserve-unknown' ? 'PARTIAL' : 'COMPLETE');

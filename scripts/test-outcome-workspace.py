@@ -81,9 +81,12 @@ def local_import(page, value, name="operation.json", target="operation-file"):
     page.locator("#" + target).set_input_files({"name": name, "mimeType": "application/json", "buffer": payload})
 
 
-def await_record(page):
+def await_record(page, expected_error=None):
     expect(page.locator("body")).to_have_attribute("data-evaluation-complete", "true", timeout=20_000)
-    expect(page.locator("#operation-error")).to_be_hidden()
+    if expected_error is None:
+        expect(page.locator("#operation-error")).to_be_hidden()
+    else:
+        expect(page.locator("#operation-error")).to_have_text(expected_error)
 
 
 def expect_cleared(page):
@@ -322,10 +325,11 @@ def main():
             expect(page.locator("#refresh-quote")).to_be_disabled()
             local_import(page, fixtures["accepted"]["record"]["quote"], "forbidden-refresh.json")
             expect(page.locator("#operation-error")).to_contain_text("OUTCOME_EXECUTION_REFRESH_FORBIDDEN")
-            await_record(page)
+            await_record(page, "OUTCOME_EXECUTION_REFRESH_FORBIDDEN. This execution remains bound to its original quote and prepared action.")
             expect(page.locator("#outcome-verdict")).to_have_text("PASS")
             preserved_path = downloaded(page, out, device + "-preserved-execution.json", "#download-record")
             preserved = json.loads(preserved_path.read_text())
+            require(preserved == fixtures["accepted"]["record"], "Rejected quote refresh changed the original complete record")
             require(preserved["registrations"] == fixtures["accepted"]["record"]["registrations"] and preserved["executionEvidence"] == fixtures["accepted"]["record"]["executionEvidence"], "Rejected quote refresh erased execution evidence")
             checked("registered execution blocks quote refresh and keeps original association and evidence")
             before_execution = json.loads(json.dumps(fixtures["accepted"]["record"]))

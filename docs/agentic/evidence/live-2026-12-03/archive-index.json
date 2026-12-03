@@ -27,6 +27,15 @@
       "archiveSha256": "63ddf878261a00dd50a549d681e787b38946cc2f2555b1eb7fc031badf8749bf",
       "archiveBytes": 33044,
       "publishedArtifactFilesUnchanged": true
+    },
+    {
+      "phase": "phase-04",
+      "source": "6c9246c1e20b3dc45c61b72f04702fbcef003c50",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47206741362",
+      "artifactId": 15775925644,
+      "archiveSha256": "3bfa337ee3803f18c2e1a877e9bb7aecaa2827d33a9d0e5227a63ce0c87f7540",
+      "archiveBytes": 189770,
+      "publishedArtifactFilesUnchanged": true
     }
   ],
   "limitations": [

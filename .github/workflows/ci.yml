@@ -91,7 +91,7 @@ jobs:
           "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-browser-workspace.py --local --out output/browser-workspace
       - name: Exercise Outcome Contracts and replay downloaded packages offline
         run: |
-          "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-outcome-workspace.py --local --out output/outcome-browser
+          "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-outcome-workspace.py --local --out output/outcome-browser --live-package docs/agentic/evidence/live-2026-12-03/phase-04/outcome-package.json
       - name: Inspect reports in an offline disposable browser
         run: |
           mkdir -p output/browser
@@ -139,6 +139,8 @@ jobs:
       - name: Verify public source comparisons without blockchain requests
         run: |
           node --test scripts/outcome-local-evm/runtime-proof.test.mjs scripts/outcome-local-evm/public-runtime-proof.test.mjs scripts/outcome-local-evm/public-signature-proof.test.mjs
+      - name: Reproduce local clock skew and verify explicit block scheduling
+        run: node --experimental-strip-types --test scripts/outcome-local-evm/local-clock.test.mjs
       - name: Execute four real disposable loopback-only operations
         run: |
           set -o pipefail
@@ -161,6 +163,7 @@ jobs:
             scripts/outcome-local-evm/output/controlled-run.log
             scripts/outcome-local-evm/output/metadata-suffix-*/
             scripts/outcome-local-evm/output/metadata-execution.log
+            scripts/outcome-local-evm/output/clock-regression-*/
             scripts/outcome-local-evm/output/compiled/public-*.json
           if-no-files-found: error
           retention-days: 30
