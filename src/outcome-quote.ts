@@ -24,7 +24,9 @@ function normalizedTx(value: unknown): ExecutionTransaction | null {
   const tx = requireRecord(value, 'quote transaction');
   // Gas estimates are retained in the raw response but never become spend limits.
   const raw = tx.value;
-  const nativeValue = typeof raw === 'string' && /^0x(?:0|[1-9a-fA-F][0-9a-fA-F]*)$/.test(raw) ? BigInt(raw).toString() : rawAmount(raw).toString();
+  // The actual API uses byte-form 0x00 here, not canonical JSON-RPC quantity
+  // encoding. Preserve the raw response and normalize this exact integer only.
+  const nativeValue = typeof raw === 'string' && /^0x[0-9a-fA-F]+$/.test(raw) ? BigInt(raw).toString() : rawAmount(raw).toString();
   return parseExecutionTransaction({chainId:tx.chainId,from:tx.from,to:tx.to,value:nativeValue,data:tx.data});
 }
 function feeTier(value: unknown): number {

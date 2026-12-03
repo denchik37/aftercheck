@@ -62,7 +62,15 @@ async function observe(key,method,params){
   return observation.result;
 }
 const chain=await observe('chain.identity','eth_chainId',[]);
-if(chain==='0xaa36a7'&&plan.rpcScope==='ACCOUNT_PREREQUISITES'){
+if(chain==='0xaa36a7'&&plan.rpcScope==='PREPARED_SIMULATION'){
+ const block=await observe('block.observed','eth_getBlockByNumber',['latest',false]);
+ if(block&&/^0x[0-9a-f]{64}$/i.test(block.hash)&&typeof block.number==='string'){
+  const context={blockHash:block.hash,requireCanonical:true};
+  if(record.prepared){const t=record.prepared.transaction;await observe('prepared.ethCall','eth_call',[{from:t.from,to:t.to,data:t.data,value:'0x0'},context]);}
+  await observe('block.canonical','eth_getBlockByNumber',[block.number,false]);
+  await observe('chain.after','eth_chainId',[]);
+ }
+}else if(chain==='0xaa36a7'&&plan.rpcScope==='ACCOUNT_PREREQUISITES'){
  const block=await observe('block.observed','eth_getBlockByNumber',['latest',false]);
  if(block&&/^0x[0-9a-f]{64}$/i.test(block.hash)&&typeof block.number==='string'){
   const context={blockHash:block.hash,requireCanonical:true},word=v=>v.replace(/^0x/,'').padStart(64,'0');

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "aftercheck.browser-build.v1",
-  "sourceDigest": "d53adb5dd902ee7a0f584ba28c8a4e0a981b0390249a2ce15bb8d1c2893291b1",
+  "sourceDigest": "0515d21ab10833bb63bbcc15d41ba221c03207150a731e8592b557c0413c3b93",
   "typescript": "5.9.3",
   "generatorDigest": "61c979d547e0f82bf7374ec677de7defb20cd57cde622f58e5fe8b9c7f3023d2",
   "sources": [
@@ -54,7 +54,7 @@
     },
     {
       "path": "src/outcome-quote.ts",
-      "sha256": "5bef343911670f2241369533d652cc880448636c241b7276977c781d12cd20fc"
+      "sha256": "dfeac822c6a679d164eeb2735337b88030c5236d3a524ee96a73aceff3ad00c1"
     },
     {
       "path": "src/outcome-reconcile.ts",
@@ -156,8 +156,8 @@
     },
     {
       "path": "assets/outcome-quote.js",
-      "bytes": 11338,
-      "sha256": "39f54b4053e9dfb7fd74ada7143c9a4f15e589e5d257c05919c0b832b10832be"
+      "bytes": 11483,
+      "sha256": "59ef74e85bdc1f07e141f7d0fea39c798f8c6f816d901fa433c3f028678e512f"
     },
     {
       "path": "assets/outcome-reconcile.js",

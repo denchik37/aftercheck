@@ -27,6 +27,15 @@ test('missing embedded transaction uses bounded read-only swap construction and 
   const op=await operation();let calls=0;const client=createTradingClient({apiKey:'fixture-only-credential',fetchImpl:async(url)=>{calls++;const path=new URL(url).pathname.split('/').at(-1);return response(path==='quote'?officialShape(op,false):path==='swap'?{requestId:'fixture',swap:{...sample.prepared.transaction,chainId:11155111,to:SEPOLIA_OUTCOME_ROUTER}}:{requestId:'fixture',approval:null,cancel:null});}});
   const acquired=await getQuote(op,client);assert.equal(calls,3);assert.equal(acquired.record.prepared.acquisition.endpoint,'/swap');assert.equal(acquired.record.prepared.quoteDigest,acquired.record.quote.digest);
 });
+test('live-observed API byte-form 0x00 value normalizes exactly while raw source bytes remain retained',async()=>{
+  const op=await operation(),body=officialShape(op);body.swapTransaction.value='0x00';
+  const client=createTradingClient({apiKey:'fixture-only-credential',fetchImpl:async(url)=>response(new URL(url).pathname.endsWith('/quote')?body:{requestId:'fixture',approval:null,cancel:null})});
+  const acquired=await getQuote(op,client);
+  assert.ok(acquired.record.prepared);
+  assert.equal(acquired.record.prepared.transaction.value,'0');
+  assert.equal(JSON.parse(acquired.record.quote.responseText).swapTransaction.value,'0x00');
+  assert.notEqual((await evaluateRecord(acquired.record)).preflight.decision,'ALLOW_ADVISORY');
+});
 test('an unresolved permit prerequisite never fabricates a prepared transaction or asks a signer',async()=>{
   const op=await operation();let calls=0;const body=officialShape(op,false);body.permitData={domain:{name:'Permit2'},types:{},values:{}};
   const client=createTradingClient({apiKey:'fixture-only-credential',fetchImpl:async(url)=>{calls++;return response(new URL(url).pathname.endsWith('/quote')?body:{requestId:'fixture',approval:null,cancel:null});}});
