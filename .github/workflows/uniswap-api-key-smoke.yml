@@ -1,0 +1,85 @@
+name: Uniswap API credential smoke
+on:
+  push:
+    branches: [chore/uniswap-api-key-smoke]
+    paths: ['.github/workflows/uniswap-api-key-smoke.yml']
+permissions: {}
+concurrency:
+  group: uniswap-api-key-smoke
+  cancel-in-progress: false
+jobs:
+  quote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Single read-only quote (sanitized)
+        env:
+          UNISWAP_API_KEY: ${{ secrets.UNISWAP_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.error
+
+          key = os.environ.get("UNISWAP_API_KEY")
+          if not key:
+              print("SECRET_MISSING")
+              sys.exit(1)
+          print("SECRET_PRESENT")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          # Public sample address from the quote API documentation, not a project wallet.
+          payload = {
+              "type": "EXACT_INPUT",
+              "amount": "1000000",
+              "tokenInChainId": 1,
+              "tokenOutChainId": 1,
+              "tokenIn": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "tokenOut": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+              "swapper": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+              "slippageTolerance": 0.5,
+              "routingPreference": "BEST_PRICE",
+              "protocols": ["V3"],
+              "permitAmount": "EXACT"
+          }
+          try:
+              req = urllib.request.Request(
+                  "https://trade-api.gateway.uniswap.org/v1/quote",
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers={
+                      "Content-Type": "application/json",
+                      "x-api-key": key,
+                      "x-universal-router-version": "2.1.2",
+                      "x-agent-info": '{"integration_name":"swap-integration","decision_origin":"human_mediated","version":"1.6.0"}'
+                  },
+                  method="POST"
+              )
+              opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+              with opener.open(req, timeout=30) as response:
+                  print("HTTP_STATUS=" + str(response.status))
+                  raw = response.read(1048577)
+                  if len(raw) > 1048576:
+                      print("RESPONSE_TOO_LARGE")
+                      sys.exit(1)
+                  result = json.loads(raw)
+              quote = result.get("quote", {})
+              if (result.get("routing") != "CLASSIC"
+                  or not isinstance(quote, dict)
+                  or quote.get("input", {}).get("amount") != payload["amount"]
+                  or not isinstance(quote.get("output", {}).get("amount"), str)
+                  or not quote["output"]["amount"].isascii()
+                  or not quote["output"]["amount"].isdigit()
+                  or int(quote["output"]["amount"]) <= 0):
+                  print("QUOTE_SHAPE_UNEXPECTED")
+                  sys.exit(1)
+              print("ROUTING=CLASSIC")
+              print("QUOTE_POSITIVE_OUTPUT=true")
+              print("UNISWAP_AUTHENTICATED_QUOTE_OK")
+          except urllib.error.HTTPError as error:
+              print("HTTP_STATUS=" + str(error.code))
+              print({401: "AUTH_REJECTED", 403: "ACCESS_DENIED", 429: "RATE_LIMITED"}.get(error.code, "API_REQUEST_FAILED"))
+              sys.exit(1)
+          except Exception:
+              print("TRANSPORT_OR_RESPONSE_ERROR")
+              sys.exit(1)
+          PY
