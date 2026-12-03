@@ -6,30 +6,50 @@ const sha256 = value => '0x' + createHash('sha256').update(value).digest('hex');
 const word = value => typeof value === 'string' && value.startsWith('0x') ? zeroPadValue(value, 32).toLowerCase() : toBeHex(value, 32).toLowerCase();
 const shortString = value => Buffer.from(value, 'utf8').toString('hex').padEnd(62, '0') + Buffer.byteLength(value).toString(16).padStart(2, '0');
 
-export function expectedRouterImmutables(deployment) {
+function chainIdentity(value) {
+  assert(Number.isSafeInteger(value) && value > 0, 'Explicit positive safe chain identity');
+  return value;
+}
+function runtimeBytes(value, label) {
+  assert(typeof value === 'string' && /^0x(?:[0-9a-fA-F]{2})+$/.test(value), `${label}: nonempty complete hexadecimal bytes`);
+  return Buffer.from(value.slice(2), 'hex');
+}
+
+/** Local defaults are retained; a public comparison supplies every public
+ * constructor parameter explicitly from the reviewed deployment source. */
+export function expectedRouterImmutables(deployment, options = {}) {
+  const chainId = chainIdentity(options.chainId ?? 31337);
+  const parameters = options.parameters ?? {
+    spokePool: 0, v3NFTPositionManager: 0, v4PositionManager: 0,
+    weth9: deployment.tokenOut, permit2: deployment.permit2,
+    v2Factory: 0, pairInitCodeHash: 0, v3Factory: deployment.factory,
+    poolInitCodeHash: '0xe34f199b19b2b4f47f68442619d555527d244f78a3297ea89325f843f87b8b54',
+    v4PoolManager: 0
+  };
   return {
-    _cachedDomainSeparator: TypedDataEncoder.hashDomain({name: 'UniversalRouter', version: '2', chainId: 31337, verifyingContract: deployment.router}),
-    _cachedChainId: word(31337), _cachedThis: word(deployment.router),
+    _cachedDomainSeparator: TypedDataEncoder.hashDomain({name: 'UniversalRouter', version: '2', chainId, verifyingContract: deployment.router}),
+    _cachedChainId: word(chainId), _cachedThis: word(deployment.router),
     _hashedName: keccak256(toUtf8Bytes('UniversalRouter')), _hashedVersion: keccak256(toUtf8Bytes('2')),
     _name: '0x' + shortString('UniversalRouter'), _version: '0x' + shortString('2'),
-    SPOKE_POOL: word(0), V3_POSITION_MANAGER: word(0), V4_POSITION_MANAGER: word(0),
-    WETH9: word(deployment.tokenOut), PERMIT2: word(deployment.permit2),
-    UNISWAP_V2_FACTORY: word(0), UNISWAP_V2_PAIR_INIT_CODE_HASH: word(0),
-    UNISWAP_V3_FACTORY: word(deployment.factory), UNISWAP_V3_POOL_INIT_CODE_HASH: '0xe34f199b19b2b4f47f68442619d555527d244f78a3297ea89325f843f87b8b54',
-    poolManager: word(0)
+    SPOKE_POOL: word(parameters.spokePool), V3_POSITION_MANAGER: word(parameters.v3NFTPositionManager), V4_POSITION_MANAGER: word(parameters.v4PositionManager),
+    WETH9: word(parameters.weth9), PERMIT2: word(parameters.permit2),
+    UNISWAP_V2_FACTORY: word(parameters.v2Factory), UNISWAP_V2_PAIR_INIT_CODE_HASH: word(parameters.pairInitCodeHash),
+    UNISWAP_V3_FACTORY: word(parameters.v3Factory), UNISWAP_V3_POOL_INIT_CODE_HASH: word(parameters.poolInitCodeHash),
+    poolManager: word(parameters.v4PoolManager)
   };
 }
-export function expectedPermitImmutables(permit2) {
-  const domain = keccak256(AbiCoder.defaultAbiCoder().encode(['bytes32','bytes32','uint256','address'], [keccak256(toUtf8Bytes('EIP712Domain(string name,uint256 chainId,address verifyingContract)')), keccak256(toUtf8Bytes('Permit2')), 31337, permit2]));
-  return {_CACHED_DOMAIN_SEPARATOR: domain, _CACHED_CHAIN_ID: word(31337)};
+export function expectedPermitImmutables(permit2, chainId = 31337) {
+  chainIdentity(chainId);
+  const domain = keccak256(AbiCoder.defaultAbiCoder().encode(['bytes32','bytes32','uint256','address'], [keccak256(toUtf8Bytes('EIP712Domain(string name,uint256 chainId,address verifyingContract)')), keccak256(toUtf8Bytes('Permit2')), chainId, permit2]));
+  return {_CACHED_DOMAIN_SEPARATOR: domain, _CACHED_CHAIN_ID: word(chainId)};
 }
 
 /** Prove observed runtime equals compiler output at every non-immutable byte,
  * and each compiler-declared immutable equals its independently supplied value. */
 export function verifyCompiledRuntime(label, artifact, observed, expectedValues = {}) {
   const compiledHex = artifact.evm?.deployedBytecode?.object ?? artifact.deployedBytecode.slice(2);
-  const expected = Buffer.from(compiledHex, 'hex');
-  const actual = Buffer.from(observed.slice(2), 'hex');
+  const expected = runtimeBytes('0x' + compiledHex, label + ' compiled');
+  const actual = runtimeBytes(observed, label + ' observed');
   assert.equal(actual.length, expected.length, `${label} runtime length`);
   const variables = [];
   for (const [id, positions] of Object.entries(artifact.evm?.deployedBytecode?.immutableReferences ?? {})) {
@@ -37,6 +57,7 @@ export function verifyCompiledRuntime(label, artifact, observed, expectedValues 
     assert(name && Object.hasOwn(expectedValues, name), `${label}: explicitly qualified immutable ${name ?? id}`);
     for (const position of positions) {
       assert.equal(position.length, 32);
+      assert(Number.isSafeInteger(position.start) && position.start >= 0 && position.start + position.length <= actual.length, `${label}: bounded immutable relocation`);
       assert.equal('0x' + actual.subarray(position.start, position.start + position.length).toString('hex'), expectedValues[name].toLowerCase(), `${label}.${name} immutable value`);
       expected.fill(0, position.start, position.start + position.length);
       actual.fill(0, position.start, position.start + position.length);
@@ -51,14 +72,18 @@ export function verifyCompiledRuntime(label, artifact, observed, expectedValues 
  * opcodes to admit only all-zero PUSH32 relocations, check each substituted word
  * against independently known pool immutables, and compare every other byte.
  * This is explicitly separate from compiler-reference-slot verification above. */
-export function verifyPublishedPoolRuntime(artifact, observed, deployment) {
-  const expected = Buffer.from(artifact.deployedBytecode.slice(2), 'hex');
-  const actual = Buffer.from(observed.slice(2), 'hex');
+export function verifyPublishedPoolRuntime(artifact, observed, deployment, options = {}) {
+  const expected = runtimeBytes(artifact.deployedBytecode, 'Pool artifact');
+  const actual = runtimeBytes(observed, 'Pool observed');
   assert.equal(actual.length, expected.length, 'Pool runtime length');
-  const spacing = 60n;
+  const fee = options.fee ?? 3000;
+  const tickSpacing = options.tickSpacing ?? 60;
+  assert(Number.isSafeInteger(fee) && fee >= 0 && fee < 1_000_000, 'Pool fee is a valid explicit uint24 fee');
+  assert(Number.isSafeInteger(tickSpacing) && tickSpacing > 0 && tickSpacing < 16384, 'Pool tick spacing is within the V3 factory bounds');
+  const spacing = BigInt(tickSpacing);
   const minTick = -887272n / spacing * spacing, maxTick = 887272n / spacing * spacing;
   const maximumLiquidityPerTick = ((1n << 128n) - 1n) / ((maxTick - minTick) / spacing + 1n);
-  const allowed = new Set([0n, 3000n, spacing, maximumLiquidityPerTick, BigInt(deployment.factory), BigInt(deployment.tokenIn), BigInt(deployment.tokenOut), BigInt(deployment.pool)].map(word));
+  const allowed = new Set([0n, BigInt(fee), spacing, maximumLiquidityPerTick, BigInt(deployment.factory), BigInt(deployment.tokenIn), BigInt(deployment.tokenOut), BigInt(deployment.pool)].map(word));
   const substitutions = [];
   for (let offset = 0; offset < expected.length; offset++) {
     const opcode = expected[offset];
@@ -78,8 +103,8 @@ export function verifyPublishedPoolRuntime(artifact, observed, deployment) {
 }
 
 export function verifyPublishedFactoryRuntime(artifact, observed, address) {
-  const expected = Buffer.from(artifact.deployedBytecode.slice(2), 'hex');
-  const actual = Buffer.from(observed.slice(2), 'hex');
+  const expected = runtimeBytes(artifact.deployedBytecode, 'Factory artifact');
+  const actual = runtimeBytes(observed, 'Factory observed');
   assert.equal(actual.length, expected.length, 'Factory runtime length');
   const allowed = new Set([word(0), word(address)]);
   const substitutions = [];
