@@ -27,7 +27,7 @@ export class TradingApiError extends Error {
 function fail(code: string): never { throw new TradingApiError(code); }
 const uint256Max = (1n << 256n) - 1n;
 const addressPattern = /^0x[0-9a-fA-F]{40}$/;
-const secretKeys = /^(?:signature|private.?key|secret|api.?key|authorization|access.?token|x-api-key|mnemonic|seed.?phrase|client.?secret)$/i;
+const secretKeys = /^(?:signatures?|private.?key|secret|api.?key|authorization|access.?token|x-api-key|mnemonic|seed.?phrase|client.?secret|rpc.?url)$/i;
 const now = () => Math.floor(Date.now() / 1000);
 
 function record(value: unknown): Record<string, unknown> {
@@ -126,7 +126,10 @@ function safeRequestText(input: unknown, apiKey: string): string {
     const object = record(value), result: Record<string, unknown> = Object.create(null);
     for (const [key, descriptor] of Object.entries(Object.getOwnPropertyDescriptors(object))) {
       if (!descriptor.enumerable) continue;
-      if (secretKeys.test(key)) fail(key.toLowerCase() === 'signature' ? 'TRADING_API_SIGNATURE_NOT_ALLOWED' : 'TRADING_API_CREDENTIAL_IN_BODY');
+      // Parsed JSON keys are decoded too, so escaped credential echoes cannot
+      // bypass the same guard that protects string values.
+      if (key.includes(apiKey)) fail('TRADING_API_CREDENTIAL_IN_BODY');
+      if (secretKeys.test(key)) fail(/^signatures?$/i.test(key) ? 'TRADING_API_SIGNATURE_NOT_ALLOWED' : 'TRADING_API_CREDENTIAL_IN_BODY');
       if (!Object.hasOwn(descriptor, 'value') || ['__proto__', 'prototype', 'constructor'].includes(key)) fail('TRADING_API_INVALID_REQUEST');
       result[key] = visit(descriptor.value, depth + 1);
     }

@@ -1,20 +1,49 @@
 // Deterministic external agent example. It never signs or broadcasts transactions.
-import {readFile} from 'node:fs/promises';
-import {parseJson} from '../src/json-codec.ts';
-import {createIntent,getQuote,createTradingClient,evaluatePreflight} from '../src/outcome-agent.ts';
-import {outcomePackageFiles} from '../src/outcome-package.ts';
+import {readJsonFile} from '../src/io.ts';
+import {canonicalJson} from '../src/json-codec.ts';
+import {createIntent,getQuote,createTradingClient,registerExecution,collectAgentOutcome} from '../src/outcome-agent.ts';
+import {outcomePackageFiles,parseOutcomeRecord,evaluateRecord} from '../src/outcome-package.ts';
 import {writeOutcomeDirectory} from '../src/output.ts';
 
-const [policyFile,proposalFile,output='output/reference-agent']=process.argv.slice(2);
-if(!policyFile||!proposalFile)throw new Error('Usage: node --experimental-strip-types scripts/reference-outcome-agent.mjs policy.json proposal.json [output]');
-const policy=parseJson(await readFile(policyFile,'utf8')),proposal=parseJson(await readFile(proposalFile,'utf8'));
-proposal.decisionOrigin='deterministic_simulator';
-const operation=await createIntent(policy,proposal);
-const key=process.env.AFTERCHECK_UNISWAP_API_KEY;
-let record={operation,quote:null,prepared:null,preflightState:null,evaluatedAt:Math.floor(Date.now()/1000),registrations:[],executionEvidence:null};
-if(key){const client=createTradingClient({apiKey:key,maxRequests:3,agentInfo:{decision_origin:'human_mediated',integration_name:'Aftercheck deterministic reference',version:'1.0.0'}});record=(await getQuote(operation,client)).record;}
-const assessment=await evaluatePreflight(operation,record.quote,record.prepared,{evaluatedAt:record.evaluatedAt,state:record.preflightState});
-await writeOutcomeDirectory(output,await outcomePackageFiles(record));
-if(assessment.decision!=='ALLOW_ADVISORY')console.log(`REFUSE_TO_PROCEED: ${assessment.decision}. Required evidence or policy compliance is unavailable.`);
-else console.log('ALLOW_ADVISORY recorded. An external operator still decides execution; this reference agent has no broadcaster.');
-console.log('To inspect external execution, use the register and collect CLI commands against the exported record.');
+const now=()=>Math.floor(Date.now()/1000);
+const safeCode=error=>error instanceof Error&&/^[A-Z_]{1,80}$/.test(error.message)?error.message:'REFERENCE_ACQUISITION_UNAVAILABLE';
+try{
+  const args=process.argv.slice(2);let record,output,ledger={tradingAttempts:[],errors:[]};
+  if(args[0]==='--observe'){
+    if(args.length!==4)throw new Error('REFERENCE_INVALID_ARGUMENTS');
+    record=await parseOutcomeRecord(await readJsonFile(args[1]));output=args[3];
+    record={...record,registrations:await registerExecution(record.operation,record.prepared,args[2],now(),record.registrations),executionEvidence:null};
+    if(process.env.AFTERCHECK_RPC_URL){
+      const {RpcClient}=await import('../src/rpc.ts');
+      try{record=await collectAgentOutcome(record,new RpcClient(process.env.AFTERCHECK_RPC_URL));}
+      catch(error){ledger.errors.push(safeCode(error));}
+    }else ledger.errors.push('AFTERCHECK_RPC_URL_REQUIRED');
+  }else{
+    if(args.length<2||args.length>3)throw new Error('REFERENCE_INVALID_ARGUMENTS');
+    const [policyFile,proposalFile]=args;output=args[2]??'output/reference-agent';
+    const policy=await readJsonFile(policyFile),proposal=await readJsonFile(proposalFile);
+    const operation=await createIntent(policy,{...proposal,decisionOrigin:'deterministic_simulator'});
+    record={operation,quote:null,prepared:null,preflightState:null,evaluatedAt:now(),registrations:[],executionEvidence:null};
+    const key=process.env.AFTERCHECK_UNISWAP_API_KEY;
+    if(key){
+      const client=createTradingClient({apiKey:key,maxRequests:3,agentInfo:{decision_origin:'human_mediated',integration_name:'Aftercheck deterministic reference',version:'1.0.0'}});
+      try{const acquired=await getQuote(operation,client);record=acquired.record;ledger.errors.push(...acquired.errors);}
+      catch(error){ledger.errors.push(safeCode(error));}
+      ledger.tradingAttempts=client.attempts;
+    }else ledger.errors.push('AFTERCHECK_UNISWAP_API_KEY_REQUIRED');
+  }
+  const files=await outcomePackageFiles(record);
+  files['outcome-record.json']=canonicalJson(record)+'\n';
+  files['acquisition-log.json']=canonicalJson(ledger)+'\n';
+  await writeOutcomeDirectory(output,files);
+  const {preflight,outcome}=await evaluateRecord(record);
+  if(args[0]==='--observe'){
+    console.log(`EXTERNAL_OBSERVATION: binding=${outcome.binding}; execution=${outcome.execution}; outcome=${outcome.verdict}`);
+    process.exitCode=outcome.verdict==='PASS'?0:outcome.verdict==='VIOLATION'?2:3;
+  }else{
+    if(preflight.decision!=='ALLOW_ADVISORY')console.log(`REFUSE_TO_PROCEED: ${preflight.decision}. Required evidence or policy compliance is unavailable.`);
+    else console.log('ALLOW_ADVISORY recorded. An external operator still decides execution; this reference agent has no broadcaster.');
+    process.exitCode=preflight.decision==='ALLOW_ADVISORY'?0:preflight.decision==='DENY'?2:3;
+  }
+  console.log(`Trading API attempts: ${ledger.tradingAttempts.length}; errors: ${ledger.errors.join(',')||'none'}`);
+}catch(error){console.error(`Reference agent stopped: ${safeCode(error)}`);process.exitCode=1;}

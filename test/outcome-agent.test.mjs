@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile,mkdtemp,rm} from 'node:fs/promises';
+import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -40,5 +40,27 @@ test('actual CLI replays all four portable records in a network-disabled separat
       assert.equal(result.status,exit,result.stdout+result.stderr);
       const actual=JSON.parse(await readFile(join(dir,name,'outcome.json'),'utf8')),expected=JSON.parse(await readFile(`examples/outcomes/${name}/outcome.json`,'utf8'));assert.deepEqual(actual,expected);
     }
+  }finally{await rm(dir,{recursive:true,force:true});}
+});
+test('reference agent saves an incomplete operation and refuses when no acquisition credential exists',async()=>{
+  const dir=await mkdtemp(join(tmpdir(),'aftercheck-reference-')),env={...process.env};
+  delete env.AFTERCHECK_UNISWAP_API_KEY;delete env.AFTERCHECK_RPC_URL;
+  try{
+    const op=await operation(),{policyId,policyDigest,...proposal}=op.intent;
+    await writeFile(join(dir,'policy.json'),JSON.stringify(op.policy));await writeFile(join(dir,'proposal.json'),JSON.stringify(proposal));
+    const result=spawnSync(process.execPath,['--disable-warning=ExperimentalWarning','--experimental-strip-types','--import','./scripts/offline-guard.mjs','scripts/reference-outcome-agent.mjs',join(dir,'policy.json'),join(dir,'proposal.json'),join(dir,'saved')],{encoding:'utf8',env});
+    assert.equal(result.status,3,result.stdout+result.stderr);assert.match(result.stdout,/REFUSE_TO_PROCEED/);
+    const record=JSON.parse(await readFile(join(dir,'saved','outcome-record.json'),'utf8')),ledger=JSON.parse(await readFile(join(dir,'saved','acquisition-log.json'),'utf8'));
+    assert.equal(record.operation.intent.decisionOrigin,'deterministic_simulator');assert.equal(record.quote,null);assert.deepEqual(ledger,{tradingAttempts:[],errors:['AFTERCHECK_UNISWAP_API_KEY_REQUIRED']});
+  }finally{await rm(dir,{recursive:true,force:true});}
+});
+test('reference external-observation mode never retains an old PASS when collection is unavailable',async()=>{
+  const dir=await mkdtemp(join(tmpdir(),'aftercheck-reference-observe-')),env={...process.env};
+  delete env.AFTERCHECK_UNISWAP_API_KEY;delete env.AFTERCHECK_RPC_URL;
+  try{
+    const result=spawnSync(process.execPath,['--disable-warning=ExperimentalWarning','--experimental-strip-types','--import','./scripts/offline-guard.mjs','scripts/reference-outcome-agent.mjs','--observe','examples/outcomes/accepted/outcome-record.json',sample.registrations.at(-1).transactionHash,dir],{encoding:'utf8',env});
+    assert.equal(result.status,3,result.stdout+result.stderr);
+    const record=JSON.parse(await readFile(join(dir,'outcome-record.json'),'utf8')),outcome=JSON.parse(await readFile(join(dir,'outcome.json'),'utf8'));
+    assert.equal(record.executionEvidence,null);assert.equal(outcome.verdict,'UNKNOWN');assert.equal(record.registrations.length,1);
   }finally{await rm(dir,{recursive:true,force:true});}
 });

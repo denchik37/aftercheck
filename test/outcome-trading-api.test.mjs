@@ -158,6 +158,43 @@ test('credential echo and embedded signature responses are rejected, including J
   }
 });
 
+test('credentials in nested property names are rejected before sending or retaining exact bodies', async () => {
+  let calls = 0;
+  const client = createTradingClient({apiKey, fetchImpl: async () => { calls++; return new Response(quoteBody); }});
+  const request = {quote: {tradeType: 'EXACT_INPUT', metadata: {[`prefix-${apiKey}-suffix`]: 'opaque'}}};
+  await assert.rejects(client.swap(request), /CREDENTIAL_IN_BODY/);
+  assert.equal(calls, 0); assert.equal(client.usedRequests, 0);
+
+  const body = JSON.parse(quoteBody);
+  body.quote.metadata = {[apiKey]: 'opaque'};
+  const raw = JSON.stringify(body);
+  const escapedKey = JSON.stringify(apiKey).replaceAll('T', '\\u0054');
+  for (const responseText of [raw, raw.replace(JSON.stringify(apiKey), escapedKey)]) {
+    const responseClient = createTradingClient({apiKey, fetchImpl: respond(responseText)});
+    await assert.rejects(responseClient.quote(quoteRequest()), /CREDENTIAL_IN_BODY/);
+    assert.equal(responseClient.usedRequests, 1);
+    assert.equal(responseClient.attempts[0].status, 'FAILED');
+    assert.doesNotMatch(JSON.stringify(responseClient.attempts), /TEST_ONLY_TRANSPORT_CREDENTIAL/);
+  }
+});
+
+test('nested plural signatures and credential aliases cannot be sent or retained', async () => {
+  for (const field of ['signature', 'signatures', 'SIGNATURES', 'private_key', 'api_key', 'authorization',
+    'access_token', 'x-api-key', 'secret', 'rpcUrl', 'rpc_url', 'mnemonic', 'seedPhrase', 'client_secret']) {
+    let calls = 0;
+    const expected = /^signatures?$/i.test(field) ? /SIGNATURE_NOT_ALLOWED/ : /CREDENTIAL_IN_BODY/;
+    const client = createTradingClient({apiKey, fetchImpl: async () => { calls++; return new Response(quoteBody); }});
+    await assert.rejects(client.swap({quote: {tradeType: 'EXACT_INPUT', metadata: [{[field]: ['TEST_ONLY_REUSABLE_MATERIAL']}]}}), expected);
+    assert.equal(calls, 0); assert.equal(client.usedRequests, 0);
+
+    const body = JSON.parse(quoteBody);
+    body.quote.metadata = [{[field]: ['TEST_ONLY_REUSABLE_MATERIAL']}];
+    const responseClient = createTradingClient({apiKey, fetchImpl: respond(JSON.stringify(body))});
+    await assert.rejects(responseClient.quote(quoteRequest()), expected);
+    assert.doesNotMatch(JSON.stringify(responseClient.attempts), /TEST_ONLY_REUSABLE_MATERIAL/);
+  }
+});
+
 test('response limits apply to announced and streamed bytes and close rejected bodies', async () => {
   for (const announced of [true, false]) {
     let cancelled = false;
