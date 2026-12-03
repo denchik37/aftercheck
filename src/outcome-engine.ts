@@ -4,7 +4,7 @@ import {quantity} from './evidence-core.ts';
 import {decodeOutcomeRouter} from './outcome-router.ts';
 import {qualifiedOutcomeDeployment} from './outcome-deployments.ts';
 import {assessPreflightState} from './outcome-preflight-state.ts';
-import {inspectQuote, validateQuotePrivacy,validatePreparedAcquisition} from './outcome-quote.ts';
+import {inspectQuote, validateQuotePrivacy,validatePreparedAcquisition,preparationSimulationRequested} from './outcome-quote.ts';
 import {
   parseOperation, parseQuoteEvidence, parsePreparedExecution, parseExecutionReference, checkArtifactBinding,
   timestamp, detach, immutable, dataHex, OUTCOME_EVALUATOR,
@@ -67,6 +67,7 @@ export async function evaluatePreflight(operationInput:unknown,quoteInput:unknow
   check('preparedTarget',tx.to===p.router,'Exact target matches the allowed version-pinned router.',p.router,tx.to);
   check('nativeValue',tx.value==='0','This ERC-20 profile sends no native value.','0',tx.value);
   const swapAcquired=validatePreparedAcquisition(prepared,quote);
+  if(swapAcquired&&preparationSimulationRequested(prepared)===false){missing=true;unknown('preparationSimulation','This exact API action was built for unsigned inspection with simulation disabled. Refresh through the normal simulated workflow after externally resolving prerequisites before any handoff.');}
   if(swapAcquired)check('quotePreparedCorrespondence',true,'Exact /swap response uses the retained quote and matches the prepared financial-action fields.');
   else if(view.transaction!==null)check('quotePreparedCorrespondence',canonicalJson(view.transaction)===canonicalJson(tx),'Prepared financial-action fields equal the retained quote transaction.');
   const decoded=decodeOutcomeRouter(tx.data,tx.from);

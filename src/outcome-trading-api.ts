@@ -54,6 +54,7 @@ function exactKeys(value: Record<string, unknown>, allowed: readonly string[], r
 export function buildQuoteRequest(input: {
   chainId: number; account: string; recipient: string; tokenIn: string; tokenOut: string;
   amountIn: string; slippageBps?: number;
+  generatePermitAsTransaction?: boolean;
 }): Record<string, unknown> {
   const bps = input.slippageBps ?? 50;
   if (!Number.isSafeInteger(bps) || bps < 0 || bps > 10_000) fail('TRADING_API_INVALID_REQUEST');
@@ -63,7 +64,7 @@ export function buildQuoteRequest(input: {
     tokenIn: address(input.tokenIn), tokenOut: address(input.tokenOut), swapper: address(input.account), recipient: address(input.recipient),
     slippageTolerance: Number(`${digits.slice(0, -2)}.${digits.slice(-2)}`),
     protocols: ['V3'], routingPreference: 'BEST_PRICE', permitAmount: 'EXACT',
-    generatePermitAsTransaction: false, swapSource: 'WALLET'
+    generatePermitAsTransaction: input.generatePermitAsTransaction ?? false, swapSource: 'WALLET'
   };
   validateRequest('/quote', request);
   return request;

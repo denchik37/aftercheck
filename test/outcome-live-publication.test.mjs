@@ -17,9 +17,11 @@ async function fixture(mode = 'quote') {
   const out = join(dir, 'capture');
   const mock = join(dir, 'fake-transport.mjs');
   const plan = await read(join(root, '.github/qualification/active.json'));
+  const sample = await read(join(root, 'examples/outcomes/accepted/outcome-record.json'));
   await writeFile(mock, `
 import ${JSON.stringify(pathToFileURL(join(root, 'scripts/offline-guard.mjs')).href)};
 const plan = ${JSON.stringify(plan)};
+const sample = ${JSON.stringify(sample.prepared.transaction)};
 const mode = ${JSON.stringify(mode)};
 const json = (value, status = 200) => new Response(JSON.stringify(value), {status, headers: {'content-type':'application/json'}});
 globalThis.fetch = async (input, init) => {
@@ -35,6 +37,7 @@ globalThis.fetch = async (input, init) => {
     }});
   }
   if (url === 'https://trade-api.gateway.uniswap.org/v1/check_approval') return json({requestId:'synthetic-fixture-only',approval:null,cancel:null});
+  if (url === 'https://trade-api.gateway.uniswap.org/v1/swap') return json({requestId:'synthetic-fixture-only',swap:{...sample,chainId:11155111,from:plan.account,to:'0x7e4f6c5e954da5c61b3423d81e2277431ac043f3'}});
   if (url !== 'https://ethereum-sepolia-rpc.publicnode.com') throw Error('SYNTHETIC_TRANSPORT_UNEXPECTED_URL');
   let result;
   if (body.method === 'eth_chainId') result = '0xaa36a7';
@@ -42,6 +45,8 @@ globalThis.fetch = async (input, init) => {
     const genesis = body.params[0] === '0x0';
     result = {hash:'0x'+(genesis?'c':'a').repeat(64), number:genesis?'0x0':'0x10', parentHash:'0x'+'b'.repeat(64), timestamp:'0x'+(genesis?0:Math.floor(Date.now()/1000)-10).toString(16), transactions:[]};
   } else if (body.method === 'eth_getCode') result = '0x60006000';
+  else if (body.method === 'eth_getBalance') result = '0x0';
+  else if (body.method === 'eth_getLogs') result = [];
   else if (body.method === 'eth_call' || body.method === 'eth_getStorageAt') result = '0x'+'0'.repeat(64);
   else throw Error('SYNTHETIC_TRANSPORT_UNEXPECTED_METHOD');
   return json({jsonrpc:'2.0',id:body.id,result});
@@ -71,10 +76,10 @@ test('fake acquisition uses actual adapter, consumes its ledger and admits exact
     const ledger = await read(join(out,'request-ledger.json'));
     const summary = await read(join(out,'summary.json'));
     assert.equal(summary.quoteAcquired,true);
-    assert.equal(summary.prepared,false);
+    assert.equal(summary.prepared,plan.preparationMode==='UNSIGNED_INSPECTION');
     assert.notEqual(summary.preflight.decision,'ALLOW_ADVISORY');
     assert.equal(summary.outcome.verdict,'UNKNOWN');
-    assert.equal(ledger.attempts.filter(a=>a.resource==='TRADING_API').length,2);
+    assert.equal(ledger.attempts.filter(a=>a.resource==='TRADING_API').length,plan.preparationMode==='UNSIGNED_INSPECTION'?3:2);
     assert.ok(ledger.attempts.filter(a=>a.resource==='PUBLIC_RPC').length<=plan.grant.allocated.PUBLIC_RPC);
     assert.ok(ledger.attempts.every(a=>a.status==='RESPONDED'));
     const result = review(out);

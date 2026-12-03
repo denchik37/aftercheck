@@ -1,6 +1,6 @@
 {
   "schemaVersion": "aftercheck.browser-build.v1",
-  "sourceDigest": "603e09bfb85c215713bf4565298990a62a80696c38c4932de945a339a4792736",
+  "sourceDigest": "d53adb5dd902ee7a0f584ba28c8a4e0a981b0390249a2ce15bb8d1c2893291b1",
   "typescript": "5.9.3",
   "generatorDigest": "61c979d547e0f82bf7374ec677de7defb20cd57cde622f58e5fe8b9c7f3023d2",
   "sources": [
@@ -42,7 +42,7 @@
     },
     {
       "path": "src/outcome-engine.ts",
-      "sha256": "5e7814b4f1ad93685977dd870d7d2546652c6316fc69814ca8497bc2384e47e3"
+      "sha256": "c33f941669d9524c573687ee36efb97dfcde2820c4f4cc7b02d5a18a22130e9d"
     },
     {
       "path": "src/outcome-package.ts",
@@ -54,7 +54,7 @@
     },
     {
       "path": "src/outcome-quote.ts",
-      "sha256": "fd210675aaca6067b9ad22bb3e6d5926b38b2a15dddde480a9bd0f455f827080"
+      "sha256": "5bef343911670f2241369533d652cc880448636c241b7276977c781d12cd20fc"
     },
     {
       "path": "src/outcome-reconcile.ts",
@@ -141,8 +141,8 @@
     },
     {
       "path": "assets/outcome-engine.js",
-      "bytes": 20589,
-      "sha256": "88e8bd7d1cab36d172a561162346331fc15526289395dfcb6461800bb57050f3"
+      "bytes": 20963,
+      "sha256": "48f82851ee06da290664f1c4e22493bfb77baf8ee8254328ddaf4b37e1ef34c8"
     },
     {
       "path": "assets/outcome-package.js",
@@ -156,8 +156,8 @@
     },
     {
       "path": "assets/outcome-quote.js",
-      "bytes": 11004,
-      "sha256": "3fba1fbc14fe79980f83025f953aabaf929fb56c8ed7240f91bd1973a0670a18"
+      "bytes": 11338,
+      "sha256": "39f54b4053e9dfb7fd74ada7143c9a4f15e589e5d257c05919c0b832b10832be"
     },
     {
       "path": "assets/outcome-reconcile.js",

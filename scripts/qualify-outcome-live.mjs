@@ -12,6 +12,7 @@ import {outcomePackageFiles,evaluateRecord} from '../src/outcome-package.ts';
 import {RpcClient} from '../src/rpc.ts';
 import {RequestBudget} from '../src/outcome-request-budget.ts';
 import {SEPOLIA_CANDIDATE} from '../src/outcome-deployments.ts';
+import {decodeOutcomeRouter} from '../src/outcome-router.ts';
 
 const output=resolve(process.argv[2]??'output/live-qualification');
 const plan=parseJson(await readFile('.github/qualification/active.json','utf8'));
@@ -40,7 +41,7 @@ const operation=await createIntent(policy,proposal);
 await save('operation-before-acquisition.json',operation);
 const client=createTradingClient({apiKey:key,maxRequests:plan.grant.allocated.TRADING_API,timeoutMs:15000,fetchImpl:budget.fetch('TRADING_API')});
 let record={operation,quote:null,prepared:null,preflightState:null,evaluatedAt:now(),registrations:[],executionEvidence:null};
-try{const result=await getQuote(operation,client);record=result.record;errors.push(...result.errors);}catch(e){errors.push(safeCode(e));}
+try{const result=await getQuote(operation,client,{preparationMode:plan.preparationMode??'SIMULATED'});record=result.record;errors.push(...result.errors);}catch(e){errors.push(safeCode(e));}
 await save('outcome-record.json',record);
 const files=await outcomePackageFiles(record);
 for(const [name,text]of Object.entries(files)){
@@ -61,7 +62,27 @@ async function observe(key,method,params){
   return observation.result;
 }
 const chain=await observe('chain.identity','eth_chainId',[]);
-if(chain==='0xaa36a7'){
+if(chain==='0xaa36a7'&&plan.rpcScope==='ACCOUNT_PREREQUISITES'){
+ const block=await observe('block.observed','eth_getBlockByNumber',['latest',false]);
+ if(block&&/^0x[0-9a-f]{64}$/i.test(block.hash)&&typeof block.number==='string'){
+  const context={blockHash:block.hash,requireCanonical:true},word=v=>v.replace(/^0x/,'').padStart(64,'0');
+  const call=(key,to,data)=>observe(key,'eth_call',[{to,data},context]);
+  await observe('sender.code','eth_getCode',[plan.account,context]);
+  await observe('sender.nativeBalance','eth_getBalance',[plan.account,context]);
+  await call('token.balance',plan.tokenIn,'0x70a08231'+word(plan.account));
+  await call('token.allowance',plan.tokenIn,'0xdd62ed3e'+word(plan.account)+word(SEPOLIA_CANDIDATE.permit2));
+  await call('permit2.allowance',SEPOLIA_CANDIDATE.permit2,'0x927da105'+word(plan.account)+word(plan.tokenIn)+word(SEPOLIA_CANDIDATE.router));
+  await call('token.paused',plan.tokenIn,'0x5c975abb');
+  for(const[name,who]of [['account',plan.account],['permit2',SEPOLIA_CANDIDATE.permit2],['pool',pool]])await call('token.blacklisted.'+name,plan.tokenIn,'0xfe575a87'+word(who));
+  await observe('tokenImplementation.storage','eth_getStorageAt',[plan.tokenIn,'0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3',context]);
+  await observe('tokenSignatureChecker.code','eth_getCode',['0x36939d5a1ca73901058f3fa2ba0b7546e7144d7a',context]);
+  await call('token.proxyAdmin',plan.tokenIn,'0xf851a440');
+  await observe('token.upgrades','eth_getLogs',[{address:plan.tokenIn,blockHash:block.hash,topics:['0xbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b']}]);
+  if(record.prepared){const t=record.prepared.transaction;await observe('prepared.ethCall','eth_call',[{from:t.from,to:t.to,data:t.data,value:'0x0'},context]);}
+  await observe('block.canonical','eth_getBlockByNumber',[block.number,false]);
+  await observe('chain.after','eth_chainId',[]);
+ }
+}else if(chain==='0xaa36a7'){
  const block=await observe('block.observed','eth_getBlockByNumber',['latest',false]);
  if(block&&/^0x[0-9a-f]{64}$/i.test(block.hash)&&typeof block.number==='string'){
   const context={blockHash:block.hash,requireCanonical:true};
@@ -88,5 +109,5 @@ if(chain==='0xaa36a7'){
  }
 }else errors.push('QUALIFICATION_CHAIN_UNAVAILABLE_OR_WRONG');
 const assessment=await evaluateRecord(record),ledger=await budget.snapshot();
-await save('summary.json',{schemaVersion:'aftercheck.live-qualification-summary.v1',source,tree,phase:plan.phase,startedAt:started,finishedAt:now(),feasibilityOnly:true,executionAuthority:'NONE',quoteAcquired:record.quote!==null,quoteView:quote,prepared:record.prepared!==null,preflight:assessment.preflight,outcome:assessment.outcome,errors,apiAttempts:client.attempts,rpcAttempts:observations.length,budget:{prior:plan.grant.previouslyConsumed,used:{TRADING_API:ledger.attempts.filter(a=>a.resource==='TRADING_API').length,PUBLIC_RPC:ledger.attempts.filter(a=>a.resource==='PUBLIC_RPC').length},allocated:plan.grant.allocated,ceiling:plan.grant.ceiling},redactions:'No response text silently rewritten. Credential-bearing or reusable-signature fields are rejected by transport and publication gates.'});
+await save('summary.json',{schemaVersion:'aftercheck.live-qualification-summary.v1',source,tree,phase:plan.phase,startedAt:started,finishedAt:now(),feasibilityOnly:true,executionAuthority:'NONE',quoteAcquired:record.quote!==null,quoteView:quote,prepared:record.prepared!==null,preparedSemantics:record.prepared?decodeOutcomeRouter(record.prepared.transaction.data,record.prepared.transaction.from):null,preflight:assessment.preflight,outcome:assessment.outcome,errors,apiAttempts:client.attempts,rpcAttempts:observations.length,budget:{prior:plan.grant.previouslyConsumed,used:{TRADING_API:ledger.attempts.filter(a=>a.resource==='TRADING_API').length,PUBLIC_RPC:ledger.attempts.filter(a=>a.resource==='PUBLIC_RPC').length},allocated:plan.grant.allocated,ceiling:plan.grant.ceiling},redactions:'No response text silently rewritten. Credential-bearing or reusable-signature fields are rejected by transport and publication gates.'});
 console.log(`Qualification recorded: quote=${record.quote!==null}; preflight=${assessment.preflight.decision}; api=${client.attempts.length}; rpc=${observations.length}; public execution=0.`);

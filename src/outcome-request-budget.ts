@@ -71,7 +71,7 @@ export class RequestBudget {
       }else{
         if(url!=='https://ethereum-sepolia-rpc.publicnode.com')throw new Error('BUDGET_ENDPOINT_NOT_ALLOWED');
         const body=requireRecord(parseJson(init.body),'RPC request');
-        if(typeof body.method!=='string'||!['eth_chainId','eth_getBlockByNumber','eth_getBlockByHash','eth_getCode','eth_call','eth_getStorageAt','eth_getBalance','eth_getTransactionByHash','eth_getTransactionReceipt'].includes(body.method))throw new Error('BUDGET_RPC_METHOD_NOT_ALLOWED');
+        if(typeof body.method!=='string'||!['eth_chainId','eth_getBlockByNumber','eth_getBlockByHash','eth_getCode','eth_call','eth_getStorageAt','eth_getBalance','eth_getLogs','eth_getTransactionByHash','eth_getTransactionReceipt'].includes(body.method))throw new Error('BUDGET_RPC_METHOD_NOT_ALLOWED');
         operation=body.method;
       }
       const sequence=await this.reserve(resource,operation);

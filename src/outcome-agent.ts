@@ -16,23 +16,36 @@ export {exportOutcomePackage,replayOutcomePackage,evaluateRecord} from './outcom
 export {createTradingClient};
 
 export interface AcquisitionResult {record:OutcomeRecord;attempts:readonly TradingAttempt[];errors:string[];}
-/** Refresh discards the superseded prepared action, assessments and execution association. */
-export async function getQuote(operationInput:unknown,client:TradingClient,options:{previousQuote?:QuoteEvidence;rpc?:RpcReader;slippageBps?:number;now?:()=>number}={}):Promise<AcquisitionResult>{
+/** A refresh produces a new record before handoff. The journal preserves older
+ * records; an execution association may never be erased by this acquisition. */
+export async function getQuote(operationInput:unknown,client:TradingClient,options:{previousQuote?:QuoteEvidence;previousRecord?:OutcomeRecord;rpc?:RpcReader;slippageBps?:number;now?:()=>number;preparationMode?:'SIMULATED'|'UNSIGNED_INSPECTION'}={}):Promise<AcquisitionResult>{
   const operationSnapshot=detach(operationInput),previous=options.previousQuote===undefined?undefined:detach(options.previousQuote);
-  const operation=await parseOperation(operationSnapshot),now=options.now??(()=>Math.floor(Date.now()/1000)),i=operation.intent;
+  const previousRecord=options.previousRecord===undefined?undefined:detach(options.previousRecord),preparationMode=options.preparationMode,slippageBps=options.slippageBps;
+  const now=options.now??(()=>Math.floor(Date.now()/1000)),operation=await parseOperation(operationSnapshot),i=operation.intent;
+  if(previousRecord){
+    const old=await parseOutcomeRecord(previousRecord);
+    if(old.operation.intentDigest!==operation.intentDigest||old.operation.policyDigest!==operation.policyDigest)throw new Error('OUTCOME_REFRESH_OPERATION_CONFLICT');
+    if(old.registrations.length||old.executionEvidence)throw new Error('OUTCOME_ATTEMPT_FROZEN_REFRESH_FORBIDDEN');
+    if(old.quote&&previous?.digest!==old.quote.digest)throw new Error('OUTCOME_REFRESH_QUOTE_CONFLICT');
+  }
+  if(preparationMode!==undefined&&!['SIMULATED','UNSIGNED_INSPECTION'].includes(preparationMode))throw new Error('OUTCOME_INVALID_PREPARATION_MODE');
+  const inspection=preparationMode==='UNSIGNED_INSPECTION';
   if(i.chainId!==11155111)throw new Error('OUTCOME_LIVE_QUOTE_SEPOLIA_ONLY');
   if(now()>Math.min(i.expiresAt,operation.policy.expiresAt))throw new Error('OUTCOME_OPERATION_EXPIRED');
   if(previous)await parseQuoteEvidence(previous,operation);
-  const acquired=await client.quote(buildQuoteRequest({chainId:i.chainId,account:i.account,recipient:i.recipient,tokenIn:i.tokenIn,tokenOut:i.tokenOut,amountIn:i.amountInRaw,slippageBps:options.slippageBps}));
+  const acquired=await client.quote(buildQuoteRequest({chainId:i.chainId,account:i.account,recipient:i.recipient,tokenIn:i.tokenIn,tokenOut:i.tokenOut,amountIn:i.amountInRaw,slippageBps,generatePermitAsTransaction:inspection}));
   const errors:string[]=[];let approval:QuoteEvidence['approval'];
   try{const response=await client.checkApproval({walletAddress:i.account,token:i.tokenIn,amount:i.amountInRaw,chainId:i.chainId});approval={endpoint:'/check_approval',requestText:response.requestText,responseText:response.responseText,acquiredAt:response.receivedAt};}catch(error){errors.push(error instanceof Error&&/^[A-Z_]{1,80}$/.test(error.message)?error.message:'TRADING_APPROVAL_UNAVAILABLE');}
   const quote=await recordQuote(operation,{revision:(previous?.revision??0)+1,acquiredAt:acquired.receivedAt,source:'UNISWAP_TRADING_API',requestText:acquired.requestText,responseText:acquired.responseText,...(approval?{approval}:{})});
   const view=inspectQuote(quote);let prepared:OutcomeRecord['prepared']=null;
-  if(view.supported&&view.transaction)prepared=await prepareExecution(operation,quote,view.transaction,now());
-  else if(view.supported&&!view.approvalPrerequisite){
+  if(view.supported&&view.transaction&&!inspection)prepared=await prepareExecution(operation,quote,view.transaction,now());
+  else if(view.supported&&(!view.approvalPrerequisite||inspection)){
     try{
       const body=requireRecord(parseApiJson(acquired.responseText),'quote response');
-      const swap=await client.swap({quote:body.quote,deadline:Math.min(i.expiresAt,operation.policy.expiresAt,now()+1800),simulateTransaction:true,refreshGasPrice:false,safetyMode:'SAFE',swapSource:'WALLET'});
+      // Inspection requests the official API's unsigned build without SAFE's
+      // optional native sweep. It never rewrites returned calldata, signs a
+      // permit or claims simulation readiness. External prerequisites remain.
+      const swap=await client.swap({quote:body.quote,deadline:Math.min(i.expiresAt,operation.policy.expiresAt,now()+1800),simulateTransaction:!inspection,refreshGasPrice:false,...(inspection?{}:{safetyMode:'SAFE'}),swapSource:'WALLET'});
       const response=requireRecord(parseApiJson(swap.responseText),'swap response'),tx=requireRecord(response.swap,'prepared swap');
       const value=typeof tx.value==='string'&&/^0x[0-9a-fA-F]+$/.test(tx.value)?BigInt(tx.value).toString():tx.value;
       prepared=await prepareExecution(operation,quote,{chainId:tx.chainId,from:tx.from,to:tx.to,data:tx.data,value},now(),{endpoint:'/swap',requestText:swap.requestText,responseText:swap.responseText});

@@ -32,6 +32,29 @@ test('an unresolved permit prerequisite never fabricates a prepared transaction 
   const client=createTradingClient({apiKey:'fixture-only-credential',fetchImpl:async(url)=>{calls++;return response(new URL(url).pathname.endsWith('/quote')?body:{requestId:'fixture',approval:null,cancel:null});}});
   const acquired=await getQuote(op,client);assert.equal(calls,2);assert.equal(acquired.record.prepared,null);assert.equal((await evaluateRecord(acquired.record)).outcome.verdict,'UNKNOWN');
 });
+test('unsigned inspection retains genuine construction semantics and cannot become advisory authorization',async()=>{
+  const op=await operation(),requests=[],body=officialShape(op,false);
+  body.permitTransaction={to:'0x000000000022d473030f116ddee9f6b43ac78ba3',data:'0x1234',value:'0x0',chainId:11155111};
+  const client=createTradingClient({apiKey:'fixture-only-credential',fetchImpl:async(url,init)=>{
+    const path=new URL(url).pathname.split('/').at(-1),request=JSON.parse(init.body);requests.push({path,request});
+    return response(path==='quote'?body:path==='swap'?{requestId:'fixture',swap:{...sample.prepared.transaction,chainId:11155111,to:SEPOLIA_OUTCOME_ROUTER}}:{requestId:'fixture',approval:null,cancel:null});
+  }});
+  const acquired=await getQuote(op,client,{preparationMode:'UNSIGNED_INSPECTION'});
+  assert.deepEqual(requests.map(r=>r.path),['quote','check_approval','swap']);
+  assert.equal(requests[0].request.generatePermitAsTransaction,true);
+  assert.equal(requests[2].request.simulateTransaction,false);
+  assert.equal('safetyMode' in requests[2].request,false);
+  assert.deepEqual(requests[2].request.quote,body.quote);
+  assert.equal(acquired.record.prepared.transaction.data,sample.prepared.transaction.data);
+  const assessment=await evaluateRecord(acquired.record);
+  assert.notEqual(assessment.preflight.decision,'ALLOW_ADVISORY');
+  assert.ok(assessment.preflight.checks.some(c=>c.id==='preparationSimulation'&&c.result==='UNKNOWN'));
+});
+test('acquisition refuses to erase an earlier execution association before any request',async()=>{
+  let requests=0;const client=createTradingClient({apiKey:'fixture-only-credential',fetchImpl:async()=>{requests++;throw Error('UNEXPECTED');}});
+  await assert.rejects(getQuote(sample.operation,client,{previousRecord:sample,previousQuote:sample.quote}),/OUTCOME_ATTEMPT_FROZEN_REFRESH_FORBIDDEN/);
+  assert.equal(requests,0);
+});
 test('actual CLI replays all four portable records in a network-disabled separate process',async()=>{
   const dir=await mkdtemp(join(tmpdir(),'aftercheck-outcome-cli-'));
   try{

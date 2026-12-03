@@ -131,10 +131,16 @@ export function validatePreparedAcquisition(prepared, quote) {
     rejectSensitiveEvidence(response);
     const original = requireRecord(parseApiJson(quote.responseText), 'quote response');
     const ordered = (v) => Array.isArray(v) ? v.map(ordered) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, ordered(v[k])])) : v;
-    if (quote.source !== 'UNISWAP_TRADING_API' || JSON.stringify(ordered(request.quote)) !== JSON.stringify(ordered(original.quote)) || request.simulateTransaction !== true || request.swapSource !== 'WALLET')
+    if (quote.source !== 'UNISWAP_TRADING_API' || JSON.stringify(ordered(request.quote)) !== JSON.stringify(ordered(original.quote)) || typeof request.simulateTransaction !== 'boolean' || request.swapSource !== 'WALLET')
         throw new TypeError('OUTCOME_SWAP_ACQUISITION_CONFLICT');
     const tx = normalizedTx(response.swap);
     if (tx === null || canonicalJson(tx) !== canonicalJson(prepared.transaction))
         throw new TypeError('OUTCOME_SWAP_TRANSACTION_CONFLICT');
     return true;
+}
+/** No simulation claim follows merely from successful unsigned calldata construction. */
+export function preparationSimulationRequested(prepared) {
+    if (!prepared.acquisition)
+        return null;
+    return requireRecord(parseApiJson(prepared.acquisition.requestText), 'swap request').simulateTransaction === true;
 }
