@@ -1,0 +1,1 @@
+Pinned official Universal Router 802fe4c18f47300e0f183e2a42e9146ec2ea9fc3 ready. No blockchain or Trading API access performed.

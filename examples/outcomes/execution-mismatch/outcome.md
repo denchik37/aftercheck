@@ -11,9 +11,9 @@ Bound outcome verdict: **UNKNOWN**
 Separate actual transaction policy: **VIOLATION**
 
 Policy provenance: RECORDED_PROSPECTIVELY_LOCAL; LOCAL_CLAIM_NOT_EXTERNALLY_WITNESSED.
-Policy digest: 0x71319faf9326a357c379d01e9252ea109279fd8830122b80038188a01fc66bff
-Intent digest: 0xd140c2b8386e1007b614895598d51e6df82ebfc6002ca621f681bb1864b3cdca
-Evidence digest: 0x4d46b9a5595356e2803c6ab881e054b9700cf488341f9aba484e89578b30289f
+Policy digest: 0x85643110917821f6bacea78147e6691f4449e26d7294c5d712b6a9404673ba55
+Intent digest: 0xffeaa9cb977a4404c307c84937a054994c7ba1369165f170e3b52db5162e4825
+Evidence digest: 0x21ced0c6edcf5784a623daa4e077e5bda3706a801b259d69d7bd4074c241c308
 
 | Check | Finding | Explanation |
 |---|---|---|

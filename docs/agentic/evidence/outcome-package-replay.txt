@@ -1,0 +1,12 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> aftercheck@0.2.0 demo:outcomes
+> node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/outcome-demo.mjs
+
+Replaying actual controlled local EVM captures; quotes are QuoterV2 simulations, not Trading API responses.
+Fetch and common Node networking entry points are disabled. No transaction is submitted.
+accepted: advisory=ALLOW_ADVISORY; binding=MATCH; execution=SUCCEEDED; outcome=PASS; actualOutputRaw=996999005991991025
+policy-violation: advisory=DENY; binding=MATCH; execution=SUCCEEDED; outcome=VIOLATION; actualOutputRaw=996997017979937173
+execution-mismatch: advisory=ALLOW_ADVISORY; binding=MISMATCH; execution=SUCCEEDED; outcome=UNKNOWN; actualOutputRaw=996995029973829448
+reserve-unknown: advisory=UNKNOWN; binding=MATCH; execution=SUCCEEDED; outcome=UNKNOWN; actualOutputRaw=996993041973667825
+Four complete records independently recomputed offline. Local observations are not public consensus or production assurance.

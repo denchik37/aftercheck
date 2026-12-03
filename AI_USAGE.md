@@ -60,3 +60,25 @@ implementation and verification are recorded here and in actual Git history.
 ## 7 November 2026 — final submission copy and editing direction
 
 ChatGPT reviewed current public ETHGlobal submission/partner requirements and the already verified Aftercheck repository, then assisted in drafting `docs/ETHGLOBAL_SUBMISSION_HANDOFF.md` and updating the README, submission, CRE, and readiness references. The planned 2:58 master is editorial guidance using user-prepared real footage and human narration; **no new video was rendered, uploaded or submitted** in this documentation update. This does not establish independent human audit or resolve the Classic prior-design eligibility question.
+
+## 3 December 2026 — Outcome Contracts assistance
+
+This independently dated product upgrade was implemented with AI engineering
+assistance for source research, TypeScript contracts/evaluation, CLI and browser
+integration, an isolated local EVM harness, adversarial tests, documentation and
+review. Parallel assistance separated router/reconciliation review, controlled
+execution, and API/browser work. This is a development record, not an independent
+security audit or a claim that the owner personally reviewed every line.
+
+New financial expectations were checked against raw local executions, QuoterV2,
+an independent integer AMM calculation and actual token-balance deltas. Browser
+exports were replayed by a separate Node process. Observed failures and fixes,
+source identities and remaining qualification gaps are recorded in
+[Outcome Contracts acceptance](docs/agentic/ACCEPTANCE.md) and
+[readiness](docs/agentic/READINESS.md).
+
+The implementation used original Aftercheck code and attributed public libraries
+and contract sources. No live Trading API request, public-chain transaction or
+new deployment was performed. Controlled local transactions used disposable test
+assets under the owner's explicit authorization. This update does not relabel
+any earlier work as new event-submission development.

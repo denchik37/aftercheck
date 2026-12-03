@@ -1,11 +1,11 @@
 {
   "environment": "LOCAL_EVM",
   "chainId": 31337,
-  "startedAt": "2026-12-03T18:46:13.368Z",
-  "finishedAt": "2026-12-03T18:46:18.475Z",
+  "startedAt": "2026-12-03T19:13:25.853Z",
+  "finishedAt": "2026-12-03T19:13:31.272Z",
   "source": {
-    "commit": "1af374ccd13fd09a11dd5a73fb288758dbc59670",
-    "workingTreeDirty": true,
+    "commit": "f7f91857ae4e0c912d29f6959262f04ee04c7164",
+    "workingTreeDirty": false,
     "sourceFilesSha256": {
       "scripts/outcome-local-evm/compile.mjs": "0xeafcc0edf1079f350d596c10077afa876a4ba204ee5655a5ca5ebff7d7a54187",
       "scripts/outcome-local-evm/contracts/ControlledAssets.sol": "0x117c3242edb811c6310285dab85ae86ca484cd2b15f83e300b2c68af2d55d3d5",
@@ -30,15 +30,16 @@
       "src/outcome-agent.ts": "0x1f4b92b57dd41b1f883c90cea60c15de4d5436e097b9e7634794b2facc1eda4c",
       "src/outcome-api-json.ts": "0x1dd2ef0db290b47de9ce92a6d8ba14aa2849497fe71bf0235135ee8df563eeef",
       "src/outcome-collect.ts": "0x56f64b38a3cb8131a795b5c7b391eba47f4dccd543ebdc4c568f3087c32da8e1",
-      "src/outcome-contracts.ts": "0xac7a392441667d193a65ec7335799a2fa8776f6b36e99df7c7f7a8e5d519e2f8",
-      "src/outcome-deployments.ts": "0x8d1de27c21806b1dbcf0071054ccfa483ee352bdfa1b0013ceb776b9fc3f7da6",
-      "src/outcome-engine.ts": "0x3da005d3a4a20f0ed3f6c260a30c6f8b36fa4824ba30e2d3918d989a5fc84537",
+      "src/outcome-contracts.ts": "0xcd4bc21a2e5dfe66851398ff5eee412f6a82db4f534639875961f16849760bd2",
+      "src/outcome-deployments.ts": "0xa70a01914906c707760e4f3035fc8dc6c70be99db25c6d6e8e109a4a4e2f8457",
+      "src/outcome-engine.ts": "0x5e7814b4f1ad93685977dd870d7d2546652c6316fc69814ca8497bc2384e47e3",
       "src/outcome-package.ts": "0x624543ceaa0659c9e0d0dc40f90bab58b2f1c2a2de316b419d172c07528ef385",
-      "src/outcome-preflight-state.ts": "0x6e9643d9cee85c362d4f2db1f0d5055e7c488356d764500d98117b10f11ffcea",
+      "src/outcome-preflight-state.ts": "0xc9449745b2deb1644db1bfbdf9681cf4882455ea456f748741993bbc17e532dd",
       "src/outcome-quote.ts": "0xfd210675aaca6067b9ad22bb3e6d5926b38b2a15dddde480a9bd0f455f827080",
-      "src/outcome-reconcile.ts": "0x8e328fd1213b3f334ac21285577c5a9b598a17d43f2a90fa6b38668f04ba3d62",
+      "src/outcome-reconcile.ts": "0xda380dd75dbe36562e53c81cb7333ae4c57ff985140354e86f9be99449f010a5",
       "src/outcome-router.ts": "0x962c4945f45a27aad0e30d6f52f61dbf4b8301b6f36d31797d86c80f0c60b69f",
-      "src/outcome-trading-api.ts": "0x52898e9164cd1cfc3b2da8c5ff094f24c092daed5ca5b4f94849454178b545a4",
+      "src/outcome-trading-api.ts": "0x031ca616d820ffba6d8f90fde7ea853eeeb92536675e7b86d5970d80e8b0e9d3",
+      "src/outcome-workspace.ts": "0x360b11caf24eacc9ff47ff601e889972d11eab8ee60ea57c0740ddb295d09c3e",
       "src/output.ts": "0x64b229954c29103431271179b5d9573eb3ff01969351b9801b2657626cc3d4be",
       "src/policy.ts": "0x7a54c54fc10dcd3da9856b09e29b91d0969fddb4e529c4e93b4e959e31dfdd3e",
       "src/report.ts": "0x4020059f4eb0d9697c6931551cf1c37c4ffd9928ff44ae09d88642044e768311",
@@ -53,7 +54,7 @@
   },
   "publicTradingApiRequests": 0,
   "publicRpcRequests": 0,
-  "countedHarnessReadRequests": 276,
+  "countedHarnessReadRequests": 275,
   "runtimes": {
     "router": {
       "address": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
@@ -432,13 +433,13 @@
     {
       "kind": "LOCAL_SETUP",
       "label": "test-only Permit2 allowance to router",
-      "transactionHash": "0xb116d39adaa3cb770b2cb56a49daabf1e4b61daa0ddc27f2e29d33a5e19a58b2",
+      "transactionHash": "0x6cc6c58d036bdb640c651df0ff586270e71b819edb65b36e1053369006f99c2c",
       "blockNumber": 14
     },
     {
       "kind": "LOCAL_SWAP",
       "caseId": "accepted",
-      "transactionHash": "0xa2a09052647e5aef1a6087576929c5bc8658194d85660158cac7ecd72fd6e8a4",
+      "transactionHash": "0x0ce0f821e58a728a315cc9a1628aefc295ec337e7e8611e0838f863dc0b855a2",
       "blockNumber": 15,
       "observedOutputRaw": "996999005991991025",
       "environment": "LOCAL_EVM",
@@ -456,7 +457,7 @@
     {
       "kind": "LOCAL_SWAP",
       "caseId": "policy-violation",
-      "transactionHash": "0x38edce2eb8f77612f9098a5ea34d1f7357a31810153da6dccd4d39de3e40901d",
+      "transactionHash": "0xbaccb0903f7ded06b013546356a0ac273536e7c4fc7f5e99edeabb6665c8c058",
       "blockNumber": 16,
       "observedOutputRaw": "996997017979937173",
       "environment": "LOCAL_EVM",
@@ -474,7 +475,7 @@
     {
       "kind": "LOCAL_SWAP",
       "caseId": "execution-mismatch",
-      "transactionHash": "0xccfa2eef488179a204f4ec338d21104086ce73e821bcc6a6498fbf22564e550e",
+      "transactionHash": "0x2b585ea8b7d2f732346815e43fb2bcd21c8005fd36cd042af1692365fa0ec406",
       "blockNumber": 17,
       "observedOutputRaw": "996995029973829448",
       "environment": "LOCAL_EVM",
@@ -492,7 +493,7 @@
     {
       "kind": "LOCAL_SWAP",
       "caseId": "reserve-unknown",
-      "transactionHash": "0x3881ca4cee8f92944a32fb6d2243f632cf87bc331cf09baaee7699f55b7c6e2c",
+      "transactionHash": "0xa55d65c46ab243c9f50624a046ce39939ae8a85ae66bfe0698832ffcbacf20d9",
       "blockNumber": 18,
       "observedOutputRaw": "996993041973667825",
       "environment": "LOCAL_EVM",
