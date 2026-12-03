@@ -1,10 +1,12 @@
 import {canonicalJson, parseJson} from './json-codec.ts';
+import {rawToDecimal} from './amounts.ts';
 import {
   createIntent, parseOperation, parseQuoteEvidence, prepareExecution, registerExecution,
   MAX_OUTCOME_BYTES, type Finding, type Operation
 } from './outcome-contracts.ts';
 import {decodeOutcomeRouter, OUTCOME_PROFILE} from './outcome-router.ts';
 import {inspectQuote} from './outcome-quote.ts';
+import {qualifiedOutcomeDeployment} from './outcome-deployments.ts';
 import {
   parseOutcomeRecord, evaluateRecord, exportOutcomePackage, replayOutcomePackage,
   type OutcomeRecord
@@ -88,10 +90,39 @@ function renderChecks(id: string, checks: Finding[], fallback: string): void {
   }
 }
 
-interface ComparisonCell {value: string; note?: string;}
+// ControlledAssets.sol fixes decimals = 18. This exact compiled plain-token
+// runtime is also pinned by the evaluator. Neither an address alone nor imported
+// decimals metadata qualifies a display unit.
+const CONTROLLED_TOKEN_RUNTIME = '0x1800a7cdac5f13cef7268a967e03e1cff17d72779cf38ab29ef178c3a8b0ac15';
+function verifiedLocalUnits(): {tokenIn: string; tokenOut: string; decimals: 18} | null {
+  if (!record?.executionEvidence || !reports || record.executionEvidence.environment !== 'LOCAL_EVM' ||
+    reports.outcome.execution !== 'SUCCEEDED' || reports.outcome.support !== 'SUPPORTED' ||
+    reports.outcome.coverage === 'CONFLICTED' || !reports.outcome.effects) return null;
+  const deployment = qualifiedOutcomeDeployment(record.executionEvidence.chainId, record.operation.policy.router);
+  if (!deployment || deployment.environment !== 'LOCAL_EVM' || deployment.chainId !== 31337 ||
+    deployment.profileId !== OUTCOME_PROFILE || deployment.runtimeHashes.tokenIn !== CONTROLLED_TOKEN_RUNTIME ||
+    deployment.runtimeHashes.tokenOut !== CONTROLLED_TOKEN_RUNTIME ||
+    reports.outcome.effects.tokenIn !== deployment.tokenIn || reports.outcome.effects.tokenOut !== deployment.tokenOut) return null;
+  // SUPPORTED effects are emitted only after the shared reconciler verifies all
+  // block-bound full runtime hashes and pool identities. This remains source
+  // qualification of retained observations, not authentication of their origin.
+  return {tokenIn: deployment.tokenIn, tokenOut: deployment.tokenOut, decimals: 18};
+}
+interface ComparisonCell {value: string; note?: string; display?: string; decimal?: string;}
 function cell(text: string | null | undefined, note?: string): ComparisonCell { return {value: text ?? 'Unavailable', note}; }
+function amountCell(raw: string | null | undefined, token: string | null | undefined, note: string): ComparisonCell {
+  const units = verifiedLocalUnits();
+  if (!units || raw === null || raw === undefined || (token !== units.tokenIn && token !== units.tokenOut)) return cell(raw, note);
+  const decimal = rawToDecimal(raw, units.decimals);
+  return {...cell(raw, note), decimal, display: `${decimal} ${token === units.tokenIn ? 'input' : 'output'} ${decimal === '1' ? 'token' : 'tokens'}`};
+}
 function renderComparison(): void {
   const table = el('comparison-rows'); table.replaceChildren();
+  const units = verifiedLocalUnits();
+  set('comparison-unit-label', units ? 'EXACT TOKEN + RAW UNITS' : 'EXACT RAW UNITS');
+  set('precision-provenance', units
+    ? 'Token units use 18 decimals from the controlled token source and matched runtime observations. These are local test tokens. Policy checks remain in raw integers.'
+    : 'Token precision is unverified for this record. Amounts are shown only in exact raw units.');
   if (!record || !reports) {
     set('comparison-note', 'Amounts use token base units. No current policy comparison or observed outcome is available.');
     const row = document.createElement('tr'), column = document.createElement('td');
@@ -109,15 +140,15 @@ function renderComparison(): void {
     return matches.find(item => item.result === 'VIOLATION') ?? matches.find(item => item.result === 'UNKNOWN') ?? matches.at(-1);
   };
   const rows: Array<{id: string; label: string; cells: ComparisonCell[]; finding?: Finding}> = [
-    {id: 'input', label: 'Input spent', cells: [cell(p.maxInputRaw, 'Maximum · raw'), cell(i.amountInRaw, 'Exact input · raw'), cell(prepared?.amountInRaw, 'Decoded · raw'), cell(actual?.amountInRaw, 'Receipt-scoped · raw')], finding: lookup('maxInputRaw', 'preparedInput', 'quoteInput')},
-    {id: 'output', label: 'Output received', cells: [cell(p.minOutputRaw, 'Minimum · raw'), cell('No output guarantee', 'Exact-input proposal'), cell(prepared?.amountOutMinimumRaw, 'Encoded minimum · raw'), cell(actual?.amountOutRaw, 'Receipt-scoped · raw')], finding: lookup('minOutputRaw', 'encodedOutputProtection', 'quoteOutput')},
+    {id: 'input', label: 'Input spent', cells: [amountCell(p.maxInputRaw, p.tokenIn, 'Maximum · raw'), amountCell(i.amountInRaw, i.tokenIn, 'Exact input · raw'), amountCell(prepared?.amountInRaw, prepared?.tokenIn, 'Decoded · raw'), amountCell(actual?.amountInRaw, actual?.tokenIn, 'Receipt-scoped · raw')], finding: lookup('maxInputRaw', 'preparedInput', 'quoteInput')},
+    {id: 'output', label: 'Output received', cells: [amountCell(p.minOutputRaw, p.tokenOut, 'Minimum · raw'), cell('No output guarantee', 'Exact-input proposal'), amountCell(prepared?.amountOutMinimumRaw, prepared?.tokenOut, 'Encoded minimum · raw'), amountCell(actual?.amountOutRaw, actual?.tokenOut, 'Receipt-scoped · raw')], finding: lookup('minOutputRaw', 'encodedOutputProtection', 'quoteOutput')},
     {id: 'recipient', label: 'Recipient', cells: [cell(p.recipient), cell(i.recipient), cell(prepared?.recipient), cell(actual?.recipient)], finding: lookup('recipient', 'preparedRecipient', 'intentRecipient')},
     {id: 'account', label: 'Paying account', cells: [cell(p.account), cell(i.account), cell(tx?.from), cell(typeof observedTx?.from === 'string' ? observedTx.from : null)], finding: lookup('account', 'preparedSender', 'intentAccount')},
     {id: 'chain', label: 'Chain ID', cells: [cell(String(p.chainId)), cell(String(i.chainId)), cell(tx ? String(tx.chainId) : null), cell(observed ? String(observed.chainId) : null)], finding: lookup('chainId', 'preparedChain', 'intentChain')},
     {id: 'token-in', label: 'Input token', cells: [cell(p.tokenIn), cell(i.tokenIn), cell(prepared?.tokenIn), cell(actual?.tokenIn)], finding: lookup('tokenPair', 'preparedTokens', 'intentTokens')},
     {id: 'token-out', label: 'Output token', cells: [cell(p.tokenOut), cell(i.tokenOut), cell(prepared?.tokenOut), cell(actual?.tokenOut)], finding: lookup('tokenPair', 'preparedTokens', 'intentTokens')},
     {id: 'target', label: 'Router', cells: [cell(p.router, 'Version 2.1.2'), cell('Policy-bound profile'), cell(tx?.to), cell(typeof observedTx?.to === 'string' ? observedTx.to : null)], finding: lookup('preparedTarget')},
-    {id: 'reserve', label: 'Remaining reserve', cells: [cell(p.reserveFloorRaw ?? 'Not required', p.reserveFloorRaw === undefined ? undefined : 'Minimum · raw'), cell('No state guarantee'), cell('No reserve guarantee'), cell('Not established', 'No transaction-boundary state')], finding: lookup('reserveFloorRaw')},
+    {id: 'reserve', label: 'Remaining reserve', cells: [p.reserveFloorRaw === undefined ? cell('Not required') : amountCell(p.reserveFloorRaw, p.tokenIn, 'Minimum · raw'), cell('No state guarantee'), cell('No reserve guarantee'), cell('Not established', 'No transaction-boundary state')], finding: lookup('reserveFloorRaw')},
     {id: 'gas', label: 'Actual gas cost', cells: [cell(p.maxGasCostWei ?? 'Not required', p.maxGasCostWei === undefined ? undefined : 'Maximum · wei'), cell('Not an actual cost'), cell('Not an actual cost'), cell(actual?.gasCostWei, 'Actual receipt cost · wei')], finding: lookup('maxGasCostWei')}
   ];
   if (p.approvalRequirement) rows.push({id: 'allowance', label: 'Allowance provenance', cells: [cell('Existing Permit2 allowance'), cell('No spending signature'), cell('External prerequisite'), cell('Not established', 'No transaction-boundary allowance')], finding: lookup('approvalRequirement')});
@@ -126,6 +157,10 @@ function renderComparison(): void {
     const heading = document.createElement('td'); heading.textContent = row.label; tr.append(heading);
     for (const column of row.cells) {
       const td = document.createElement('td');
+      if (column.display) {
+        const displayed = document.createElement('span'); displayed.className = 'cell-display'; displayed.textContent = column.display;
+        displayed.dataset.decimal = column.decimal; td.append(displayed);
+      }
       const text = document.createElement('span'); text.className = 'cell-value'; text.textContent = short(column.value); text.title = column.value;
       td.append(text);
       if (column.note) { const note = document.createElement('small'); note.textContent = column.note; td.append(note); }
@@ -215,11 +250,12 @@ function render(): void {
   set('execution-status', outcome.execution); set('protocol-support', outcome.support); set('evidence-coverage', outcome.coverage); set('observation-finality', describe(outcome.observationFinality));
   el('binding-warning').hidden = outcome.binding !== 'MISMATCH';
   set('binding-warning', `Prepared-action MISMATCH: ${outcome.bindingDifferences.join(', ')}. Actual transaction policy = ${outcome.actualPolicyVerdict}. These observations cannot establish completion of the intended operation.`);
+  const quotedDisplay = amountCell(quote?.amountOutRaw, quote?.tokenOut, '').display;
   const quoteFacts: Array<[string, string]> = current.quote ? [
     ['Source', describe(current.quote.source)], ['Quote revision', String(current.quote.revision)],
     ['Acquired', stamp(current.quote.acquiredAt)],
     ['Age at evaluation', `${current.evaluatedAt - current.quote.acquiredAt} seconds · Allowed ${policy.quoteMaxAgeSeconds} seconds`],
-    ['Quoted output estimate', `${quote?.amountOutRaw ?? 'Unavailable'} raw · not an observed receipt`],
+    ['Quoted output estimate', `${quotedDisplay ? quotedDisplay + ' · ' : ''}${quote?.amountOutRaw ?? 'Unavailable'} raw · not an observed receipt`],
     ['Profile', quote?.supported ? 'Conforming quote structure; deployment and prepared action checked separately' : quote?.reason ?? 'Unsupported quote'],
     ['Prepared digest', current.prepared?.digest ?? 'Not prepared']
   ] : [['Quote', 'Not acquired. Export the frozen operation and use the read-only local client.']];
@@ -228,6 +264,7 @@ function render(): void {
     ['Policy provenance', describe(policy.provenance)], ['Recorded', stamp(policy.createdAt)], ['Expires', stamp(policy.expiresAt)],
     ['Chronology', describe(outcome.chronology)], ['Agent identity', `${intent.agentId} · supplied, unauthenticated label`],
     ['Policy digest', current.operation.policyDigest], ['Intent digest', current.operation.intentDigest],
+    ['Token display precision', verifiedLocalUnits() ? `18 decimals · LOCAL_SOURCE_RUNTIME_QUALIFIED · ControlledAssets.sol · runtime ${CONTROLLED_TOKEN_RUNTIME}` : 'Unverified; raw units only'],
     ['Evaluator', outcome.evaluatorVersion], ['Execution evidence', outcome.evidenceDigest ?? 'Not collected']
   ]);
   set('operation-json', pretty(current.operation));

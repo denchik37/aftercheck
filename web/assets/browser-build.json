@@ -1,6 +1,6 @@
 {
   "schemaVersion": "aftercheck.browser-build.v1",
-  "sourceDigest": "ec97b58681e582c121db9e7fa63462d47b3cfd7446355c5f976808392db3f219",
+  "sourceDigest": "603e09bfb85c215713bf4565298990a62a80696c38c4932de945a339a4792736",
   "typescript": "5.9.3",
   "generatorDigest": "61c979d547e0f82bf7374ec677de7defb20cd57cde622f58e5fe8b9c7f3023d2",
   "sources": [
@@ -66,7 +66,7 @@
     },
     {
       "path": "src/outcome-workspace.ts",
-      "sha256": "3baca36fdd715867c0f7f8fb111206fcb359f23633e182b1dc3731c8b43035f5"
+      "sha256": "360b11caf24eacc9ff47ff601e889972d11eab8ee60ea57c0740ddb295d09c3e"
     },
     {
       "path": "src/policy.ts",
@@ -171,8 +171,8 @@
     },
     {
       "path": "assets/outcome-workspace.js",
-      "bytes": 36436,
-      "sha256": "1943cb0f1e16aa486d681dd48ddd7d017bc5c9507546667cb6ded7caf07f992f"
+      "bytes": 39780,
+      "sha256": "bdca382eab78b4d8a27f39eb7e97d35a4b7e235729b54ca518654f50499e7bdc"
     },
     {
       "path": "assets/policy.js",

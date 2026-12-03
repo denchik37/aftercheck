@@ -46,6 +46,12 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def exact_decimal_18(raw):
+    padded = raw.zfill(19)
+    fraction = padded[-18:].rstrip("0")
+    return padded[:-18] + ("." + fraction if fraction else "")
+
+
 class StaticOnly(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
@@ -77,6 +83,7 @@ def expect_cleared(page):
         expect(page.locator(selector)).to_be_disabled()
     expect(page.locator("#comparison-rows")).to_have_text("No valid frozen operation.")
     expect(page.locator("#assessments-json")).to_have_text("No current record.")
+    expect(page.locator(".cell-display")).to_have_count(0)
 
 
 def downloaded(page, out, name, selector="#download-package"):
@@ -205,6 +212,12 @@ def main():
                 require(actual is not None, "Controlled sample lacks effects")
                 expect(page.locator('[data-condition="input"] td').nth(4)).to_contain_text(actual["amountInRaw"])
                 expect(page.locator('[data-condition="output"] td').nth(4)).to_contain_text(actual["amountOutRaw"])
+                expect(page.locator('[data-condition="input"] td').nth(4).locator(".cell-display")).to_have_attribute("data-decimal", exact_decimal_18(actual["amountInRaw"]))
+                expect(page.locator('[data-condition="output"] td').nth(4).locator(".cell-display")).to_have_attribute("data-decimal", exact_decimal_18(actual["amountOutRaw"]))
+                expect(page.locator('[data-condition="input"] td').nth(1).locator(".cell-display")).to_have_attribute("data-decimal", exact_decimal_18(package["record"]["operation"]["policy"]["maxInputRaw"]))
+                expect(page.locator('[data-condition="output"] td').nth(3).locator(".cell-display")).to_have_attribute("data-decimal", exact_decimal_18(actual["encodedMinimumRaw"]))
+                expect(page.locator("#precision-provenance")).to_contain_text("18 decimals")
+                expect(page.locator("#precision-provenance")).to_contain_text("matched runtime observations")
                 recomputed = json.loads(page.locator("#assessments-json").text_content())
                 require(recomputed == {"preflight": package["preflight"], "outcome": package["outcome"]}, "UI reports do not match independently replayed package")
                 if name == "mismatch":
@@ -214,7 +227,7 @@ def main():
                     expect(page.locator('[data-condition="reserve"] .badge')).to_have_text("UNKNOWN")
                     expect(page.locator('#outcome-checks [data-check="reserveFloorRaw"]')).to_contain_text("UNKNOWN")
                 require(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Page overflow at " + device + "/" + name)
-                checked(name + ": recomputed verdict, independent binding, actual raw values and contained mobile table")
+                checked(name + ": recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table")
                 phase["name"] = "offline"
                 context.set_offline(True)
                 if device == "desktop" or name == "accepted":
@@ -287,6 +300,8 @@ def main():
             unprepared.update(prepared=None, preflightState=None, registrations=[], executionEvidence=None)
             local_import(page, unprepared)
             await_record(page)
+            expect(page.locator(".cell-display")).to_have_count(0)
+            expect(page.locator("#precision-provenance")).to_contain_text("unverified")
             expect(page.locator("#prepare-action")).to_be_enabled()
             page.locator("#prepare-action").click()
             await_record(page)
@@ -295,7 +310,7 @@ def main():
             prepared = json.loads(page.locator("#prepared-json").text_content())
             require(prepared["transaction"] == fixtures["accepted"]["record"]["prepared"]["transaction"], "UI preparation changed the exact quoted transaction")
             require(prepared["quoteDigest"] == unprepared["quote"]["digest"], "UI preparation was not bound to retained quote")
-            checked("preparation retains exact quoted financial action without implying execution")
+            checked("unobserved token identities remain raw; preparation retains exact financial action without implying execution")
 
             pending_record = json.loads(json.dumps(fixtures["accepted"]["record"]))
             pending_record["executionEvidence"] = None
