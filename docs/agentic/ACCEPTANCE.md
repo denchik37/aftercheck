@@ -16,9 +16,12 @@ The complete functional source checkpoint is
 `1241753a9d19079a90d7fc5c50a8773497157bdf`. Its working-source verification completed
 **513 tests, 513 pass, zero failures or skips** with Node 24.22.3. TypeScript and
 deterministic browser-asset reproduction also passed. The retained complete
-controlled replay passed for all four independent cases. A separate clean-checkout
-run and subsequent exact-source GitHub CI are recorded as their own evidence,
-not inferred from this working-source run.
+controlled replay passed for all four independent cases. The same revision then
+passed fresh-install verification and actual EVM execution from a detached clean
+checkout. After refreshing all retained packages, clean checkpoint
+`ded5bf1c0a2084da25f54aed074c2fa135a43ce4` passed 513/513 again; its
+[actual log](evidence/final-records-verify.txt) is retained. Exact-source GitHub CI
+is separate evidence, not inferred from those local runs.
 
 | New focused suite | Executed tests | Material coverage |
 |---|---:|---|
@@ -81,8 +84,12 @@ replays**. The historical transaction-workspace regression passed **46 checks an
 requests, runtime errors and dialogs. Desktop/mobile screenshots were opened and
 visually inspected. [BROWSER_ACCEPTANCE.md](BROWSER_ACCEPTANCE.md) records exact
 versions, source digests, the normal-browser download failure and the working
-pinned npm Chromium fallback. The final rerun after fixture/precision updates is
-recorded there separately.
+pinned npm Chromium fallback. The final clean rerun after fixture/precision updates
+also passed **46 checks, six downloaded-package replays, zero offline requests,
+errors or dialogs**, with nine actual screenshots. Its source is the clean
+`ded5bf1c` checkpoint above; [the complete summary](evidence/browser-final-summary.json)
+and [screenshots](BROWSER_ACCEPTANCE.md#final-clean-acceptance--3-december-2026)
+are committed for review.
 
 The new browser uses fixed same-origin sample URLs and no live API key. After
 loading assets/samples, the browser harness disables network access for evaluation,

@@ -1,5 +1,47 @@
 # Outcome Contracts browser acceptance
 
+## Final clean acceptance — 3 December 2026
+
+The final application and refreshed controlled packages passed from a detached,
+clean checkout at local commit `ded5bf1c0a2084da25f54aed074c2fa135a43ce4`, tree
+`ea19bc62114251862d00fef6cf8927f5b7610e1d`. The completed run at **19:22:32 UTC**
+records `workingTreeHasChanges: false`. Fresh `npm ci --ignore-scripts --no-audit
+--no-fund` and committed-asset verification both succeeded.
+
+| Final measurement | Observed result |
+|---|---|
+| Browser | Chromium 152.0.7977.0, same pinned fallback binary documented below |
+| Source graph digest | `603e09bfb85c215713bf4565298990a62a80696c38c4932de945a339a4792736` |
+| Generated publication | 23 browser assets, 262,198 bytes |
+| Executed browser checks | **46 passed** |
+| Actual downloaded-package CLI replays | **6 passed**; all four desktop cases plus accepted at 390 and 320 px |
+| Offline-interaction requests | **0** |
+| Runtime errors / dialogs | **0 / 0** |
+| Preserved actual screenshots | **9** |
+
+The final checks include exact human token units alongside intact raw values,
+using the qualified local token source/runtime provenance. Unobserved or
+unqualified records remain raw-only. All four retained transaction identities
+match the final clean EVM capture in readiness. Canonical preflight/outcome reports
+and complete package objects matched the actual browser downloads in the offline
+CLI process.
+
+The [complete machine-readable summary](evidence/browser-final-summary.json)
+retains source identity, all checks, network events, downloaded-file hashes and
+parity results. Desktop and 320 px overview/comparison captures were opened and
+visually inspected. Amounts remain exact when wrapped; horizontal table scrolling
+is contained and the page does not overflow.
+
+| Viewport | Overview | Result | Financial comparison |
+|---|---|---|---|
+| Desktop, 1360 px | [Screenshot](screenshots/desktop-overview.png) | [Screenshot](screenshots/desktop-results.png) | [Screenshot](screenshots/desktop-comparison.png) |
+| Mobile, 390 px | [Screenshot](screenshots/mobile-overview.png) | [Screenshot](screenshots/mobile-results.png) | [Screenshot](screenshots/mobile-comparison.png) |
+| Narrow mobile, 320 px | [Screenshot](screenshots/narrow-overview.png) | [Screenshot](screenshots/narrow-results.png) | [Screenshot](screenshots/narrow-comparison.png) |
+
+The first-run and historical-regression record below is preserved as a separate
+earlier observation. Neither local run establishes a deployed application or a
+genuine Trading API response.
+
 ## First local acceptance — 3 December 2026
 
 Both browser workflows passed against the actual local static application.

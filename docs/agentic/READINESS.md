@@ -86,10 +86,16 @@ versus bound-operation findings.
 | Prepared-action conformance | Complete 2.1.2 decoding, one-command allowlist and exact binding; 24 router and 31 engine tests | Clean functional checkpoint | No | SAFE API output may include excluded commands; public runtime unqualified |
 | Controlled prospective lifecycle | Four actual operations, independent raw oracle, runtime checks; 35 reconciliation and 17 collector tests | Clean checkpoint and retained execution record | No | No public consensus or arbitrary reserve proof |
 | Portable replay | Full packages, semantic recomputation, 15 package tests and separate-process CLI replays | Clean checkpoint; final packages captured from it | No | Retained observations do not authenticate sources or refresh validity |
-| Browser operation journey | Working integrated interface; first run 46 checks/6 downloaded-package replays; historical regression 46 checks/18 ZIP replays | Final graph digest `603e09bfb85c215713bf4565298990a62a80696c38c4932de945a339a4792736`; separate browser acceptance record | No | Final clean browser run after fixture/precision refresh recorded separately |
+| Browser operation journey | Final clean run: 46 checks/6 actual downloaded-package replays, 0 offline requests/errors/dialogs, 9 screenshots; historical regression 46 checks/18 ZIP replays | Clean local commit `ded5bf1c0a2084da25f54aed074c2fa135a43ce4`, tree `ea19bc62114251862d00fef6cf8927f5b7610e1d`; [actual summary](evidence/browser-final-summary.json) | No | Local Chromium152 acceptance only; no public hosted or live API claim |
 | Security/confidentiality/provenance | Two confirmed transport issues fixed with regressions; publication scan and upstream source/license review | Functional checkpoint and review documentation | No | Engineering review, not an independent audit |
 
 ## Release levels
+
+The final refreshed records also passed **513/513 Node tests** at the clean
+browser/evidence checkpoint above. [The actual log](evidence/final-records-verify.txt)
+and [desktop/mobile screenshots](BROWSER_ACCEPTANCE.md#final-clean-acceptance--3-december-2026)
+complete local acceptance. The browser source digest is
+`603e09bfb85c215713bf4565298990a62a80696c38c4932de945a339a4792736`.
 
 | Level | Achieved status | Scope |
 |---|---|---|
