@@ -1,0 +1,14 @@
+{
+  "caseId": "policy-violation",
+  "environment": "LOCAL_EVM",
+  "submittedBy": "ISOLATED_TEST_HARNESS",
+  "noVerifierExecutionAuthority": true,
+  "policyFrozenBeforeQuote": true,
+  "quoteSource": "LOCAL_EVM_QUOTERV2_ETH_CALL",
+  "observedPreflight": "DENY",
+  "expectedPreflight": "DENY",
+  "deliberatelyProceedsAfterDenial": true,
+  "deliberatelyProceedsAfterUnknown": false,
+  "deliberatelyChangesPreparedRecipient": false,
+  "actualRecipient": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+}
