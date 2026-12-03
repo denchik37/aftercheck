@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "aftercheck.offline-public-proof-command.v1",
+  "sourceCommit": "605f66881a5943be3421cd05993d93fed57492e8",
+  "sourceTree": "3689d4488bbc1c982b169e5bdf13bd4514b838b1",
+  "sourceCleanBefore": true,
+  "command": [
+    "node",
+    "--disable-warning=ExperimentalWarning",
+    "--experimental-strip-types",
+    "scripts/outcome-local-evm/public-runtime-proof.mjs",
+    "docs/agentic/evidence/live-2026-12-03/phase-01/public-observations.json",
+    "/workspace/scratch/15c0ad974438/session-evidence/verification-605f668/evm/public-proof-final/phase01-runtime-proof.json",
+    "--public-qualification-capture"
+  ],
+  "startedAt": "2026-12-03T22:57:38.516708+00:00",
+  "finishedAt": "2026-12-03T22:57:38.848905+00:00",
+  "elapsedSeconds": 0.332,
+  "exitCode": 0,
+  "input": "docs/agentic/evidence/live-2026-12-03/phase-01/public-observations.json",
+  "inputSha256": "0ea580b779a44ffe738d63a881ddd05cf8a1be68e37d0123c7cfadcd0ee1c95e",
+  "inputMatchesCommittedBytes": true,
+  "entrypointSha256": "090ec1d3ef74bbbf2dce4655c3a56df3c64a6d3f79c4e87389c12e9c5a15eb15",
+  "output": "phase01-runtime-proof.json",
+  "outputSha256": "2e01de798ce04b145cf49f19976610ae9312e93f05e2da62acc77473c4759d65",
+  "log": "phase01-runtime-proof.log",
+  "logSha256": "0ebc8f5ffea8a7b15435bf02a0588f85f228ec0e7c4fd2dba5823304a2276774",
+  "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled",
+  "publicApiRequests": 0,
+  "publicRpcRequests": 0,
+  "evidenceScope": "New offline comparison of original retained public observations. No acquisition or qualification workflow rerun."
+}

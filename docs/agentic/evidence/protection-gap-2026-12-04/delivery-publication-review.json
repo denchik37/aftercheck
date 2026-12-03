@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "aftercheck.scoped-publication-review.v1",
+  "scope": "Candidate delivery docs, evidence and browser-time-limit adjustment; original functional publication was separately reviewed.",
+  "counts": {
+    "files": 113,
+    "archiveMembers": 1674,
+    "zipMembers": 108,
+    "textInstances": 1804
+  },
+  "findings": [],
+  "earlierReadinessAcceptanceContinuationArchivedVerbatim": true,
+  "functionalApplicationFilesUnchanged": true,
+  "privateOwnerIdentifiersIncluded": false,
+  "limitations": [
+    "Pattern scans are not proof that all confidential material is absent; exact origins, claims, source/evidence mappings and visible screenshots were reviewed separately."
+  ],
+  "privateOwnerFieldsPrinted": false,
+  "relativeLinksChecked": 219,
+  "brokenRelativeLinks": 0,
+  "whitespaceReview": {
+    "nonLogDiff": "PASS",
+    "originalRawLogs": "Preserved exactly, including their original trailing whitespace. Full git diff --check reports those retained log bytes; they were not edited to hide the original output."
+  },
+  "independentScopedCodeReview": "No blocking financial, authority or privacy regression found in reviewed baseline-to-functional delta and delivery docs/CI-only adjustment."
+}

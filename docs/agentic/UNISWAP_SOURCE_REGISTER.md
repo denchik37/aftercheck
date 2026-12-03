@@ -33,8 +33,96 @@ quote, swap, supported-chain and Permit2 references on 3 December 2026.
   is DENY. Requested deadline customization is not assumed to be honored; the
   actual returned deadline must still fit the unchanged owner policy.
 
-The remaining sections preserve the earlier research checkpoint and source URLs.
-Its outstanding-live-access statements are historical; current readiness and
+## Effective encoded output protection — additive review
+
+Rechecked on 3 December 2026 against the same Universal Router **2.1.2** commit
+`802fe4c18f47300e0f183e2a42e9146ec2ea9fc3`. Current official
+[SDK compatibility guidance](https://developers.uniswap.org/docs/trading/swapping-api/supported-chains#sdk-compatibility-for-decoding-calldata)
+still requires the version-matched parser and warns that omitting the version can
+drop `minHopPriceX36`. Generic current router documentation is not substituted for
+the pinned implementation admitted by this profile.
+
+The precise source locations are:
+
+| Pinned source | Reviewed behavior |
+|---|---|
+| [Dispatcher.sol](https://github.com/Uniswap/universal-router/blob/802fe4c18f47300e0f183e2a42e9146ec2ea9fc3/contracts/base/Dispatcher.sol#L67-L83) | The `0x00` command decodes the sixth `uint256[]` field and passes it into the V3 exact-input implementation. |
+| [V3SwapRouter.sol](https://github.com/Uniswap/universal-router/blob/802fe4c18f47300e0f183e2a42e9146ec2ea9fc3/contracts/modules/uniswap/v3/V3SwapRouter.sol#L120-L159) | Original encoded input is saved before the swap; the per-hop integer comparison runs before the separate output-minimum check. The signed pool output is negated using Solidity 0.8 checked arithmetic. |
+| [Constants.sol](https://github.com/Uniswap/universal-router/blob/802fe4c18f47300e0f183e2a42e9146ec2ea9fc3/contracts/libraries/Constants.sol#L29-L30) | The raw-unit price scale is exactly `10^36`. |
+
+The freshly retrieved pinned V3 source matched the retained Git object exactly:
+11,615 bytes, SHA-256
+`b1b161b1643e99d1be99a775ed7f044c5058c29f2451d2fcccaa31e76b01a2b9`.
+This verifies the reviewed source identity, not a new deployed-runtime observation.
+
+### Exact one-hop lower bound
+
+Let `A` be the positive **original encoded input**, `M` the ABI
+`amountOutMinimum`, `P` the optional single hop-price value, and `S = 10^36`.
+For successful output `O`, a present hop entry requires
+`floor(O × S / A) >= P`. Since all quantities are integers, this is equivalent to
+`O >= ceil(P × A / S)`. The denominator includes the pool fee; neither fee-adjusted
+input nor a later observed debit replaces `A`.
+
+The effective encoded lower bound is therefore:
+
+- Empty hop array: `E = M`.
+- One hop entry: `H = ceil(P × A / S)` and `E = max(M, H)`.
+
+The implementation calculates the ceiling with arbitrary-precision bigint, so an
+intermediate `P × A` cannot wrap. This offchain derivation does not assume the
+router itself multiplies those two operands. The router instead evaluates
+`O × S`, using checked uint256 arithmetic. With any nonempty hop array, including
+an explicit `[0]`, successful execution consequently requires
+`O <= floor((2^256 - 1) / S)`. If `E` exceeds that ceiling, the constraints have no
+admissible integer output and effective protection is **UNSUPPORTED**, with no
+reported effective amount. An empty array avoids that multiplication; it is not
+equivalent to `[0]` at the arithmetic boundary. The router's checked signed-delta
+negation also excludes output `2^255` and larger, so an empty-array minimum above
+`2^255 - 1` is unsupported.
+
+These are necessary encoded bounds under the registered one-hop runtime and token
+semantics. They do not prove available liquidity, simulation success, later code
+identity, allowances, execution or financial readiness. Multihop paths, extra
+commands, router-funded input and other unqualified forms do not receive a
+partially decoded effective floor.
+
+The additive
+[`effectiveOutcomeOutputProtection`](../../src/outcome-router.ts) result uses
+`aftercheck.ur-output-protection.v1`. Its `maximumOutputRaw` names the checked
+hop-multiplication ceiling; null means that check is absent, not unlimited EVM or
+pool capacity. On unsupported inputs, `hopMinimumRaw` may retain a mathematical
+diagnostic larger than uint256, but `effectiveMinimumRaw` is null. The focused
+[arithmetic tests](../../test/outcome-output-protection.test.mjs) compare candidate
+outputs against the router's original integer predicates, including rounding,
+large operands and both sides of the multiplication boundary.
+
+### Comparison and compatibility boundaries
+
+The four amounts use the same identified output asset: retained quoted estimate,
+original owner minimum, effective encoded minimum, and coherent matched observed
+output. Quote/action route, token, payer, recipient and input identities must be
+comparable. Unsupported or mismatched effects cannot establish an intended
+operation's observed shortfall. A separately labeled actual-transaction result may
+still be available when exact prepared-action binding fails.
+
+`max(owner minimum - E, 0)` is the protection gap;
+`max(owner minimum - observed output, 0)` is the independently observed shortfall.
+Missing qualification leaves the corresponding value unavailable rather than
+zero. The gap is a difference in constraints, not a realized loss. Raw-unit
+subtraction is exact and does not require token decimals. Human-readable precision
+requires qualified metadata for that exact asset and observation scope; no dollar
+valuation or cross-asset equivalence is inferred.
+
+Legacy v1 preflight and outcome reports remain unchanged. In particular,
+`encodedOutputProtection` and `effects.encodedMinimumRaw` retain their original
+ABI-field meaning. A stronger hop bound can close the additive effective gap
+while the historical ABI-floor check still returns DENY. Feedback reports that
+distinction and never upgrades the original advisory to ALLOW. Current readiness,
+active revision, attempt history and settlement remain separate assessments.
+
+The following sections preserve the earlier research checkpoint and source URLs.
+Their outstanding-live-access statements are historical; current readiness and
 request consumption are maintained in the linked live record.
 
 ## Historical source-research checkpoint

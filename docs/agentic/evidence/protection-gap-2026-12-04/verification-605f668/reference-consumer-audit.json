@@ -1,0 +1,48 @@
+{
+  "source": {
+    "commit": "605f66881a5943be3421cd05993d93fed57492e8",
+    "tree": "3689d4488bbc1c982b169e5bdf13bd4514b838b1",
+    "workingTreeDirty": false
+  },
+  "prospectiveConsumer": {
+    "label": "actual-prospective-feedback",
+    "input": "protection-gap-bcrQsK/adverse-protection-gap/prospective-record-before-execution.json",
+    "inputSha256": "ad73f6110f6b8c8ef3d482d5b7676e964a63b5fb7f4df87c7916f97e96ae8301",
+    "canonicalRecordSha256": "ad73f6110f6b8c8ef3d482d5b7676e964a63b5fb7f4df87c7916f97e96ae8301",
+    "responseSha256": "9d7e8faf9665cbd66d41fd0f7ab105f9f3383ebdc4e1072fc5c99a21e27115bb",
+    "state": "WAIT_FOR_PROTECTED_PROPOSAL",
+    "action": "WAIT",
+    "consumedReasonCodes": [
+      "PROTECTION_GAP"
+    ],
+    "completeCanonicalRecordUnchanged": true,
+    "policyAndCalldataUnchanged": true,
+    "attemptsAndEvidenceUnchanged": true,
+    "originalRegistrationCount": 0,
+    "executionAuthority": "NONE",
+    "publicApiRequests": 0,
+    "publicRpcRequests": 0,
+    "exitCode": 0
+  },
+  "existingAttemptConsumer": {
+    "label": "actual-existing-attempt-feedback",
+    "input": "protection-gap-bcrQsK/adverse-protection-gap/package/outcome-package.json",
+    "inputSha256": "4478eea90617a5022470f64507b53676745948a5841eecb2371def6025ff5dc6",
+    "canonicalRecordSha256": "ff4fb9611ddf0bddb5c49cbaaf03224fe474d5f2b1fb7e41409e9ec0d2e30f69",
+    "responseSha256": "3c8a5deed3f81fcac05fa7847aa65a906b98d89ff259baca7ba15f45ab6d8697",
+    "state": "WAIT_FOR_EXISTING_ATTEMPT_RECONCILIATION",
+    "action": "WAIT",
+    "consumedReasonCodes": [
+      "PROTECTION_GAP"
+    ],
+    "completeCanonicalRecordUnchanged": true,
+    "policyAndCalldataUnchanged": true,
+    "attemptsAndEvidenceUnchanged": true,
+    "originalRegistrationCount": 1,
+    "executionAuthority": "NONE",
+    "publicApiRequests": 0,
+    "publicRpcRequests": 0,
+    "exitCode": 0
+  },
+  "consumerSourceSha256": "77e78cf0e868c1c90cb70a2a5095957f6cd0654746d9dfa8e75142efa63ed181"
+}

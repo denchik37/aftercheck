@@ -63,6 +63,12 @@ availability; asynchronous completion cannot restore an older PASS.
 
 ## Developer interface
 
+The additive [financial feedback and normalized action ports](FINANCIAL_FEEDBACK_AND_ACTION_PORTS.md)
+provide the shared four-value comparison, exact signed differences, per-check agent
+reason codes and F3-facing identity/debit/attempt facts. Their CLI export and actual
+waiting reference client preserve the original v1 package reports and carry no
+reservation or execution authority.
+
 Import the TypeScript entry point using a Node 24 strip-types process or a suitable
 TypeScript toolchain. The verifier has no runtime npm dependencies:
 

@@ -1,5 +1,43 @@
 # Outcome Contracts browser acceptance
 
+## Four-value comparison acceptance — 4 December 2026
+
+The clean functional source `605f66881a5943be3421cd05993d93fed57492e8`, tree
+`3689d4488bbc1c982b169e5bdf13bd4514b838b1`, passed **103 Outcome browser checks,
+14 complete downloaded-package offline CLI comparisons and 14 canonical feedback
+comparisons**. The historical workspace separately passed 46 checks / 18 downloads.
+Both browser suites ran from the same clean checkout; all 664 tracked files
+remained unchanged.
+The graph is 25 assets / 318,394 bytes, source digest
+`00dcba30df6d48fde535eaae88c9cdaadb926cba1f3f12beaaa6524633dc7775`.
+
+Six actual retained local scenarios are visible, including the new favorable-quote
+protection gap and separate protected positive control. Each four-value card and
+signed difference is checked against independent integer expectations at 1360,
+390 and 320 pixels. Mismatch leaves intended observed output unavailable while
+separate actual-transaction quantities remain inspectable. Invalid inputs and edits
+clear feedback/exports; no prior result reappears through a delayed file read.
+
+The new Agent feedback JSON download is compared byte-for-byte with a separate
+network-disabled CLI evaluation, including original record preservation, captured
+time basis and no execution authority. The unchanged actual phase 04 package is
+still imported and replayed on desktop/mobile, with its 602 prepared bytes, DENY
+preflight, UNKNOWN outcome and no observed execution. No public API/RPC request
+is made by this browser test.
+
+The existing Python 3.12 / Playwright 1.62 runtime and recorded Chromium 152.0.7977.0
+were reused locally; no fresh browser download is claimed. Zero offline requests,
+page errors and dialogs were observed. Actual source/command/hash records,
+screenshots and download/replay outputs are retained in the
+[current evidence index](evidence/protection-gap-2026-12-04/).
+Development screenshots below retain their dirty `11b1ff91` identity in their
+manifests; final clean-source evidence is separate.
+
+- [Desktop four-value comparison](evidence/protection-gap-2026-12-04/development-browser-desktop-comparison.png)
+- [Mobile four-value comparison](evidence/protection-gap-2026-12-04/development-browser-mobile-comparison.png)
+- [320 px four-value comparison](evidence/protection-gap-2026-12-04/development-browser-narrow-comparison.png)
+
+
 ## Live continuation acceptance — 3 December 2026
 
 The final corrected application passed at public functional source

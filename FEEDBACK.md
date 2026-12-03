@@ -236,3 +236,27 @@ semantics and current runtimes did not establish simulation readiness, external
 permissions or execution. No public transaction was registered or observed; the
 financial outcome remained UNKNOWN. Full source/CI acceptance is tracked
 separately from this successful acquisition workflow.
+
+## F1 protection-gap demonstration — 4 December 2026
+
+A real isolated experiment now separates quote quality from encoded protection.
+A genuine local Quoter output satisfies the owner's original minimum while the
+prepared transaction permits less output. Aftercheck returns DENY. A documented
+isolated harness override executes those exact bytes after a separate actual swap
+moves pool state. The resulting successful transaction meets its encoded floor
+and misses the owner's original minimum; a separate positive control passes.
+This is controlled local evidence, not a new Trading API response or public swap.
+
+The comparison exposes all four exact quantities and stable agent feedback.
+Review of pinned Universal Router 2.1.2 source confirms that the hop-price array may
+impose a stronger floor than `amountOutMinimum` alone. The shared effective-protection
+helper accounts for both and checked arithmetic. A reference consumer actually reads the
+new prospective adverse record and chooses `WAIT_FOR_PROTECTED_PROPOSAL` without
+changing the owner policy or prepared calldata. See
+[F1_PROTECTION_GAP.md](docs/agentic/F1_PROTECTION_GAP.md).
+
+No new owner API response was acquired in this continuation. The earlier returned
+deadline mismatch remains unresolved by evidence; request headroom is not treated
+as a fix. Every future acquired action must independently satisfy its original
+frozen expiry. Readiness and privacy prerequisites are recorded separately from
+support for the action's command semantics.

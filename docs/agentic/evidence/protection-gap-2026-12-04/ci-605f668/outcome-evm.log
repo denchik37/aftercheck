@@ -1,0 +1,300 @@
+﻿2026-12-03T22:41:46.7057545Z Current runner version: '2.338.2'
+2026-12-03T22:41:46.7077784Z ##[group]Runner Image Provisioner
+2026-12-03T22:41:46.7078697Z Hosted Compute Agent
+2026-12-03T22:41:46.7079325Z Version: 20261111.635
+2026-12-03T22:41:46.7079853Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T22:41:46.7080474Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T22:41:46.7081094Z Worker ID: {bb493952-72d0-4962-b56d-10c2a45cd52d}
+2026-12-03T22:41:46.7081687Z Region: westus3
+2026-12-03T22:41:46.7082366Z Cloud: Azure
+2026-12-03T22:41:46.7082819Z ##[endgroup]
+2026-12-03T22:41:46.7084251Z ##[group]Operating System
+2026-12-03T22:41:46.7084846Z Ubuntu
+2026-12-03T22:41:46.7085288Z 26.04.1
+2026-12-03T22:41:46.7085992Z LTS
+2026-12-03T22:41:46.7086467Z ##[endgroup]
+2026-12-03T22:41:46.7086932Z ##[group]Runner Image
+2026-12-03T22:41:46.7087468Z Image: ubuntu-26.04
+2026-12-03T22:41:46.7087976Z Version: 20261129.15.1
+2026-12-03T22:41:46.7089308Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T22:41:46.7090576Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T22:41:46.7091398Z ##[endgroup]
+2026-12-03T22:41:46.7092318Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T22:41:46.7094184Z Contents: read
+2026-12-03T22:41:46.7094687Z Metadata: read
+2026-12-03T22:41:46.7095197Z ##[endgroup]
+2026-12-03T22:41:46.7096873Z Secret source: Actions
+2026-12-03T22:41:46.7097604Z Cache mode: write
+2026-12-03T22:41:46.7098317Z Prepare workflow directory
+2026-12-03T22:41:46.7362864Z Prepare all required actions
+2026-12-03T22:41:46.7419973Z Getting action download info
+2026-12-03T22:41:47.1809772Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-03T22:41:47.2814587Z Download action repository 'actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444' (SHA:a0853c24544627f65ddf259abe73b1d18a591444)
+2026-12-03T22:41:47.3676537Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T22:41:47.5588251Z Complete job name: outcome-evm
+2026-12-03T22:41:47.6320234Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-03T22:41:47.6321127Z with:
+2026-12-03T22:41:47.6321516Z   persist-credentials: false
+2026-12-03T22:41:47.6321980Z   repository: denchik37/aftercheck
+2026-12-03T22:41:47.6325244Z   token: ***
+2026-12-03T22:41:47.6325625Z   ssh-strict: true
+2026-12-03T22:41:47.6326013Z   ssh-user: git
+2026-12-03T22:41:47.6326385Z   clean: true
+2026-12-03T22:41:47.6326781Z   sparse-checkout-cone-mode: true
+2026-12-03T22:41:47.6327237Z   fetch-depth: 1
+2026-12-03T22:41:47.6327618Z   fetch-tags: false
+2026-12-03T22:41:47.6328029Z   show-progress: true
+2026-12-03T22:41:47.6328426Z   lfs: false
+2026-12-03T22:41:47.6328947Z   submodules: false
+2026-12-03T22:41:47.6329356Z   set-safe-directory: true
+2026-12-03T22:41:47.6329803Z   allow-unsafe-pr-checkout: false
+2026-12-03T22:41:47.6330464Z ##[endgroup]
+2026-12-03T22:41:47.8752994Z Syncing repository: denchik37/aftercheck
+2026-12-03T22:41:47.8754642Z ##[group]Getting Git version info
+2026-12-03T22:41:47.8755276Z Working directory is '/home/runner/work/aftercheck/aftercheck'
+2026-12-03T22:41:47.8756169Z [command]/usr/bin/git version
+2026-12-03T22:41:47.8756656Z git version 2.56.1
+2026-12-03T22:41:47.8766667Z ##[endgroup]
+2026-12-03T22:41:47.8780070Z Temporarily overriding HOME='/home/runner/work/_temp/ae9e90b4-46c0-4c9f-97a3-88bb4aff0e17' before making global git config changes
+2026-12-03T22:41:47.8782243Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:41:47.8784092Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aftercheck/aftercheck
+2026-12-03T22:41:47.8843985Z Deleting the contents of '/home/runner/work/aftercheck/aftercheck'
+2026-12-03T22:41:47.8847506Z ##[group]Initializing the repository
+2026-12-03T22:41:47.8851532Z [command]/usr/bin/git init /home/runner/work/aftercheck/aftercheck
+2026-12-03T22:41:47.8938257Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T22:41:47.8939877Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T22:41:47.8940710Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T22:41:47.8941392Z hint: call:
+2026-12-03T22:41:47.8941873Z hint:
+2026-12-03T22:41:47.8942342Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T22:41:47.8942896Z hint:
+2026-12-03T22:41:47.8943399Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T22:41:47.8944184Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T22:41:47.8944873Z hint:
+2026-12-03T22:41:47.8945356Z hint: 	git branch -m <name>
+2026-12-03T22:41:47.8945869Z hint:
+2026-12-03T22:41:47.8946649Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T22:41:47.8950984Z Initialized empty Git repository in /home/runner/work/aftercheck/aftercheck/.git/
+2026-12-03T22:41:47.8968687Z [command]/usr/bin/git remote add origin https://github.com/denchik37/aftercheck
+2026-12-03T22:41:47.9006688Z ##[endgroup]
+2026-12-03T22:41:47.9007794Z ##[group]Disabling automatic garbage collection
+2026-12-03T22:41:47.9011061Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T22:41:47.9044430Z ##[endgroup]
+2026-12-03T22:41:47.9045431Z ##[group]Setting up auth
+2026-12-03T22:41:47.9049613Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:41:47.9090829Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:41:47.9539430Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:41:47.9562167Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:41:47.9808938Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:41:47.9837579Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:41:48.0066065Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T22:41:48.0100538Z ##[endgroup]
+2026-12-03T22:41:48.0101577Z ##[group]Fetching the repository
+2026-12-03T22:41:48.0107938Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +605f66881a5943be3421cd05993d93fed57492e8:refs/remotes/origin/verification/f1-protection-gap
+2026-12-03T22:41:49.0797920Z From https://github.com/denchik37/aftercheck
+2026-12-03T22:41:49.0800142Z  * [new ref]         605f66881a5943be3421cd05993d93fed57492e8 -> origin/verification/f1-protection-gap
+2026-12-03T22:41:49.0803817Z ##[endgroup]
+2026-12-03T22:41:49.0805208Z ##[group]Determining the checkout info
+2026-12-03T22:41:49.0806742Z ##[endgroup]
+2026-12-03T22:41:49.0809858Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T22:41:49.0856990Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T22:41:49.0883183Z ##[group]Checking out the ref
+2026-12-03T22:41:49.0887571Z [command]/usr/bin/git checkout --progress --force -B verification/f1-protection-gap refs/remotes/origin/verification/f1-protection-gap
+2026-12-03T22:41:49.1519565Z Switched to a new branch 'verification/f1-protection-gap'
+2026-12-03T22:41:49.1523902Z branch 'verification/f1-protection-gap' set up to track 'origin/verification/f1-protection-gap'.
+2026-12-03T22:41:49.1533115Z ##[endgroup]
+2026-12-03T22:41:49.1576674Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T22:41:49.1597137Z 605f66881a5943be3421cd05993d93fed57492e8
+2026-12-03T22:41:49.1606629Z ##[group]Removing auth
+2026-12-03T22:41:49.1609479Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:41:49.1636811Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:41:49.1869874Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:41:49.1889252Z http.https://github.com/.extraheader
+2026-12-03T22:41:49.1895232Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T22:41:49.1922804Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:41:49.2142243Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:41:49.2167665Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:41:49.2388644Z ##[endgroup]
+2026-12-03T22:41:49.2767970Z ##[group]Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+2026-12-03T22:41:49.2769474Z with:
+2026-12-03T22:41:49.2770112Z   node-version: 24
+2026-12-03T22:41:49.2770813Z   always-auth: false
+2026-12-03T22:41:49.2771552Z   check-latest: false
+2026-12-03T22:41:49.2779171Z   token: ***
+2026-12-03T22:41:49.2779906Z   package-manager-cache: true
+2026-12-03T22:41:49.2780712Z ##[endgroup]
+2026-12-03T22:41:49.4002549Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-03T22:41:49.4005797Z (node:2288) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T22:41:49.4009333Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T22:41:49.4012071Z ##[group]Environment details
+2026-12-03T22:41:51.9143521Z node: v24.22.3
+2026-12-03T22:41:51.9143801Z npm: 11.19.1
+2026-12-03T22:41:51.9143990Z yarn: 1.22.22
+2026-12-03T22:41:51.9145104Z ##[endgroup]
+2026-12-03T22:41:51.9266353Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-03T22:41:51.9266780Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-03T22:41:51.9267186Z [36;1mnpm ci --prefix scripts/outcome-local-evm --ignore-scripts --no-audit --no-fund[0m
+2026-12-03T22:41:51.9348951Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:41:51.9349189Z ##[endgroup]
+2026-12-03T22:41:53.5328957Z 
+2026-12-03T22:41:53.5335669Z added 3 packages in 2s
+2026-12-03T22:41:54.0403876Z npm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+2026-12-03T22:41:54.0681768Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+2026-12-03T22:41:54.1076827Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-12-03T22:41:55.0791849Z 
+2026-12-03T22:41:55.0792676Z added 47 packages in 1s
+2026-12-03T22:41:55.0976049Z ##[group]Run npm run setup --prefix scripts/outcome-local-evm
+2026-12-03T22:41:55.0976445Z [36;1mnpm run setup --prefix scripts/outcome-local-evm[0m
+2026-12-03T22:41:55.0976756Z [36;1mnpm run compile --prefix scripts/outcome-local-evm[0m
+2026-12-03T22:41:55.0977096Z [36;1mnode scripts/outcome-local-evm/compile-public-permit2.mjs[0m
+2026-12-03T22:41:55.0977490Z [36;1mnode scripts/outcome-local-evm/compile-public-signature-checker.mjs[0m
+2026-12-03T22:41:55.1008315Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:41:55.1008899Z ##[endgroup]
+2026-12-03T22:41:55.1785248Z 
+2026-12-03T22:41:55.1785877Z > aftercheck-outcome-local-evm@0.1.0 setup
+2026-12-03T22:41:55.1786213Z > node setup.mjs
+2026-12-03T22:41:55.1786347Z 
+2026-12-03T22:42:05.2391455Z Pinned official Universal Router 802fe4c18f47300e0f183e2a42e9146ec2ea9fc3 ready. No blockchain or Trading API access performed.
+2026-12-03T22:42:05.3206738Z 
+2026-12-03T22:42:05.3207568Z > aftercheck-outcome-local-evm@0.1.0 compile
+2026-12-03T22:42:05.3208040Z > node compile.mjs
+2026-12-03T22:42:05.3208168Z 
+2026-12-03T22:42:05.9866476Z Compiling official Universal Router 2.1.2 with solc 0.8.26, Cancun, IR, 3000 optimizer runs.
+2026-12-03T22:42:17.8195052Z Compiling pinned official Permit2 with solc 0.8.17.
+2026-12-03T22:42:31.0214672Z Compiling original plain local test assets.
+2026-12-03T22:42:31.2943052Z Compilation complete. Artifacts remain in ignored output/; verifier has no EVM/compiler dependency.
+2026-12-03T22:42:57.5805790Z Reproduced public Permit2 from pinned source; 9152 runtime bytes, two compiler-declared immutables; zero network requests.
+2026-12-03T22:42:59.0670107Z Reproduced linked SignatureChecker from authenticated source; zero network requests.
+2026-12-03T22:42:59.0928714Z ##[group]Run node --test scripts/outcome-local-evm/runtime-proof.test.mjs scripts/outcome-local-evm/public-runtime-proof.test.mjs scripts/outcome-local-evm/public-signature-proof.test.mjs
+2026-12-03T22:42:59.0929798Z [36;1mnode --test scripts/outcome-local-evm/runtime-proof.test.mjs scripts/outcome-local-evm/public-runtime-proof.test.mjs scripts/outcome-local-evm/public-signature-proof.test.mjs[0m
+2026-12-03T22:42:59.0958885Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:42:59.0959107Z ##[endgroup]
+2026-12-03T22:42:59.4995425Z ✔ constructed matching capture recomputes all public code/identity checks and retains synthetic provenance (21.724572ms)
+2026-12-03T22:42:59.4996900Z ✔ proxy bytecode alone cannot qualify mutable USDC implementation (26.252889ms)
+2026-12-03T22:42:59.4998076Z ✔ wrong chain, reorg, non-hash-bound read and state override are conflicts (25.149835ms)
+2026-12-03T22:42:59.4999826Z ✔ wrong route, extra duplicate observations, changed compiler settings and malformed code cannot qualify (23.021022ms)
+2026-12-03T22:42:59.5004145Z ✔ unavailable PublicNode read remains incomplete and its remote error text is never reflected (3.299055ms)
+2026-12-03T22:42:59.5005503Z ✔ public Permit2 input and reproduced program remain independently pinned (4.209764ms)
+2026-12-03T22:42:59.5006960Z ✔ qualification capture normalization retains rows and requires explicit provenance, schema and chain (1.745084ms)
+2026-12-03T22:42:59.5134314Z ✔ linked library accepts only its explicit address relocation and precise metadata digest exception (4.24696ms)
+2026-12-03T22:42:59.5136399Z ✔ wrong library address, executable mutation, malformed bytes and metadata format fail (10.221358ms)
+2026-12-03T22:42:59.5137616Z ✔ library capture verifies canonical hash-bound identity without inventing public provenance (6.479696ms)
+2026-12-03T22:42:59.5139317Z ✔ public router expectations bind Sepolia chain, contract and every deployment target while preserving local defaults (9.428593ms)
+2026-12-03T22:42:59.5140531Z ✔ Permit2 domain changes with both chain and verifying address (3.577007ms)
+2026-12-03T22:42:59.5141549Z ✔ compiled runtime comparison checks exact immutable words and every other byte (3.026082ms)
+2026-12-03T22:42:59.5142835Z ✔ pool proof admits fee-500/spacing-10 only when explicitly selected and computes its independent liquidity bound (0.810029ms)
+2026-12-03T22:42:59.5143925Z ℹ tests 14
+2026-12-03T22:42:59.5144380Z ℹ suites 0
+2026-12-03T22:42:59.5144775Z ℹ pass 14
+2026-12-03T22:42:59.5145176Z ℹ fail 0
+2026-12-03T22:42:59.5145558Z ℹ cancelled 0
+2026-12-03T22:42:59.5145933Z ℹ skipped 0
+2026-12-03T22:42:59.5146290Z ℹ todo 0
+2026-12-03T22:42:59.5146695Z ℹ duration_ms 388.970918
+2026-12-03T22:42:59.5222978Z ##[group]Run node --experimental-strip-types --test scripts/outcome-local-evm/local-clock.test.mjs
+2026-12-03T22:42:59.5223688Z [36;1mnode --experimental-strip-types --test scripts/outcome-local-evm/local-clock.test.mjs[0m
+2026-12-03T22:42:59.5252973Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:42:59.5253196Z ##[endgroup]
+2026-12-03T22:43:00.0830071Z Actual local clock regression preserved at /home/runner/work/aftercheck/aftercheck/scripts/outcome-local-evm/output/clock-regression-jrtM6K
+2026-12-03T22:43:00.0867740Z ✔ Actual local EVM reproduces a one-second chronology conflict and schedules a coherent replacement block (391.83873ms)
+2026-12-03T22:43:05.0952160Z ℹ tests 1
+2026-12-03T22:43:05.0952480Z ℹ suites 0
+2026-12-03T22:43:05.0952757Z ℹ pass 1
+2026-12-03T22:43:05.0953021Z ℹ fail 0
+2026-12-03T22:43:05.0953293Z ℹ cancelled 0
+2026-12-03T22:43:05.0953592Z ℹ skipped 0
+2026-12-03T22:43:05.0953850Z ℹ todo 0
+2026-12-03T22:43:05.0954175Z ℹ duration_ms 5540.893101
+2026-12-03T22:43:05.1032468Z ##[group]Run set -o pipefail
+2026-12-03T22:43:05.1032750Z [36;1mset -o pipefail[0m
+2026-12-03T22:43:05.1033167Z [36;1mnpm run demo --prefix scripts/outcome-local-evm 2>&1 | tee scripts/outcome-local-evm/output/controlled-run.log[0m
+2026-12-03T22:43:05.1062265Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:43:05.1062485Z ##[endgroup]
+2026-12-03T22:43:05.1851433Z 
+2026-12-03T22:43:05.1852165Z > aftercheck-outcome-local-evm@0.1.0 demo
+2026-12-03T22:43:05.1852755Z > node --disable-warning=ExperimentalWarning --experimental-strip-types run.mjs
+2026-12-03T22:43:05.1853031Z 
+2026-12-03T22:43:06.5689166Z Official contracts deployed to disposable chain 31337; no public network used.
+2026-12-03T22:43:07.5467628Z accepted: ALLOW_ADVISORY -> MATCH/SUCCEEDED/PASS; tx 0xb67f8fc64fd5dcb69357d37ed45fed0819a467677dc1787b7b5d743291a0c1be; exact input 1000000000000000000; actual output 996999005991991025; encoded minimum 990000000000000000; owner minimum 990000000000000000.
+2026-12-03T22:43:08.5250462Z policy-violation: DENY -> MATCH/SUCCEEDED/VIOLATION; tx 0xd36922fe40b7f5c89846cbe259f84946ddc1eac6281ff0d8d3ed6216984a28d8; exact input 1000000000000000000; actual output 996997017979937173; encoded minimum 990000000000000000; owner minimum 1000000000000000000.
+2026-12-03T22:43:09.5326950Z execution-mismatch: ALLOW_ADVISORY -> MISMATCH/SUCCEEDED/UNKNOWN; tx 0x2243ad3579c22d186eb95db2616764e1b09d314ded4d18c58ccd184d2ae636b3; exact input 1000000000000000000; actual output 996995029973829448; encoded minimum 990000000000000000; owner minimum 990000000000000000.
+2026-12-03T22:43:10.5130658Z reserve-unknown: UNKNOWN -> MATCH/SUCCEEDED/UNKNOWN; tx 0xa4ac8c8dd5c44d0ce2a0b0c6cd28027c7bc6359076aff164b2c09db982ac0263; exact input 1000000000000000000; actual output 996993041973667825; encoded minimum 990000000000000000; owner minimum 990000000000000000.
+2026-12-03T22:43:10.5163477Z Four actual controlled swap executions retained. Shutdown removes the disposable chain.
+2026-12-03T22:43:15.5434516Z ##[group]Run set -o pipefail
+2026-12-03T22:43:15.5434937Z [36;1mset -o pipefail[0m
+2026-12-03T22:43:15.5435805Z [36;1mnode --experimental-strip-types --test scripts/outcome-local-evm/protection-gap.test.mjs 2>&1 | tee scripts/outcome-local-evm/output/protection-gap-tests.log[0m
+2026-12-03T22:43:15.5467241Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:43:15.5467481Z ##[endgroup]
+2026-12-03T22:43:15.7829498Z ✔ independent exact vectors place the genuine quote above the frozen owner floor and the changed-state output between both floors (0.855398ms)
+2026-12-03T22:43:15.7831463Z ✔ constant-liquidity arithmetic refuses crossed ticks, another bitmap range, reverse input and inexact operands (1.282961ms)
+2026-12-03T22:43:20.6263099Z MATCHED_ACTUAL_PROTECTION_GAP: quote 996997017979937173 >= owner 996000000000000000; encoded 990000000000000000 <= actual 991059641994297716 < owner; positive PASS, adverse VIOLATION; public requests 0.
+2026-12-03T22:43:20.6264623Z {"status":"MATCHED_ACTUAL_PROTECTION_GAP","outputDirectory":"/home/runner/work/aftercheck/aftercheck/scripts/outcome-local-evm/output/protection-gap-mYo0u5","manifest":"manifest.json"}
+2026-12-03T22:43:21.4626202Z Independent actual protection-gap replays retained at /home/runner/work/aftercheck/aftercheck/scripts/outcome-local-evm/output/protection-gap-replays-ZOUs8h
+2026-12-03T22:43:21.4632911Z ✔ actual protection-gap and positive operations preserve chronology, all encoded protections, exact binding and portable replay (5685.556025ms)
+2026-12-03T22:43:25.6530287Z ℹ tests 3
+2026-12-03T22:43:25.6530796Z ℹ suites 0
+2026-12-03T22:43:25.6531832Z ℹ pass 3
+2026-12-03T22:43:25.6532134Z ℹ fail 0
+2026-12-03T22:43:25.6532424Z ℹ cancelled 0
+2026-12-03T22:43:25.6532881Z ℹ skipped 0
+2026-12-03T22:43:25.6533158Z ℹ todo 0
+2026-12-03T22:43:25.6533499Z ℹ duration_ms 10076.522067
+2026-12-03T22:43:25.6617508Z ##[group]Run set -o pipefail
+2026-12-03T22:43:25.6617778Z [36;1mset -o pipefail[0m
+2026-12-03T22:43:25.6618310Z [36;1mnode --experimental-strip-types scripts/outcome-local-evm/run-metadata-suffix.mjs 2>&1 | tee scripts/outcome-local-evm/output/metadata-execution.log[0m
+2026-12-03T22:43:25.6647862Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:43:25.6648086Z ##[endgroup]
+2026-12-03T22:43:27.3446471Z MATCHED_CONTROLLED_EXECUTION: full 602-byte calldata sent unchanged; output 999499001000748499; zero public requests. Evidence: /home/runner/work/aftercheck/aftercheck/scripts/outcome-local-evm/output/metadata-suffix-n3Vm6L
+2026-12-03T22:43:32.3651337Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-03T22:43:32.3651684Z with:
+2026-12-03T22:43:32.3651871Z   name: outcome-evm-47219873476-1
+2026-12-03T22:43:32.3653737Z   path: scripts/outcome-local-evm/output/cases/
+scripts/outcome-local-evm/output/qualification.json
+scripts/outcome-local-evm/output/runtime-source-comparison.json
+scripts/outcome-local-evm/output/execution-record.json
+scripts/outcome-local-evm/output/compiled/source-hashes.json
+scripts/outcome-local-evm/output/controlled-run.log
+scripts/outcome-local-evm/output/metadata-suffix-*/
+scripts/outcome-local-evm/output/metadata-execution.log
+scripts/outcome-local-evm/output/clock-regression-*/
+scripts/outcome-local-evm/output/protection-gap-*/
+scripts/outcome-local-evm/output/protection-gap-tests.log
+scripts/outcome-local-evm/output/compiled/public-*.json
+
+2026-12-03T22:43:32.3655589Z   if-no-files-found: error
+2026-12-03T22:43:32.3655793Z   retention-days: 30
+2026-12-03T22:43:32.3656014Z   compression-level: 6
+2026-12-03T22:43:32.3656207Z   overwrite: false
+2026-12-03T22:43:32.3656396Z   include-hidden-files: false
+2026-12-03T22:43:32.3656602Z ##[endgroup]
+2026-12-03T22:43:32.5003353Z (node:2979) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T22:43:32.5004007Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T22:43:32.5456706Z With the provided path, there will be 184 files uploaded
+2026-12-03T22:43:32.5469381Z Artifact name is valid!
+2026-12-03T22:43:32.5469797Z Root directory input is valid!
+2026-12-03T22:43:33.0610424Z Beginning upload of artifact content to blob storage
+2026-12-03T22:43:33.4126825Z (node:2979) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T22:43:34.0917041Z Uploaded bytes 2356021
+2026-12-03T22:43:34.1487512Z Finished uploading artifact content to blob storage!
+2026-12-03T22:43:34.1488302Z SHA256 digest of uploaded artifact zip is 3151791a96a54091aaa6117ff3a5629bf66a42ddc76235c83a81fed6d17e5b6f
+2026-12-03T22:43:34.1489393Z Finalizing artifact upload
+2026-12-03T22:43:34.5311510Z Artifact outcome-evm-47219873476-1.zip successfully finalized. Artifact ID 15781066987
+2026-12-03T22:43:34.5312780Z Artifact outcome-evm-47219873476-1 has been successfully uploaded! Final size is 2356021 bytes. Artifact ID is 15781066987
+2026-12-03T22:43:34.5318218Z Artifact download URL: https://github.com/denchik37/aftercheck/actions/runs/47219873476/artifacts/15781066987
+2026-12-03T22:43:34.5502668Z Post job cleanup.
+2026-12-03T22:43:34.6488383Z (node:2992) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T22:43:34.6489579Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T22:43:34.6689239Z Post job cleanup.
+2026-12-03T22:43:34.7434703Z [command]/usr/bin/git version
+2026-12-03T22:43:34.7472741Z git version 2.56.1
+2026-12-03T22:43:34.7506474Z Temporarily overriding HOME='/home/runner/work/_temp/8baaa53c-3fd1-4fca-8fb1-cb7d265fee8f' before making global git config changes
+2026-12-03T22:43:34.7507355Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:43:34.7512074Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aftercheck/aftercheck
+2026-12-03T22:43:34.7550268Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:43:34.7581780Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:43:34.7863229Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:43:34.7902765Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:43:34.8174875Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:43:34.8260160Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:43:34.8627403Z Cleaning up orphan processes
+2026-12-03T22:43:34.8916980Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

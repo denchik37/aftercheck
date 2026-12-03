@@ -1,131 +1,125 @@
-# Outcome Contracts readiness — live qualification continuation
+# F1 readiness — output protection and agent feedback
 
-**3 December 2026.** Genuine Trading API acquisition and the narrow Sepolia
-execution profile are now demonstrated by retained read-only observations.
-The controlled lifecycle remains verified. A matching owner-authorized public
-swap and a deployed Outcome Contracts application have not been established.
-The [earlier controlled readiness record](READINESS_CONTROLLED_2026-12-03.md)
-is preserved verbatim as a historical checkpoint; its zero-live ledger and
-credential instructions are superseded by this continuation.
+**4 December 2026.** The current F1 continuation adds an actual favorable-quote /
+insufficient-protection experiment, a shared four-value comparison, machine-readable
+agent feedback and normalized action/settlement ports. Existing reports, public
+captures, the four earlier controlled cases and the retrospective inspector remain
+preserved. The approved flagship direction is **Control Tower**, with the planned
+**Tomorrow Is Payday** story; a multi-agent treasury coordinator and Control Tower
+application are subsequent work.
 
-## Repository and source identities
+## Exact source and scope
 
-The sole repository is `denchik37/aftercheck`. Main remains
-`0f837b3188ac9c888cb38f50939cf351653753dc`. The continuation descends from PR #47's
-previous verified head `a2369e6a920eeb6f7df298499f00ea4cc0689f96`.
-No merge, public transaction, approval or deployment was performed.
+The sole repository is `denchik37/aftercheck`. This continuation started from the
+actual open PR #47 head `11b1ff91c321c26e446623629736c8db16620ebd`, after inspecting
+main `0f837b3188ac9c888cb38f50939cf351653753dc`, open PR #46 at
+`d679597890c8d2e709e857bbb19a8f37046d5b33`, active branches and the final baseline
+push/PR CI. PR #46 remains separate; no merge or deployment is included.
 
-The live public-profile capture uses exact public source
-[`6c9246c1e20b3dc45c61b72f04702fbcef003c50`](https://github.com/denchik37/aftercheck/commit/6c9246c1e20b3dc45c61b72f04702fbcef003c50),
-tree `e78c30de4b18515702417fede7b82429f4298708`, on
-`qualification/f1-sepolia-04`. Earlier acquisition commits and original artifact
-identities remain in the [archive index](evidence/live-2026-12-03/archive-index.json).
-Publication through Git Data changes commit metadata; identical source trees are
-checked separately. Original capture/test identities are never relabeled.
+Functional source is
+[`605f66881a5943be3421cd05993d93fed57492e8`](https://github.com/denchik37/aftercheck/commit/605f66881a5943be3421cd05993d93fed57492e8),
+tree `3689d4488bbc1c982b169e5bdf13bd4514b838b1`, published on
+`verification/f1-protection-gap`. Its identical local implementation tree was
+committed as `9645abd37a4a459f7711445cb597b0281260c437`; publication metadata gives
+the public commit a different identity. Development captures retain their original
+dirty `11b1ff91` identity rather than being relabeled as this clean pin.
 
-The final functional correction is [4f599c40955634999b84d8f7b6e813e9a443b607](https://github.com/denchik37/aftercheck/commit/4f599c40955634999b84d8f7b6e813e9a443b607),
-tree `002c1c7fbe811949e298b8e7201bcc01d942ed57`, on `verification/f1-live-final` and in the
-continuation of `feat/outcome-contracts` / [PR #47](https://github.com/denchik37/aftercheck/pull/47).
-Its [Verify CI](https://github.com/denchik37/aftercheck/actions/runs/47208404405) completed **SUCCESS** in all three jobs:
-Node/regression, browser, and isolated EVM. The final evidence/documentation commit
-is a descendant of this functional pin; it does not change application behavior.
-[Source-publication mappings](evidence/live-2026-12-03/source-publication.json)
-retain exact local/public tree correspondence.
+The [previous live readiness record](READINESS_LIVE_2026-12-03.md) is archived
+verbatim, including its 602-test checkpoint and historical request accounting.
+Current verification evidence is indexed in
+[evidence/protection-gap-2026-12-04](evidence/protection-gap-2026-12-04/).
 
-## Actual live qualification
+## Actual financial mechanism
 
-The existing `UNISWAP_API_KEY` GitHub Actions secret was used only by the reviewed
-acquisition step, mapped to `AFTERCHECK_UNISWAP_API_KEY`. The fixed endpoint was
-Ethereum Sepolia PublicNode. The single-use workflow rejects repeated grants
-before injecting credentials, records requests before dispatch, and performs
-publication review and offline replay separately without that secret.
+The new experiment uses actual isolated chain-31337 executions with plain local
+18-decimal assets, the reviewed one-hop fee-3000 profile and genuine local
+QuoterV2 calls. It is not a public Trading API execution or a valuation claim.
 
-| Observation | Actual result |
-|---|---|
-| Genuine quote | Four retained Sepolia quote responses; CLASSIC USDC → WETH, one V3 pool, fee 500 |
-| Prepared action | Exact `/swap` response: one `0x00` command, 602 complete bytes including the retained quote-ID trailer, zero native value, wallet payer |
-| Public identities | Router 2.1.2, factory, Permit2, pool, USDC proxy/implementation/linked library and WETH runtimes pinned; current block-bound transfer eligibility and precision checked |
-| Latest public preflight | **DENY**: deadline exceeds the original instruction. Simulation disabled and approvals unresolved remain independently UNKNOWN |
-| Public execution | None; no owner-controlled prospective transaction or receipt is represented |
-| Independent replay | Original phase 04 package reproduces DENY / unavailable binding / unknown execution and outcome with networking disabled |
+| Exact raw output quantity | Positive control | Protection-gap case |
+|---|---:|---:|
+| Genuine quote | 996999005991991025 | 996997017979937173 |
+| Owner minimum frozen before quote | 996000000000000000 | 996000000000000000 |
+| Effective encoded minimum | 996000000000000000 | 990000000000000000 |
+| Actual observed output | 996999005991991025 | 991059641994297716 |
+| Advisory / scoped policy outcome | ALLOW_ADVISORY / PASS | DENY / VIOLATION |
 
-Latest quote output is `21125897313699` raw WETH; encoded minimum is
-`21020267827130`, for `1000000` raw test USDC. The one-raw-unit policy minimum
-belongs to a deliberately illustrative feasibility probe, not an owner policy.
-The requested deadline was `1796335026`, the encoded deadline `1796335032`, and
-the frozen expiry `1796335031`. Five seconds of request headroom did **not** make
-the API honor that boundary. The original policy and action are unchanged.
+A different local account actually moves the pool after the adverse quote. An
+explicit isolated harness override then submits the denied transaction unchanged.
+The receipt succeeds, exact binding is MATCH, and observed output remains above
+the enforced floor while below the original owner requirement. The gap is
+`6000000000000000` raw; the observed shortfall is `4940358005702284` raw.
+Independent integer expectations, actual balance observations and complete offline
+replays agree. The older case whose quote was already below its owner floor is
+retained separately. See [F1_PROTECTION_GAP.md](F1_PROTECTION_GAP.md).
 
-The public documentation address is a read-only input. Ownership, external
-execution authority, financial consent and independent chronology are not inferred
-from its use. See [the complete live record](LIVE_QUALIFICATION.md).
+## Implemented interfaces
 
-## Cumulative resource accounting
+- `effectiveOutcomeOutputProtection` accounts for the complete admitted ABI and
+  hop-price protection, checked arithmetic and infeasible bounds. It grants no
+  runtime, liquidity or current-state qualification by itself.
+- `operationFeedback` exposes quoted/owner/effective/observed amounts, exact signed
+  differences and nonnegative deficits, stable per-check codes and evidence refs.
+  Mismatched effects remain separate from the intended operation's observed output.
+- `normalizedOutcomeAction` combines explicit environment/account/asset identity,
+  immutable references, decoded input, qualified debit bound, current assessment,
+  durable attempt uncertainty and conservative settlement observations. It reserves
+  nothing and always returns no release instruction.
+- The browser displays the four values and exports shared feedback. CLI feedback
+  export recomputes deterministically without networking. The reference consumer
+  actually chooses WAIT_FOR_PROTECTED_PROPOSAL on the genuine prospective adverse
+  record while preserving the original policy and calldata.
+- Public owner-plan acquisition now requires explicit `PUBLIC_APPROVED` disclosure
+  before credential injection. This does not create a private Actions transport.
 
-| Resource | Confirmed consumed | Authorized ceiling | Remaining |
+Detailed contracts and policy-layer distinctions are in
+[FINANCIAL_FEEDBACK_AND_ACTION_PORTS.md](FINANCIAL_FEEDBACK_AND_ACTION_PORTS.md).
+The required future ordering is supported prepared action → favorable current
+preflight → atomic shared reservation → durable external handoff.
+
+## Public operation and request budget
+
+Original genuine public captures from phases 01–04 and their failures are unchanged. Phase 04
+still replays as DENY with no observed execution: its returned deadline exceeded
+frozen expiry, and requested headroom did not remedy that mismatch. Do not rerun
+that spent plan, relax the policy or rewrite its calldata.
+
+| Resource | Confirmed consumed | Ceiling | Remaining |
 |---|---:|---:|---:|
 | Trading API | 11 | 25 | 14 |
-| Public RPC | 75 | 150 | 75 |
-| Public transactions / approvals | 0 | Not authorized | None authorized |
-| Additional provider expenditure | 0 | 0 | 0 |
+| Public RPC | 84 | 150 | 66 |
+| Public approvals / swaps | 0 | Separate authority required | None authorized |
 
-This includes the earlier one-request credential check and every retained phase,
-including the phase 03 RPC error. Failed attempts are not refunded.
-The [machine-readable accounting](evidence/live-2026-12-03/request-accounting.json)
-is reconciled against all original ledgers. A future complete preflight plus one
-public outcome collection needs 25 + 31 = 56 RPC requests, leaving 19 of the
-current allowance. Another complete 31-read recapture would need a new budget
-decision; a rerun does not reset the authorization.
+The previous 11/75 total is confirmed against the original ledgers. Nine additional
+authorized prerequisite reads are retained privately; account-associated policy,
+observations and captures are not public fixtures. The reviewed next acquisition
+allocation is unused: at most 3 API / 25 RPC, with prior counts of 11 API / 84 RPC.
+A later complete 31-RPC outcome collection would leave 10 RPC after maximum
+acquisition; another full collection does not fit. Failed/interrupted dispatches
+still consume budget.
 
-## Source-bound verification
+Actual owner parameters and the private disclosure decision have been received.
+The public repository's existing-secret owner-plan workflow cannot honor private
+input/capture handling unchanged, and the existing API credential is not configured
+in the private execution runtime. No owner operation was frozen or acquired while
+that boundary remains unresolved. External prerequisites and exact public execution
+remain separate owner-controlled steps. No new credential is requested.
 
-A fresh detached checkout at `6c9246c1` passed **599/599** Node tests, TypeScript,
-reproducible browser assets, historical/controlled/CRE demos, 14 source-proof tests,
-actual public runtime comparison (24/24), linked-library comparison, four actual
-local EVM swaps and the separate full-calldata metadata experiment. The historical
-browser passed 46 checks and 18 real exported-package replays.
+## Release levels
 
-The final clean checkout at `4f599c40` passed **602/602** Node tests with zero
-failures/skips, fresh installs and source compilation, one actual clock-skew
-regression, four actual swaps, and **59 Outcome browser checks / eight complete
-browser-download CLI replays**. Four new complete packages assembled from those
-actual swaps separately reproduced all original reports and independent raw
-expectations, with exits 0/2/3/3. All 548 tracked files stayed byte-identical.
-The [original QA summary](evidence/live-2026-12-03/verification-4f599c4/qa-summary.json),
-[actual verification log](evidence/live-2026-12-03/verification-4f599c4/verify.txt),
-[fresh package replay record](evidence/live-2026-12-03/verification-4f599c4/fresh-package-replay-summary.json)
-and [browser evidence](BROWSER_ACCEPTANCE.md) retain those exact source identities.
+| Level | Current position |
+|---|---|
+| Engineering foundation | Existing qualified F1 foundation plus additive financial-feedback/action ports |
+| Controlled lifecycle | Actual original four cases plus the stronger protection-gap/positive experiment; source-specific verification recorded below |
+| Prospective public lifecycle | Not complete: private acquisition path, current compatible preparation and separately authorized external execution/collection remain |
+| Hosted product | Not deployed by this continuation |
+| F2 monitoring / F3 coordinator / F4 Control Tower | Planned subsequent work; no completion claim |
 
-Two real harness failures remain preserved: phase 03 CI correctly caught a one-second
-Anvil/host chronology disagreement; the phase 04 Outcome browser harness incorrectly
-required its expected visible refusal alert to be hidden. Both were corrected and
-reproduced successfully at the final pin. The verifier's financial/chronology checks
-were unchanged. The earlier failed runs are not relabeled as passing runs.
-
-## Release levels and remaining gates
-
-| Level | Status | Scope |
-|---|---|---|
-| 1 — Engineering foundation | Achieved in the implemented controlled and source-qualified public scope | Exact policy/intent, quote, whole action, advisory checks, profile/debit identity, durable attempt journal and replay |
-| 2 — Complete controlled lifecycle | Achieved; final corrected source verified | Actual disposable execution, exact binding, independent effects, violations/unknowns and offline replay |
-| 3 — Prospective public-testnet demonstration | **Not achieved** | Actual owner account and original policy, compatible fresh action, separately authorized external approvals/execution, public observations and complete replay package remain necessary |
-| 4 — Hosted interactive experience | **Not achieved** | No new deployment or public-origin acceptance |
-
-F2 can consume the versioned registry and existing complete decoder. F3 can
-consume environment/account/asset references, profile-qualified executable debit,
-assessment/attempt identities and conservative settlement facts. Full monitoring
-and shared-capital coordination are not implemented. See [LINEAGE.md](LINEAGE.md)
-and [NEXT_FEATURES.md](NEXT_FEATURES.md).
-
-## Next owner input and release work
-
-Supply a disposable Sepolia EOA and recipient, exact input/cap/minimum, and explicit
-freshness/validity. The [preparation guide](TESTNET_PREPARATION.md) provides the
-strict generator and reviewed one-shot owner-plan path using the existing secret.
-No seed, private key or new API credential is required. An owner-approved policy
-and executable owner transaction cannot be manufactured from missing inputs.
-
-After fresh read-only evaluation, approve only the precise external prerequisites
-and action you choose to perform. Preserve handoff uncertainty and register the
-actual hash. Separate main merge and deployment authorization still apply.
-[CONTINUATION.md](CONTINUATION.md) identifies only the remaining work.
+Clean-source local verification and complete functional CI have passed, including
+the Node, browser and actual local-EVM gates. The original browser cancellation
+and successful isolated retry remain recorded in the
+[CI evidence](evidence/protection-gap-2026-12-04/ci-605f668/summary.json).
+The delivery change increases only that job's time limit from 12 to 20 minutes
+after the observed slow dependency installation; all checks remain required.
+Final delivery push/PR statuses must be read against their exact head, separately
+from this functional-source verification. See [ACCEPTANCE.md](ACCEPTANCE.md) and
+[CONTINUATION.md](CONTINUATION.md).

@@ -1,0 +1,1055 @@
+﻿2026-12-03T22:57:11.5229400Z Current runner version: '2.338.2'
+2026-12-03T22:57:11.5248990Z ##[group]Runner Image Provisioner
+2026-12-03T22:57:11.5249637Z Hosted Compute Agent
+2026-12-03T22:57:11.5250051Z Version: 20261111.635
+2026-12-03T22:57:11.5250531Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T22:57:11.5251052Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T22:57:11.5251536Z Worker ID: {968d16c2-315d-4093-b395-9e87e0ae1b48}
+2026-12-03T22:57:11.5252093Z Region: us-east-1
+2026-12-03T22:57:11.5252471Z Cloud: AWS
+2026-12-03T22:57:11.5252873Z ##[endgroup]
+2026-12-03T22:57:11.5254196Z ##[group]Operating System
+2026-12-03T22:57:11.5254919Z Ubuntu
+2026-12-03T22:57:11.5255516Z 26.04.1
+2026-12-03T22:57:11.5255928Z LTS
+2026-12-03T22:57:11.5256320Z ##[endgroup]
+2026-12-03T22:57:11.5256713Z ##[group]Runner Image
+2026-12-03T22:57:11.5257151Z Image: ubuntu-26.04
+2026-12-03T22:57:11.5257615Z Version: 20261129.15.1
+2026-12-03T22:57:11.5258510Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T22:57:11.5259658Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T22:57:11.5260332Z ##[endgroup]
+2026-12-03T22:57:11.5261246Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T22:57:11.5263423Z Contents: read
+2026-12-03T22:57:11.5263852Z Metadata: read
+2026-12-03T22:57:11.5264246Z ##[endgroup]
+2026-12-03T22:57:11.5265971Z Secret source: Actions
+2026-12-03T22:57:11.5266623Z Cache mode: write
+2026-12-03T22:57:11.5267293Z Prepare workflow directory
+2026-12-03T22:57:11.5537120Z Prepare all required actions
+2026-12-03T22:57:11.5589355Z Getting action download info
+2026-12-03T22:57:11.8358742Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-03T22:57:13.8092729Z Download action repository 'actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444' (SHA:a0853c24544627f65ddf259abe73b1d18a591444)
+2026-12-03T22:57:13.9845972Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T22:57:14.3292589Z Complete job name: browser
+2026-12-03T22:57:14.3893943Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-03T22:57:14.3894597Z with:
+2026-12-03T22:57:14.3894927Z   persist-credentials: false
+2026-12-03T22:57:14.3895340Z   repository: denchik37/aftercheck
+2026-12-03T22:57:14.3897349Z   token: ***
+2026-12-03T22:57:14.3897669Z   ssh-strict: true
+2026-12-03T22:57:14.3897970Z   ssh-user: git
+2026-12-03T22:57:14.3898236Z   clean: true
+2026-12-03T22:57:14.3898510Z   sparse-checkout-cone-mode: true
+2026-12-03T22:57:14.3898795Z   fetch-depth: 1
+2026-12-03T22:57:14.3899097Z   fetch-tags: false
+2026-12-03T22:57:14.3899374Z   show-progress: true
+2026-12-03T22:57:14.3899637Z   lfs: false
+2026-12-03T22:57:14.3899894Z   submodules: false
+2026-12-03T22:57:14.3900167Z   set-safe-directory: true
+2026-12-03T22:57:14.3900519Z   allow-unsafe-pr-checkout: false
+2026-12-03T22:57:14.3900998Z env:
+2026-12-03T22:57:14.3901294Z   AFTERCHECK_BROWSER_VENV: /tmp/aftercheck-browser-venv
+2026-12-03T22:57:14.3901635Z ##[endgroup]
+2026-12-03T22:57:18.3479020Z Syncing repository: denchik37/aftercheck
+2026-12-03T22:57:18.3481035Z ##[group]Getting Git version info
+2026-12-03T22:57:18.3481651Z Working directory is '/home/runner/work/aftercheck/aftercheck'
+2026-12-03T22:57:18.3482410Z [command]/usr/bin/git version
+2026-12-03T22:57:18.3486027Z git version 2.56.1
+2026-12-03T22:57:18.3500743Z ##[endgroup]
+2026-12-03T22:57:18.3511508Z Temporarily overriding HOME='/home/runner/work/_temp/b2dcde36-d998-4ce9-890c-20d0fabc2d65' before making global git config changes
+2026-12-03T22:57:18.3512596Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:57:18.3514756Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aftercheck/aftercheck
+2026-12-03T22:57:18.3960254Z Deleting the contents of '/home/runner/work/aftercheck/aftercheck'
+2026-12-03T22:57:18.3969683Z ##[group]Initializing the repository
+2026-12-03T22:57:18.3970398Z [command]/usr/bin/git init /home/runner/work/aftercheck/aftercheck
+2026-12-03T22:57:18.4488552Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T22:57:18.4489082Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T22:57:18.4489666Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T22:57:18.4490022Z hint: call:
+2026-12-03T22:57:18.4490214Z hint:
+2026-12-03T22:57:18.4490527Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T22:57:18.4490802Z hint:
+2026-12-03T22:57:18.4491337Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T22:57:18.4491904Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T22:57:18.4492239Z hint:
+2026-12-03T22:57:18.4492508Z hint: 	git branch -m <name>
+2026-12-03T22:57:18.4492763Z hint:
+2026-12-03T22:57:18.4493232Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T22:57:18.4512387Z Initialized empty Git repository in /home/runner/work/aftercheck/aftercheck/.git/
+2026-12-03T22:57:18.4520504Z [command]/usr/bin/git remote add origin https://github.com/denchik37/aftercheck
+2026-12-03T22:57:18.4581036Z ##[endgroup]
+2026-12-03T22:57:18.4581641Z ##[group]Disabling automatic garbage collection
+2026-12-03T22:57:18.4584274Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T22:57:18.4606536Z ##[endgroup]
+2026-12-03T22:57:18.4607079Z ##[group]Setting up auth
+2026-12-03T22:57:18.4611457Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:57:18.4633784Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:57:18.7401247Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:57:18.7411472Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:57:18.7595745Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:57:18.7621289Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:57:18.7791844Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T22:57:18.7816494Z ##[endgroup]
+2026-12-03T22:57:18.7817114Z ##[group]Fetching the repository
+2026-12-03T22:57:18.7822680Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +605f66881a5943be3421cd05993d93fed57492e8:refs/remotes/origin/verification/f1-protection-gap
+2026-12-03T22:57:19.6781125Z From https://github.com/denchik37/aftercheck
+2026-12-03T22:57:19.6782010Z  * [new ref]         605f66881a5943be3421cd05993d93fed57492e8 -> origin/verification/f1-protection-gap
+2026-12-03T22:57:19.6785108Z ##[endgroup]
+2026-12-03T22:57:19.6785689Z ##[group]Determining the checkout info
+2026-12-03T22:57:19.6787382Z ##[endgroup]
+2026-12-03T22:57:19.6792746Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T22:57:19.6860744Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T22:57:19.6863630Z ##[group]Checking out the ref
+2026-12-03T22:57:19.6866570Z [command]/usr/bin/git checkout --progress --force -B verification/f1-protection-gap refs/remotes/origin/verification/f1-protection-gap
+2026-12-03T22:57:19.7435641Z Switched to a new branch 'verification/f1-protection-gap'
+2026-12-03T22:57:19.7443152Z branch 'verification/f1-protection-gap' set up to track 'origin/verification/f1-protection-gap'.
+2026-12-03T22:57:19.7450591Z ##[endgroup]
+2026-12-03T22:57:19.7495289Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T22:57:19.7511702Z 605f66881a5943be3421cd05993d93fed57492e8
+2026-12-03T22:57:19.7520566Z ##[group]Removing auth
+2026-12-03T22:57:19.7521034Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:57:19.7541991Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:57:19.7724775Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:57:19.7740279Z http.https://github.com/.extraheader
+2026-12-03T22:57:19.7745729Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T22:57:19.7766110Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:57:19.7937150Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:57:19.7956239Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:57:19.8125501Z ##[endgroup]
+2026-12-03T22:57:19.8316548Z ##[group]Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+2026-12-03T22:57:19.8316928Z with:
+2026-12-03T22:57:19.8317146Z   node-version: 24
+2026-12-03T22:57:19.8317373Z   always-auth: false
+2026-12-03T22:57:19.8317650Z   check-latest: false
+2026-12-03T22:57:19.8319452Z   token: ***
+2026-12-03T22:57:19.8319704Z   package-manager-cache: true
+2026-12-03T22:57:19.8319997Z env:
+2026-12-03T22:57:19.8320269Z   AFTERCHECK_BROWSER_VENV: /tmp/aftercheck-browser-venv
+2026-12-03T22:57:19.8320570Z ##[endgroup]
+2026-12-03T22:57:20.1199234Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-03T22:57:20.1203329Z (node:2441) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T22:57:20.1204072Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T22:57:20.1205500Z ##[group]Environment details
+2026-12-03T22:57:24.9477554Z node: v24.22.3
+2026-12-03T22:57:24.9478113Z npm: 11.19.1
+2026-12-03T22:57:24.9478372Z yarn: 1.22.22
+2026-12-03T22:57:24.9478986Z ##[endgroup]
+2026-12-03T22:57:24.9581584Z ##[group]Run mkdir -p output/browser
+2026-12-03T22:57:24.9582021Z [36;1mmkdir -p output/browser[0m
+2026-12-03T22:57:24.9582363Z [36;1mgit rev-parse HEAD > output/browser/source-revision.txt[0m
+2026-12-03T22:57:24.9582756Z [36;1mpython3 -m venv "$AFTERCHECK_BROWSER_VENV"[0m
+2026-12-03T22:57:24.9583626Z [36;1m"$AFTERCHECK_BROWSER_VENV/bin/pip" install --disable-pip-version-check -r test/browser-requirements.txt[0m
+2026-12-03T22:57:24.9584172Z [36;1m"$AFTERCHECK_BROWSER_VENV/bin/python" -m playwright install --with-deps chromium[0m
+2026-12-03T22:57:24.9946629Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:57:24.9946935Z env:
+2026-12-03T22:57:24.9947302Z   AFTERCHECK_BROWSER_VENV: /tmp/aftercheck-browser-venv
+2026-12-03T22:57:24.9947610Z ##[endgroup]
+2026-12-03T22:57:28.0800856Z Collecting playwright==1.62.0 (from -r test/browser-requirements.txt (line 2))
+2026-12-03T22:57:28.1521123Z   Downloading playwright-1.62.0-py3-none-manylinux1_x86_64.whl.metadata (3.3 kB)
+2026-12-03T22:57:28.1757049Z Collecting pyee==13.0.1 (from -r test/browser-requirements.txt (line 3))
+2026-12-03T22:57:28.1981600Z   Downloading pyee-13.0.1-py3-none-any.whl.metadata (3.0 kB)
+2026-12-03T22:57:28.3231827Z Collecting greenlet==3.5.5 (from -r test/browser-requirements.txt (line 4))
+2026-12-03T22:57:28.3471078Z   Downloading greenlet-3.5.5-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-12-03T22:57:28.3711236Z Collecting typing_extensions==4.16.0 (from -r test/browser-requirements.txt (line 5))
+2026-12-03T22:57:28.3933735Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-03T22:57:28.4239901Z Downloading playwright-1.62.0-py3-none-manylinux1_x86_64.whl (47.7 MB)
+2026-12-03T22:57:28.8262162Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.7/47.7 MB 137.1 MB/s eta 0:00:00
+2026-12-03T22:57:28.8490655Z Downloading pyee-13.0.1-py3-none-any.whl (15 kB)
+2026-12-03T22:57:28.8745436Z Downloading greenlet-3.5.5-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (670 kB)
+2026-12-03T22:57:28.8792807Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 670.8/670.8 kB 164.5 MB/s eta 0:00:00
+2026-12-03T22:57:28.9016829Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-03T22:57:28.9440892Z Installing collected packages: typing_extensions, greenlet, pyee, playwright
+2026-12-03T22:57:29.6738797Z 
+2026-12-03T22:57:29.6748674Z Successfully installed greenlet-3.5.5 playwright-1.62.0 pyee-13.0.1 typing_extensions-4.16.0
+2026-12-03T22:57:29.9990665Z Installing dependencies...
+2026-12-03T22:57:30.0041293Z Switching to root user to install dependencies...
+2026-12-03T22:57:30.1105800Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-03T22:57:30.1618546Z Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-03T22:57:30.1619789Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-03T22:57:30.1658401Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-03T22:57:30.1713159Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-03T22:57:30.1766168Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-03T22:57:30.2978946Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [195 kB]
+2026-12-03T22:57:30.2994801Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [939 kB]
+2026-12-03T22:57:30.3150727Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [209 kB]
+2026-12-03T22:57:30.3174577Z Get:24 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [180 kB]
+2026-12-03T22:57:30.3193848Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [435 kB]
+2026-12-03T22:57:30.3281898Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [140 kB]
+2026-12-03T22:57:30.3320647Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [662 kB]
+2026-12-03T22:57:30.3381703Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [136 kB]
+2026-12-03T22:57:30.3410335Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+2026-12-03T22:57:30.3447291Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+2026-12-03T22:57:30.3473763Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [779 kB]
+2026-12-03T22:57:30.3590008Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [169 kB]
+2026-12-03T22:57:30.3639326Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [247 kB]
+2026-12-03T22:57:30.3673628Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [82.8 kB]
+2026-12-03T22:57:30.3707260Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+2026-12-03T22:57:30.3785529Z Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+2026-12-03T22:57:30.3822812Z Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-03T22:57:30.3848595Z Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-03T22:57:39.8387741Z Fetched 5437 kB in 1s (10.8 MB/s)
+2026-12-03T22:57:40.4022649Z Reading package lists...
+2026-12-03T22:57:40.4231269Z Reading package lists...
+2026-12-03T22:57:40.5324491Z Building dependency tree...
+2026-12-03T22:57:40.5330704Z Reading state information...
+2026-12-03T22:57:40.5607769Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-03T22:57:40.5608575Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-03T22:57:40.5609037Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-03T22:57:40.5609495Z libatk1.0-0t64 set to manually installed.
+2026-12-03T22:57:40.5610023Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-03T22:57:40.5610435Z libatspi2.0-0t64 set to manually installed.
+2026-12-03T22:57:40.5610866Z libcairo2 is already the newest version (1.18.4-3).
+2026-12-03T22:57:40.5611271Z libcairo2 set to manually installed.
+2026-12-03T22:57:40.5611749Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.3).
+2026-12-03T22:57:40.5612473Z libcups2t64 set to manually installed.
+2026-12-03T22:57:40.5612903Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4).
+2026-12-03T22:57:40.5613598Z libdbus-1-3 set to manually installed.
+2026-12-03T22:57:40.5613976Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-12-03T22:57:40.5614348Z libglib2.0-0t64 set to manually installed.
+2026-12-03T22:57:40.5614794Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-12-03T22:57:40.5615132Z libnspr4 set to manually installed.
+2026-12-03T22:57:40.5615582Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-12-03T22:57:40.5615935Z libnss3 set to manually installed.
+2026-12-03T22:57:40.5616282Z libpango-1.0-0 is already the newest version (1.57.0-1).
+2026-12-03T22:57:40.5616651Z libpango-1.0-0 set to manually installed.
+2026-12-03T22:57:40.5617027Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-12-03T22:57:40.5617383Z libx11-6 set to manually installed.
+2026-12-03T22:57:40.5617718Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-12-03T22:57:40.5618057Z libxcb1 set to manually installed.
+2026-12-03T22:57:40.5618418Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-12-03T22:57:40.5618799Z libxcomposite1 set to manually installed.
+2026-12-03T22:57:40.5619152Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-12-03T22:57:40.5619778Z libxdamage1 set to manually installed.
+2026-12-03T22:57:40.5620148Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-12-03T22:57:40.5620483Z libxext6 set to manually installed.
+2026-12-03T22:57:40.5620830Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-12-03T22:57:40.5621207Z libxfixes3 set to manually installed.
+2026-12-03T22:57:40.5621546Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-12-03T22:57:40.5621902Z libxkbcommon0 set to manually installed.
+2026-12-03T22:57:40.5622262Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-12-03T22:57:40.5622600Z libxrandr2 set to manually installed.
+2026-12-03T22:57:40.5623089Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-03T22:57:40.5623539Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-12-03T22:57:40.5623985Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-12-03T22:57:40.5624349Z libfontconfig1 set to manually installed.
+2026-12-03T22:57:40.5624780Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-12-03T22:57:40.5625636Z libfreetype6 set to manually installed.
+2026-12-03T22:57:40.5626024Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-12-03T22:57:40.5626388Z fonts-liberation set to manually installed.
+2026-12-03T22:57:40.5990847Z Solving dependencies...
+2026-12-03T22:57:40.6822157Z The following additional packages will be installed:
+2026-12-03T22:57:40.6823216Z   libasound2-data libdrm-amdgpu1 libdrm-common libdrm-intel1 libgl1-mesa-dri
+2026-12-03T22:57:40.6829557Z   libglx-mesa0 mesa-libgallium xfonts-encodings xfonts-utils
+2026-12-03T22:57:40.6836815Z Recommended packages:
+2026-12-03T22:57:40.6837191Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-12-03T22:57:40.8246331Z The following NEW packages will be installed:
+2026-12-03T22:57:40.8246994Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-03T22:57:40.8255074Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-03T22:57:40.8255494Z   xfonts-utils
+2026-12-03T22:57:40.8259599Z The following packages will be upgraded:
+2026-12-03T22:57:40.8260107Z   libasound2-data libasound2t64 libdrm-amdgpu1 libdrm-common libdrm-intel1
+2026-12-03T22:57:40.8265715Z   libdrm2 libgbm1 libgl1-mesa-dri libglx-mesa0 mesa-libgallium
+2026-12-03T22:57:40.8426804Z 10 upgraded, 9 newly installed, 0 to remove and 41 not upgraded.
+2026-12-03T22:57:40.8427426Z Need to get 35.1 MB of archives.
+2026-12-03T22:57:40.8428150Z After this operation, 84.5 MB of additional disk space will be used.
+2026-12-03T22:57:40.8428782Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-03T22:57:40.8708919Z Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-12-03T22:57:40.9478937Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+2026-12-03T22:57:40.9632570Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+2026-12-03T22:57:40.9813246Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-12-03T22:57:41.0877793Z Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-12-03T22:57:41.1052676Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-12-03T22:57:41.1920630Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-12-03T22:57:41.3219563Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+2026-12-03T22:57:41.3530623Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+2026-12-03T22:57:41.3683887Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+2026-12-03T22:57:41.3842239Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+2026-12-03T22:57:41.4009063Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+2026-12-03T22:57:41.4181584Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+2026-12-03T22:57:41.4360627Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+2026-12-03T22:57:41.4522217Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+2026-12-03T22:57:41.6393694Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-12-03T22:57:41.6712047Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-12-03T22:57:41.6902606Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-12-03T22:57:41.7210067Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-12-03T22:57:42.8240517Z Fetched 35.1 MB in 1s (38.9 MB/s)
+2026-12-03T22:57:42.9501429Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-03T22:57:43.0175524Z (Reading database ... 
+2026-12-03T22:57:43.0175932Z (Reading database ... 5%
+2026-12-03T22:57:43.0176355Z (Reading database ... 10%
+2026-12-03T22:57:43.0176786Z (Reading database ... 15%
+2026-12-03T22:57:43.0177048Z (Reading database ... 20%
+2026-12-03T22:57:43.0177350Z (Reading database ... 25%
+2026-12-03T22:57:43.0177628Z (Reading database ... 30%
+2026-12-03T22:57:43.0177876Z (Reading database ... 35%
+2026-12-03T22:57:43.0178131Z (Reading database ... 40%
+2026-12-03T22:57:43.0178379Z (Reading database ... 45%
+2026-12-03T22:57:43.0178651Z (Reading database ... 50%
+2026-12-03T22:57:43.6624194Z (Reading database ... 55%
+2026-12-03T22:57:43.7474544Z (Reading database ... 60%
+2026-12-03T22:57:43.8384712Z (Reading database ... 65%
+2026-12-03T22:57:43.9147864Z (Reading database ... 70%
+2026-12-03T22:57:44.0921732Z (Reading database ... 75%
+2026-12-03T22:57:45.4889683Z (Reading database ... 80%
+2026-12-03T22:57:47.0164818Z (Reading database ... 85%
+2026-12-03T22:57:47.4816746Z (Reading database ... 90%
+2026-12-03T22:57:48.4941535Z (Reading database ... 95%
+2026-12-03T22:57:48.4942095Z (Reading database ... 100%
+2026-12-03T22:57:48.4942557Z (Reading database ... 214064 files and directories currently installed.)
+2026-12-03T22:57:48.4984119Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-12-03T22:57:48.5054166Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-03T22:57:48.7177966Z Preparing to unpack .../01-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+2026-12-03T22:57:48.7188556Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-03T22:57:48.7791416Z Preparing to unpack .../02-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-03T22:57:48.8457862Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-03T22:57:48.8610333Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-03T22:57:48.8714524Z Preparing to unpack .../03-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-12-03T22:57:48.8718506Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-03T22:57:48.9409901Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-03T22:57:48.9510156Z Preparing to unpack .../04-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-12-03T22:57:48.9515226Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-03T22:57:48.9658098Z Selecting previously unselected package fonts-unifont.
+2026-12-03T22:57:48.9757757Z Preparing to unpack .../05-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-12-03T22:57:48.9761865Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-12-03T22:57:49.0693531Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-03T22:57:49.0793042Z Preparing to unpack .../06-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-12-03T22:57:49.0895365Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-03T22:57:49.1720008Z Preparing to unpack .../07-libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+2026-12-03T22:57:49.1742345Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-03T22:57:49.2744647Z Preparing to unpack .../08-libasound2-data_1.2.15.3-1ubuntu1.3_all.deb ...
+2026-12-03T22:57:49.2754773Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-03T22:57:49.4092071Z Preparing to unpack .../09-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-03T22:57:49.4113642Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-03T22:57:49.4356645Z Preparing to unpack .../10-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-03T22:57:49.4372156Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-03T22:57:49.4958226Z Preparing to unpack .../11-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-03T22:57:49.5085304Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-03T22:57:49.6588594Z Preparing to unpack .../12-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-03T22:57:49.6604920Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-03T22:57:49.6871887Z Preparing to unpack .../13-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-03T22:57:49.6888329Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-03T22:57:49.7150570Z Preparing to unpack .../14-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-03T22:57:49.7166257Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-03T22:57:49.9172658Z Selecting previously unselected package xfonts-encodings.
+2026-12-03T22:57:49.9273910Z Preparing to unpack .../15-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-12-03T22:57:49.9277419Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-03T22:57:49.9451953Z Selecting previously unselected package xfonts-utils.
+2026-12-03T22:57:49.9549821Z Preparing to unpack .../16-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-12-03T22:57:49.9555222Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-12-03T22:57:50.0234587Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-03T22:57:50.0333907Z Preparing to unpack .../17-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-12-03T22:57:50.0338554Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-03T22:57:50.0531126Z Selecting previously unselected package xfonts-scalable.
+2026-12-03T22:57:50.0634182Z Preparing to unpack .../18-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-12-03T22:57:50.0641088Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-03T22:57:50.0941503Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-03T22:57:50.1037483Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-03T22:57:50.1048141Z Setting up libasound2-data (1.2.15.3-1ubuntu1.3) ...
+2026-12-03T22:57:50.1060732Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) ...
+2026-12-03T22:57:50.1071418Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-03T22:57:50.1081613Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-03T22:57:50.1093251Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-03T22:57:50.1132273Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-03T22:57:50.1140761Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-03T22:57:50.1152743Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-12-03T22:57:50.1164363Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-12-03T22:57:50.1200678Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-03T22:57:50.1210823Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-03T22:57:50.2580946Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-03T22:57:50.2855316Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-03T22:57:50.2865640Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-03T22:57:50.2877766Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-03T22:57:50.2888019Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-03T22:57:50.2899415Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-03T22:57:50.2959751Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-03T22:57:50.2975680Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-03T22:57:50.3374677Z Not building database; man-db/auto-update is not 'true'.
+2026-12-03T22:57:50.3385070Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-03T22:57:50.4865087Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-03T22:57:56.6928767Z 
+2026-12-03T22:57:56.6929571Z Running kernel seems to be up-to-date.
+2026-12-03T22:57:56.6929922Z 
+2026-12-03T22:57:56.6930052Z Restarting services...
+2026-12-03T22:57:56.7014085Z 
+2026-12-03T22:57:56.7014625Z Service restarts being deferred:
+2026-12-03T22:57:56.7020473Z  systemctl restart hosted-compute-agent.service
+2026-12-03T22:57:56.7020750Z 
+2026-12-03T22:57:56.7021041Z No containers need to be restarted.
+2026-12-03T22:57:56.7021258Z 
+2026-12-03T22:57:56.7021432Z No user sessions are running outdated binaries.
+2026-12-03T22:57:56.7021683Z 
+2026-12-03T22:57:56.7022006Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T22:57:57.4114006Z Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip
+2026-12-03T22:57:58.3164593Z |                                                                                |   0% of 184.3 MiB
+2026-12-03T22:58:07.9618670Z |■■■■■■■■                                                                        |  10% of 184.3 MiB
+2026-12-03T22:58:09.5184440Z |■■■■■■■■■■■■■■■■                                                                |  20% of 184.3 MiB
+2026-12-03T22:58:09.7890684Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 184.3 MiB
+2026-12-03T22:58:09.8868543Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 184.3 MiB
+2026-12-03T22:58:09.9503517Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 184.3 MiB
+2026-12-03T22:58:10.0564780Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 184.3 MiB
+2026-12-03T22:58:10.1361051Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 184.3 MiB
+2026-12-03T22:58:10.1889513Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 184.3 MiB
+2026-12-03T22:58:10.2626852Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 184.3 MiB
+2026-12-03T22:58:10.3415405Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 184.3 MiB
+2026-12-03T22:58:12.9044872Z Chrome for Testing 151.0.7922.34 (playwright chromium v1234) downloaded to /home/runner/.cache/ms-playwright/chromium-1234
+2026-12-03T22:58:12.9046930Z Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+2026-12-03T22:58:13.7606319Z |                                                                                |   0% of 2.3 MiB
+2026-12-03T22:58:13.7633250Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+2026-12-03T22:58:13.7647190Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+2026-12-03T22:58:13.7662172Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+2026-12-03T22:58:13.7677257Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-03T22:58:13.7685751Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-03T22:58:13.7699662Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-03T22:58:13.7708542Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-03T22:58:13.7727003Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-03T22:58:13.7735460Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-03T22:58:13.7767261Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-03T22:58:13.8163355Z FFmpeg (playwright ffmpeg v1011) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+2026-12-03T22:58:13.8165725Z Downloading Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip
+2026-12-03T22:58:14.7078361Z |                                                                                |   0% of 114.7 MiB
+2026-12-03T22:58:17.2317634Z |■■■■■■■■                                                                        |  10% of 114.7 MiB
+2026-12-03T22:58:20.3417348Z |■■■■■■■■■■■■■■■■                                                                |  20% of 114.7 MiB
+2026-12-03T22:58:23.2856672Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 114.7 MiB
+2026-12-03T22:58:25.8323351Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 114.7 MiB
+2026-12-03T22:58:26.1079465Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 114.7 MiB
+2026-12-03T22:58:26.1954499Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 114.7 MiB
+2026-12-03T22:58:26.2342200Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 114.7 MiB
+2026-12-03T22:58:26.2676572Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 114.7 MiB
+2026-12-03T22:58:26.3116455Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 114.7 MiB
+2026-12-03T22:58:26.3505163Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 114.7 MiB
+2026-12-03T22:58:28.1970976Z Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1234
+2026-12-03T22:58:28.2155460Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-03T22:58:28.2155876Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-03T22:58:28.2156361Z [36;1mnode scripts/build-browser.mjs --check[0m
+2026-12-03T22:58:28.2173617Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:58:28.2173893Z env:
+2026-12-03T22:58:28.2174175Z   AFTERCHECK_BROWSER_VENV: /tmp/aftercheck-browser-venv
+2026-12-03T22:58:28.2174476Z ##[endgroup]
+2026-12-03T22:58:29.9571552Z 
+2026-12-03T22:58:29.9572043Z added 3 packages in 2s
+2026-12-03T22:58:30.5448902Z Verified 25 browser assets, 318394 bytes; source digest 00dcba30df6d48fde535eaae88c9cdaadb926cba1f3f12beaaa6524633dc7775
+2026-12-03T22:58:30.5688560Z ##[group]Run "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-browser-core.py --out output/browser-core
+2026-12-03T22:58:30.5689233Z [36;1m"$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-browser-core.py --out output/browser-core[0m
+2026-12-03T22:58:30.5708455Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:58:30.5708745Z env:
+2026-12-03T22:58:30.5709023Z   AFTERCHECK_BROWSER_VENV: /tmp/aftercheck-browser-venv
+2026-12-03T22:58:30.5709373Z ##[endgroup]
+2026-12-03T22:58:35.5701515Z PASS: 40 complete browser/Node parity cases; zero evaluation requests
+2026-12-03T22:58:35.6029639Z ##[group]Run "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-browser-workspace.py --local --out output/browser-workspace
+2026-12-03T22:58:35.6030659Z [36;1m"$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-browser-workspace.py --local --out output/browser-workspace[0m
+2026-12-03T22:58:35.6054795Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:58:35.6055058Z env:
+2026-12-03T22:58:35.6055397Z   AFTERCHECK_BROWSER_VENV: /tmp/aftercheck-browser-venv
+2026-12-03T22:58:35.6055697Z ##[endgroup]
+2026-12-03T22:58:51.5618266Z LOCAL_HTTP: PASS — 46 checks, 18 actual exported packages replayed
+2026-12-03T22:58:51.6048182Z ##[group]Run "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-outcome-workspace.py --local --out output/outcome-browser --live-package docs/agentic/evidence/live-2026-12-03/phase-04/outcome-package.json
+2026-12-03T22:58:51.6049293Z [36;1m"$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-outcome-workspace.py --local --out output/outcome-browser --live-package docs/agentic/evidence/live-2026-12-03/phase-04/outcome-package.json[0m
+2026-12-03T22:58:51.6066978Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:58:51.6067304Z env:
+2026-12-03T22:58:51.6067566Z   AFTERCHECK_BROWSER_VENV: /tmp/aftercheck-browser-venv
+2026-12-03T22:58:51.6067858Z ##[endgroup]
+2026-12-03T22:59:22.9607884Z PASS: 103 browser checks; 14 complete CLI replay comparisons; 14 canonical feedback comparisons; zero offline requests
+2026-12-03T22:59:23.0074843Z ##[group]Run mkdir -p output/browser
+2026-12-03T22:59:23.0075169Z [36;1mmkdir -p output/browser[0m
+2026-12-03T22:59:23.0075470Z [36;1mgit rev-parse HEAD > output/browser/source-revision.txt[0m
+2026-12-03T22:59:23.0075961Z [36;1m"$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-inspector.py --out output/browser \[0m
+2026-12-03T22:59:23.0076486Z [36;1m  --evidence examples/sepolia/evidence.json --policy examples/sepolia/policy-pass.json[0m
+2026-12-03T22:59:23.0094743Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:59:23.0095125Z env:
+2026-12-03T22:59:23.0095410Z   AFTERCHECK_BROWSER_VENV: /tmp/aftercheck-browser-venv
+2026-12-03T22:59:23.0095714Z ##[endgroup]
+2026-12-03T22:59:31.1984215Z {
+2026-12-03T22:59:31.1984872Z   "startedAt": "2026-12-03T22:59:23.202597+00:00",
+2026-12-03T22:59:31.1985425Z   "sourceCommit": "605f66881a5943be3421cd05993d93fed57492e8",
+2026-12-03T22:59:31.1985805Z   "workingTreeHasChanges": false,
+2026-12-03T22:59:31.1986395Z   "inspectorSha256": "8fc5fef9b8ea2e52cd9448e1b5d32efc4c41f2f6b8f395260957031d5dcd958a",
+2026-12-03T22:59:31.1987017Z   "harnessSha256": "21d3f187672d86c66915e63a3347bedf942cd37e4fbc82cf69de80c8b8c480e3",
+2026-12-03T22:59:31.1987513Z   "evidenceClass": "RPC_RECEIPT",
+2026-12-03T22:59:31.1988011Z   "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+2026-12-03T22:59:31.1988518Z   "reportSha256": {
+2026-12-03T22:59:31.1988952Z     "pass": "67461d1c65438518ed7b2f7cc6e901d39260472462723a9da06a5b8e0f89edc9",
+2026-12-03T22:59:31.1989890Z     "violation": "3aea03bd1c5e0e3b9223fbd8a4ac8b058ce5f9a99a1a69b6a79c5198ffed0666",
+2026-12-03T22:59:31.1990382Z     "unknown": "3c3f798ca8b9f89eb2c31f2f38cd4d4441311799b906726cdab64a594f3641db",
+2026-12-03T22:59:31.1990907Z     "max-input-violation": "50d604bbb94e1f67edbea0ff2238e8bb3a3c3fe90c3112be0e9aaa8807023345",
+2026-12-03T22:59:31.1991448Z     "mixed": "4fc3546241d097ef2e373a9ff45327b3daa4c26d68cdde44c63979e79f56175f",
+2026-12-03T22:59:31.1991949Z     "synthetic": "98bb7dbea1e48cfe6004c0d9d2bb21e88470c0de7105b3f16d9a288a14699a02",
+2026-12-03T22:59:31.1992451Z     "pending": "952bb3b0c5074b0cda9005b1b73edae4804bbb362c93576be1377300290ae56c",
+2026-12-03T22:59:31.1993124Z     "reverted": "07e88007f2b459fb3bd9d92b28177cab255e998888f58278a1f9e00098044360",
+2026-12-03T22:59:31.1993637Z     "unsupported": "ba7031aa31e3cf35bf4b1bdc26b7565fec5c2107ef4e6fa98464ece81d400916",
+2026-12-03T22:59:31.1994162Z     "conflicted": "ffb2693fb627e4c8f9ead425f5c6efab0a523cf25f7d686336e0d8bbcdb279e7",
+2026-12-03T22:59:31.1994675Z     "no-protocol": "7d769047c786189e67e781f91e6e06b1650d24c5aac28b82fb97dd984455c9a8"
+2026-12-03T22:59:31.1995052Z   },
+2026-12-03T22:59:31.1995267Z   "reportStates": {
+2026-12-03T22:59:31.1995499Z     "pass": {
+2026-12-03T22:59:31.1995763Z       "execution": "SUCCEEDED",
+2026-12-03T22:59:31.1996040Z       "support": "SUPPORTED",
+2026-12-03T22:59:31.1996425Z       "coverage": "COMPLETE",
+2026-12-03T22:59:31.1996669Z       "verdict": "PASS",
+2026-12-03T22:59:31.1996966Z       "evidenceClass": "RPC_RECEIPT"
+2026-12-03T22:59:31.1997218Z     },
+2026-12-03T22:59:31.1997455Z     "violation": {
+2026-12-03T22:59:31.1997708Z       "execution": "SUCCEEDED",
+2026-12-03T22:59:31.1997957Z       "support": "SUPPORTED",
+2026-12-03T22:59:31.1998229Z       "coverage": "COMPLETE",
+2026-12-03T22:59:31.1998467Z       "verdict": "VIOLATION",
+2026-12-03T22:59:31.1998764Z       "evidenceClass": "RPC_RECEIPT"
+2026-12-03T22:59:31.1999055Z     },
+2026-12-03T22:59:31.1999257Z     "unknown": {
+2026-12-03T22:59:31.1999518Z       "execution": "SUCCEEDED",
+2026-12-03T22:59:31.1999761Z       "support": "SUPPORTED",
+2026-12-03T22:59:31.1999997Z       "coverage": "PARTIAL",
+2026-12-03T22:59:31.2000262Z       "verdict": "UNKNOWN",
+2026-12-03T22:59:31.2000549Z       "evidenceClass": "RPC_RECEIPT"
+2026-12-03T22:59:31.2000819Z     },
+2026-12-03T22:59:31.2001034Z     "max-input-violation": {
+2026-12-03T22:59:31.2001280Z       "execution": "SUCCEEDED",
+2026-12-03T22:59:31.2001550Z       "support": "SUPPORTED",
+2026-12-03T22:59:31.2001946Z       "coverage": "COMPLETE",
+2026-12-03T22:59:31.2002231Z       "verdict": "VIOLATION",
+2026-12-03T22:59:31.2002492Z       "evidenceClass": "RPC_RECEIPT"
+2026-12-03T22:59:31.2002722Z     },
+2026-12-03T22:59:31.2003096Z     "mixed": {
+2026-12-03T22:59:31.2003361Z       "execution": "SUCCEEDED",
+2026-12-03T22:59:31.2003653Z       "support": "SUPPORTED",
+2026-12-03T22:59:31.2003896Z       "coverage": "PARTIAL",
+2026-12-03T22:59:31.2004127Z       "verdict": "VIOLATION",
+2026-12-03T22:59:31.2004413Z       "evidenceClass": "RPC_RECEIPT"
+2026-12-03T22:59:31.2004667Z     },
+2026-12-03T22:59:31.2004871Z     "synthetic": {
+2026-12-03T22:59:31.2005145Z       "execution": "SUCCEEDED",
+2026-12-03T22:59:31.2005405Z       "support": "SUPPORTED_TEST_PROFILE",
+2026-12-03T22:59:31.2005691Z       "coverage": "COMPLETE",
+2026-12-03T22:59:31.2005949Z       "verdict": "PASS",
+2026-12-03T22:59:31.2006217Z       "evidenceClass": "SYNTHETIC_RPC_FIXTURE"
+2026-12-03T22:59:31.2006516Z     },
+2026-12-03T22:59:31.2006708Z     "pending": {
+2026-12-03T22:59:31.2008116Z       "execution": "PENDING",
+2026-12-03T22:59:31.2008477Z       "support": "UNSUPPORTED",
+2026-12-03T22:59:31.2008759Z       "coverage": "PARTIAL",
+2026-12-03T22:59:31.2009067Z       "verdict": "UNKNOWN",
+2026-12-03T22:59:31.2009419Z       "evidenceClass": "SYNTHETIC_RPC_FIXTURE"
+2026-12-03T22:59:31.2009757Z     },
+2026-12-03T22:59:31.2009992Z     "reverted": {
+2026-12-03T22:59:31.2010261Z       "execution": "REVERTED",
+2026-12-03T22:59:31.2010775Z       "support": "UNSUPPORTED",
+2026-12-03T22:59:31.2011068Z       "coverage": "PARTIAL",
+2026-12-03T22:59:31.2011409Z       "verdict": "UNKNOWN",
+2026-12-03T22:59:31.2011751Z       "evidenceClass": "SYNTHETIC_RPC_FIXTURE"
+2026-12-03T22:59:31.2012067Z     },
+2026-12-03T22:59:31.2012322Z     "unsupported": {
+2026-12-03T22:59:31.2012630Z       "execution": "SUCCEEDED",
+2026-12-03T22:59:31.2013212Z       "support": "UNSUPPORTED",
+2026-12-03T22:59:31.2013517Z       "coverage": "PARTIAL",
+2026-12-03T22:59:31.2013808Z       "verdict": "UNKNOWN",
+2026-12-03T22:59:31.2014150Z       "evidenceClass": "SYNTHETIC_RPC_FIXTURE"
+2026-12-03T22:59:31.2014473Z     },
+2026-12-03T22:59:31.2014796Z     "conflicted": {
+2026-12-03T22:59:31.2015090Z       "execution": "UNKNOWN",
+2026-12-03T22:59:31.2015434Z       "support": "UNSUPPORTED",
+2026-12-03T22:59:31.2015790Z       "coverage": "CONFLICTED",
+2026-12-03T22:59:31.2016106Z       "verdict": "UNKNOWN",
+2026-12-03T22:59:31.2016598Z       "evidenceClass": "SYNTHETIC_RPC_FIXTURE"
+2026-12-03T22:59:31.2017013Z     },
+2026-12-03T22:59:31.2017241Z     "no-protocol": {
+2026-12-03T22:59:31.2017509Z       "execution": "SUCCEEDED",
+2026-12-03T22:59:31.2017763Z       "support": "SUPPORTED",
+2026-12-03T22:59:31.2018040Z       "coverage": "COMPLETE",
+2026-12-03T22:59:31.2018314Z       "verdict": "VIOLATION",
+2026-12-03T22:59:31.2018579Z       "evidenceClass": "RPC_RECEIPT"
+2026-12-03T22:59:31.2018844Z     }
+2026-12-03T22:59:31.2019061Z   },
+2026-12-03T22:59:31.2019285Z   "rendererMutations": {
+2026-12-03T22:59:31.2019788Z     "mixed": "Actual verifier result with UNKNOWN checks placed first; statuses, reasons and digests are unchanged.",
+2026-12-03T22:59:31.2020496Z     "no-protocol": "Actual max-input violation with optional protocol and policySource fields omitted to test schema compatibility."
+2026-12-03T22:59:31.2020959Z   },
+2026-12-03T22:59:31.2021172Z   "runtime": {
+2026-12-03T22:59:31.2021410Z     "python": "3.14.4",
+2026-12-03T22:59:31.2021642Z     "playwright": "1.62.0",
+2026-12-03T22:59:31.2021977Z     "chromiumExecutable": "Playwright bundled Chromium",
+2026-12-03T22:59:31.2022310Z     "chromiumVersion": "151.0.7922.34"
+2026-12-03T22:59:31.2022579Z   },
+2026-12-03T22:59:31.2022786Z   "isolation": {
+2026-12-03T22:59:31.2025603Z     "pageURL": "about:blank",
+2026-12-03T22:59:31.2025903Z     "persistentProfile": false,
+2026-12-03T22:59:31.2026163Z     "offlineContext": true,
+2026-12-03T22:59:31.2026445Z     "allRequestsAborted": true
+2026-12-03T22:59:31.2026690Z   },
+2026-12-03T22:59:31.2027338Z   "limitation": "Tests run exact application source in about:blank with networking disabled. file:// navigation itself is not tested.",
+2026-12-03T22:59:31.2027834Z   "cases": [
+2026-12-03T22:59:31.2028065Z     {
+2026-12-03T22:59:31.2028279Z       "device": "desktop",
+2026-12-03T22:59:31.2028598Z       "case": "initial empty state in offline isolated page",
+2026-12-03T22:59:31.2028900Z       "result": "PASS"
+2026-12-03T22:59:31.2029107Z     },
+2026-12-03T22:59:31.2029363Z     {
+2026-12-03T22:59:31.2029576Z       "device": "desktop",
+2026-12-03T22:59:31.2029894Z       "case": "actual verifier PASS report and identity render",
+2026-12-03T22:59:31.2030197Z       "result": "PASS"
+2026-12-03T22:59:31.2030440Z     },
+2026-12-03T22:59:31.2030680Z     {
+2026-12-03T22:59:31.2030910Z       "device": "desktop",
+2026-12-03T22:59:31.2031217Z       "case": "no horizontal overflow at requested viewport",
+2026-12-03T22:59:31.2031514Z       "result": "PASS"
+2026-12-03T22:59:31.2031968Z     },
+2026-12-03T22:59:31.2032203Z     {
+2026-12-03T22:59:31.2032415Z       "device": "desktop",
+2026-12-03T22:59:31.2032746Z       "case": "download retains exact accepted report bytes",
+2026-12-03T22:59:31.2033201Z       "result": "PASS"
+2026-12-03T22:59:31.2033408Z     },
+2026-12-03T22:59:31.2033641Z     {
+2026-12-03T22:59:31.2033843Z       "device": "desktop",
+2026-12-03T22:59:31.2034168Z       "case": "actual verifier financial VIOLATION renders",
+2026-12-03T22:59:31.2034453Z       "result": "PASS"
+2026-12-03T22:59:31.2034734Z     },
+2026-12-03T22:59:31.2034967Z     {
+2026-12-03T22:59:31.2035167Z       "device": "desktop",
+2026-12-03T22:59:31.2035461Z       "case": "actual verifier reserve UNKNOWN remains visible",
+2026-12-03T22:59:31.2035791Z       "result": "PASS"
+2026-12-03T22:59:31.2035993Z     },
+2026-12-03T22:59:31.2036219Z     {
+2026-12-03T22:59:31.2036420Z       "device": "desktop",
+2026-12-03T22:59:31.2036785Z       "case": "pass: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2037180Z       "result": "PASS"
+2026-12-03T22:59:31.2037400Z     },
+2026-12-03T22:59:31.2037614Z     {
+2026-12-03T22:59:31.2037814Z       "device": "desktop",
+2026-12-03T22:59:31.2038229Z       "case": "max-input-violation: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2038620Z       "result": "PASS"
+2026-12-03T22:59:31.2038865Z     },
+2026-12-03T22:59:31.2039078Z     {
+2026-12-03T22:59:31.2039279Z       "device": "desktop",
+2026-12-03T22:59:31.2039652Z       "case": "mixed: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2040014Z       "result": "PASS"
+2026-12-03T22:59:31.2040239Z     },
+2026-12-03T22:59:31.2040465Z     {
+2026-12-03T22:59:31.2040663Z       "device": "desktop",
+2026-12-03T22:59:31.2041082Z       "case": "synthetic: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2041454Z       "result": "PASS"
+2026-12-03T22:59:31.2041686Z     },
+2026-12-03T22:59:31.2041914Z     {
+2026-12-03T22:59:31.2042120Z       "device": "desktop",
+2026-12-03T22:59:31.2042505Z       "case": "no-protocol: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2042880Z       "result": "PASS"
+2026-12-03T22:59:31.2043411Z     },
+2026-12-03T22:59:31.2043623Z     {
+2026-12-03T22:59:31.2043856Z       "device": "desktop",
+2026-12-03T22:59:31.2044225Z       "case": "pending: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2044592Z       "result": "PASS"
+2026-12-03T22:59:31.2044827Z     },
+2026-12-03T22:59:31.2045030Z     {
+2026-12-03T22:59:31.2045254Z       "device": "desktop",
+2026-12-03T22:59:31.2045628Z       "case": "reverted: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2045997Z       "result": "PASS"
+2026-12-03T22:59:31.2046227Z     },
+2026-12-03T22:59:31.2046426Z     {
+2026-12-03T22:59:31.2046629Z       "device": "desktop",
+2026-12-03T22:59:31.2047114Z       "case": "unsupported: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2047510Z       "result": "PASS"
+2026-12-03T22:59:31.2047727Z     },
+2026-12-03T22:59:31.2047932Z     {
+2026-12-03T22:59:31.2048134Z       "device": "desktop",
+2026-12-03T22:59:31.2048530Z       "case": "conflicted: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2048914Z       "result": "PASS"
+2026-12-03T22:59:31.2049128Z     },
+2026-12-03T22:59:31.2049376Z     {
+2026-12-03T22:59:31.2049582Z       "device": "desktop",
+2026-12-03T22:59:31.2049928Z       "case": "keyboard paste opens import and moves focus to accepted outcome",
+2026-12-03T22:59:31.2050286Z       "result": "PASS"
+2026-12-03T22:59:31.2050503Z     },
+2026-12-03T22:59:31.2050731Z     {
+2026-12-03T22:59:31.2050935Z       "device": "desktop",
+2026-12-03T22:59:31.2051392Z       "case": "keyboard opens technical evidence and complete raw report without horizontal overflow",
+2026-12-03T22:59:31.2051802Z       "result": "PASS"
+2026-12-03T22:59:31.2052018Z     },
+2026-12-03T22:59:31.2052221Z     {
+2026-12-03T22:59:31.2052446Z       "device": "desktop",
+2026-12-03T22:59:31.2052769Z       "case": "malformed pasted input clears stale PASS and raw report",
+2026-12-03T22:59:31.2053283Z       "result": "PASS"
+2026-12-03T22:59:31.2053501Z     },
+2026-12-03T22:59:31.2053706Z     {
+2026-12-03T22:59:31.2053908Z       "device": "desktop",
+2026-12-03T22:59:31.2054281Z       "case": "missing required field rejects and clears prior report",
+2026-12-03T22:59:31.2054677Z       "result": "PASS"
+2026-12-03T22:59:31.2054897Z     },
+2026-12-03T22:59:31.2055113Z     {
+2026-12-03T22:59:31.2055313Z       "device": "desktop",
+2026-12-03T22:59:31.2055710Z       "case": "hostile markup stays inert text without elements or script execution",
+2026-12-03T22:59:31.2056066Z       "result": "PASS"
+2026-12-03T22:59:31.2056283Z     },
+2026-12-03T22:59:31.2056486Z     {
+2026-12-03T22:59:31.2056690Z       "device": "desktop",
+2026-12-03T22:59:31.2057073Z       "case": "oversized file rejected before import",
+2026-12-03T22:59:31.2057415Z       "result": "PASS"
+2026-12-03T22:59:31.2057634Z     },
+2026-12-03T22:59:31.2057840Z     {
+2026-12-03T22:59:31.2058046Z       "device": "desktop",
+2026-12-03T22:59:31.2058397Z       "case": "invalid UTF-8 rejects and clears prior report",
+2026-12-03T22:59:31.2058757Z       "result": "PASS"
+2026-12-03T22:59:31.2058975Z     },
+2026-12-03T22:59:31.2059179Z     {
+2026-12-03T22:59:31.2059384Z       "device": "desktop",
+2026-12-03T22:59:31.2059665Z       "case": "duplicate report key rejected",
+2026-12-03T22:59:31.2059961Z       "result": "PASS"
+2026-12-03T22:59:31.2060204Z     },
+2026-12-03T22:59:31.2060401Z     {
+2026-12-03T22:59:31.2060616Z       "device": "desktop",
+2026-12-03T22:59:31.2060949Z       "case": "unsafe key __proto__ rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2061311Z       "result": "PASS"
+2026-12-03T22:59:31.2061521Z     },
+2026-12-03T22:59:31.2061745Z     {
+2026-12-03T22:59:31.2061963Z       "device": "desktop",
+2026-12-03T22:59:31.2062359Z       "case": "unsafe key constructor rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2062718Z       "result": "PASS"
+2026-12-03T22:59:31.2063061Z     },
+2026-12-03T22:59:31.2063275Z     {
+2026-12-03T22:59:31.2063525Z       "device": "desktop",
+2026-12-03T22:59:31.2063859Z       "case": "unsafe key prototype rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2064225Z       "result": "PASS"
+2026-12-03T22:59:31.2064444Z     },
+2026-12-03T22:59:31.2064643Z     {
+2026-12-03T22:59:31.2064896Z       "device": "desktop",
+2026-12-03T22:59:31.2065254Z       "case": "contradictory execution PASS rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2065632Z       "result": "PASS"
+2026-12-03T22:59:31.2065845Z     },
+2026-12-03T22:59:31.2066037Z     {
+2026-12-03T22:59:31.2066259Z       "device": "desktop",
+2026-12-03T22:59:31.2066650Z       "case": "contradictory incomplete PASS rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2067110Z       "result": "PASS"
+2026-12-03T22:59:31.2067330Z     },
+2026-12-03T22:59:31.2067524Z     {
+2026-12-03T22:59:31.2067750Z       "device": "desktop",
+2026-12-03T22:59:31.2068150Z       "case": "contradictory unsupported PASS rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2068542Z       "result": "PASS"
+2026-12-03T22:59:31.2068758Z     },
+2026-12-03T22:59:31.2068954Z     {
+2026-12-03T22:59:31.2069176Z       "device": "desktop",
+2026-12-03T22:59:31.2069541Z       "case": "unknown top-level field rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2069923Z       "result": "PASS"
+2026-12-03T22:59:31.2070131Z     },
+2026-12-03T22:59:31.2070343Z     {
+2026-12-03T22:59:31.2070552Z       "device": "desktop",
+2026-12-03T22:59:31.2070887Z       "case": "invalid digest rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2071240Z       "result": "PASS"
+2026-12-03T22:59:31.2071459Z     },
+2026-12-03T22:59:31.2071663Z     {
+2026-12-03T22:59:31.2071873Z       "device": "desktop",
+2026-12-03T22:59:31.2072216Z       "case": "excess check count rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2072609Z       "result": "PASS"
+2026-12-03T22:59:31.2072844Z     },
+2026-12-03T22:59:31.2073209Z     {
+2026-12-03T22:59:31.2073423Z       "device": "desktop",
+2026-12-03T22:59:31.2073762Z       "case": "excess text length rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2074099Z       "result": "PASS"
+2026-12-03T22:59:31.2074387Z     },
+2026-12-03T22:59:31.2074624Z     {
+2026-12-03T22:59:31.2074831Z       "device": "desktop",
+2026-12-03T22:59:31.2075178Z       "case": "duplicate check ID rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2075523Z       "result": "PASS"
+2026-12-03T22:59:31.2075733Z     },
+2026-12-03T22:59:31.2075967Z     {
+2026-12-03T22:59:31.2076173Z       "device": "desktop",
+2026-12-03T22:59:31.2076535Z       "case": "unsafe numeric token amount rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2076897Z       "result": "PASS"
+2026-12-03T22:59:31.2077124Z     },
+2026-12-03T22:59:31.2077383Z     {
+2026-12-03T22:59:31.2077634Z       "device": "desktop",
+2026-12-03T22:59:31.2077948Z       "case": "clear action removes data and returns keyboard focus",
+2026-12-03T22:59:31.2078272Z       "result": "PASS"
+2026-12-03T22:59:31.2078498Z     },
+2026-12-03T22:59:31.2078678Z     {
+2026-12-03T22:59:31.2078924Z       "device": "desktop",
+2026-12-03T22:59:31.2079252Z       "case": "zero attempted network requests, page errors, or dialogs",
+2026-12-03T22:59:31.2079579Z       "result": "PASS"
+2026-12-03T22:59:31.2079810Z     },
+2026-12-03T22:59:31.2079986Z     {
+2026-12-03T22:59:31.2080208Z       "device": "mobile",
+2026-12-03T22:59:31.2080531Z       "case": "initial empty state in offline isolated page",
+2026-12-03T22:59:31.2080823Z       "result": "PASS"
+2026-12-03T22:59:31.2081050Z     },
+2026-12-03T22:59:31.2081230Z     {
+2026-12-03T22:59:31.2081453Z       "device": "mobile",
+2026-12-03T22:59:31.2081753Z       "case": "actual verifier PASS report and identity render",
+2026-12-03T22:59:31.2082088Z       "result": "PASS"
+2026-12-03T22:59:31.2082314Z     },
+2026-12-03T22:59:31.2082492Z     {
+2026-12-03T22:59:31.2082761Z       "device": "mobile",
+2026-12-03T22:59:31.2083287Z       "case": "no horizontal overflow at requested viewport",
+2026-12-03T22:59:31.2083644Z       "result": "PASS"
+2026-12-03T22:59:31.2083860Z     },
+2026-12-03T22:59:31.2084040Z     {
+2026-12-03T22:59:31.2084273Z       "device": "mobile",
+2026-12-03T22:59:31.2084570Z       "case": "download retains exact accepted report bytes",
+2026-12-03T22:59:31.2084860Z       "result": "PASS"
+2026-12-03T22:59:31.2085129Z     },
+2026-12-03T22:59:31.2085306Z     {
+2026-12-03T22:59:31.2085528Z       "device": "mobile",
+2026-12-03T22:59:31.2085827Z       "case": "actual verifier financial VIOLATION renders",
+2026-12-03T22:59:31.2086114Z       "result": "PASS"
+2026-12-03T22:59:31.2086357Z     },
+2026-12-03T22:59:31.2086562Z     {
+2026-12-03T22:59:31.2086866Z       "device": "mobile",
+2026-12-03T22:59:31.2087172Z       "case": "actual verifier reserve UNKNOWN remains visible",
+2026-12-03T22:59:31.2087474Z       "result": "PASS"
+2026-12-03T22:59:31.2087694Z     },
+2026-12-03T22:59:31.2087895Z     {
+2026-12-03T22:59:31.2088129Z       "device": "mobile",
+2026-12-03T22:59:31.2088487Z       "case": "pass: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2088849Z       "result": "PASS"
+2026-12-03T22:59:31.2089071Z     },
+2026-12-03T22:59:31.2089261Z     {
+2026-12-03T22:59:31.2089496Z       "device": "mobile",
+2026-12-03T22:59:31.2089909Z       "case": "max-input-violation: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2090324Z       "result": "PASS"
+2026-12-03T22:59:31.2090543Z     },
+2026-12-03T22:59:31.2090735Z     {
+2026-12-03T22:59:31.2090943Z       "device": "mobile",
+2026-12-03T22:59:31.2091341Z       "case": "mixed: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2091688Z       "result": "PASS"
+2026-12-03T22:59:31.2091913Z     },
+2026-12-03T22:59:31.2092102Z     {
+2026-12-03T22:59:31.2092312Z       "device": "mobile",
+2026-12-03T22:59:31.2092716Z       "case": "synthetic: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2093226Z       "result": "PASS"
+2026-12-03T22:59:31.2093493Z     },
+2026-12-03T22:59:31.2093691Z     {
+2026-12-03T22:59:31.2093893Z       "device": "mobile",
+2026-12-03T22:59:31.2094354Z       "case": "no-protocol: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2094747Z       "result": "PASS"
+2026-12-03T22:59:31.2094965Z     },
+2026-12-03T22:59:31.2095158Z     {
+2026-12-03T22:59:31.2095369Z       "device": "mobile",
+2026-12-03T22:59:31.2095754Z       "case": "pending: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2096138Z       "result": "PASS"
+2026-12-03T22:59:31.2096363Z     },
+2026-12-03T22:59:31.2096551Z     {
+2026-12-03T22:59:31.2096834Z       "device": "mobile",
+2026-12-03T22:59:31.2097237Z       "case": "reverted: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2097600Z       "result": "PASS"
+2026-12-03T22:59:31.2097870Z     },
+2026-12-03T22:59:31.2098065Z     {
+2026-12-03T22:59:31.2098286Z       "device": "mobile",
+2026-12-03T22:59:31.2098685Z       "case": "unsupported: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2099049Z       "result": "PASS"
+2026-12-03T22:59:31.2099324Z     },
+2026-12-03T22:59:31.2099519Z     {
+2026-12-03T22:59:31.2099752Z       "device": "mobile",
+2026-12-03T22:59:31.2100129Z       "case": "conflicted: separate outcomes, exact checks, amounts, provenance and guidance",
+2026-12-03T22:59:31.2100480Z       "result": "PASS"
+2026-12-03T22:59:31.2100711Z     },
+2026-12-03T22:59:31.2100926Z     {
+2026-12-03T22:59:31.2101146Z       "device": "mobile",
+2026-12-03T22:59:31.2101488Z       "case": "keyboard paste opens import and moves focus to accepted outcome",
+2026-12-03T22:59:31.2101803Z       "result": "PASS"
+2026-12-03T22:59:31.2102033Z     },
+2026-12-03T22:59:31.2102221Z     {
+2026-12-03T22:59:31.2102467Z       "device": "mobile",
+2026-12-03T22:59:31.2102859Z       "case": "keyboard opens technical evidence and complete raw report without horizontal overflow",
+2026-12-03T22:59:31.2103374Z       "result": "PASS"
+2026-12-03T22:59:31.2103619Z     },
+2026-12-03T22:59:31.2103852Z     {
+2026-12-03T22:59:31.2104112Z       "device": "mobile",
+2026-12-03T22:59:31.2104486Z       "case": "320px PASS, VIOLATION, UNKNOWN and mixed results have no horizontal overflow",
+2026-12-03T22:59:31.2104838Z       "result": "PASS"
+2026-12-03T22:59:31.2105066Z     },
+2026-12-03T22:59:31.2105257Z     {
+2026-12-03T22:59:31.2105473Z       "device": "mobile",
+2026-12-03T22:59:31.2105830Z       "case": "malformed pasted input clears stale PASS and raw report",
+2026-12-03T22:59:31.2106135Z       "result": "PASS"
+2026-12-03T22:59:31.2106375Z     },
+2026-12-03T22:59:31.2106732Z     {
+2026-12-03T22:59:31.2107005Z       "device": "mobile",
+2026-12-03T22:59:31.2107414Z       "case": "missing required field rejects and clears prior report",
+2026-12-03T22:59:31.2107772Z       "result": "PASS"
+2026-12-03T22:59:31.2108059Z     },
+2026-12-03T22:59:31.2108306Z     {
+2026-12-03T22:59:31.2108545Z       "device": "mobile",
+2026-12-03T22:59:31.2108988Z       "case": "hostile markup stays inert text without elements or script execution",
+2026-12-03T22:59:31.2109426Z       "result": "PASS"
+2026-12-03T22:59:31.2109715Z     },
+2026-12-03T22:59:31.2109956Z     {
+2026-12-03T22:59:31.2110207Z       "device": "mobile",
+2026-12-03T22:59:31.2110576Z       "case": "oversized file rejected before import",
+2026-12-03T22:59:31.2110943Z       "result": "PASS"
+2026-12-03T22:59:31.2111243Z     },
+2026-12-03T22:59:31.2111491Z     {
+2026-12-03T22:59:31.2111723Z       "device": "mobile",
+2026-12-03T22:59:31.2112077Z       "case": "invalid UTF-8 rejects and clears prior report",
+2026-12-03T22:59:31.2112379Z       "result": "PASS"
+2026-12-03T22:59:31.2112634Z     },
+2026-12-03T22:59:31.2112841Z     {
+2026-12-03T22:59:31.2113232Z       "device": "mobile",
+2026-12-03T22:59:31.2113514Z       "case": "duplicate report key rejected",
+2026-12-03T22:59:31.2113785Z       "result": "PASS"
+2026-12-03T22:59:31.2114006Z     },
+2026-12-03T22:59:31.2114246Z     {
+2026-12-03T22:59:31.2114448Z       "device": "mobile",
+2026-12-03T22:59:31.2114799Z       "case": "unsafe key __proto__ rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2115262Z       "result": "PASS"
+2026-12-03T22:59:31.2115492Z     },
+2026-12-03T22:59:31.2115701Z     {
+2026-12-03T22:59:31.2115930Z       "device": "mobile",
+2026-12-03T22:59:31.2116285Z       "case": "unsafe key constructor rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2116632Z       "result": "PASS"
+2026-12-03T22:59:31.2116867Z     },
+2026-12-03T22:59:31.2117057Z     {
+2026-12-03T22:59:31.2117293Z       "device": "mobile",
+2026-12-03T22:59:31.2117651Z       "case": "unsafe key prototype rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2117990Z       "result": "PASS"
+2026-12-03T22:59:31.2118229Z     },
+2026-12-03T22:59:31.2118419Z     {
+2026-12-03T22:59:31.2118609Z       "device": "mobile",
+2026-12-03T22:59:31.2119023Z       "case": "contradictory execution PASS rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2119379Z       "result": "PASS"
+2026-12-03T22:59:31.2119617Z     },
+2026-12-03T22:59:31.2119812Z     {
+2026-12-03T22:59:31.2119998Z       "device": "mobile",
+2026-12-03T22:59:31.2120414Z       "case": "contradictory incomplete PASS rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2120774Z       "result": "PASS"
+2026-12-03T22:59:31.2121013Z     },
+2026-12-03T22:59:31.2121203Z     {
+2026-12-03T22:59:31.2121460Z       "device": "mobile",
+2026-12-03T22:59:31.2121836Z       "case": "contradictory unsupported PASS rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2122219Z       "result": "PASS"
+2026-12-03T22:59:31.2122471Z     },
+2026-12-03T22:59:31.2122668Z     {
+2026-12-03T22:59:31.2123122Z       "device": "mobile",
+2026-12-03T22:59:31.2123506Z       "case": "unknown top-level field rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2123893Z       "result": "PASS"
+2026-12-03T22:59:31.2124139Z     },
+2026-12-03T22:59:31.2124330Z     {
+2026-12-03T22:59:31.2124585Z       "device": "mobile",
+2026-12-03T22:59:31.2124918Z       "case": "invalid digest rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2125262Z       "result": "PASS"
+2026-12-03T22:59:31.2125512Z     },
+2026-12-03T22:59:31.2125700Z     {
+2026-12-03T22:59:31.2125899Z       "device": "mobile",
+2026-12-03T22:59:31.2126245Z       "case": "excess check count rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2126587Z       "result": "PASS"
+2026-12-03T22:59:31.2126836Z     },
+2026-12-03T22:59:31.2127027Z     {
+2026-12-03T22:59:31.2127303Z       "device": "mobile",
+2026-12-03T22:59:31.2127655Z       "case": "excess text length rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2127998Z       "result": "PASS"
+2026-12-03T22:59:31.2128220Z     },
+2026-12-03T22:59:31.2128437Z     {
+2026-12-03T22:59:31.2128636Z       "device": "mobile",
+2026-12-03T22:59:31.2128991Z       "case": "duplicate check ID rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2129350Z       "result": "PASS"
+2026-12-03T22:59:31.2129577Z     },
+2026-12-03T22:59:31.2129770Z     {
+2026-12-03T22:59:31.2129993Z       "device": "mobile",
+2026-12-03T22:59:31.2130381Z       "case": "unsafe numeric token amount rejected and all stale outcome content cleared",
+2026-12-03T22:59:31.2130733Z       "result": "PASS"
+2026-12-03T22:59:31.2130956Z     },
+2026-12-03T22:59:31.2131148Z     {
+2026-12-03T22:59:31.2131373Z       "device": "mobile",
+2026-12-03T22:59:31.2131703Z       "case": "clear action removes data and returns keyboard focus",
+2026-12-03T22:59:31.2132011Z       "result": "PASS"
+2026-12-03T22:59:31.2132232Z     },
+2026-12-03T22:59:31.2132424Z     {
+2026-12-03T22:59:31.2132611Z       "device": "mobile",
+2026-12-03T22:59:31.2133134Z       "case": "zero attempted network requests, page errors, or dialogs",
+2026-12-03T22:59:31.2133460Z       "result": "PASS"
+2026-12-03T22:59:31.2133687Z     }
+2026-12-03T22:59:31.2133883Z   ],
+2026-12-03T22:59:31.2134076Z   "screenshots": [
+2026-12-03T22:59:31.2134503Z     "/home/runner/work/aftercheck/aftercheck/output/browser/desktop-pass-viewport.png",
+2026-12-03T22:59:31.2135171Z     "/home/runner/work/aftercheck/aftercheck/output/browser/desktop-pass-full.png",
+2026-12-03T22:59:31.2135754Z     "/home/runner/work/aftercheck/aftercheck/output/browser/desktop-min-received-violation-viewport.png",
+2026-12-03T22:59:31.2136364Z     "/home/runner/work/aftercheck/aftercheck/output/browser/desktop-min-received-violation-full.png",
+2026-12-03T22:59:31.2137001Z     "/home/runner/work/aftercheck/aftercheck/output/browser/desktop-unknown-viewport.png",
+2026-12-03T22:59:31.2137624Z     "/home/runner/work/aftercheck/aftercheck/output/browser/desktop-unknown-full.png",
+2026-12-03T22:59:31.2138203Z     "/home/runner/work/aftercheck/aftercheck/output/browser/desktop-max-input-violation-viewport.png",
+2026-12-03T22:59:31.2138816Z     "/home/runner/work/aftercheck/aftercheck/output/browser/desktop-max-input-violation-full.png",
+2026-12-03T22:59:31.2139365Z     "/home/runner/work/aftercheck/aftercheck/output/browser/desktop-mixed-viewport.png",
+2026-12-03T22:59:31.2139926Z     "/home/runner/work/aftercheck/aftercheck/output/browser/desktop-mixed-full.png",
+2026-12-03T22:59:31.2140458Z     "/home/runner/work/aftercheck/aftercheck/output/browser/desktop-malformed-viewport.png",
+2026-12-03T22:59:31.2140989Z     "/home/runner/work/aftercheck/aftercheck/output/browser/desktop-malformed-full.png",
+2026-12-03T22:59:31.2141493Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-pass-viewport.png",
+2026-12-03T22:59:31.2142022Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-pass-full.png",
+2026-12-03T22:59:31.2142588Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-min-received-violation-viewport.png",
+2026-12-03T22:59:31.2143335Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-min-received-violation-full.png",
+2026-12-03T22:59:31.2143895Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-unknown-viewport.png",
+2026-12-03T22:59:31.2144445Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-unknown-full.png",
+2026-12-03T22:59:31.2145009Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-max-input-violation-viewport.png",
+2026-12-03T22:59:31.2145662Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-max-input-violation-full.png",
+2026-12-03T22:59:31.2146232Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-mixed-viewport.png",
+2026-12-03T22:59:31.2146823Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-mixed-full.png",
+2026-12-03T22:59:31.2147374Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-320-pass-viewport.png",
+2026-12-03T22:59:31.2147914Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-320-pass-full.png",
+2026-12-03T22:59:31.2148485Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-320-max-input-violation-viewport.png",
+2026-12-03T22:59:31.2149115Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-320-max-input-violation-full.png",
+2026-12-03T22:59:31.2149726Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-320-unknown-viewport.png",
+2026-12-03T22:59:31.2150292Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-320-unknown-full.png",
+2026-12-03T22:59:31.2150841Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-320-mixed-viewport.png",
+2026-12-03T22:59:31.2151368Z     "/home/runner/work/aftercheck/aftercheck/output/browser/mobile-320-mixed-full.png"
+2026-12-03T22:59:31.2151788Z   ],
+2026-12-03T22:59:31.2151998Z   "requests": [],
+2026-12-03T22:59:31.2152264Z   "pageErrors": [],
+2026-12-03T22:59:31.2152514Z   "dialogs": [],
+2026-12-03T22:59:31.2152747Z   "result": "PASS",
+2026-12-03T22:59:31.2153202Z   "finishedAt": "2026-12-03T22:59:31.197688+00:00"
+2026-12-03T22:59:31.2153482Z }
+2026-12-03T22:59:31.2431278Z ##[group]Run "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-hosted-inspector.py \
+2026-12-03T22:59:31.2431825Z [36;1m"$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-hosted-inspector.py \[0m
+2026-12-03T22:59:31.2432315Z [36;1m  --local --out output/hosted-local[0m
+2026-12-03T22:59:31.2449041Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:59:31.2449322Z env:
+2026-12-03T22:59:31.2449663Z   AFTERCHECK_BROWSER_VENV: /tmp/aftercheck-browser-venv
+2026-12-03T22:59:31.2449994Z ##[endgroup]
+2026-12-03T22:59:36.2209902Z LOCAL_HTTP: PASS — 44 checks (36 browser checks).
+2026-12-03T22:59:36.2210500Z Evidence: /home/runner/work/aftercheck/aftercheck/output/hosted-local/hosted-results.json
+2026-12-03T22:59:36.2725051Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-03T22:59:36.2725507Z with:
+2026-12-03T22:59:36.2725738Z   name: browser-47219873476-2
+2026-12-03T22:59:36.2726209Z   path: output/browser/
+output/browser-core/
+output/browser-workspace/
+output/hosted-local/
+output/outcome-browser/
+
+2026-12-03T22:59:36.2726676Z   if-no-files-found: error
+2026-12-03T22:59:36.2726907Z   retention-days: 30
+2026-12-03T22:59:36.2727185Z   compression-level: 6
+2026-12-03T22:59:36.2727414Z   overwrite: false
+2026-12-03T22:59:36.2727642Z   include-hidden-files: false
+2026-12-03T22:59:36.2727902Z env:
+2026-12-03T22:59:36.2728221Z   AFTERCHECK_BROWSER_VENV: /tmp/aftercheck-browser-venv
+2026-12-03T22:59:36.2728536Z ##[endgroup]
+2026-12-03T22:59:36.3981233Z (node:4551) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T22:59:36.3982031Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T22:59:36.6789771Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T22:59:36.6790868Z The least common ancestor is /home/runner/work/aftercheck/aftercheck/output. This will be the root directory of the artifact
+2026-12-03T22:59:36.6791358Z With the provided path, there will be 666 files uploaded
+2026-12-03T22:59:36.6791728Z Artifact name is valid!
+2026-12-03T22:59:36.6791929Z Root directory input is valid!
+2026-12-03T22:59:37.1733359Z Beginning upload of artifact content to blob storage
+2026-12-03T22:59:37.4946278Z (node:4551) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T22:59:37.9255695Z Uploaded bytes 8388608
+2026-12-03T22:59:38.1751205Z Uploaded bytes 16777216
+2026-12-03T22:59:39.0188641Z Uploaded bytes 25165824
+2026-12-03T22:59:39.1141479Z Uploaded bytes 26645179
+2026-12-03T22:59:39.1352098Z Finished uploading artifact content to blob storage!
+2026-12-03T22:59:39.1352743Z SHA256 digest of uploaded artifact zip is 2a76362042e1c6551506307b0732bb15dfbe626708753f8ff18df95c476fb181
+2026-12-03T22:59:39.1356251Z Finalizing artifact upload
+2026-12-03T22:59:39.4869327Z Artifact browser-47219873476-2.zip successfully finalized. Artifact ID 15780469475
+2026-12-03T22:59:39.4870233Z Artifact browser-47219873476-2 has been successfully uploaded! Final size is 26645179 bytes. Artifact ID is 15780469475
+2026-12-03T22:59:39.4877146Z Artifact download URL: https://github.com/denchik37/aftercheck/actions/runs/47219873476/artifacts/15780469475
+2026-12-03T22:59:39.5071730Z Post job cleanup.
+2026-12-03T22:59:39.6027282Z (node:4563) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T22:59:39.6027996Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T22:59:39.6148671Z Post job cleanup.
+2026-12-03T22:59:39.6800764Z [command]/usr/bin/git version
+2026-12-03T22:59:39.6832198Z git version 2.56.1
+2026-12-03T22:59:39.6856586Z Temporarily overriding HOME='/home/runner/work/_temp/9f1b62b2-bd15-4da6-96c8-8fc108fcfe5c' before making global git config changes
+2026-12-03T22:59:39.6857676Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:59:39.6860453Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aftercheck/aftercheck
+2026-12-03T22:59:39.6890627Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:59:39.6915835Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:59:39.7155240Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:59:39.7205517Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:59:39.7465668Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:59:39.7507080Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:59:39.7826493Z Cleaning up orphan processes
+2026-12-03T22:59:39.8078335Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

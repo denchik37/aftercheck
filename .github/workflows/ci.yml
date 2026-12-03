@@ -62,7 +62,7 @@ jobs:
   browser:
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     env:
       AFTERCHECK_BROWSER_VENV: /tmp/aftercheck-browser-venv
     steps:

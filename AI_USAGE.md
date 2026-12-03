@@ -206,3 +206,38 @@ local assets under its separate authorization. The owner remains responsible for
 the real test-account selection and policy, applicable external execution/release
 authorization and any human contribution or event disclosure. This later product
 work does not amend earlier submission history or establish sponsor eligibility.
+
+## F1 financial-feedback continuation — 4 December 2026
+
+AI-assisted work extended the existing F1 implementation from actual PR #47 head
+`11b1ff91`; it did not restart or relabel prior work. The additive functional source
+is `605f66881a5943be3421cd05993d93fed57492e8`, tree
+`3689d4488bbc1c982b169e5bdf13bd4514b838b1`.
+Separate agent tasks covered controlled execution, source semantics and structured
+interfaces, with root integration, code review, local verification and publication
+review. These are engineering checks, not an independent security audit.
+
+The stronger example was actually executed with local test assets. Its owner
+minimum was persisted before a genuine local Quoter call; another actual swap
+moved the pool; an explicit isolated harness override submitted the denied action
+unchanged. The successful receipt's output met its encoded floor and violated the
+original owner floor. A positive control remains separate. No public API quote or
+public transaction is manufactured from that local evidence. Independent integer
+expectations, captured observations and separate-process replay support the findings.
+
+Clean-source local verification passed 643 Node tests, 103 Outcome browser checks
+with 14 package and 14 feedback comparisons, 46 historical browser checks with
+18 downloads, original demos and actual local-EVM execution gates. Original development failures
+and dirty-source captures are retained with their true identities. The public
+phase 01–04 artifacts and deadline failure remain unchanged. Complete functional
+CI passed after a browser-only retry; its original cancellation after a slow
+dependency download remains retained. The delivery workflow raises only that
+job's time limit from 12 to 20 minutes and preserves all acceptance checks. Current
+source-bound results and outstanding boundaries are in
+[READINESS.md](docs/agentic/READINESS.md).
+
+Owner-associated prospective inputs and private observations are excluded from
+public artifacts. Public Actions owner plans now require explicit disclosure
+approval; a private choice does not silently become public. No new key, public
+approval/swap, merge, deployment, sponsor submission or eligibility claim is made.
+Control Tower is the approved subsequent product direction; F3/F4 remain unbuilt.

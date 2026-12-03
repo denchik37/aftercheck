@@ -1,9 +1,35 @@
-# Interfaces for the next two features
+# Next features: the Control Tower direction
 
-**Interface checkpoint, 3 December 2026.** Feature 1 supplies operation-specific
-checks, portable records and a bounded local lifecycle journal. Continuous
-conformance monitoring and shared capital reservations are not implemented. The
-ports below are implemented; the later service responsibilities remain design.
+Feature 1 supplies operation-specific checks, portable records and a bounded local
+lifecycle journal. The approved next implementation order is **F1 → F3 → F4**:
+
+| Step | Scope | Dependency and current boundary |
+|---|---|---|
+| F1: Outcome-bound swaps | Freeze intent/policy, qualify the exact action, give financial feedback, bind external execution and replay supported outcomes | Finish the remaining source-bound F1 gates and stabilize identity, debit, attempt and settlement interfaces. |
+| F3: Shared capital reservations | Cooperatively coordinate one shared capital lane using persistent atomic admission and safe settlement accounting | Follows stable F1 ports. The coordinator, shared holds and snapshot settlement are not implemented. |
+| F4: Control Tower | A thin operator experience for mandate, obligations, agents, activity, operations and evidence | Follows functioning F1/F3 mechanisms; consumes their results instead of adding another financial engine. It remains planned. |
+
+Essential per-action conformance remains inside F1. **F2 monitoring is a separate
+track**, reusing the same profile/decoder once interfaces stabilize; continuous
+probes and alerts are not a prerequisite for the scoped F1 → F3 → F4 path and are
+not currently running.
+
+Control Tower is the approved operator-facing product direction built on
+Aftercheck. Its planned **Tomorrow Is Payday** story uses a fictional treasury:
+1,000,000 illustrative units, a 400,000 required uncommitted reserve and 600,000
+initial strategy capacity. Three reference strategies propose 400,000, 350,000
+and 200,000 units against that common lane. These are approved scenario targets,
+not actual owner balances, current commitments, monetary savings or an implemented
+three-agent integration. The actual event ordering must determine which future
+requests fit. The shared reserve is a coordinator accounting condition and does
+not replace an F1 transaction-boundary reserve proof.
+
+The stronger local F1 demonstration, its separate positive control and preserved
+earlier violation are documented in [F1_PROTECTION_GAP.md](F1_PROTECTION_GAP.md).
+The additive [financial feedback and action ports](FINANCIAL_FEEDBACK_AND_ACTION_PORTS.md)
+expose exact comparison values, constructive WAIT responses and conservative
+admission/settlement inputs. Their development evidence does not establish F3 or
+F4 delivery. The later service responsibilities below remain design.
 
 ## Implemented F1 extension ports
 
@@ -23,7 +49,7 @@ are in [LINEAGE.md](LINEAGE.md). The prospective owner-account workflow is in
 qualification evidence, including limitations, are in
 [LIVE_QUALIFICATION.md](LIVE_QUALIFICATION.md).
 
-## Feature 2: live integration conformance
+## Feature 2: separate integration-conformance monitoring
 
 The existing surface includes:
 
@@ -111,3 +137,26 @@ Current implementation anchors: [developer interface](../../src/outcome-agent.ts
 [portable operation record](../../src/outcome-package.ts),
 [extension ports](../../src/outcome-lineage.ts), and
 [durable local append adapter](../../src/outcome-journal-file.ts).
+
+## Feature 4: planned Control Tower operator experience
+
+After narrow F3 admission and settlement work, integrate an operator workspace
+that consumes actual F1/F3 state. Its planned views cover owner mandate
+draft/review/activation, obligations and reserve arithmetic, strategy proposals,
+real activity events, operation comparisons and portable evidence. Preserve the
+retrospective inspector and existing Outcome Contracts workspace.
+
+The three reference strategies target scheduled purchasing, event-driven copying
+and deterministic rebalancing. At least two independently runnable clients must
+first establish the F3 concurrency and restart properties; a third visible agent
+requires a real client and trigger. UI activity must come from those clients and
+the coordinator, with retained playback labeled separately. An illustrative
+capital figure cannot scale or replace actual execution evidence.
+
+F4 must preserve owner/strategy/operation policy boundaries, immutable revisions,
+pause and uncertainty semantics, exact units, supported scope and evidence
+provenance. A mandate editor cannot widen policy through UI-only rules, a button
+cannot imply signing authority, and a successful receipt cannot close a hold
+without the coordinator's accepted snapshot-incorporation step. External adapters
+and hosted services need separate qualification and authorization; neither is
+required merely to present the approved story.

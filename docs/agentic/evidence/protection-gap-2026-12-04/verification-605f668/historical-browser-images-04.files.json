@@ -1,0 +1,56 @@
+{
+  "archive": "historical-browser-images-04.tar.xz",
+  "archiveSha256": "3fcc83d331b091a04623fe1e994cc2c267d6bf1092243063a7a2a339c4bf240a",
+  "fileCount": 6,
+  "files": {
+    "verification-605f668/historical/browser/narrow-import-recovered.png": {
+      "bytes": 231483,
+      "original": {
+        "relativePath": "browser/narrow-import-recovered.png",
+        "source": "external/historical"
+      },
+      "sha256": "833cd54e31608f37231ea2d4e1411f5f12e42a4f35d5ea207e291f77fc698449"
+    },
+    "verification-605f668/historical/browser/narrow-landing.png": {
+      "bytes": 188782,
+      "original": {
+        "relativePath": "browser/narrow-landing.png",
+        "source": "external/historical"
+      },
+      "sha256": "029d407bc63f0a5490f7d87807bb7b4a9aba8cbb0b2879b314e93b52268e8c4b"
+    },
+    "verification-605f668/historical/browser/narrow-mixed-checks.png": {
+      "bytes": 234776,
+      "original": {
+        "relativePath": "browser/narrow-mixed-checks.png",
+        "source": "external/historical"
+      },
+      "sha256": "a17677c3e0acf3089a15b0b15b713eb132738304f02e6f5e30356eb8aa691d91"
+    },
+    "verification-605f668/historical/browser/narrow-output-violation.png": {
+      "bytes": 232771,
+      "original": {
+        "relativePath": "browser/narrow-output-violation.png",
+        "source": "external/historical"
+      },
+      "sha256": "4f6ead1df4c1ed956c5b699849bd903e3791132d5990277c6ecf9841f7e5a45b"
+    },
+    "verification-605f668/historical/browser/narrow-pass.png": {
+      "bytes": 231480,
+      "original": {
+        "relativePath": "browser/narrow-pass.png",
+        "source": "external/historical"
+      },
+      "sha256": "e7f515822d1eb6a6153df868f7f7cd3b7697f9cc5f5d43ded6cb35cf002e0742"
+    },
+    "verification-605f668/historical/browser/narrow-reserve-unknown.png": {
+      "bytes": 244968,
+      "original": {
+        "relativePath": "browser/narrow-reserve-unknown.png",
+        "source": "external/historical"
+      },
+      "sha256": "03eb0b3fb51dd2891f95a8f7d805055f9057b8f9c93cafc4d975c79f2f23ff37"
+    }
+  },
+  "schemaVersion": "aftercheck.archive-file-map.v1"
+}

@@ -1,0 +1,56 @@
+{
+  "browserSampleProvenance": {
+    "browserCodeSource": "605f66881a5943be3421cd05993d93fed57492e8",
+    "data": "The two new browser samples remain the unchanged earlier development attempt03 packages committed in this source. These clean browser screenshots do not relabel them as the fresh clean-EVM capture.",
+    "freshCleanCaptureSeparate": "evm-output/protection-gap-bcrQsK",
+    "protectedPositiveSampleSha256": "444e74ab3329b1e7c7a938475553117c385d74d67b90cf218455f34855d1c58b",
+    "protectionGapSampleSha256": "4aedebe8017c10fa931d8e397ac401a5acf23936bfd2375eead1830ca940661d"
+  },
+  "browserSourceDigest": "00dcba30df6d48fde535eaae88c9cdaadb926cba1f3f12beaaa6524633dc7775",
+  "clockRegression": "evm-output/clock-regression-cyKYfZ",
+  "currentPackagingReadCheckClean": true,
+  "developmentArtifactsUnchanged": true,
+  "developmentFileMapSha256": "bac46780002048ffe070e0430df5cb4845883e167e6b61cc8471ee237cb28186",
+  "freshProtectionPackages": {
+    "adverse-protection-gap": {
+      "path": "evm-output/protection-gap-bcrQsK/adverse-protection-gap/package/outcome-package.json",
+      "sha256": "4478eea90617a5022470f64507b53676745948a5841eecb2371def6025ff5dc6"
+    },
+    "positive-control": {
+      "path": "evm-output/protection-gap-bcrQsK/positive-control/package/outcome-package.json",
+      "sha256": "09c52b605cf1c561bd1354e6b6a751cb562b3f7bd1fb2265b929d79e21c752bb"
+    }
+  },
+  "metadataSuffixExperiment": "evm-output/metadata-suffix-zBg9Bz",
+  "originalFourCases": "evm-output/cases",
+  "postcaptureFailures": "Two external audit-tool attempts are retained with their scripts, logs, failure records and diagnosis. Final audit passed; financial source and original captures were not modified.",
+  "protectionGapCapture": "evm-output/protection-gap-bcrQsK",
+  "protectionGapManifestSha256": "5866815a1a118647a320888fbef83362cc6c12489ef0bed0a2b845a9b1153fca",
+  "protectionGapSourceHashCount": 52,
+  "publicByteComparisons": "Public runtime comparisons use previously retained observations; no new public acquisition occurred during this clean run. Official source checkout was reused unchanged; dependency installation and compilation were fresh.",
+  "recordedWorkingTreeCleanBeforeAndAfter": true,
+  "retainedPublicComparisons": {
+    "guard": "Node offline guard",
+    "libraryProof": "phase02-library-proof.json",
+    "libraryResult": "MATCHED_REVIEWED_READ_ONLY_LIBRARY",
+    "newPublicApiRequests": 0,
+    "newPublicRpcRequests": 0,
+    "runtimeChecksMatched": 24,
+    "runtimeProof": "phase01-runtime-proof.json",
+    "scope": "Executed at clean source 605f668 against original committed phase01/02 observation bytes and fresh locally compiled artifacts; distinct from the 14 constructed/adversarial tests.",
+    "summary": "public-proof-final-summary.json"
+  },
+  "schemaVersion": "aftercheck.clean-verification-source-map.v1",
+  "scope": "These are clean-source 605f668 execution and review artifacts. They are distinct from the earlier dirty-source 11b development archives. A later docs-only publication revision must not be relabeled as the executed source.",
+  "sourceRecords": [
+    "node-source-before.json",
+    "node-source-after.json",
+    "source-comparison.json",
+    "four-case-source-audit.json",
+    "protection-gap-manifest-audit.json",
+    "postcapture-summary.json"
+  ],
+  "trackedFilesUnchanged": 664,
+  "verifiedFunctionalCommit": "605f66881a5943be3421cd05993d93fed57492e8",
+  "verifiedFunctionalTree": "3689d4488bbc1c982b169e5bdf13bd4514b838b1"
+}

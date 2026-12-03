@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "aftercheck.source-publication.v1",
+  "baseline": {
+    "commit": "11b1ff91c321c26e446623629736c8db16620ebd",
+    "tree": "602117eea408466cb7886ae1d3883cea4cb7af61"
+  },
+  "functional": {
+    "localCommit": "9645abd37a4a459f7711445cb597b0281260c437",
+    "publicCommit": "605f66881a5943be3421cd05993d93fed57492e8",
+    "tree": "3689d4488bbc1c982b169e5bdf13bd4514b838b1",
+    "treeEqualityVerified": true,
+    "publicBranch": "verification/f1-protection-gap",
+    "publicationMechanism": "Authenticated Git Data blob/tree/commit creation; content-addressed blobs and complete tree checked against the local commit; metadata differs.",
+    "cleanVerificationUses": "Published functional commit in a detached worktree"
+  },
+  "originalSourceIdentityPreserved": true,
+  "laterDocumentationAndEvidenceCommitsChangeApplicationCode": false,
+  "deliveryOnlyCiAdjustment": {
+    "path": ".github/workflows/ci.yml",
+    "change": "browser timeout-minutes 12 to 20",
+    "acceptanceChecksUnchanged": true
+  }
+}

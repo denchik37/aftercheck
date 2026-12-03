@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "aftercheck.public-signature-library-proof.v1",
+  "status": "MATCHED_REVIEWED_READ_ONLY_LIBRARY",
+  "chainId": 11155111,
+  "evidenceClass": "PUBLIC_RPC_OBSERVATION",
+  "block": {
+    "number": "0xbb2739",
+    "hash": "0x73fcc3ab198894aa66add1ef19e35b2bd5156faab7de93fecd84e751b4e6e2ea"
+  },
+  "proof": {
+    "comparison": "EXACT_EXECUTABLE_AND_DECLARED_LIBRARY_ADDRESS_WITH_METADATA_DIGEST_EXCEPTION",
+    "libraryAddress": "0x36939d5a1ca73901058f3fa2ba0b7546e7144d7a",
+    "runtimeSha256": "0xbab3386ca1c930bf704954390d5411b3d30a82f3b8be4a1810f8ef17f499bd04",
+    "runtimeBytes": 1741,
+    "executableBytes": 1688,
+    "compiledRuntimeSha256": "0xa74cb7c684535d363aa04458564980801df9f4cc01bc29ce4ad31a7ed1cdefb9",
+    "maskedExecutableSha256": "0x0810d8a4d21b3a79858f70fbcbb8bcd22bae9791ac9a2da67a5f6855f1a939f6",
+    "libraryAddressRelocation": {
+      "start": 1,
+      "length": 20,
+      "expected": "0x36939d5a1ca73901058f3fa2ba0b7546e7144d7a"
+    },
+    "metadata": {
+      "bytes": 53,
+      "ipfsDigestStart": 1698,
+      "ipfsDigestLength": 32,
+      "identical": false,
+      "observedIpfsDigest": "0x23d9690e1ab3c4029cf68d7b5277191706a1dd962ccc570c4d11d9c5ea94f0c1",
+      "compiledIpfsDigest": "0xe208ee8c9a5bc31e3abb76966e863d0fd7e554f282686f0a544960041e07e849",
+      "compiler": "0.6.12"
+    },
+    "prohibitedOpcodes": {
+      "SSTORE": 0,
+      "SELFDESTRUCT": 0,
+      "DELEGATECALL": 0,
+      "CALL": 0,
+      "CALLCODE": 0,
+      "CREATE": 0,
+      "CREATE2": 0
+    },
+    "STATICCALL": 2,
+    "sourceStandardInputSha256": "0x17fd29bb2b33dd9ba850dd67158eb6d6bb36c6187f3355af6d7c82d28470a9f1",
+    "sourceReview": "Read-only signer inspection and ECDSA recovery; signer callback is STATICCALL, no state writes, arbitrary storage, delegation, creation or destruction."
+  },
+  "networkRequests": 0,
+  "limitations": [
+    "Provider observations are not consensus or storage proofs.",
+    "Original source contents are authenticated; removing an upstream absolute build path changes the metadata digest only.",
+    "Proxy continuity additionally requires parent and containing implementation/code pins plus complete block-scoped upgrade observations."
+  ],
+  "captureSha256": "0x8109521ccf00300d4b1a66020f024723a371bedfabdc838df699803eaa4a134d",
+  "evidenceClassAssertion": "EXPLICIT_OPERATOR_CLASSIFICATION_WITH_UNCHANGED_RAW_CAPTURE"
+}

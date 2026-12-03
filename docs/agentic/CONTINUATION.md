@@ -1,207 +1,132 @@
-# Outcome Contracts continuation
+# Continue F1 from the verified source
 
-**Checkpoint: 3 December 2026, completed live qualification and verified engineering candidate.** Continue only in `denchik37/aftercheck`. Inspect actual main,
-PR #47, active Outcome Contracts/qualification branches and their remote heads
-before changing source. Use [READINESS.md](READINESS.md),
-[ACCEPTANCE.md](ACCEPTANCE.md) and [LIVE_QUALIFICATION.md](LIVE_QUALIFICATION.md)
-for exact source identities and actual results. The final functional source is `4f599c40955634999b84d8f7b6e813e9a443b607`; its complete
-Verify CI and independent clean local acceptance passed. Evidence publication is
-tracked by the current PR head. No merge or deployment was performed.
+**4 December 2026.** Continue only in `denchik37/aftercheck`, from the actual current
+PR #47 head. The additive functional checkpoint is
+`605f66881a5943be3421cd05993d93fed57492e8` / tree
+`3689d4488bbc1c982b169e5bdf13bd4514b838b1`; evidence/documentation commits may follow.
+Inspect actual main, PRs #47 and #46, branches and exact-source CI before further edits.
+Do not restart the original lifecycle, reimplement the financial engine or replace
+retained captures. Main remains separately controlled; merge and deployment need
+separate approval.
 
-The controlled lifecycle remains implemented. Genuine Trading API responses and
-public RPC observations are now retained, with an explicit public v2 profile,
-reviewed complete calldata semantics, local journal/settlement interfaces and
-prospective input generation. The historical inspector and CRE remain separate.
-This is the December product upgrade, not a reopened event submission. Keep public
-material limited to Aftercheck and its permitted technical sources.
+The prior handover is preserved verbatim in
+[CONTINUATION_LIVE_2026-12-03.md](CONTINUATION_LIVE_2026-12-03.md).
+[READINESS.md](READINESS.md) is the current status. The approved product sequence is
+F1 → F3 → F4; essential per-operation conformance already belongs to F1, while
+additional F2 monitoring and optional platform integrations remain separate.
 
-## Existing credential and remaining acquisition budget
+## Work already completed
 
-The existing GitHub Actions secret has already supported authorized live
-acquisition. A new API key is not the next missing input. Continue through that
-reviewed workflow or an already configured local client; do not put credentials
-in browser fields, source, artifacts or messages.
+The genuine public Uniswap captures, supported full 602-byte action, public v2
+runtime/token boundary, original controlled lifecycle, owner authoring/freeze,
+portable replay and historical inspector are preserved. Phase 04's deadline DENY
+and every earlier failure remain truthful historical evidence.
 
-Phase 04 [run 47206741362](https://github.com/denchik37/aftercheck/actions/runs/47206741362)
-completed at source `6c9246c1e20b3dc45c61b72f04702fbcef003c50`, tree
-`e78c30de4b18515702417fede7b82429f4298708`. Its actual three HTTP-200 API responses
-and twenty-five successful public RPC reads bring confirmed cumulative use to
-**11 API / 75 public RPC requests**, including the earlier one-request credential
-check. **14 API / 75 public RPC requests remain** within the existing ceilings.
-Failed, timed-out or interrupted reserved attempts consume budget; restarting a
-process or changing directories does not renew authorization.
+The additive source implements the complete effective output floor, structured
+four-value comparison, signed differences, reason-coded feedback, a real waiting
+reference consumer and normalized F3-facing ports. The stronger actual local
+experiment freezes the owner floor before its genuine local quote, records DENY
+for weaker protection, moves the pool with a separate actual swap and executes the
+unchanged action only through an explicit isolated harness override. Output meets
+the enforced floor and violates the owner floor. A separate positive control passes.
+See [F1_PROTECTION_GAP.md](F1_PROTECTION_GAP.md) and
+[FINANCIAL_FEEDBACK_AND_ACTION_PORTS.md](FINANCIAL_FEEDBACK_AND_ACTION_PORTS.md).
 
-Public CLI acquisition/collection uses `AFTERCHECK_REQUEST_GRANT_FILE` and
-`AFTERCHECK_REQUEST_LEDGER_FILE` alongside the existing configured API/RPC
-environment. Every subsequent grant must account for prior usage. The current
-phase allocation does not also authorize uncounted retries or post-execution
-collection. Refer to the live report for the latest confirmed budget checkpoint.
+Clean-source local verification has passed: 643 Node tests, 103 Outcome browser
+checks with 14 package and 14 feedback comparisons, 46 historical browser checks
+with 18 package comparisons, the original demos, and both the original and stronger
+actual local-EVM experiments. Complete functional CI passed after an isolated
+browser retry; the original cancellation is preserved. The delivery workflow
+increases only the browser job's time limit to 20 minutes after a slow dependency
+installation consumed the earlier 12-minute limit. Recheck final delivery push/PR
+CI against the actual head before continuing. See the source-bound results
+in [ACCEPTANCE.md](ACCEPTANCE.md).
 
-Plan at least **56 public RPC requests** for one complete future owner operation:
-25 for fresh public preflight plus 31 for one post-execution collection. That leaves
-19 requests from the current remaining 75, before additional checks or retries.
-An extra full finality/reconciliation collection would need another 31 requests;
-it cannot be assumed to fit that headroom. It requires an explicit budget plan,
-including whether the first collection should wait for the intended finality
-observation. Do not start automatic polling or silently exceed the cumulative
-limit. A fresh quote acquisition also needs its own API allocation, up to three
-requests under the normal CLI path.
+No persistent shared-capital coordinator, three-client strategy system, mandate
+activation or F4 application is hidden inside these ports. Their readiness result
+means only readiness for future coordinator checks, with explicit current assessment
+and a coherent local journal. It does not reserve funds or authorize a handoff.
 
-The current `.github/qualification/active.json` is the **spent phase 04 feasibility
-plan**. It must not be rerun. A separate owner-plan mode is published and verified at `4f599c40955634999b84d8f7b6e813e9a443b607`, but has not run
-with actual owner inputs. It reuses `createTestnetOperation` and the normal simulated
-acquisition adapter, saving `operation-before-acquisition.json` before the first
-request. It uses the existing one-shot branch, request ledger, secret-isolation
-and publication-review gates; it does not authenticate consent or authorize
-execution.
+## Current prospective-operation blocker
 
-Prefer that existing configured GitHub Actions secret for the eventual reviewed
-owner run. Before putting a completed plan in this public repository, the owner
-must accept public disclosure of the selected account, recipient, policy and
-retained capture. An already configured local client remains an alternative;
-obtaining or sharing a new key is not the default continuation.
+The owner has supplied actual disposable-account and financial parameters and
+chosen **private pending review** handling. Those inputs and the funding/prerequisite
+observations remain in the private owner handoff; do not reconstruct them from old
+public feasibility examples or introduce them into public issues, branches, logs,
+artifacts or screenshots.
 
-The future `.github/qualification/active.json` shape is:
+The existing-secret Actions path consumes a committed owner plan and publishes its
+capture as an artifact in this public repository. Ordinary artifact authentication
+does not make that evidence owner-private. The new explicit disclosure guard refuses
+missing/private decisions before credential injection. A privacy label cannot turn
+this public transport into a private one.
 
-| Field | Future owner-plan value |
-|---|---|
-| `schemaVersion` | `aftercheck.live-owner-plan.v1` |
-| `branch` | A new, reviewed, unused `qualification/f1-sepolia-*` branch matching the actual pushed branch |
-| `phase`, `grant.grant` | New reviewed identifiers; never reuse phase 04 or its grant |
-| `grant.assignment` | `f1-live-2026-12-03` |
-| `grant.ceiling` | `{"TRADING_API":25,"PUBLIC_RPC":150}` |
-| `grant.previouslyConsumed` | `{"TRADING_API":11,"PUBLIC_RPC":75}` as of the phase 04 ledger; update if any later authorized attempts occur |
-| `grant.allocated` | At most `{"TRADING_API":3,"PUBLIC_RPC":25}` for this acquisition |
-| `priorEvidence` | The phase 04 run/evidence reference |
-| `purpose` | A truthful description of the owner-supplied read-only preparation |
-| `preparationMode`, `rpcScope` | `SIMULATED`, `PREFLIGHT_V2` |
-| `ownerParameters` | Completed `aftercheck.testnet-parameters.v1` object with the explicit owner inputs below |
+A privacy-compatible next acquisition needs the existing API credential already
+configured in a private runtime, or a separately reviewed private input/output
+mechanism. The current connected environment has no such local credential. Never
+extract a GitHub secret through logs/artifacts or request a new API key as a shortcut.
+Do not change the owner's disclosure decision by assumption. Continue other
+unblocked engineering while this dependency is unresolved.
 
-[TESTNET_PREPARATION.md](TESTNET_PREPARATION.md) includes copyable incomplete
-parameter and plan skeletons. Completing their placeholders, reviewing the plan
-and arranging its budget are required before any push that triggers acquisition.
+## Budget and grant sequencing
 
-## Actual phase 04 result
+Confirmed cumulative use is **11 API / 84 RPC**, leaving **14 API / 66 RPC** under the
+unchanged 25/150 ceilings. This is the original 11/75 ledger plus nine authorized
+private prerequisite reads. The detailed private read ledger is retained for the
+owner. No owner Trading API acquisition or public execution has occurred.
 
-The complete 602-byte action, quote metadata, public runtimes, USDC implementation
-and linked library, and captured 6/18 token precision passed their relevant
-checks. **Preflight was DENY**: the returned deadline `1796335032` exceeded the
-frozen expiry `1796335031` even though `/swap` was asked for `1796335026`.
-Five seconds of requested headroom did not remedy the observed custom-deadline
-behavior. Inspect the actual returned deadline for every fresh owner operation;
-its explicit validity window may still prevent qualification. Do not extend an
-existing frozen policy or edit calldata to remove the violation.
+The next reviewed but unused acquisition grant has prior counts of 11 API / 84 RPC
+and a maximum allocation of 3 API / 25 RPC. Using that full allocation and a
+separate 31-RPC collection would reach 14 API / 140 RPC, leaving 11 API / 10 RPC.
+Ten requests cannot fund a second full collection. Do not automatically poll or
+retry, reset ledger paths to
+obtain capacity, or treat failed/interrupted requests as free.
 
-The phase 04 record also retains unsigned inspection without simulation, zero
-observed token/Permit2 allowance amounts and UNKNOWN stronger approval provenance.
-No transaction was registered or executed and its outcome remains UNKNOWN. See
-the [retained summary](evidence/live-2026-12-03/phase-04/summary.json) and
-[feedback follow-up](../../FEEDBACK.md) for precise observations.
+`.github/qualification/active.json` still contains the spent phase 04 feasibility
+plan. **Never rerun or repush that plan.** Any authorized public owner-plan use needs
+a new reviewed unused branch/grant and actual PUBLIC_APPROVED disclosure. The
+private plan is deliberately not committed. See
+[TESTNET_PREPARATION.md](TESTNET_PREPARATION.md) for the current shapes and boundaries.
 
-## Next indispensable owner inputs
+## When a private acquisition can actually run
 
-The flagship prospective operation still needs an explicitly selected,
-externally controlled disposable Sepolia account and the owner's actual financial
-instruction. The feasibility address and one-raw-unit example minimum are not
-those inputs.
+1. Confirm required externally controlled funding and allowance prerequisites.
+   Those are separate from after-the-fact verification or an advisory result.
+2. Recheck the source, remaining grant and private output destination. Keep the
+   owner-selected exact account, recipient, assets, raw input/cap/minimum and time
+   bounds unchanged. Do not infer consent from labels or digests.
+3. Freeze and persist the original policy/intent immediately before acquisition;
+   its validity period starts then. Preserve the pre-acquisition bytes.
+4. Use the normal genuine simulated quote/preparation path. Qualify actual route,
+   exact whole calldata, public deployment/token identities and current state.
+   Inspect the **returned encoded deadline**, not only the requested value.
+5. Retain every DENY, UNKNOWN, unsupported or failed result. The previous five-second
+   headroom did not solve the observed mismatch; do not extend a frozen policy,
+   modify returned calldata or relax the minimum to fit a response.
+6. Present concrete approval prerequisites and the exact supported prepared action
+   for separate external authority. Aftercheck never signs, approves or broadcasts.
+7. Record durable handoff before any external submission can become uncertain.
+   Preserve lost responses, unresolved attempts and explicit replacements. A
+   missing transaction hash is not proof that no transaction was submitted.
+8. Register the actual transaction, collect within a separately updated budget,
+   bind chain/from/to/value/full calldata, reconcile scoped outcomes, export and
+   replay offline. Plan the collection's finality observation within the single
+   remaining complete capture allocation.
 
-Supply the following fields in `owner-parameters.json`, using
-`schemaVersion: aftercheck.testnet-parameters.v1`:
+The immediate owner handoff concerns their external prerequisites and private
+acquisition access. Separate merge/deployment approval remains outside this step.
 
-| Input | Required owner decision |
-|---|---|
-| `account`, `recipient` | Actual disposable external payer and intended recipient addresses. No private key or seed phrase is needed. |
-| `amountInRaw`, `maxInputRaw`, `minOutputRaw` | Separate proposed USDC input, owner input cap and owner-required WETH output floor, all exact raw integer strings. The minimum must be chosen before this operation obtains its quote. |
-| `quoteMaxAgeSeconds`, `validForSeconds` | Explicit freshness and validity durations, each from 1 to 3600 seconds. The generator assigns fresh creation/expiry timestamps. |
-| `operationId`, `policyId`, `agentId` | New logical identifiers; the agent ID is a supplied label, not authentication. |
-| Optional policy fields | Preserve any explicitly required reserve, actual-gas ceiling or stronger allowance provenance; do not add or discard these merely to obtain a favorable verdict. |
+## Subsequent product work
 
-The implemented no-network generator produces strict-schema policy, proposal,
-operation and empty record files:
+F3 must reuse the supported debit and settlement interfaces. Order: current exact
+supported preparation → favorable current advisory preflight → atomic shared
+reservation → durable external handoff. No reservation precedes an established
+debit bound. One authoritative persistent coordinator must serialize a shared
+account/asset lane, survive independent-client contention and retain uncertain
+exposure. A passed outcome does not establish incorporation in a later accepted
+balance snapshot or automatically release a commitment.
 
-```bash
-npm run outcome -- create-testnet owner-parameters.json output/prospective
-```
-
-PowerShell uses `npm.cmd` with the same arguments. See
-[TESTNET_PREPARATION.md](TESTNET_PREPARATION.md) for all field definitions and
-prerequisites. The output directory must be new or empty. No owner-filled parameter
-file or generated owner-approved policy/proposal exists at this checkpoint because
-those decisions have not been supplied. The tested generator is available; an
-earlier probe cannot substitute for the missing owner instruction.
-
-For a local workflow, retain the frozen operation in the [journal](LINEAGE.md)
-before acquisition. The CI path instead saves `operation-before-acquisition.json`
-first; it does not initialize a local journal. Import its complete result into a
-new journal as `RECORD_IMPORTED` at the actual import time, preserving the original
-operation artifact and recording no invented prior handoff events. Before any
-external handoff, persist the exact current assessment/action in that journal.
-Acquire only under an available authorized grant. Inspect
-the actual account balance, both allowance layers, runtime/implementation identity
-and current token eligibility. Unsigned `inspect-quote` can retain construction
-but uses `simulateTransaction: false` and cannot produce advisory ALLOW. Continue
-through normal simulated acquisition after separately authorized prerequisites
-are resolved. An expired feasibility action is not ready-to-submit owner calldata.
-
-## External execution remains a separate authority boundary
-
-The external account needs disposable test USDC and sufficient Sepolia ETH for
-any owner-authorized approvals and swap gas. Token allowance to Permit2 and
-Permit2 allowance to the exact Universal Router must cover the selected action.
-An API-suggested approval is neither an observed approval nor a recommendation
-to grant an unlimited allowance.
-
-Public approvals, spending signatures and transaction submission require their
-separate explicit authorization and remain with the external wallet/executor.
-Aftercheck does not acquire the wallet key, sign, broadcast or recover funds.
-Persist a successful journal handoff record before contacting that executor.
-Missing hashes, response timeouts and quote expiry retain unresolved exposure;
-they do not authorize silent re-preparation of the same attempt.
-
-After an authorized execution, register the actual hash, collect independent
-observations with a sufficient accounted read-only budget, bind the exact action,
-export and independently replay. Keep intent, binding, execution, support,
-coverage, finality and policy verdict separate. Financial PASS and receipt success
-never instruct release of shared capital or prove that a later balance snapshot
-incorporates the debit.
-
-## Remaining execution and release work
-
-Engineering acceptance is complete at `4f599c40955634999b84d8f7b6e813e9a443b607`. The
-[successful CI](https://github.com/denchik37/aftercheck/actions/runs/47208404405) and independent clean run cover 602 tests, actual
-clock regression, four controlled swaps, four fresh package replays and 59 browser
-checks/eight downloaded-package replays. The original Anvil chronology and browser
-harness failures are preserved with their verified repairs. No broad development
-restart is needed before the actual owner operation.
-
-1. Obtain the actual external account, original owner policy and acceptable public
-   disclosure. Complete a new owner plan and a fresh unused cumulative grant.
-2. Arrange only separately authorized external token/Permit2 prerequisites. Run
-   the reviewed normal simulated acquisition. Check the returned deadline and
-   every actual finding; no old feasibility action is executable owner evidence.
-3. Persist handoff, externally execute only the separately authorized exact action,
-   retain submission uncertainty and register its actual hash. Collect once with
-   the planned 31 reads, then replay. Do not silently retry or assume finality.
-4. Review PR #47 and obtain any separately required merge/deployment approval.
-   After an authorized deployment, verify actual served source bytes, both browser
-   journeys, mobile behavior and actual downloaded-package CLI replay. G4–G6/F2/F3
-   remain future work; no monitor or capital coordinator is implied by these ports.
-
-## Continuation prompt
-
-> Continue only in denchik37/aftercheck from the actual current PR #47 head; inspect
-> main, branches, CI and source before editing. The F1 engineering candidate at
-> 4f599c40955634999b84d8f7b6e813e9a443b607 passed 602 tests, complete CI, actual controlled
-> execution and local browser/replay acceptance. Retain all original live phase 01–04
-> captures and failures. Confirm cumulative use 11 API/75 RPC, leaving 14 API/75 RPC;
-> do not rerun the spent phase 04 plan or request a new credential. Obtain only the
-> actual disposable Sepolia account/recipient, original raw input/cap/minimum,
-> freshness/validity and acceptable public disclosure. Use the published owner-plan
-> mode with the existing secret and a new reviewed single-use grant. Preserve the
-> frozen original operation before quote acquisition; journal a later CI import at
-> its actual import time. Check actual returned deadlines because headroom did not
-> remedy the observed API mismatch. Public approvals and swap execution remain
-> separately authorized external actions. After exact execution, collect within
-> budget, bind, export and independently replay. Do not convert a feasibility probe
-> or local test into prospective public evidence. Keep merge/deployment separate and
-> leave F2 monitoring/F3 shared-capital coordination as subsequent work.
+F4 then supplies the Control Tower operator experience. The 1,000,000-unit treasury
+and strategy requests are illustrative approved business-case parameters, not
+captured holdings. Preserve actual evidence scale and labels. Optional external
+adapters and monitoring must not unnecessarily delay F1/F3/F4 demonstration work.

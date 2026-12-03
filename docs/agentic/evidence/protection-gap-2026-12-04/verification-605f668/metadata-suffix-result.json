@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "aftercheck.local-metadata-suffix-experiment.v1",
+  "status": "MATCHED_CONTROLLED_EXECUTION",
+  "evidenceClass": "LOCAL_EVM_CONTROLLED_EXPERIMENT",
+  "environment": "LOCAL_EVM",
+  "chainId": 31337,
+  "startedAt": "2026-12-03T22:43:48.531Z",
+  "finishedAt": "2026-12-03T22:43:50.147Z",
+  "publicRpcRequests": 0,
+  "publicTradingApiRequests": 0,
+  "source": {
+    "commit": "605f66881a5943be3421cd05993d93fed57492e8",
+    "workingTreeDirty": false,
+    "sourceFilesSha256": {
+      "src/outcome-router.ts": "0x025792b254084be3b486152f5a4b2c3114e62ded068f724af8c42e2e35deea6e",
+      "scripts/outcome-local-evm/run-metadata-suffix.mjs": "0xcd0db87b2e46b241bfa70af26ed76c4242158cf0daca3b0a8a5c48ad2379c929",
+      "scripts/outcome-local-evm/runtime-proof.mjs": "0x948848d974cf6dbf1e4b4324f7b2440f5129afefabbfb6c7d5abd9548228f03c",
+      "scripts/outcome-local-evm/package.json": "0xd372b08a61b3e5da82f9d2f04da0e39d918c94c8442cf08e67faa496e70096aa",
+      "scripts/outcome-local-evm/package-lock.json": "0x39bee4d087a8fc76acf06cbe0a534d6980af6eecb3aa042462ea73aced7de6a3"
+    }
+  },
+  "deployment": {
+    "router": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+    "permit2": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+    "factory": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+    "tokenIn": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "tokenOut": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+    "pool": "0x272b0e2394e4664f0417a2de209e880d7123c196"
+  },
+  "sourceRevision": "802fe4c18f47300e0f183e2a42e9146ec2ea9fc3",
+  "setup": [
+    {
+      "kind": "LOCAL_DEPLOYMENT",
+      "label": "plain local test token A",
+      "transactionHash": "0x8af630421cf5c95c7fa43c8720f935e3f694c7e15367142c1ee4394e55110165",
+      "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+    },
+    {
+      "kind": "LOCAL_DEPLOYMENT",
+      "label": "plain local test token B",
+      "transactionHash": "0xfe751dcb6806ac482e6a68d716a10256cfa1639f22ee5183626ab7084443b6ee",
+      "address": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512"
+    },
+    {
+      "kind": "LOCAL_DEPLOYMENT",
+      "label": "official V3 factory",
+      "transactionHash": "0x4efbbd29cc38f50d97e6df121034faea76c56db8c74e267620e41d829682109b",
+      "address": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0"
+    },
+    {
+      "kind": "LOCAL_DEPLOYMENT",
+      "label": "official local-build Permit2",
+      "transactionHash": "0xfb3cbd6745db5066c98e0d92dcb367f4bcff216cf890799bef3b1672798b6c0c",
+      "address": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+    },
+    {
+      "kind": "LOCAL_DEPLOYMENT",
+      "label": "official Universal Router 2.1.2",
+      "transactionHash": "0xe2ee08d55aedd8f0e776d2828085a1b4aed7d528c17f88dc73b99999deb809bd",
+      "address": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9"
+    },
+    {
+      "kind": "LOCAL_DEPLOYMENT",
+      "label": "original controlled liquidity helper",
+      "transactionHash": "0xe195a1be2699d28fc29d18738e27896b520b44f0932ba40e1bd1a363cead30af",
+      "address": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707"
+    },
+    {
+      "kind": "LOCAL_SETUP",
+      "label": "create V3 fee-500 pool",
+      "transactionHash": "0x37ba0f73df690e11b135ac2e333467fb9280395ed5448fed30c2f19c1907c2fe"
+    },
+    {
+      "kind": "LOCAL_SETUP",
+      "label": "initialize one-to-one raw-unit price",
+      "transactionHash": "0xe972c9d0777ca287ed944a926ecf068ee47a614957fd45ce7f925ff46d72df5d"
+    },
+    {
+      "kind": "LOCAL_SETUP",
+      "label": "fund helper token A",
+      "transactionHash": "0xb17e29e7f0bd3b11fe8d81897a4d3f409d39e14280e5cbf060a6cb0acf40bd18"
+    },
+    {
+      "kind": "LOCAL_SETUP",
+      "label": "fund helper token B",
+      "transactionHash": "0x734bb85838f9a4fc6ff223038891b564927b1bd6b7b462d5ccba9abc8c34d62e"
+    },
+    {
+      "kind": "LOCAL_SETUP",
+      "label": "mint real V3 liquidity",
+      "transactionHash": "0x46c0bbb60ad87e97d95f6de0e7115e0cffb3c9bfdadb316840ea15fc59099568"
+    },
+    {
+      "kind": "LOCAL_SETUP",
+      "label": "local test token allowance",
+      "transactionHash": "0x809ea112708454f3f6aeef61fd9b76d05914ca969d1f1fdee54218b4b080a509"
+    },
+    {
+      "kind": "LOCAL_SETUP",
+      "label": "local test Permit2 allowance",
+      "transactionHash": "0x03a593647030c754487890b659910d14282ffbc91877e17e43076e257083f615"
+    }
+  ],
+  "canonicalCalldataBytes": 580,
+  "completeSuffixedCalldataBytes": 602,
+  "constructedQuoteId": "00000000-0000-4000-8000-000000000001",
+  "canonicalTransactionHash": "0x39a506f81c056f292ddfe14c8395cab99d6ca2e12d17a4989df82b1798a8ed25",
+  "suffixedTransactionHash": "0x406295d35eec85030ad1b4c7cbc2b7759f5caffcb7ffbd65dd28ed646c48aea6",
+  "independentlyExpectedOutputRaw": "999499001000748499",
+  "equalExactTokenBalanceEffects": true,
+  "equalReceiptEvents": true,
+  "fullSuffixedCalldataSubmittedUnchanged": true,
+  "sourceUnchangedDuringExecution": true,
+  "limitations": [
+    "Disposable local test tokens and controlled pool, not public execution or a Trading API quote.",
+    "Snapshot rollback compares two separately executed transactions from identical local state; the first transaction is retained as experiment evidence, not final-chain history.",
+    "Gas usage and fees may differ because additional calldata is charged; token-effect equality does not assert native-balance equality.",
+    "This test establishes behavior of this source-qualified program and exact admitted trailer format, not acceptance of arbitrary commands or suffix formats."
+  ]
+}

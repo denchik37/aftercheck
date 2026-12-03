@@ -92,14 +92,20 @@ The existing GitHub Actions secret is the preferred acquisition path; there is n
 need to obtain, paste into the browser or publish a new key. The current active
 plan is the **spent phase 04 feasibility plan** and must not be rerun.
 
-Published source `4f599c40955634999b84d8f7b6e813e9a443b607` implements an owner-plan selector in
+Published source `4f599c40955634999b84d8f7b6e813e9a443b607` introduced the owner-plan selector in
 [`qualification-operation.mjs`](../../scripts/qualification-operation.mjs).
 It reuses the strict `createTestnetOperation` generator, saves the original
 `operation-before-acquisition.json`, then calls the same normal simulated
-acquisition adapter used by the CLI. The owner mode requires `SIMULATED` and
-`PREFLIGHT_V2`. It retains the existing one-shot branch, cumulative ledger,
-secret-isolation and publication-review gates. This owner mode passed offline checks and complete CI. It has not been run for an
-actual owner account.
+acquisition adapter used by the CLI. That selector passed its original offline
+checks and complete CI. Source `605f66881a5943be3421cd05993d93fed57492e8`
+adds explicit disclosure enforcement: owner mode requires `SIMULATED`,
+`PREFLIGHT_V2` and `disclosure: PUBLIC_APPROVED` for this public-repository path.
+The disclosure gate also runs before credential injection. Missing or
+`PRIVATE_PENDING_REVIEW` decisions are refused; this is not a private artifact
+transport. It retains the existing one-shot branch, cumulative ledger,
+secret-isolation and publication-review gates. The new guard passed clean-source
+local checks; its separate exact-source CI status is recorded in
+[ACCEPTANCE.md](ACCEPTANCE.md). Owner mode has not been run for an actual owner account.
 Its local prospective timestamps and labels do not authenticate consent.
 
 Before a completed plan is placed in this **public repository**, the selected
@@ -113,19 +119,21 @@ The following complete-shape plan is deliberately **incomplete and not runnable*
 Replace every `null` and `REPLACE_...` field, including every value inside
 `ownerParameters`. `branch` must equal the actual new reviewed branch. Use a new
 phase/grant ID, retain the original ceilings, and confirm cumulative usage before
-assigning the grant. The 11 API / 75 RPC prior counts below are the confirmed
-phase 04 checkpoint; they must include any later attempts before a future run.
+assigning the grant. The 11 API / 84 RPC prior counts below include phase 04 plus nine subsequently
+authorized private prerequisite reads. Those private observations are not public
+fixtures. Include every later attempt before assigning a future grant.
 
 ```json
 {
   "schemaVersion": "aftercheck.live-owner-plan.v1",
+  "disclosure": null,
   "branch": "qualification/f1-sepolia-REPLACE_WITH_UNUSED_SUFFIX",
   "phase": "REPLACE_WITH_NEW_PHASE",
   "grant": {
     "assignment": "f1-live-2026-12-03",
     "grant": "REPLACE_WITH_NEW_GRANT_ID",
     "ceiling": {"TRADING_API": 25, "PUBLIC_RPC": 150},
-    "previouslyConsumed": {"TRADING_API": 11, "PUBLIC_RPC": 75},
+    "previouslyConsumed": {"TRADING_API": 11, "PUBLIC_RPC": 84},
     "allocated": {"TRADING_API": 3, "PUBLIC_RPC": 25}
   },
   "priorEvidence": "https://github.com/denchik37/aftercheck/actions/runs/47206741362",
@@ -148,8 +156,19 @@ phase 04 checkpoint; they must include any later attempts before a future run.
 }
 ```
 
+Set `disclosure` to `PUBLIC_APPROVED` only after the owner has actually approved
+public account/policy/capture disclosure. A private choice means this public
+workflow must remain unrun. GitHub artifacts in a public repository are readable
+by signed-in repository readers, not only the owner; see
+[GitHub artifact access](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts).
+The local-client alternative below requires the existing credential already
+configured in that private environment. Do not copy a secret out through public
+logs/artifacts or request a new credential to bypass the boundary.
+
 This acquisition grant allocates at most 3 API / 25 RPC requests. It grants no
-public transaction or approval authority. Keep the actual resulting source SHA,
+public transaction or approval authority. With prior use 11/84, a maximum
+acquisition plus one separate 31-RPC outcome collection leaves 11 API / 10 RPC;
+there is no room for a second complete collection. Keep the actual resulting source SHA,
 ledger, unchanged original operation, quote, prepared action, captured state and
 reports. A failed or denied acquisition remains part of the evidence.
 

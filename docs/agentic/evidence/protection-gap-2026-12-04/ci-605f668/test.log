@@ -1,0 +1,957 @@
+﻿2026-12-03T22:40:49.3277994Z Current runner version: '2.338.2'
+2026-12-03T22:40:49.3297362Z ##[group]Runner Image Provisioner
+2026-12-03T22:40:49.3298005Z Hosted Compute Agent
+2026-12-03T22:40:49.3298426Z Version: 20261111.635
+2026-12-03T22:40:49.3298955Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T22:40:49.3299470Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T22:40:49.3299927Z Worker ID: {360603d5-0b27-4534-a044-d1b49369f7f7}
+2026-12-03T22:40:49.3300450Z Region: us-east-1
+2026-12-03T22:40:49.3300836Z Cloud: AWS
+2026-12-03T22:40:49.3301225Z ##[endgroup]
+2026-12-03T22:40:49.3302312Z ##[group]Operating System
+2026-12-03T22:40:49.3302710Z Ubuntu
+2026-12-03T22:40:49.3303347Z 26.04.1
+2026-12-03T22:40:49.3303721Z LTS
+2026-12-03T22:40:49.3304086Z ##[endgroup]
+2026-12-03T22:40:49.3304516Z ##[group]Runner Image
+2026-12-03T22:40:49.3304937Z Image: ubuntu-26.04
+2026-12-03T22:40:49.3305336Z Version: 20261129.15.1
+2026-12-03T22:40:49.3306311Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T22:40:49.3307685Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T22:40:49.3308368Z ##[endgroup]
+2026-12-03T22:40:49.3309174Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T22:40:49.3311092Z Contents: read
+2026-12-03T22:40:49.3311520Z Metadata: read
+2026-12-03T22:40:49.3311955Z ##[endgroup]
+2026-12-03T22:40:49.3313619Z Secret source: Actions
+2026-12-03T22:40:49.3314262Z Cache mode: write
+2026-12-03T22:40:49.3314888Z Prepare workflow directory
+2026-12-03T22:40:49.3548642Z Prepare all required actions
+2026-12-03T22:40:49.3601718Z Getting action download info
+2026-12-03T22:40:49.6231408Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-03T22:40:50.6563779Z Download action repository 'actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444' (SHA:a0853c24544627f65ddf259abe73b1d18a591444)
+2026-12-03T22:40:50.7377439Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T22:40:50.9321711Z Complete job name: test
+2026-12-03T22:40:51.0025420Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-03T22:40:51.0026303Z with:
+2026-12-03T22:40:51.0027057Z   persist-credentials: false
+2026-12-03T22:40:51.0027581Z   repository: denchik37/aftercheck
+2026-12-03T22:40:51.0030855Z   token: ***
+2026-12-03T22:40:51.0031260Z   ssh-strict: true
+2026-12-03T22:40:51.0031676Z   ssh-user: git
+2026-12-03T22:40:51.0032098Z   clean: true
+2026-12-03T22:40:51.0032521Z   sparse-checkout-cone-mode: true
+2026-12-03T22:40:51.0033005Z   fetch-depth: 1
+2026-12-03T22:40:51.0033412Z   fetch-tags: false
+2026-12-03T22:40:51.0033822Z   show-progress: true
+2026-12-03T22:40:51.0034316Z   lfs: false
+2026-12-03T22:40:51.0034707Z   submodules: false
+2026-12-03T22:40:51.0035134Z   set-safe-directory: true
+2026-12-03T22:40:51.0035623Z   allow-unsafe-pr-checkout: false
+2026-12-03T22:40:51.0036311Z ##[endgroup]
+2026-12-03T22:40:54.4640355Z Syncing repository: denchik37/aftercheck
+2026-12-03T22:40:54.4641818Z ##[group]Getting Git version info
+2026-12-03T22:40:54.4642258Z Working directory is '/home/runner/work/aftercheck/aftercheck'
+2026-12-03T22:40:54.4642848Z [command]/usr/bin/git version
+2026-12-03T22:40:54.4659963Z git version 2.56.1
+2026-12-03T22:40:54.4678179Z ##[endgroup]
+2026-12-03T22:40:54.4690800Z Temporarily overriding HOME='/home/runner/work/_temp/f541023c-5d48-4178-8bb6-c5616321e5c9' before making global git config changes
+2026-12-03T22:40:54.4692191Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:40:54.4694415Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aftercheck/aftercheck
+2026-12-03T22:40:54.4758366Z Deleting the contents of '/home/runner/work/aftercheck/aftercheck'
+2026-12-03T22:40:54.4760551Z ##[group]Initializing the repository
+2026-12-03T22:40:54.4763952Z [command]/usr/bin/git init /home/runner/work/aftercheck/aftercheck
+2026-12-03T22:40:54.5566674Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T22:40:54.5567695Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T22:40:54.5568424Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T22:40:54.5568855Z hint: call:
+2026-12-03T22:40:54.5569100Z hint:
+2026-12-03T22:40:54.5569561Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T22:40:54.5569898Z hint:
+2026-12-03T22:40:54.5570329Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T22:40:54.5570861Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T22:40:54.5571225Z hint:
+2026-12-03T22:40:54.5571520Z hint: 	git branch -m <name>
+2026-12-03T22:40:54.5571800Z hint:
+2026-12-03T22:40:54.5572127Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T22:40:54.5578196Z Initialized empty Git repository in /home/runner/work/aftercheck/aftercheck/.git/
+2026-12-03T22:40:54.5587280Z [command]/usr/bin/git remote add origin https://github.com/denchik37/aftercheck
+2026-12-03T22:40:54.5635402Z ##[endgroup]
+2026-12-03T22:40:54.5635952Z ##[group]Disabling automatic garbage collection
+2026-12-03T22:40:54.5639082Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T22:40:54.5662654Z ##[endgroup]
+2026-12-03T22:40:54.5663114Z ##[group]Setting up auth
+2026-12-03T22:40:54.5667286Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:40:54.5689824Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:40:54.7677180Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:40:54.7703345Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:40:54.7881922Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:40:54.7905561Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:40:54.8079785Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T22:40:54.8106280Z ##[endgroup]
+2026-12-03T22:40:54.8107162Z ##[group]Fetching the repository
+2026-12-03T22:40:54.8113531Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +605f66881a5943be3421cd05993d93fed57492e8:refs/remotes/origin/verification/f1-protection-gap
+2026-12-03T22:40:55.6692618Z From https://github.com/denchik37/aftercheck
+2026-12-03T22:40:55.6693591Z  * [new ref]         605f66881a5943be3421cd05993d93fed57492e8 -> origin/verification/f1-protection-gap
+2026-12-03T22:40:55.6695607Z ##[endgroup]
+2026-12-03T22:40:55.6696473Z ##[group]Determining the checkout info
+2026-12-03T22:40:55.6698521Z ##[endgroup]
+2026-12-03T22:40:55.6703871Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T22:40:55.6758376Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T22:40:55.6772244Z ##[group]Checking out the ref
+2026-12-03T22:40:55.6775812Z [command]/usr/bin/git checkout --progress --force -B verification/f1-protection-gap refs/remotes/origin/verification/f1-protection-gap
+2026-12-03T22:40:55.7343485Z Switched to a new branch 'verification/f1-protection-gap'
+2026-12-03T22:40:55.7348352Z branch 'verification/f1-protection-gap' set up to track 'origin/verification/f1-protection-gap'.
+2026-12-03T22:40:55.7355635Z ##[endgroup]
+2026-12-03T22:40:55.7400798Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T22:40:55.7419758Z 605f66881a5943be3421cd05993d93fed57492e8
+2026-12-03T22:40:55.7427908Z ##[group]Removing auth
+2026-12-03T22:40:55.7428692Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:40:55.7450575Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:40:55.7641294Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:40:55.7657441Z http.https://github.com/.extraheader
+2026-12-03T22:40:55.7661368Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T22:40:55.7682117Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:40:55.7859603Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:40:55.7880772Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:40:55.8050340Z ##[endgroup]
+2026-12-03T22:40:55.8250974Z ##[group]Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+2026-12-03T22:40:55.8251349Z with:
+2026-12-03T22:40:55.8251584Z   node-version: 24
+2026-12-03T22:40:55.8251829Z   always-auth: false
+2026-12-03T22:40:55.8252088Z   check-latest: false
+2026-12-03T22:40:55.8253929Z   token: ***
+2026-12-03T22:40:55.8254189Z   package-manager-cache: true
+2026-12-03T22:40:55.8254446Z ##[endgroup]
+2026-12-03T22:40:56.0102716Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-03T22:40:56.0106566Z (node:2522) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T22:40:56.0107665Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T22:40:56.0109097Z ##[group]Environment details
+2026-12-03T22:41:00.2700249Z node: v24.22.3
+2026-12-03T22:41:00.2700622Z npm: 11.19.1
+2026-12-03T22:41:00.2700998Z yarn: 1.22.22
+2026-12-03T22:41:00.2702061Z ##[endgroup]
+2026-12-03T22:41:00.2801572Z ##[group]Run mkdir -p output
+2026-12-03T22:41:00.2801931Z [36;1mmkdir -p output[0m
+2026-12-03T22:41:00.2802356Z [36;1mgit rev-parse HEAD | tee output/source-revision.txt[0m
+2026-12-03T22:41:00.2802743Z [36;1mnode --version | tee output/node-version.txt[0m
+2026-12-03T22:41:00.2834985Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:41:00.2835313Z ##[endgroup]
+2026-12-03T22:41:00.2939090Z 605f66881a5943be3421cd05993d93fed57492e8
+2026-12-03T22:41:00.2963699Z v24.22.3
+2026-12-03T22:41:00.2996451Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-03T22:41:00.2997442Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-03T22:41:00.3012474Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:41:00.3012770Z ##[endgroup]
+2026-12-03T22:41:01.4965760Z 
+2026-12-03T22:41:01.4966375Z added 3 packages in 1s
+2026-12-03T22:41:01.5168870Z ##[group]Run set -o pipefail
+2026-12-03T22:41:01.5169174Z [36;1mset -o pipefail[0m
+2026-12-03T22:41:01.5169512Z [36;1mmkdir -p output/deployment "$RUNNER_TEMP/aftercheck-doctl"[0m
+2026-12-03T22:41:01.5169918Z [36;1mcurl --fail --silent --show-error --location --max-time 60 \[0m
+2026-12-03T22:41:01.5170579Z [36;1m  https://github.com/digitalocean/doctl/releases/download/v2.3.0/doctl-2.3.0-linux-amd64.tar.gz \[0m
+2026-12-03T22:41:01.5171095Z [36;1m  --output "$RUNNER_TEMP/aftercheck-doctl/doctl.tar.gz"[0m
+2026-12-03T22:41:01.5171680Z [36;1mecho "782f720843364bfe5e7eaffa561af7685987ec3658510faa64ec330c5ea87a3c  $RUNNER_TEMP/aftercheck-doctl/doctl.tar.gz" | sha256sum --check --strict[0m
+2026-12-03T22:41:01.5172418Z [36;1mtar -xzf "$RUNNER_TEMP/aftercheck-doctl/doctl.tar.gz" -C "$RUNNER_TEMP/aftercheck-doctl" doctl[0m
+2026-12-03T22:41:01.5172953Z [36;1m"$RUNNER_TEMP/aftercheck-doctl/doctl" apps spec validate .do/app.yaml --schema-only \[0m
+2026-12-03T22:41:01.5173601Z [36;1m  2>&1 | tee output/deployment/spec-schema-validation.log[0m
+2026-12-03T22:41:01.5191666Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:41:01.5191944Z ##[endgroup]
+2026-12-03T22:41:01.8722584Z /home/runner/work/_temp/aftercheck-doctl/doctl.tar.gz: OK
+2026-12-03T22:41:02.0598129Z ingress:
+2026-12-03T22:41:02.0598503Z   rules:
+2026-12-03T22:41:02.0598804Z   - component:
+2026-12-03T22:41:02.0599088Z       name: inspector
+2026-12-03T22:41:02.0599319Z     match:
+2026-12-03T22:41:02.0599546Z       path:
+2026-12-03T22:41:02.0599802Z         prefix: /
+2026-12-03T22:41:02.0600026Z name: aftercheck
+2026-12-03T22:41:02.0600503Z static_sites:
+2026-12-03T22:41:02.0600869Z - environment_slug: html
+2026-12-03T22:41:02.0601167Z   github:
+2026-12-03T22:41:02.0601478Z     branch: main
+2026-12-03T22:41:02.0601808Z     repo: denchik37/aftercheck
+2026-12-03T22:41:02.0602326Z   index_document: inspector.html
+2026-12-03T22:41:02.0602711Z   name: inspector
+2026-12-03T22:41:02.0603023Z   output_dir: .
+2026-12-03T22:41:02.0603334Z   source_dir: web
+2026-12-03T22:41:02.0641274Z ##[group]Run set -o pipefail
+2026-12-03T22:41:02.0641558Z [36;1mset -o pipefail[0m
+2026-12-03T22:41:02.0641835Z [36;1mnpm run verify 2>&1 | tee output/verification.log[0m
+2026-12-03T22:41:02.0660318Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:41:02.0660665Z ##[endgroup]
+2026-12-03T22:41:02.1444042Z 
+2026-12-03T22:41:02.1444494Z > aftercheck@0.2.0 verify
+2026-12-03T22:41:02.1445016Z > npm run typecheck && npm run check:browser && npm test
+2026-12-03T22:41:02.1445212Z 
+2026-12-03T22:41:02.2154902Z 
+2026-12-03T22:41:02.2155748Z > aftercheck@0.2.0 typecheck
+2026-12-03T22:41:02.2156244Z > tsc --noEmit
+2026-12-03T22:41:02.2156398Z 
+2026-12-03T22:41:03.6435946Z 
+2026-12-03T22:41:03.6437394Z > aftercheck@0.2.0 check:browser
+2026-12-03T22:41:03.6438375Z > node scripts/build-browser.mjs --check
+2026-12-03T22:41:03.6438803Z 
+2026-12-03T22:41:04.2105164Z Verified 25 browser assets, 318394 bytes; source digest 00dcba30df6d48fde535eaae88c9cdaadb926cba1f3f12beaaa6524633dc7775
+2026-12-03T22:41:04.3033591Z 
+2026-12-03T22:41:04.3034196Z > aftercheck@0.2.0 test
+2026-12-03T22:41:04.3034989Z > node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/*.test.mjs
+2026-12-03T22:41:04.3035336Z 
+2026-12-03T22:41:04.7519152Z ✔ decimal inputs convert exactly at six, eighteen and zero decimals (1.395424ms)
+2026-12-03T22:41:04.7542643Z ✔ zero and leading/trailing digit zeros are exact without silent rounding (0.825033ms)
+2026-12-03T22:41:04.7546681Z ✔ values beyond Number precision and a single raw unit remain distinguishable (0.228158ms)
+2026-12-03T22:41:04.7548275Z ✔ uint256 upper bound is enforced at every token precision (0.356604ms)
+2026-12-03T22:41:04.7549382Z ✔ maximum uint8 precision supports one raw unit and rejects one extra fractional digit (0.269278ms)
+2026-12-03T22:41:04.7555821Z ✔ malformed, signed, locale, scientific and non-string amounts fail closed (0.553092ms)
+2026-12-03T22:41:04.7562325Z ✔ token precision must be bounded integer metadata, with no implicit coercion (1.695219ms)
+2026-12-03T22:41:04.7563640Z ✔ exact round trips span all supported precisions and the full raw range (35.720616ms)
+2026-12-03T22:41:04.7564765Z ✔ read-only grouping retains every digit and does not alter editable values (0.433324ms)
+2026-12-03T22:41:04.9080637Z ✔ Web Crypto matches independent Node SHA-256 over canonical UTF-8 including Unicode (27.674694ms)
+2026-12-03T22:41:04.9081661Z ✔ portable strict JSON retains exact UTF-8 byte bounds (0.971028ms)
+2026-12-03T22:41:04.9319010Z ✔ browser and Node complete report parity: historical-pass (24.942939ms)
+2026-12-03T22:41:04.9491171Z ✔ browser and Node complete report parity: historical-violation (16.067247ms)
+2026-12-03T22:41:04.9631261Z ✔ browser and Node complete report parity: historical-output-threshold (20.135902ms)
+2026-12-03T22:41:04.9778233Z ✔ browser and Node complete report parity: historical-reserve (12.110643ms)
+2026-12-03T22:41:04.9928574Z ✔ browser and Node complete report parity: historical-known-violation-with-unknown-reserve (14.549571ms)
+2026-12-03T22:41:05.0071256Z ✔ browser and Node complete report parity: historical-output-equality (13.981793ms)
+2026-12-03T22:41:05.0208699Z ✔ browser and Node complete report parity: historical-output-one-unit-above (13.475393ms)
+2026-12-03T22:41:05.0338709Z ✔ browser and Node complete report parity: historical-zero-output-floor (13.605319ms)
+2026-12-03T22:41:05.0453071Z ✔ browser and Node complete report parity: historical-uint256-output-floor (13.385592ms)
+2026-12-03T22:41:05.0546286Z ✔ browser and Node complete report parity: historical-uint256-input-cap (13.011557ms)
+2026-12-03T22:41:05.0586268Z ✔ browser and Node complete report parity: synthetic-above-safe-number (3.821369ms)
+2026-12-03T22:41:05.0625199Z ✔ browser and Node complete report parity: synthetic-reverse-direction (4.036315ms)
+2026-12-03T22:41:05.0668134Z ✔ browser and Node complete report parity: zero-reserve-remains-unknown (3.362953ms)
+2026-12-03T22:41:05.0696665Z ✔ browser and Node complete report parity: missing-protocol-observations (3.057918ms)
+2026-12-03T22:41:05.0721117Z ✔ browser and Node complete report parity: missing-one-protocol-observation (2.680836ms)
+2026-12-03T22:41:05.0760452Z ✔ browser and Node complete report parity: conflicting-pool-identity (4.080198ms)
+2026-12-03T22:41:05.0801707Z ✔ browser and Node complete report parity: unsupported-selector (3.368795ms)
+2026-12-03T22:41:05.0886888Z ✔ browser and Node complete report parity: unexpected-event (2.795246ms)
+2026-12-03T22:41:05.0918128Z ✔ browser and Node complete report parity: wrong-transaction-identity (2.403367ms)
+2026-12-03T22:41:05.0947803Z ✔ browser and Node complete report parity: wrong-chain (1.307334ms)
+2026-12-03T22:41:05.1008033Z ✔ browser and Node complete report parity: conflicting-rpc-chain (5.130602ms)
+2026-12-03T22:41:05.1037804Z ✔ browser and Node complete report parity: invalid-receipt-status (4.5009ms)
+2026-12-03T22:41:05.1038754Z ✔ browser and Node complete report parity: conflicting-receipt-block (2.836441ms)
+2026-12-03T22:41:05.1067715Z ✔ browser and Node complete report parity: missing-receipt (2.487314ms)
+2026-12-03T22:41:05.1097817Z ✔ browser and Node complete report parity: missing-block (4.190719ms)
+2026-12-03T22:41:05.1127768Z ✔ browser and Node complete report parity: missing-canonical-block (1.973542ms)
+2026-12-03T22:41:05.1157784Z ✔ browser and Node complete report parity: incomplete-collection (2.066877ms)
+2026-12-03T22:41:05.1188012Z ✔ browser and Node complete report parity: corrupted-evidence-digest (2.558124ms)
+2026-12-03T22:41:05.1189040Z ✔ browser and Node complete report parity: corrupted-evidence-before-invalid-policy (4.089097ms)
+2026-12-03T22:41:05.1258352Z ✔ browser and Node complete report parity: unexpected-evidence-field (0.893304ms)
+2026-12-03T22:41:05.1265357Z ✔ browser and Node complete report parity: unknown-policy-field (8.648873ms)
+2026-12-03T22:41:05.1337953Z ✔ browser and Node complete report parity: invalid-zero-input-cap (2.169107ms)
+2026-12-03T22:41:05.1368182Z ✔ browser and Node complete report parity: policy-uint256-overflow (5.401301ms)
+2026-12-03T22:41:05.1491226Z ✔ browser and Node complete report parity: wrong-policy-chain (7.154594ms)
+2026-12-03T22:41:05.1547892Z ✔ browser and Node complete report parity: duplicate-evidence-key (0.216378ms)
+2026-12-03T22:41:05.1561714Z ✔ browser and Node complete report parity: escaped-duplicate-evidence-key (0.11454ms)
+2026-12-03T22:41:05.1588158Z ✔ browser and Node complete report parity: prototype-pollution-key (0.090916ms)
+2026-12-03T22:41:05.1648025Z ✔ browser and Node complete report parity: unsafe-integer-json (0.078815ms)
+2026-12-03T22:41:05.1677760Z ✔ browser and Node complete report parity: excessive-json-depth (0.145674ms)
+2026-12-03T22:41:05.1678687Z ✔ browser and Node complete report parity: duplicate-policy-key (0.54777ms)
+2026-12-03T22:41:05.1754029Z ✔ async evidence and policy are detached before Web Crypto yields (17.525856ms)
+2026-12-03T22:41:05.1968176Z ✔ same retained evidence changes only the supplied-policy result and digest (33.050273ms)
+2026-12-03T22:41:05.2029610Z ✔ async verifier fails closed when secure Web Crypto is unavailable (0.853027ms)
+2026-12-03T22:41:05.4863542Z ✔ export preserves exact evidence bytes, normalized policy and actual full browser report (87.814945ms)
+2026-12-03T22:41:05.4931277Z ✔ export rejects stale or fabricated reports and changed evidence rather than patching verdict fields (40.404625ms)
+2026-12-03T22:41:05.4932904Z ✔ user-supplied decimals remain unverified supplemental metadata without changing raw policy (29.229936ms)
+2026-12-03T22:41:05.4986028Z ✔ synthetic packages label replay as test data rather than a historical onchain observation (5.564547ms)
+2026-12-03T22:41:05.5009860Z ✔ package creation snapshots policy, report and display values before asynchronous hashing (22.870971ms)
+2026-12-03T22:41:05.5028001Z ✔ ZIP rejects paths, unexpected filenames, oversize UTF-8 content and lossy encoding (274.864892ms)
+2026-12-03T22:41:05.5058938Z ✔ independent ZIP extraction and offline CLI reproduce browser pass package byte-for-byte (283.048176ms)
+2026-12-03T22:41:05.7327234Z ✔ independent ZIP extraction and offline CLI reproduce browser output-threshold package byte-for-byte (244.2615ms)
+2026-12-03T22:41:06.0089109Z ✔ independent ZIP extraction and offline CLI reproduce browser violation package byte-for-byte (283.172173ms)
+2026-12-03T22:41:06.2959299Z ✔ independent ZIP extraction and offline CLI reproduce browser reserve package byte-for-byte (292.760149ms)
+2026-12-03T22:41:08.4805709Z ✔ Case study preserves the exact original evidence and three existing policy files (11.685185ms)
+2026-12-03T22:41:08.4818864Z ✔ Committed calldata and raw receipt logs establish quantities and the zero router floor independently (4.556964ms)
+2026-12-03T22:41:08.4848865Z ✔ Retrospective output policy changes only the minimum and preserves the supported identities and cap (0.658764ms)
+2026-12-03T22:41:08.4896156Z ✔ Historical successful transaction has a scoped PASS under the existing supplied policy (9.367028ms)
+2026-12-03T22:41:08.4904843Z ✔ The stricter retrospective policy violates only minReceivedRaw by exactly 503746230655540 raw units (6.116397ms)
+2026-12-03T22:41:08.4906237Z ✔ Policy changes the verdict while transaction, block, evidence and observed protocol quantities remain identical (22.442465ms)
+2026-12-03T22:41:08.4907686Z ✔ Tampered receipt copies and malformed policy thresholds are rejected without modifying retained evidence (14.555822ms)
+2026-12-03T22:41:08.4908712Z ✔ Resealed incomplete and conflicting test copies stay UNKNOWN under the new policy (10.852831ms)
+2026-12-03T22:41:08.4910153Z ✔ Existing PASS, input-cap VIOLATION and reserve UNKNOWN demonstrations retain their exact meanings (11.562296ms)
+2026-12-03T22:41:08.4911490Z ✔ Offline case runner exports eight deterministic files that independently replay and load in the existing inspector (507.025874ms)
+2026-12-03T22:41:08.4918547Z ✔ Case runner succeeds as a demonstration while its portable violating report retains verifier CLI exit 2 (430.859546ms)
+2026-12-03T22:41:08.4919829Z ✔ Default case output is rooted at the runner repository when invoked from a foreign working directory (250.779775ms)
+2026-12-03T22:41:08.4920940Z ✔ Copied corrupt or misconfigured inputs fail before publication and preserve previous complete case exports (2275.43096ms)
+2026-12-03T22:41:08.9020543Z ✔ Rejected publication preserves unmanaged output files and the prior managed case results (424.429791ms)
+2026-12-03T22:41:09.1629459Z ✔ Case runner rejects extra arguments without publishing output or echoing imported values (254.929995ms)
+2026-12-03T22:41:09.1960284Z ✔ CLI creates deterministic JSON/Markdown PASS for explicitly synthetic fixture (286.46833ms)
+2026-12-03T22:41:09.1961529Z ✔ CLI returns distinct exit code for violation and reserve UNKNOWN (271.019426ms)
+2026-12-03T22:41:09.1962771Z ✔ CLI rejects invalid JSON input and does not write a report (129.193749ms)
+2026-12-03T22:41:09.1963820Z ✔ read-only collection completes 12 hash-bound protocol reads and replays exact fixture amounts (11.477769ms)
+2026-12-03T22:41:09.1965243Z ✔ unavailable historical calls remain UNKNOWN with no latest or number-only fallback (2.328871ms)
+2026-12-03T22:41:09.1966192Z ✔ post-state-read reorg and changed chain invalidate collection (4.458943ms)
+2026-12-03T22:41:09.1967298Z ✔ malformed state result is sanitized and not exported as arbitrary provider text (2.080471ms)
+2026-12-03T22:41:09.1968384Z ✔ UNIT_TEST consumer binds original evidence and produces a separate deterministic appendix (28.649576ms)
+2026-12-03T22:41:09.1969565Z ✔ external MATCH never upgrades original VIOLATION or reserve UNKNOWN (51.965739ms)
+2026-12-03T22:41:09.1970774Z ✔ intentional mismatch reports the altered expectation separately from the actual historical pool (14.92486ms)
+2026-12-03T22:41:09.1971915Z ✔ a disagreeing observation is a visible MISMATCH without changing the original report (10.013915ms)
+2026-12-03T22:41:09.1972939Z ✔ HTTP failure, missing state and unsupported network cannot become MATCH (24.586977ms)
+2026-12-03T22:41:09.1974157Z ✔ incorrect block number, header hash, call identity and unverified manifest remain non-MATCH (54.742853ms)
+2026-12-03T22:41:09.1975192Z ✔ forged MATCH, altered reason codes and invented attestation claims are rejected (9.533458ms)
+2026-12-03T22:41:09.1976274Z ✔ manifest integrity and supplied/embedded manifest identity are checked independently (11.477662ms)
+2026-12-03T22:41:09.1977618Z ✔ altered historical evidence cannot be validated by an unchanged claimed digest (10.854829ms)
+2026-12-03T22:41:09.1978772Z ✔ malformed identity, current-state substitution and unlabelled altered expectation are rejected (3.051875ms)
+2026-12-03T22:41:09.1980188Z ✔ unit-test execution metadata cannot masquerade as a successful simulator run (3.943615ms)
+2026-12-03T22:41:09.1981188Z ✔ consumer rejects an accessor-bearing manifest without invoking its getter (0.371723ms)
+2026-12-03T22:41:09.1982289Z ✔ RPC_REHEARSAL remains explicitly distinct from an executed CRE simulation (11.696397ms)
+2026-12-03T22:41:09.1983462Z ✔ offline consumer CLI saves the unchanged core report plus a separate UNIT_TEST appendix (466.289712ms)
+2026-12-03T22:41:09.1984536Z ✔ consumer CLI returns distinct external mismatch and unavailable exit codes (461.66176ms)
+2026-12-03T22:41:09.1985590Z ✔ consumer CLI rejects duplicate keys and secret-like error bodies without publishing output (216.91574ms)
+2026-12-03T22:41:09.1986590Z ✔ consumer CLI enforces file size bounds before parsing a result (202.530373ms)
+2026-12-03T22:41:09.1987912Z ✔ consumer CLI refuses output paths that would replace an input file (217.636021ms)
+2026-12-03T22:41:09.1988999Z ✔ consumer CLI preserves unrelated output content and reports partial publication accurately (254.784655ms)
+2026-12-03T22:41:09.1990255Z ✔ CRE manifest derives the retained real pool observation with exact public provenance (2.901352ms)
+2026-12-03T22:41:09.1991379Z ✔ CRE committed public manifests exactly reproduce from the retained capture (285.980991ms)
+2026-12-03T22:41:09.1992470Z ✔ CRE generator rejects tampered, synthetic, incomplete and conflicting source evidence (31.057832ms)
+2026-12-03T22:41:09.1993586Z ✔ CRE bounded JSON rejects duplicate/unsafe keys, unsafe numbers and resource abuse (7.713596ms)
+2026-12-03T22:41:09.1994581Z ✔ CRE canonical JSON matches the core without invoking accessors or coercion (2.833896ms)
+2026-12-03T22:41:09.2007839Z ✔ CRE manifest validates all pinned transaction, chain, block, token and call identities (6.255564ms)
+2026-12-03T22:41:09.2011099Z ✔ CRE scenario labels cannot hide a changed expected pool as authentic evidence (3.002255ms)
+2026-12-03T22:41:09.2018246Z ✔ CRE manifest SHA checks canonical payload separately from schema validation (1.195903ms)
+2026-12-03T22:41:09.2019437Z ✔ CRE exact comparison matches complete evidence without claiming simulator execution (2.719418ms)
+2026-12-03T22:41:09.2020508Z ✔ CRE deliberate expectation mismatch surfaces discrepancy with genuine reference preserved (0.73723ms)
+2026-12-03T22:41:09.2021753Z ✔ CRE missing identities, header or EVM response never become MATCH (2.018366ms)
+2026-12-03T22:41:09.2022709Z ✔ CRE real-request failure shape retains only target reference and an explicit unavailable result (1.949146ms)
+2026-12-03T22:41:09.2024947Z ✔ CRE wrong chain and selector remain unsupported even when the pool address matches (0.511364ms)
+2026-12-03T22:41:09.2025961Z ✔ CRE different historical block, header or call cannot produce a historical MATCH (1.324429ms)
+2026-12-03T22:41:09.2027360Z ✔ CRE malformed ABI return, unexpected trailing bytes and noncanonical padding fail closed (1.338132ms)
+2026-12-03T22:41:09.2028580Z ✔ CRE result parser recomputes statuses, identities, reason codes and trust limitations (3.658309ms)
+2026-12-03T22:41:09.2029935Z ✔ CRE metadata separates unit fixtures, ordinary RPC rehearsal and actual simulator classification (3.387744ms)
+2026-12-03T22:41:09.2031105Z ✔ CRE identifiers, decimals, bytes and versions reject trailing line terminators (3.406566ms)
+2026-12-03T22:41:09.2032715Z ✔ CRE comparisons leave source evidence, manifest, input observation and core policy results unchanged (9.414443ms)
+2026-12-03T22:41:09.2033750Z ✔ RPC rehearsal unit path verifies HTTP before three exact read-only RPC requests (37.104539ms)
+2026-12-03T22:41:09.2034854Z ✔ RPC rehearsal deliberate expectation change is MISMATCH and cannot mutate reference evidence (2.427243ms)
+2026-12-03T22:41:09.2035897Z ✔ RPC rehearsal actual non-200 fetch path prevents every RPC call and omits remote error bodies (7.828352ms)
+2026-12-03T22:41:09.2037496Z ✔ RPC rehearsal rejects malformed or wrong-digest HTTP manifests before blockchain reads (4.561046ms)
+2026-12-03T22:41:09.2038370Z ✔ RPC rehearsal GET enforces streaming and content-length size limits (4.274329ms)
+2026-12-03T22:41:09.2039294Z ✔ RPC rehearsal hashes received HTTP bytes and never strips a BOM into valid evidence (2.666701ms)
+2026-12-03T22:41:09.2040467Z ✔ RPC rehearsal redirects and network exceptions never use a local fallback as fetched evidence (3.797694ms)
+2026-12-03T22:41:09.2041554Z ✔ RPC rehearsal validates actual eth_chainId and stops before state reads on a wrong chain (1.279652ms)
+2026-12-03T22:41:09.2042450Z ✔ RPC rehearsal absent or conflicting historical header cannot proceed to getPool (3.789565ms)
+2026-12-03T22:41:09.2043450Z ✔ RPC rehearsal only retains bounded allowed header fields and raw validated EVM data (3.54243ms)
+2026-12-03T22:41:09.2044447Z ✔ RPC rehearsal malformed results and RPC errors are unavailable with sanitized codes (5.843475ms)
+2026-12-03T22:41:09.2045665Z ✔ RPC rehearsal injected transports cannot claim CRE simulation or real RPC rehearsal (4.328796ms)
+2026-12-03T22:41:09.2058068Z ✔ RPC rehearsal arbitrary origins, mutable refs and URL suffixes are rejected before fetching (0.673874ms)
+2026-12-03T22:41:09.2059470Z ✔ RPC rehearsal refuses nonempty output and source overlap before any execution (37.916016ms)
+2026-12-03T22:41:09.2060477Z ✔ RPC rehearsal CLI rejects unknown and duplicate flags without network execution (423.348863ms)
+2026-12-03T22:41:09.2062803Z ✔ UNIT_TEST CRE parser fixture: one canonical result preserves separate MATCH and unchanged financial verdict (3.902149ms)
+2026-12-03T22:41:09.2064029Z ✔ UNIT_TEST CRE parser fixtures: legitimate MISMATCH and UNAVAILABLE are valid structured outputs (6.87808ms)
+2026-12-03T22:41:09.2065010Z ✔ UNIT_TEST CRE log fragments reconstruct the full result below the 1KB logging quota (5.700783ms)
+2026-12-03T22:41:09.2066144Z ✔ UNIT_TEST CRE log fragments support intentional MISMATCH and unavailable manifest (2.260628ms)
+2026-12-03T22:41:09.2067463Z ✔ UNIT_TEST CRE log fragment parser rejects missing, duplicate, altered, truncated and mixed messages (2.205494ms)
+2026-12-03T22:41:09.2078420Z ✔ UNIT_TEST CRE parser rejects nonzero exits, missing/duplicate markers, truncation and noncanonical JSON (6.49642ms)
+2026-12-03T22:41:09.2079680Z ✔ UNIT_TEST CRE parser rejects unrelated metadata, digest changes and forged comparison status (6.981186ms)
+2026-12-03T22:41:09.2081014Z ✔ UNIT_TEST CRE parser accepts ANSI-decorated CLI prefixes while rejecting oversized captured output (3.951604ms)
+2026-12-03T22:41:09.2082474Z ✔ UNIT_TEST public manifest URL is restricted to exact immutable repository fixture paths (0.75728ms)
+2026-12-03T22:41:09.2083632Z ✔ UNIT_TEST Git provenance binds exact published manifest bytes and explicitly absent 404 fixture (172.072489ms)
+2026-12-03T22:41:09.2084859Z ✔ UNIT_TEST clean-source guard rejects tracked, staged and ignored/untracked source changes (86.726278ms)
+2026-12-03T22:41:09.2086004Z ✔ UNIT_TEST clean-source guard allows only known generated outputs and ignored configuration (67.894435ms)
+2026-12-03T22:41:09.2087360Z ✔ UNIT_TEST fresh output paths preserve existing evidence and reject source/input overlap (45.761997ms)
+2026-12-03T22:41:09.2103531Z ✔ UNIT_TEST log sanitation removes secrets, credential URLs and unvalidated result payloads (0.864905ms)
+2026-12-03T22:41:09.2104732Z ✔ UNIT_TEST config accepts only the reviewed schedule, immutable public target and pinned toolchain (5.271801ms)
+2026-12-03T22:41:09.2106345Z ✔ UNIT_TEST URL boundary rejects private targets, alternate origins, credentials, redirects and queries (0.639258ms)
+2026-12-03T22:41:09.2107858Z ✔ UNIT_TEST URL boundary rejects mutable refs, path normalization tricks and trailing controls (0.35697ms)
+2026-12-03T22:41:09.2109076Z ✔ UNIT_TEST config binds reference, deliberate mismatch and absent-file scenarios explicitly (5.017369ms)
+2026-12-03T22:41:09.2110298Z ✔ UNIT_TEST config rejects tampered digests, arbitrary RPC settings and unpinned execution metadata (4.084871ms)
+2026-12-03T22:41:09.2111452Z ✔ UNIT_TEST config parser rejects duplicate fields and unsafe object keys before execution (0.361545ms)
+2026-12-03T22:41:09.2112766Z ✔ UNIT_TEST successful fetch validation requires HTTP200, a genuine manifest digest and exact configured content (1.853818ms)
+2026-12-03T22:41:09.2114099Z ✔ UNIT_TEST HTTP errors and visible redirect responses cannot substitute configured target data for a fetch (2.823894ms)
+2026-12-03T22:41:09.2115224Z ✔ UNIT_TEST malformed, oversized and poisoned HTTP bodies fail closed (3.130949ms)
+2026-12-03T22:41:09.2116374Z ✔ UNIT_TEST cached target plus matching fabricated EVM values cannot MATCH when HTTP evidence is absent or invalid (1.812466ms)
+2026-12-03T22:41:09.2117890Z ✔ UNIT_TEST missing fetch observations retain the failure code and never invent chain, block or call data (0.597359ms)
+2026-12-03T22:41:09.7594423Z ✔ public sample downloads match fresh verifier results and load in the actual inspector parser (28.042163ms)
+2026-12-03T22:41:09.7596069Z ✔ static publication includes only reviewed browser modules, genuine evidence, and viewer assets (18.875638ms)
+2026-12-03T22:41:09.7668568Z ✔ browser workspace restricts networking and keeps imported values inert (1.07378ms)
+2026-12-03T22:41:09.7671684Z ✔ committed browser assets reproduce from the exact pinned compiler and reviewed source graph (1053.359032ms)
+2026-12-03T22:41:09.7699152Z ✔ the public sample generator checks committed artifacts with networking disabled (214.554227ms)
+2026-12-03T22:41:09.7728366Z ✔ DigitalOcean launch files describe the same static-only manual release (0.463574ms)
+2026-12-03T22:41:09.7740550Z ✔ coherent explicitly SYNTHETIC receipt is only a test-profile PASS (1.893188ms)
+2026-12-03T22:41:09.7741626Z ✔ a synthetically successful swap can violate input cap or output floor (0.316312ms)
+2026-12-03T22:41:09.7742679Z ✔ declared owner, recipient and token-pair mismatches are VIOLATION (0.322347ms)
+2026-12-03T22:41:09.7743627Z ✔ reserve is UNKNOWN, never silently inferred from receipt scoped evidence (0.151982ms)
+2026-12-03T22:41:09.7744471Z ✔ known violation survives unknown reserve check (0.26869ms)
+2026-12-03T22:41:09.7745403Z ✔ unverified RPC-labeled input cannot become PASS by changing a label (1.186403ms)
+2026-12-03T22:41:09.7746245Z ✔ PENDING and REVERTED receipts cannot pass (0.249396ms)
+2026-12-03T22:41:09.7747322Z ✔ wrong chain or block identity produces conflicted UNKNOWN (0.303286ms)
+2026-12-03T22:41:09.7748566Z ✔ unsupported route, absent swap, or absent transfer edge never pass (0.620543ms)
+2026-12-03T22:41:09.7749462Z ✔ conflicting event amounts and token addresses force UNKNOWN (0.520758ms)
+2026-12-03T22:41:09.7750429Z ✔ exact boundary comparisons above 2^53 cannot round across threshold (0.315166ms)
+2026-12-03T22:41:09.7751231Z ✔ invalid numeric input cannot silently coerce (0.185117ms)
+2026-12-03T22:41:09.7752168Z ✔ collector binds actual transaction, receipt, ordered logs and block membership (3.560341ms)
+2026-12-03T22:41:09.7753185Z ✔ missing transaction, missing receipt and pending transaction remain partial (0.625338ms)
+2026-12-03T22:41:09.7754352Z ✔ wrong chain stops further collection and transport errors remain sanitized partial observations (0.47196ms)
+2026-12-03T22:41:09.7755492Z ✔ receipt/block/chain/hash/index conflicts, duplicate logs and malformed hex fail closed (1.227108ms)
+2026-12-03T22:41:09.7756495Z ✔ reverted receipt has no successful effects and cannot carry logs (0.260977ms)
+2026-12-03T22:41:09.7758927Z ✔ portable digest detects tampering and canonical replay ignores JSON object order (3.034105ms)
+2026-12-03T22:41:09.7760042Z ✔ collector strips unneeded provider extras and retains resource failure (1.968421ms)
+2026-12-03T22:41:09.7761003Z ✔ malformed provider fields cannot export arbitrary echoed credentials (0.565116ms)
+2026-12-03T22:41:09.7762021Z ✔ unavailable chain is partial and a foreign receipt cannot establish target execution (1.021523ms)
+2026-12-03T22:41:10.2393559Z ✔ CLI inspect publishes a coherent four-file set from one simulated read-only RPC source (249.362102ms)
+2026-12-03T22:41:10.2399905Z ✔ one-command policy changes produce VIOLATION and reserve UNKNOWN without stale PASS files (686.522411ms)
+2026-12-03T22:41:10.2422537Z ✔ incomplete reads and changed canonical blocks yield saved UNKNOWN reports (572.391058ms)
+2026-12-03T22:41:10.9912047Z ✔ invalid policy, wrong chain, hash and endpoint cannot overwrite existing verified output (751.566855ms)
+2026-12-03T22:41:11.0020631Z ✔ one read-only inspection returns a matching evidence, policy and report set (10.29203ms)
+2026-12-03T22:41:11.0037827Z ✔ policy violations survive unknown reserve checks in the same inspection (3.096714ms)
+2026-12-03T22:41:11.0039215Z ✔ unavailable historical reads and a changed canonical block fail closed (11.094573ms)
+2026-12-03T22:41:11.0040436Z ✔ invalid policy, unsupported policy chain and malformed transaction hash perform zero RPC calls (1.645673ms)
+2026-12-03T22:41:11.0041457Z ✔ inspector accepts actual evaluator PASS, VIOLATION, and reserve UNKNOWN reports (6.978154ms)
+2026-12-03T22:41:11.0042652Z ✔ inspector preserves a known violation alongside an unknown reserve check (0.357439ms)
+2026-12-03T22:41:11.0043675Z ✔ inspector accepts optional captured identity and preserves raw amounts above 2^53 (4.65463ms)
+2026-12-03T22:41:11.0044879Z ✔ inspector rejects incomplete protocol fields and unsupported provenance claims (9.459818ms)
+2026-12-03T22:41:11.0045872Z ✔ inspector refuses missing, malformed, or unsupported report fields (2.834303ms)
+2026-12-03T22:41:11.0047929Z ✔ inspector rejects contradictory green or violation reports (0.768552ms)
+2026-12-03T22:41:11.0049195Z ✔ inspector rejects duplicate keys including escaped names and unsafe nested keys (1.053966ms)
+2026-12-03T22:41:11.0050381Z ✔ inspector bounds report size, nesting, check count, and unsafe numbers (8.793304ms)
+2026-12-03T22:41:11.0051532Z ✔ hostile markup remains report text and the page has no network or HTML injection sinks (1.182283ms)
+2026-12-03T22:41:11.0052648Z ✔ inspector parser rejects malformed serialized input without accepting a trailing value (1.257474ms)
+2026-12-03T22:41:11.0053722Z ✔ operator summary explains a scoped PASS from the retained Sepolia replay (5.916341ms)
+2026-12-03T22:41:11.0060587Z ✔ operator summary separates successful execution from the committed maximum-input violation (7.047127ms)
+2026-12-03T22:41:11.0061949Z ✔ operator summary preserves reserve uncertainty despite successful execution and available event amounts (4.250895ms)
+2026-12-03T22:41:11.0063631Z ✔ operator summary keeps a known failure and an unknown reserve independent regardless of check order (3.758363ms)
+2026-12-03T22:41:11.0064803Z ✔ operator explanations use each financial check result and retain all six exact identifiers (20.628082ms)
+2026-12-03T22:41:11.0066033Z ✔ operator explanations never infer policy thresholds from reason text or the router minimum (4.309568ms)
+2026-12-03T22:41:11.0067445Z ✔ operator summaries support reports without protocol amounts or policy-origin metadata (3.143807ms)
+2026-12-03T22:41:11.0068679Z ✔ operator summaries do not promote pending, reverted, unsupported, or conflicting engine results (0.85443ms)
+2026-12-03T22:41:11.0069781Z ✔ operator interpretation labels synthetic success and failure as simulated outcomes (1.784636ms)
+2026-12-03T22:41:11.0070872Z ✔ unrecognized and hostile check identifiers remain data with generic outcome interpretation (16.663521ms)
+2026-12-03T22:41:11.0072303Z ✔ PASS guidance preserves the original review bundle and limits the meaning of the result (3.455819ms)
+2026-12-03T22:41:11.0073622Z ✔ violation guidance identifies the configuration that needs investigation for each check (18.140259ms)
+2026-12-03T22:41:11.0074801Z ✔ mixed violation and reserve UNKNOWN receive both corrective review and boundary-evidence guidance (3.642465ms)
+2026-12-03T22:41:11.0076195Z ✔ conflicted and unsupported results guide evidence review without implying a known financial violation (0.331166ms)
+2026-12-03T22:41:11.0078415Z ✔ restricted JSON parses standard values without decimal financial coercion (2.075021ms)
+2026-12-03T22:41:11.0079658Z ✔ duplicate, escaped duplicate and prototype keys are rejected before normalization (0.789089ms)
+2026-12-03T22:41:11.0080763Z ✔ malformed, unsafe-number, excessive-depth and oversized JSON fail closed (0.570283ms)
+2026-12-03T22:41:12.3727599Z ✔ normalized action exposes exact prepared debit, effective floor and immutable scoped references without reserving capital (847.723752ms)
+2026-12-03T22:41:12.3735249Z ✔ standalone comparison needs no invented environment while F3 normalization explicitly remains unavailable (64.058042ms)
+2026-12-03T22:41:12.3736073Z ✔ captured ALLOW and missing authoritative attempt history never imply present cooperative eligibility (1502.580026ms)
+2026-12-03T22:41:12.7869275Z ✔ environment-scoped account/asset/action identities separate equal local addresses (415.210859ms)
+2026-12-03T22:41:14.6329494Z ✔ current assessment expires and identifies an older revision without erasing its captured ALLOW (1847.557193ms)
+2026-12-03T22:41:15.3035886Z ✔ an explicit evaluation before the durable journal head cannot be used as current eligibility (667.926163ms)
+2026-12-03T22:41:16.7392064Z ✔ handoff uncertainty survives expiry with the exact attempt and no release instruction (1436.560419ms)
+2026-12-03T22:41:18.9559963Z ✔ registered replacements remain ambiguous and cannot support another admission or settlement closure (2213.437726ms)
+2026-12-03T22:41:21.8383920Z ✔ observed PASS remains separate from settlement and becomes disputed on journal invalidation (2886.628692ms)
+2026-12-03T22:41:22.0028596Z ✔ actual public v2 preparation exposes qualified debit while its immutable denial blocks admission (164.954814ms)
+2026-12-03T22:41:22.0349094Z ✔ developer acquisition connects strict official-shaped quote, approval inspection and exact preparation without self-qualifying Sepolia (96.333337ms)
+2026-12-03T22:41:22.0351165Z ✔ missing embedded transaction uses bounded read-only swap construction and retains exact source bodies (9.800736ms)
+2026-12-03T22:41:22.0352514Z ✔ live-observed API byte-form 0x00 value normalizes exactly while raw source bytes remain retained (16.872492ms)
+2026-12-03T22:41:22.0358550Z ✔ an unresolved permit prerequisite never fabricates a prepared transaction or asks a signer (8.845367ms)
+2026-12-03T22:41:22.0359708Z ✔ unsigned inspection retains genuine construction semantics and cannot become advisory authorization (21.917176ms)
+2026-12-03T22:41:22.0360736Z ✔ acquisition refuses to erase an earlier execution association before any request (27.09922ms)
+2026-12-03T22:41:22.0361633Z ✔ actual CLI replays all four portable records in a network-disabled separate process (2272.446732ms)
+2026-12-03T22:41:22.0362616Z ✔ reference agent saves an incomplete operation and refuses when no acquisition credential exists (260.638034ms)
+2026-12-03T22:41:22.0363427Z ✔ reference external-observation mode never retains an old PASS when collection is unavailable (416.653696ms)
+2026-12-03T22:41:22.0364220Z ✔ Collector issues twenty bounded reads, captures twelve hash-bound states and reconciles exact synthetic oracle (24.800641ms)
+2026-12-03T22:41:22.0365010Z ✔ Only the bounded read-only RPC methods are used; no approval or transaction submission exists (4.108447ms)
+2026-12-03T22:41:22.0365644Z ✔ Wrong chain stops after one read and retains the conflict and attempt (1.689526ms)
+2026-12-03T22:41:22.0366245Z ✔ Invalid target, deployment, environment and budgets are rejected without RPC reads (1.727722ms)
+2026-12-03T22:41:22.0367705Z ✔ Budget exhaustion counts blocked attempts separately and never exceeds actual read cap (4.472754ms)
+2026-12-03T22:41:22.0368566Z ✔ Failed requests and cancellations are retained without retries (19.220769ms)
+2026-12-03T22:41:22.0369191Z ✔ Hash-bound historical state failures never cause latest-state or number-only fallback (5.04123ms)
+2026-12-03T22:41:22.0369943Z ✔ Provider messages, URL-like error bodies and unexpected metadata are absent from retained evidence (3.012873ms)
+2026-12-03T22:41:22.0370755Z ✔ Malformed state values are sanitized into explicit incomplete observations (4.05285ms)
+2026-12-03T22:41:22.0371394Z ✔ Malformed transaction, receipt, block and finality values are recorded with safe stage codes (9.44716ms)
+2026-12-03T22:41:22.0372024Z ✔ Pending and missing transactions are retained without speculative state reads (1.972504ms)
+2026-12-03T22:41:22.0372679Z ✔ Reverted and foreign-target transactions remain inspectable without supported state acquisition (2.8159ms)
+2026-12-03T22:41:22.0373334Z ✔ Contract creation does not crash capture or trigger router state acquisition (1.506218ms)
+2026-12-03T22:41:22.0373947Z ✔ Reorg during state reads and final chain change invalidate the complete capture (6.360554ms)
+2026-12-03T22:41:22.0374555Z ✔ An initial canonical conflict is preserved even if the final canonical read matches (8.373476ms)
+2026-12-03T22:41:22.0375234Z ✔ Finality endpoint failure is explicitly recorded without suppressing coherent local receipt findings (10.37156ms)
+2026-12-03T22:41:22.0375927Z ✔ No raw endpoint, authentication header or provider URL is included in attempt ledger (3.023084ms)
+2026-12-03T22:41:22.0376973Z ✔ Outcome contracts hash original policy and intent with an independent canonical SHA256 oracle (12.630267ms)
+2026-12-03T22:41:22.0377780Z ✔ Raw values above 2^53 and uint256 maximum remain exact without numeric coercion (4.097162ms)
+2026-12-03T22:41:22.0378598Z ✔ Policy financial fields reject negative, overflow, decimals, unsafe numbers and unknown constraints (1.669735ms)
+2026-12-03T22:41:22.0379582Z ✔ Required fields, participant identities, expiry windows and bounded quote freshness validate strictly (0.619662ms)
+2026-12-03T22:41:22.0380971Z ✔ Proposal cannot assign principal policy identity or digest (1.806211ms)
+2026-12-03T22:41:22.0381894Z ✔ Policy and intent mutation creates new identities; old digest combinations are rejected (15.7638ms)
+2026-12-03T22:41:22.0382965Z ✔ createIntent snapshots policy and proposal before its first asynchronous digest (1.107411ms)
+2026-12-03T22:41:22.0383707Z ✔ Strict JSON rejects duplicate escaped keys, unsafe integer amounts and unknown schemas (0.574517ms)
+2026-12-03T22:41:22.0384437Z ✔ Quote evidence freezes exact request and response bytes, source and acquisition time (2.551858ms)
+2026-12-03T22:41:22.0385273Z ✔ Malformed quote schema, chronology, revisions, artifact identity and digest cannot be imported (2.27402ms)
+2026-12-03T22:41:22.0386094Z ✔ Refreshing a quote changes its digest and invalidates the previously prepared assessment identity (4.465513ms)
+2026-12-03T22:41:22.0387308Z ✔ Prepared action binds exact bytes with an independent byte-level SHA256 digest (1.677705ms)
+2026-12-03T22:41:22.0388210Z ✔ Any changed prepared action identity or obsolete version invalidates the stored prepared digest (18.242696ms)
+2026-12-03T22:41:22.0389140Z ✔ prepareExecution snapshots both quote and transaction across awaited operation validation (1.866734ms)
+2026-12-03T22:41:22.0390101Z ✔ Execution registration is idempotent and replacements require the current predecessor (3.825988ms)
+2026-12-03T22:41:22.0391011Z ✔ Execution registration rejects cross-operation transaction association and malformed references (5.499835ms)
+2026-12-03T22:41:22.0392305Z ✔ Execution registration never returns an internally nonmonotonic replacement history (1.581852ms)
+2026-12-03T22:41:22.0393339Z ✔ Execution registration rejects a tampered prepared record before accepting its digest (0.914016ms)
+2026-12-03T22:41:22.0394622Z ✔ Quote parser cannot accept an originally mismatched operation changed during its digest await (0.734946ms)
+2026-12-03T22:41:22.0395701Z ✔ Actual controlled accepted case has advisory ALLOW and independently expected matched outcome (115.923176ms)
+2026-12-03T22:41:22.0397102Z ✔ Actual controlled denied experiment executed successfully but violates the original output policy (61.374594ms)
+2026-12-03T22:41:22.0398207Z ✔ Actual changed-recipient execution is not attached as the outcome of the frozen prepared action (43.425127ms)
+2026-12-03T22:41:22.0399366Z ✔ Actual reserve experiment retains its original requirement and reports UNKNOWN despite successful execution (47.476698ms)
+2026-12-03T22:41:22.0400350Z ✔ Quote-only and intent-only assessment cannot become prepared-action ALLOW (3.848254ms)
+2026-12-03T22:41:22.0401283Z ✔ A known owner-policy denial survives independent missing state and reserve uncertainty (32.435658ms)
+2026-12-03T22:41:22.0402094Z ✔ Encoded output protection is enforced even while quoted output exceeds owner minimum (25.092082ms)
+2026-12-03T22:41:22.0403028Z ✔ A prepared minimum above quoted output cannot receive an advisory ALLOW (30.296609ms)
+2026-12-03T22:41:22.0404159Z ✔ The per-hop price floor is evaluated against quoted amounts with exact integer division (53.138859ms)
+2026-12-03T22:41:22.0405128Z ✔ A nonempty hop-price array cannot ignore Solidity uint256 multiplication overflow (31.832698ms)
+2026-12-03T22:41:22.0406094Z ✔ Native value, wrong sender, wrong router and wrong prepared recipient cannot pass (118.862282ms)
+2026-12-03T22:41:22.0407376Z ✔ Unsupported router command and wrong version are distinguished from supported financial findings (7.988602ms)
+2026-12-03T22:41:22.0408613Z ✔ Freshness, deadline and operation expiry use captured timestamps rather than current wall time (65.303359ms)
+2026-12-03T22:41:22.0409601Z ✔ Required future gas, reserve and allowance provenance remain UNKNOWN when not provable (75.290499ms)
+2026-12-03T22:41:22.0410621Z ✔ Missing or insufficient pre-execution balances and allowances never become ALLOW (72.461774ms)
+2026-12-03T22:41:22.0411594Z ✔ Preflight conflicting state identity, duplicate keys and runtime drift produce UNKNOWN (40.057193ms)
+2026-12-03T22:41:22.0412612Z ✔ Outcome registration and evidence hash/chain identity must agree independently (26.175145ms)
+2026-12-03T22:41:22.0413797Z ✔ Prospective instruction, quote and preparation dates later than inclusion produce conflict, not a PASS (96.699894ms)
+2026-12-03T22:41:22.0414768Z ✔ A captured execution cannot predate its own observed block time (45.057888ms)
+2026-12-03T22:41:22.0415730Z ✔ Actual outcome enforces shorter agent-intent expiry as well as the owner-policy expiry (43.327785ms)
+2026-12-03T22:41:22.0417150Z ✔ Required quote freshness also applies at the captured execution time (38.301545ms)
+2026-12-03T22:41:22.0418208Z ✔ Prepared comparison binds exact action fields while leaving nonce and fee configuration outside identity (1.792841ms)
+2026-12-03T22:41:22.0419397Z ✔ EIP7702 transaction types do not gain support from matching financial bytes and empty sender code (19.451661ms)
+2026-12-03T22:41:22.0420569Z ✔ Engine snapshots entire operation records before awaited validation (60.84799ms)
+2026-12-03T22:41:22.0421560Z ✔ Strict API JSON permits decimal metadata but rejects duplicate, unsafe or malicious structure (0.546495ms)
+2026-12-03T22:41:22.0422695Z ✔ Official-shaped one-hop CLASSIC quote is inspected without treating schema fixtures as live observations (0.815269ms)
+2026-12-03T22:41:22.0423727Z ✔ Split routes, multihop, non-V3, non-CLASSIC and simulation failures are rejected (1.842234ms)
+2026-12-03T22:41:22.0424741Z ✔ Transfer taxes, output fees, multiple recipients and request/quote identity mismatches fail closed (1.785404ms)
+2026-12-03T22:41:22.0425813Z ✔ Financial API amounts remain canonical decimal strings even while metadata can be floating point (1.54239ms)
+2026-12-03T22:41:22.0427483Z ✔ Reusable spending signatures and credentials are rejected from any nested quote evidence field (2.166801ms)
+2026-12-03T22:41:22.0428677Z ✔ Permit prerequisite remains explicit even when a CLASSIC quote itself is supported (0.337631ms)
+2026-12-03T22:41:22.0429787Z ✔ feedback CLI exports deterministic shared findings offline without rewriting the original record or inventing an environment (841.404426ms)
+2026-12-03T22:41:22.0430896Z ✔ feedback CLI rejects invalid input and unrelated output without replacing retained evidence (603.289349ms)
+2026-12-03T22:41:22.0432029Z ✔ reference consumer waits on encoded protection feedback and preserves owner policy and exact calldata (282.736723ms)
+2026-12-03T22:41:22.0433641Z ✔ reference consumer preserves existing attempt uncertainty and never turns a captured allow into handoff permission (644.909062ms)
+2026-12-03T22:41:22.0434850Z ✔ four values and deltas use exact retained quantities; historical reports and package bytes remain unchanged (498.672962ms)
+2026-12-03T22:41:22.0436117Z ✔ existing quote-below-owner violation is not mislabeled as favorable-quote protection gap (118.191985ms)
+2026-12-03T22:41:22.0437591Z ✔ favorable quote and weaker exact preparation produce a protection gap without inventing realized loss (93.770713ms)
+2026-12-03T22:41:22.0438547Z ✔ stronger hop floor is interpreted separately and never upgrades the original ABI-floor denial (143.878718ms)
+2026-12-03T22:41:22.0439587Z ✔ impossible hop arithmetic leaves effective protection and gap unavailable, never zero or an achievable floor (53.600517ms)
+2026-12-03T22:41:22.0440741Z ✔ complete unsupported calldata cannot supply a partially decoded protection floor (35.445076ms)
+2026-12-03T22:41:22.0441662Z ✔ wrong quote pool cannot contribute a favorable same-action comparison (75.917853ms)
+2026-12-03T22:41:22.0442724Z ✔ mismatched transaction effects stay separate and cannot establish the intended observed shortfall (105.320065ms)
+2026-12-03T22:41:22.0443708Z ✔ conflicted execution suppresses both bound and standalone actual amounts (115.568882ms)
+2026-12-03T22:41:22.0444797Z ✔ independent missing reserve does not erase coherent observed output, and required findings remain UNKNOWN (99.806803ms)
+2026-12-03T22:41:22.0445968Z ✔ a missing original quote is distinguished from a stale one in standalone execution feedback (33.771196ms)
+2026-12-03T22:41:22.0447360Z ✔ explicit-time assessment expires current use without rewriting captured ALLOW or observed PASS (118.054519ms)
+2026-12-03T22:41:22.0448459Z ✔ unsupported early return cannot hide directly known stale or future quote/state times (98.484709ms)
+2026-12-03T22:41:22.0449623Z ✔ active-record comparison detects supersession without changing historical reports or accepting another operation (178.772484ms)
+2026-12-03T22:41:22.0450970Z ✔ assessment identities bind exact observation digests even when resulting financial findings agree (118.698648ms)
+2026-12-03T22:41:22.0452206Z ✔ actual phase04 comparison retains precise public quantities, deadline denial and approval/simulation uncertainty (203.398028ms)
+2026-12-03T22:41:22.0453125Z ✔ feedback snapshots caller inputs before asynchronous work (119.917127ms)
+2026-12-03T22:41:29.5042087Z ✔ operator CLI saves intent, captured quote, durable handoff and uncertainty; replay preserves historical/current distinction (13865.640304ms)
+2026-12-03T22:41:31.5128818Z ✔ operator CLI rejects stale CAS and stale handoff without changing the saved history (2008.501057ms)
+2026-12-03T22:41:31.9246311Z ✔ main quote CLI refuses registered execution before credential access, transport construction or network requests (410.992295ms)
+2026-12-03T22:41:34.5520299Z ✔ journal replay exporter refuses overwriting an unrelated existing outcome export (2627.475638ms)
+2026-12-03T22:41:34.9189090Z ✔ environment identity separates identical local addresses/genesis from another instance and from a public chain or fork (19.532565ms)
+2026-12-03T22:41:34.9190858Z ✔ same canonical identities remain stable and cannot self-qualify mismatched evidence environments (92.433736ms)
+2026-12-03T22:41:34.9238972Z ✔ prepared, assessment and registry references bind exact environment and semantic source identity (279.463789ms)
+2026-12-03T22:41:34.9244595Z ✔ executable debit is independently decoded, including quantities above Number safe range (24.922642ms)
+2026-12-03T22:41:34.9246058Z ✔ debit remains unavailable for absent preparation and unsupported for extra commands, value or unqualified target (76.438154ms)
+2026-12-03T22:41:34.9247359Z ✔ public API metadata decoding cannot expand the legacy local debit profile (64.555783ms)
+2026-12-03T22:41:34.9248394Z ✔ public debit and profile references require exact v2 opt-in while legacy/null snapshots stay unqualified (43.424404ms)
+2026-12-03T22:41:34.9249573Z ✔ journal preserves independently recomputed snapshots and does not fabricate earlier events on import (620.704871ms)
+2026-12-03T22:41:34.9250678Z ✔ journal chronology cannot precede its retained preflight-state acquisition (1020.916077ms)
+2026-12-03T22:41:34.9251687Z ✔ revision CAS and idempotency reject concurrent or changed reuse without renewing a prior assessment (735.046772ms)
+2026-12-03T22:41:34.9252661Z ✔ record and append context are snapshotted before asynchronous digest work (471.418568ms)
+2026-12-03T22:41:34.9253855Z ✔ refresh before handoff preserves older assessments and enforces monotonic quote revision after a failure (1390.396217ms)
+2026-12-03T22:41:34.9254875Z ✔ a failed first acquisition is explicitly recorded even when no previous quote exists (20.493008ms)
+2026-12-03T22:41:34.9256162Z ✔ one possible handoff permanently freezes its intent, quote and action even without a transaction hash (1019.849954ms)
+2026-12-03T22:41:34.9257816Z ✔ handoff recomputes freshness at actual recorded time and refuses stale or denied actions (481.728165ms)
+2026-12-03T22:41:34.9259774Z ✔ registered execution cannot disappear on refresh or truncated history (982.947596ms)
+2026-12-03T22:41:34.9261036Z ✔ new intent revision preserves older records and policy changes require a policy revision increase (53.606319ms)
+2026-12-03T22:41:34.9262409Z ✔ reported replacement candidates remain unresolved even when the newest observed transaction succeeds (2282.637431ms)
+2026-12-03T22:41:34.9263866Z ✔ reorg invalidation keeps historical PASS while settlement-facing facts become conflicted and unresolved (2047.089298ms)
+2026-12-03T22:41:34.9265307Z ✔ conflicting block replacements require an explicit invalidation and cannot erase an observation by setting null (1033.376327ms)
+2026-12-03T22:41:34.9266892Z ✔ a matched financial violation still exposes actual consumption without emitting a release instruction (530.214497ms)
+2026-12-03T22:41:34.9268168Z ✔ mismatched and incomplete effects cannot become settled debit facts (545.74277ms)
+2026-12-03T22:41:34.9269490Z ✔ duplicate association scan rejects one transaction closing two logical operations in one supplied domain (2360.358044ms)
+2026-12-03T22:41:34.9270905Z ✔ forged references, event kinds, removed uncertainty and changed hashes are independently rejected (1003.269352ms)
+2026-12-03T22:41:34.9272073Z ✔ journal limits and strict input decoding reject malformed and duplicate-key envelopes (17.245113ms)
+2026-12-03T22:41:34.9273575Z ✔ all original outcome packages retain byte-independent v1 replay outputs (528.363997ms)
+2026-12-03T22:41:34.9275033Z ✔ local journal save survives process restart, checks CAS and rejects non-append replacement (1237.446112ms)
+2026-12-03T22:41:35.2617777Z ✔ exclusive file lock fails closed and leaves the previously saved journal unchanged (344.195103ms)
+2026-12-03T22:41:36.2570985Z ✔ independent writer processes cannot both append from the same expected file revision (997.728765ms)
+2026-12-03T22:41:36.3329216Z ✔ malformed on-disk bytes and truncated history are not overwritten on recovery (74.631604ms)
+2026-12-03T22:41:36.3774125Z ✔ Public v2 preflight binds the complete API metadata to its exact retained quote ID (126.591101ms)
+2026-12-03T22:41:36.3779331Z ✔ Unsigned inspection is explicitly incomplete even when the API returns exact supported calldata (17.481328ms)
+2026-12-03T22:41:36.3781190Z ✔ Public preparation requires retained API action provenance in addition to a matching metadata trailer (29.055401ms)
+2026-12-03T22:41:36.3782979Z ✔ Normal preparation uses simulated /swap without SAFE while retaining raw returned bytes and owner limits (17.186582ms)
+2026-12-03T22:41:36.3784461Z ✔ Deadline headroom never replaces checking the actual returned deadline against the frozen owner expiry (41.605149ms)
+2026-12-03T22:41:36.3785593Z ✔ CLI refuses missing or conflicting budget sources before any fetch (422.125226ms)
+2026-12-03T22:41:36.3787806Z ✔ CLI exhausted allocation dispatches nothing and exports the unchanged durable counter with an incomplete record (251.764573ms)
+2026-12-03T22:41:36.3789368Z ✔ CLI and reference agent count an unsuccessful source response and retain no private error body (529.024502ms)
+2026-12-03T22:41:36.3790697Z ✔ Budget source loader rejects symlinks and grant mutation cannot increase authorization (3.320222ms)
+2026-12-03T22:41:36.3791916Z ✔ An occupied or symlinked budget staging file prevents dispatch and cannot overwrite its target (2.995635ms)
+2026-12-03T22:41:36.3793295Z ✔ fake acquisition uses actual adapter, consumes its ledger and admits exact exported package filenames (630.910351ms)
+2026-12-03T22:41:36.3795739Z ✔ failed fake API request is counted and its private error body never enters published outputs (446.04767ms)
+2026-12-03T22:41:36.3797231Z ✔ publication refuses a forged standalone preflight even when the authoritative package is unchanged (679.498878ms)
+2026-12-03T22:41:36.3800028Z ✔ publication refuses an unrelated original-operation file and a false cumulative budget summary (921.151491ms)
+2026-12-03T22:41:36.3801194Z ✔ publication rejects nested reusable signatures and unreviewed extra files (763.906665ms)
+2026-12-03T22:41:36.3803977Z ✔ publication refuses symlink entries before reading their target (588.422307ms)
+2026-12-03T22:41:36.3807172Z ✔ empty hop array establishes only the ABI output minimum without changing decoded action (2.785561ms)
+2026-12-03T22:41:36.3808619Z ✔ all admitted hop constraints contribute, including a hop floor above the ABI minimum (0.751641ms)
+2026-12-03T22:41:36.3811115Z ✔ nonintegral hop bounds round upward and use original fee-inclusive input (1.839973ms)
+2026-12-03T22:41:36.3814464Z ✔ bounded exhaustive comparison finds the first integer admitted by both encoded checks (45.812993ms)
+2026-12-03T22:41:36.3817463Z ✔ an explicit zero price keeps the checked-multiplication ceiling unlike an empty array (0.395263ms)
+2026-12-03T22:41:36.3818740Z ✔ exact arithmetic ceiling remains admissible while rounding above it cannot claim protection (0.300669ms)
+2026-12-03T22:41:36.3819873Z ✔ bigint retains exact quantities above Number precision and does not wrap wide products (0.181474ms)
+2026-12-03T22:41:36.3826901Z ✔ empty-array ABI minimum beyond the signed pool-output range is explicitly unsupported (0.190064ms)
+2026-12-03T22:41:36.3827981Z ✔ malformed quantities or input outside the decoded payment bound cannot yield an established result (0.608963ms)
+2026-12-03T22:41:36.3829272Z ✔ public owner acquisition refuses missing or private disclosure before reading owner inputs (1.937182ms)
+2026-12-03T22:41:36.3885696Z ✔ owner qualification freezes the original explicit policy before the production adapter dispatches (37.888829ms)
+2026-12-03T22:41:36.3945481Z ✔ owner mode refuses inspection, missing state scope, absent financial inputs and unknown plan types (0.658421ms)
+2026-12-03T22:41:36.3947398Z ✔ existing feasibility plans retain the same explicit illustrative operation and prospective labels (11.913717ms)
+2026-12-03T22:41:36.3951097Z ✔ Full package deterministically recomputes each real controlled outcome and exact independent amounts (1430.989015ms)
+2026-12-03T22:41:36.3952367Z ✔ Manifest hashes every material input, retained artifact, evaluation time and recomputed report (92.175813ms)
+2026-12-03T22:41:36.3953422Z ✔ Changing any protected record payload without updating its digest is rejected (124.487557ms)
+2026-12-03T22:41:36.3954663Z ✔ Resealing the outer package does not conceal inner policy, quote, calldata or evidence tampering (187.246305ms)
+2026-12-03T22:41:36.3955873Z ✔ Forged supplied outcome is rejected even when the attacker recomputes the outer package hash (179.541821ms)
+2026-12-03T22:41:36.3986082Z ✔ Forged report plus recomputed manifest hashes is still checked against actual evaluator results (279.819824ms)
+2026-12-03T22:41:36.3987644Z ✔ Supplied advisory ALLOW cannot replace an actually denied preflight (223.979361ms)
+2026-12-03T22:41:36.3988714Z ✔ Duplicate JSON keys, malformed versions, prototype keys and oversized packages fail safely (176.139258ms)
+2026-12-03T22:41:36.3989904Z ✔ A package cannot import a substitute qualified deployment registry (249.178401ms)
+2026-12-03T22:41:36.3991050Z ✔ Registration history rejects duplicates, unrelated operations, noncurrent replacements and time reversal (68.820925ms)
+2026-12-03T22:41:36.3992212Z ✔ A replacement association cannot retain the previous transaction receipt as its current outcome (64.730701ms)
+2026-12-03T22:41:36.3993587Z ✔ Portable package retains required reserve, gas and allowance constraints rather than silently deleting them (229.743754ms)
+2026-12-03T22:41:36.3994934Z ✔ Export file set contains complete raw inputs, machine results, readable report and PowerShell replay instructions (254.963424ms)
+2026-12-03T22:41:36.3996114Z ✔ Package export snapshots caller inputs before async evaluation and manifest construction (261.8115ms)
+2026-12-03T22:41:36.3997453Z ✔ Actual child-process replay succeeds with all common Node networking entry points blocked (413.956635ms)
+2026-12-03T22:41:36.3998566Z ✔ Public v2 requires eleven exact boundary observations and reconciles the unchanged two-transfer one-swap path (33.484388ms)
+2026-12-03T22:41:36.3999759Z ✔ A legacy evidence version cannot silently acquire new public token semantics (6.928985ms)
+2026-12-03T22:41:36.4000830Z ✔ Public v2 requires the immutable source profile revision rather than selecting latest semantics (10.662293ms)
+2026-12-03T22:41:36.4001868Z ✔ Actual reviewed public registry revision is immutable and invisible to legacy lookup (1.00591ms)
+2026-12-03T22:41:36.4002952Z ✔ Only explicit public v2 admits a validated API quote-id trailer while retaining full transaction bytes (17.368742ms)
+2026-12-03T22:41:36.4003961Z ✔ Every missing boundary observation, null appendix, and read error remains incomplete (82.563359ms)
+2026-12-03T22:41:36.4005298Z ✔ Boundary rows reject duplicates, undeclared observations, decoder flags and unbound block selectors (22.429163ms)
+2026-12-03T22:41:36.4006270Z ✔ All parent and containing-block implementation/library code pins are required (36.383074ms)
+2026-12-03T22:41:36.4007424Z ✔ Parent header must be the canonical immediate parent of the containing block (7.390919ms)
+2026-12-03T22:41:36.4008332Z ✔ Any same-block upgrade, including an upgrade away and back, excludes completed financial attribution (16.273232ms)
+2026-12-03T22:41:36.4009263Z ✔ Malformed or conflicting upgrade log identity is never treated as absence of upgrades (19.725384ms)
+2026-12-03T22:41:36.4010510Z ✔ Public scope does not acquire transaction-boundary reserve or allowance assertions (3.084476ms)
+2026-12-03T22:41:36.4011944Z ✔ USDC transferFrom cannot emit an Approval or any fourth event in the admitted one-command public path (5.436085ms)
+2026-12-03T22:41:36.4013061Z ✔ Actual public collector emits v2, remains bounded at31 reads, and surrounds boundary capture with chain/canonical checks (10.905678ms)
+2026-12-03T22:41:36.4014161Z ✔ Public collector records unavailable getLogs without retry, and request exhaustion cannot yield a complete outcome (8.498687ms)
+2026-12-03T22:41:36.4015196Z ✔ Collector projects provider metadata away from retained parent header and upgrade logs (2.58366ms)
+2026-12-03T22:41:36.4016178Z ✔ Public preflight v2 inspects immediate caller eligibility, proxy admin and both authenticated runtimes (13.021846ms)
+2026-12-03T22:41:36.4017410Z ✔ Public preflight missing proxy inputs, malformed booleans, runtime or implementation drift cannot PASS (21.366533ms)
+2026-12-03T22:41:36.4018533Z ✔ Public preflight collector uses25 requests with exact EIP1898 storage selector and no fallback (3.466056ms)
+2026-12-03T22:41:36.4019577Z ✔ Public token precision requires current canonical ABI decimal observations independent of runtime pins (14.292245ms)
+2026-12-03T22:41:36.4020694Z ✔ A v1 preflight snapshot cannot import v2 storage observations or change its interpretation (10.272842ms)
+2026-12-03T22:41:36.4021704Z ✔ Execution evidence digest matches independent Node SHA256 over canonical payload bytes (22.719159ms)
+2026-12-03T22:41:36.4022586Z ✔ Evidence hashing and reconciliation snapshot inputs before asynchronous work (8.456538ms)
+2026-12-03T22:41:36.4023522Z ✔ Tampered digest, unknown fields, unknown schema and incompatible environment reject before findings (7.712324ms)
+2026-12-03T22:41:36.4024521Z ✔ Qualified synthetic receipt yields exact independently expected 500 input, 350 output and 1e14 wei gas (7.013325ms)
+2026-12-03T22:41:36.4025601Z ✔ Unqualified deployment or nonmatching runtime never produces complete financial checks (18.288568ms)
+2026-12-03T22:41:36.4026584Z ✔ Factory-selected pool, fee, token ordering and independent runtime identities must all match (26.652092ms)
+2026-12-03T22:41:36.4027793Z ✔ Opposite token direction uses signed pool deltas instead of assuming token0 input (4.845957ms)
+2026-12-03T22:41:36.4028833Z ✔ A successful execution can violate the frozen wider output minimum while satisfying encoded minimum (4.142065ms)
+2026-12-03T22:41:36.4029747Z ✔ Exact input cap detects one-unit violations above JavaScript safe integer range (2.847585ms)
+2026-12-03T22:41:36.4030768Z ✔ Wrong owner, recipient, allowed chain and token pair remain independent policy failures (16.021356ms)
+2026-12-03T22:41:36.4031722Z ✔ Reserve floor including zero remains UNKNOWN and never hides an established violation (9.964854ms)
+2026-12-03T22:41:36.4032718Z ✔ Required allowance restrictions stay UNKNOWN without transaction-boundary allowance observations (2.833742ms)
+2026-12-03T22:41:36.4033720Z ✔ Actual gas cost uses gasUsed times effectiveGasPrice with exact one-wei boundaries (10.850793ms)
+2026-12-03T22:41:36.4034407Z ✔ Impossible gas zero and uint256 cost overflow conflict with retained receipt (4.817411ms)
+2026-12-03T22:41:36.4035140Z ✔ Expiration is checked against captured inclusion time and equality is valid (6.77186ms)
+2026-12-03T22:41:36.4035898Z ✔ Pending, absent, mined-without-receipt and reverted executions never yield completed financial findings (6.498883ms)
+2026-12-03T22:41:36.4036894Z ✔ Conflicting receipt, block, transaction and log identity suppress all financial findings (36.143943ms)
+2026-12-03T22:41:36.4038002Z ✔ Missing chain, block, canonical or state evidence stays incomplete (10.683327ms)
+2026-12-03T22:41:36.4038831Z ✔ Canonical reorg and chain changes remain conflicted even if a later read appeared normal (5.010594ms)
+2026-12-03T22:41:36.4039497Z ✔ Duplicate and conflicting state observations cannot masquerade as complete evidence (22.372536ms)
+2026-12-03T22:41:36.4040317Z ✔ Delegated-code sender, type4 and authorization-list execution are excluded independently (7.177726ms)
+2026-12-03T22:41:36.4041095Z ✔ Wrong target, native value, unsupported command and unqualified fee never receive policy checks (12.781023ms)
+2026-12-03T22:41:36.4041795Z ✔ Pool events and transfers must reconcile exact amounts, parties, emitter and V3 ordering (14.168042ms)
+2026-12-03T22:41:36.4042456Z ✔ Partial exact-input fills, extra swaps and extra transfers remain outside the supported profile (6.791811ms)
+2026-12-03T22:41:36.4043100Z ✔ A receipt claiming success below encoded minimum or per-hop protection is conflicted (5.188216ms)
+2026-12-03T22:41:36.4043744Z ✔ Nonempty hop-price arrays preserve Solidity checked multiplication overflow semantics (2.101432ms)
+2026-12-03T22:41:36.4044392Z ✔ Only an optional input-token Approval to Permit2 inside the payment callback is admitted (3.758404ms)
+2026-12-03T22:41:36.4044994Z ✔ Impossible Swap sign, price, liquidity or tick encodings are conflicted (7.709124ms)
+2026-12-03T22:41:36.4045664Z ✔ Finality missing or unsupported is independent from supported receipt findings (3.431372ms)
+2026-12-03T22:41:36.4046329Z ✔ Conflicting finalized header height/hash/time/parent cannot elevate finality or financial results (7.506469ms)
+2026-12-03T22:41:36.4047395Z ✔ Consistent synthetic finality is visibly synthetic and local mining never becomes consensus finality (3.320754ms)
+2026-12-03T22:41:36.4051876Z ✔ Profile exposes exactly twelve bounded state reads for pinned deployment and sender (0.433352ms)
+2026-12-03T22:41:36.4052967Z ✔ Blob transactions are unsupported even without an explicit gas policy; missing transaction type is incomplete (7.158996ms)
+2026-12-03T22:41:36.4053978Z ✔ Receipt transaction type, actual gas limit and observed fee bounds must be coherent (13.551695ms)
+2026-12-03T22:41:36.4054991Z ✔ A finalized header newer than its evidence capture cannot claim observed finality (2.506987ms)
+2026-12-03T22:41:36.4055998Z ✔ budget consumes failures and interrupted attempts across restarted processes (35.057328ms)
+2026-12-03T22:41:36.4057513Z ✔ budget rejects wrong endpoints, mutations and changed grants before dispatch (11.030181ms)
+2026-12-03T22:41:36.4058345Z ✔ concurrent clients cannot consume the final grant twice (20.267107ms)
+2026-12-03T22:41:36.4060128Z ✔ Outcome router pins the distinct UR 2.1.2 profile and deadline execute selector (2.770669ms)
+2026-12-03T22:41:36.4061039Z ✔ Independent one-command ABI fixture decodes exact intended quantities and identities (3.025913ms)
+2026-12-03T22:41:36.4061858Z ✔ Uppercase hex identities normalize while retaining exact numeric data (0.321719ms)
+2026-12-03T22:41:36.4062792Z ✔ Address(1) maps to the original direct sender and remains visible as encoded data (0.32138ms)
+2026-12-03T22:41:36.4063648Z ✔ A literal sender recipient is allowed without falsely marking a dynamic alias (0.623506ms)
+2026-12-03T22:41:36.4064506Z ✔ The sixth field is retained exactly instead of silently decoded as the old ABI (0.26172ms)
+2026-12-03T22:41:36.4065391Z ✔ An empty price array and an explicit zero price retain distinct semantics (0.339721ms)
+2026-12-03T22:41:36.4066191Z ✔ Large uint amounts and hop price floors retain all digits above 2^53 (0.226008ms)
+2026-12-03T22:41:36.4067234Z ✔ Permit2 payment accepts uint160 maximum and rejects overflow or router-balance sentinel (1.317914ms)
+2026-12-03T22:41:36.4078350Z ✔ Only the deadline-bearing execute overload is accepted (0.659961ms)
+2026-12-03T22:41:36.4079099Z ✔ Unknown commands, reserved bits and allow-revert flags cannot pass (0.355754ms)
+2026-12-03T22:41:36.4079757Z ✔ Additional commands and missing or surplus inputs are rejected (0.234187ms)
+2026-12-03T22:41:36.4080433Z ✔ Router payment and noncanonical boolean values are rejected (0.221377ms)
+2026-12-03T22:41:36.4081203Z ✔ Dynamic pointer aliases, reordered tails and out-of-bounds offsets are rejected (0.691015ms)
+2026-12-03T22:41:36.4081906Z ✔ ABI address, bytes and path padding must be zero (0.28222ms)
+2026-12-03T22:41:36.4082692Z ✔ Only a 43-byte one-pool path is supported (0.371167ms)
+2026-12-03T22:41:36.4083288Z ✔ Old five-field V3 ABI and forged payload lengths are not silently accepted (0.50439ms)
+2026-12-03T22:41:36.4084043Z ✔ Array cardinality, declared byte lengths and trailing bytes are checked together (0.254202ms)
+2026-12-03T22:41:36.4084746Z ✔ Zero, router, reserved and token recipient aliases are excluded (0.300319ms)
+2026-12-03T22:41:36.4085474Z ✔ Sender must be an unaliased address; deployed-code checks belong to retained evidence (0.381656ms)
+2026-12-03T22:41:36.4086282Z ✔ Path tokens must be distinct and cannot alias sender, recipient or reserved contracts (0.550853ms)
+2026-12-03T22:41:36.4087256Z ✔ The narrow decoder admits only explicitly reviewed standard fee tiers (0.637956ms)
+2026-12-03T22:41:36.4088078Z ✔ Encoder rejects malformed, negative, overflowing and noncanonical financial amounts (0.613945ms)
+2026-12-03T22:41:36.4088870Z ✔ Malformed and oversized calldata fail safely without attacker text in errors (0.286616ms)
+2026-12-03T22:41:36.4089981Z ✔ public metadata opt-in admits only the canonical command prefix plus exact outer quote-ID trailer (0.755733ms)
+2026-12-03T22:41:36.4091049Z ✔ wrong, shortened, extended and duplicated metadata tags or quote IDs cannot qualify (0.259745ms)
+2026-12-03T22:41:36.4091909Z ✔ metadata opt-in never relaxes command flags, offsets, lengths, payment or padding (0.362374ms)
+2026-12-03T22:41:36.4092961Z ✔ testnet preparation uses explicitly supplied financial requirements and actual existing schemas without network evidence (35.833906ms)
+2026-12-03T22:41:36.4093999Z ✔ missing owner inputs never obtain guessed defaults, backdated input times or quote-derived minimums (1.914433ms)
+2026-12-03T22:41:36.4094906Z ✔ a legacy public template stays unqualified without explicit versioned state even after registry expansion (11.44802ms)
+2026-12-03T22:41:36.4095743Z ✔ raw precision, owner maximum and deliberately denied proposal stay distinct (5.209189ms)
+2026-12-03T22:41:36.4096629Z ✔ optional broader policies are preserved only when explicitly required, with bounded expiry and freshness (1.681928ms)
+2026-12-03T22:41:36.4097932Z ✔ create-testnet CLI creates real policy/proposal files offline before any quote and never reads credentials (405.853168ms)
+2026-12-03T22:41:36.4098709Z ✔ API JSON allows decimal metadata while retaining exact financial strings (1.918732ms)
+2026-12-03T22:41:36.4099344Z ✔ API JSON rejects duplicate escaped keys, unsafe integers, invalid numbers and prototype pollution (2.224826ms)
+2026-12-03T22:41:36.4100038Z ✔ quote builder uses exact positive amounts, explicit recipient and limited Permit2 amount (2.013905ms)
+2026-12-03T22:41:36.4100741Z ✔ quote client fixes official origin/version, omits cookies, forbids redirects and captures exact bodies (36.741132ms)
+2026-12-03T22:41:36.4101473Z ✔ read-only check_approval and swap preserve their distinct response transaction fields (2.201357ms)
+2026-12-03T22:41:36.4102153Z ✔ valid unsupported-route response remains retained for deterministic unsupported classification (0.77712ms)
+2026-12-03T22:41:36.4102824Z ✔ missing prepared transaction is retained as quote evidence without inventing calldata (0.669324ms)
+2026-12-03T22:41:36.4103490Z ✔ credentials, signatures, non-V3 routing and unexpected request fields never reach fetch (3.101373ms)
+2026-12-03T22:41:36.4104092Z ✔ getters and toJSON cannot change the captured request or inject credentials (0.58005ms)
+2026-12-03T22:41:36.4104827Z ✔ HTTP authentication, rate limiting, simulation and provider errors are classified without raw-body exposure (3.294347ms)
+2026-12-03T22:41:36.4105651Z ✔ malformed, duplicated, non-JSON and empty success envelopes are rejected (5.147988ms)
+2026-12-03T22:41:36.4106610Z ✔ credential echo and embedded signature responses are rejected, including JSON-escaped credentials (1.957654ms)
+2026-12-03T22:41:36.4112783Z ✔ credentials in nested property names are rejected before sending or retaining exact bodies (1.228692ms)
+2026-12-03T22:41:36.4114081Z ✔ nested plural signatures and credential aliases cannot be sent or retained (11.825755ms)
+2026-12-03T22:41:36.4114932Z ✔ response limits apply to announced and streamed bytes and close rejected bodies (1.516626ms)
+2026-12-03T22:41:36.4115758Z ✔ timeout covers fetch and a stalled response stream, even if fetch ignores AbortSignal (30.947651ms)
+2026-12-03T22:41:36.4116604Z ✔ caller cancellation terminates in-flight work and pre-aborted requests do not consume budget (0.741234ms)
+2026-12-03T22:41:36.4117849Z ✔ failed attempts and concurrent requests share the same strict budget without retries (0.70647ms)
+2026-12-03T22:41:36.4120731Z ✔ configuration prevents absent credentials, excessive budgets, invalid limits and malformed attribution (0.259026ms)
+2026-12-03T22:41:36.4121697Z ✔ attribution uses only allowed stable metadata with printable ASCII encoding (0.892324ms)
+2026-12-03T22:41:36.4122479Z ✔ complete output publication replaces the whole coherent managed set (18.866867ms)
+2026-12-03T22:41:36.4123186Z ✔ a successful evidence-only collection removes stale reports and policy from that output (3.32799ms)
+2026-12-03T22:41:36.4123834Z ✔ a failed staged report write leaves the entire previous PASS set unchanged (14.046232ms)
+2026-12-03T22:41:36.4124425Z ✔ a failed final rename restores the complete previous output before reporting failure (14.125176ms)
+2026-12-03T22:41:36.4125053Z ✔ root, symlinks, files, nested entries and unrelated output content are never replaced (6.795951ms)
+2026-12-03T22:41:36.4125609Z ✔ filename and byte budgets fail before changing an existing output (56.260325ms)
+2026-12-03T22:41:36.4126274Z ✔ concurrently added unrelated files block publication and are preserved (7.764904ms)
+2026-12-03T22:41:36.4127554Z ✔ a failed rollback retains the backup instead of deleting recoverable prior results (7.045202ms)
+2026-12-03T22:41:36.4128314Z ✔ Genuine historical capture preserves its exact file, transaction, block and seven calldata fields (7.4983ms)
+2026-12-03T22:41:36.4129282Z ✔ Genuine receipt matches independent literal Transfer and signed Swap observations (0.630883ms)
+2026-12-03T22:41:36.4130068Z ✔ All twelve genuine state observations bind the same historical block and expected deployment (0.742534ms)
+2026-12-03T22:41:36.4130908Z ✔ Real raw amounts retain one-unit policy boundaries above Number precision (12.614235ms)
+2026-12-03T22:41:36.4131544Z ✔ Original real bundle replays all three CLI outcomes with network entry points disabled (563.77149ms)
+2026-12-03T22:41:36.4132203Z ✔ Genuine partial provider capture remains UNKNOWN without borrowing successful provider state (2.00205ms)
+2026-12-03T22:41:36.4132816Z ✔ Tampering with a genuine receipt is rejected before policy evaluation (2.921455ms)
+2026-12-03T22:41:36.4133433Z ✔ offline entry point binds policy and evidence and regenerates deterministic exact results (10.668093ms)
+2026-12-03T22:41:36.4134140Z ✔ digest mismatch, unknown policy keys and contradictory re-sealed evidence never pass (2.836926ms)
+2026-12-03T22:41:36.4134920Z ✔ CLI verify exports portable evidence/policy/reports while every network primitive is disabled (966.981523ms)
+2026-12-03T22:41:36.4135911Z ✔ bounded file reads reject oversized input before parsing and malformed UTF-8 (2.839974ms)
+2026-12-03T22:41:36.4136468Z ✔ RPC permits read methods and binds request/response ids (42.334247ms)
+2026-12-03T22:41:36.4137390Z ✔ RPC errors and invalid JSON never expose provider messages or URL credentials (1.42954ms)
+2026-12-03T22:41:36.4137972Z ✔ RPC enforces streamed response, read-count and timeout budgets (27.680835ms)
+2026-12-03T22:41:36.4138521Z ✔ unsecured nonlocal endpoints and non-HTTP protocols are rejected (0.510856ms)
+2026-12-03T22:41:36.4139164Z ✔ early HTTP and response-length failures cancel bodies and abort their fetch signal (1.120457ms)
+2026-12-03T22:41:36.4139886Z ✔ synthetic: exact deployment, metadata, bigint liquidity, and QuoterV2 ABI remain research observations (13.891642ms)
+2026-12-03T22:41:36.4140537Z ✔ synthetic: wrong chain stops before any contract observation (0.49757ms)
+2026-12-03T22:41:36.4141194Z ✔ synthetic: empty required code never establishes a compatible candidate (10.787155ms)
+2026-12-03T22:41:36.4141773Z ✔ synthetic: zero factory pool is rejected and no pool or quote is queried (0.591138ms)
+2026-12-03T22:41:36.4142379Z ✔ synthetic: inconsistent factory-selected pool or metadata never establishes support (3.747209ms)
+2026-12-03T22:41:36.4143016Z ✔ synthetic: unavailable liquidity stays incomplete even if a quote returns (0.87719ms)
+2026-12-03T22:41:36.4143692Z ✔ synthetic: zero active liquidity is an observation, not proof that every possible trade is impossible (1.076938ms)
+2026-12-03T22:41:36.4144420Z ✔ synthetic: malformed RPC values and noncanonical ABI fields fail closed without retaining provider text (4.717108ms)
+2026-12-03T22:41:36.4145039Z ✔ synthetic: plain errors and invented RPC error codes are sanitized (1.971395ms)
+2026-12-03T22:41:36.4145612Z ✔ synthetic: zero or out-of-range quoted price cannot establish a positive quote (2.503709ms)
+2026-12-03T22:41:36.4146310Z ✔ synthetic: actual bounded RpcClient sanitizes malformed envelopes and provider failures (27.749349ms)
+2026-12-03T22:41:36.4147502Z ✔ synthetic: only read methods, two-parameter EIP-1898 calls, and no state overrides are emitted (0.907109ms)
+2026-12-03T22:41:36.4148175Z ✔ synthetic: changed canonical block or final chain invalidates the observation batch (1.905811ms)
+2026-12-03T22:41:36.4148812Z ✔ synthetic: an unavailable final check cannot inherit earlier successful observations (1.385035ms)
+2026-12-03T22:41:36.4149452Z ✔ synthetic: unsigned exact input is bounded and cannot carry arbitrary calls or endpoints (1.030208ms)
+2026-12-03T22:41:36.4150151Z ✔ synthetic: independent state reads overlap while final checks wait for quote completion (18.29312ms)
+2026-12-03T22:41:36.4150800Z ✔ synthetic token probe: exact runtime and proxy bindings remain bounded block-end research (5.342994ms)
+2026-12-03T22:41:36.4151387Z ✔ synthetic token probe: wrong chain stops before reading contracts (0.431943ms)
+2026-12-03T22:41:36.4152026Z ✔ synthetic token probe: explicitly requested block must match and invalid quantities make no requests (2.220838ms)
+2026-12-03T22:41:36.4152675Z ✔ synthetic token probe: empty or altered runtime never authenticates a token (4.964837ms)
+2026-12-03T22:41:36.4153337Z ✔ synthetic token probe: malformed implementation slots fail closed without retaining raw provider text (4.110931ms)
+2026-12-03T22:41:36.4153989Z ✔ synthetic token probe: an unexpected implementation is rejected and never followed (0.524911ms)
+2026-12-03T22:41:36.4154639Z ✔ synthetic token probe: getter/storage contradictions invalidate implementation or admin identity (1.777497ms)
+2026-12-03T22:41:36.4155321Z ✔ synthetic token probe: malformed ABI booleans, metadata and role addresses stay incomplete (4.328856ms)
+2026-12-03T22:41:36.4156017Z ✔ synthetic token probe: pause, blacklist or contradictory decimals prevent a clear configuration (3.330298ms)
+2026-12-03T22:41:36.4156634Z ✔ synthetic token probe: final canonical block and chain must still match (2.017788ms)
+2026-12-03T22:41:36.4157506Z ✔ synthetic token probe: missing final observations cannot inherit earlier successful identity checks (2.126936ms)
+2026-12-03T22:41:36.4158162Z ✔ synthetic token probe: arbitrary exceptions and invented RPC error codes are sanitized (1.910827ms)
+2026-12-03T22:41:36.4158833Z ✔ synthetic transport: a full probe uses only fixed targets and canonical hash-bound reads (26.971474ms)
+2026-12-03T22:41:36.4159525Z ✔ synthetic transport: signing, broadcasting and unrelated RPC methods never reach fetch (1.994141ms)
+2026-12-03T22:41:36.4160255Z ✔ synthetic transport: arbitrary targets, token approvals, state overrides and unpinned reads are rejected (0.846492ms)
+2026-12-03T22:41:36.4160958Z ✔ synthetic transport: malformed envelopes and HTTP/transport errors expose only safe codes (4.620345ms)
+2026-12-03T22:41:36.4161704Z ✔ synthetic transport: both declared and streamed response sizes are bounded (2.385967ms)
+2026-12-03T22:41:36.4162393Z ✔ synthetic transport: request count and timeout are enforced without a live network (13.176811ms)
+2026-12-03T22:41:36.4163006Z ✔ synthetic transport: invalid endpoints and limits are rejected before network access (0.562242ms)
+2026-12-03T22:41:36.4163677Z ✔ synthetic selected receipt: exact amounts above 2^53 retain their test-only classification (6.027715ms)
+2026-12-03T22:41:36.4164371Z ✔ synthetic selected receipt: a permitted input-token allowance event preserves receipt compatibility (3.121933ms)
+2026-12-03T22:41:36.4165095Z ✔ synthetic selected receipt: extra token events, swaps or WETH approvals are unsupported (5.082463ms)
+2026-12-03T22:41:36.4165791Z ✔ synthetic selected receipt: incorrect token participants or pool identities never become compatible (6.919748ms)
+2026-12-03T22:41:36.4166520Z ✔ synthetic selected receipt: one-unit Transfer discrepancies and router minimum contradictions fail closed (1.954982ms)
+2026-12-03T22:41:36.4167437Z ✔ synthetic selected receipt: incomplete historical collection and missing events remain UNKNOWN (4.031727ms)
+2026-12-03T22:41:36.4168275Z ✔ synthetic selected receipt: integrity, chain, block context and output-before-input order remain enforced (2.375693ms)
+2026-12-03T22:41:36.4169024Z ✔ synthetic selected receipt: other pairs and fees, wrapping, multicall and delegated senders cannot pass (2.475595ms)
+2026-12-03T22:41:36.4169864Z ✔ historical offline replay: retained third-party selected-pair receipt is compatible while reserves remain UNKNOWN (15.631786ms)
+2026-12-03T22:41:36.4170696Z ✔ token precision binds the exact historical capture to independently reproduced runtime (16.166622ms)
+2026-12-03T22:41:36.4171414Z ✔ altered and missing token code or context cannot inherit authenticated display precision (77.392624ms)
+2026-12-03T22:41:36.4172044Z ✔ metadata lookup rejects forged integrity and unsupported chain before display (8.443009ms)
+2026-12-03T22:41:36.4172646Z ✔ mutating returned display metadata cannot poison future verified results (23.682491ms)
+2026-12-03T22:41:36.4173368Z ✔ committed source inputs and full compiled runtime reproduce the research integrity record (51.002521ms)
+2026-12-03T22:41:36.4173942Z ✔ Router02 seven-field ABI has exact address, fee and raw-unit decoding (2.559293ms)
+2026-12-03T22:41:36.4174585Z ✔ Rejects multicall, eight-field legacy ABI, extra bytes and noncanonical calldata padding (0.592769ms)
+2026-12-03T22:41:36.4175267Z ✔ Rejects token aliases, router-balance input, recipient aliases, extreme amounts and price-limit routes (0.468515ms)
+2026-12-03T22:41:36.4175979Z ✔ State requests pin the official factory, router and ABI selectors without choosing latest (0.956323ms)
+2026-12-03T22:41:36.4176616Z ✔ Coherent synthetic RPC-shaped evidence only passes the explicitly labeled test profile (3.241862ms)
+2026-12-03T22:41:36.4177489Z ✔ The RPC source label never removes provider-trust, token-semantics or retrospective-policy limitations (0.751367ms)
+2026-12-03T22:41:36.4178094Z ✔ Token1 input reconstructs the opposite signed Swap direction (0.672166ms)
+2026-12-03T22:41:36.4178668Z ✔ Independent exact cap and minimum violations remain visible (3.599196ms)
+2026-12-03T22:41:36.4179249Z ✔ Reserve balance remains UNKNOWN, and a known event-amount violation survives it (0.859507ms)
+2026-12-03T22:41:36.4179790Z ✔ Exact arithmetic above 2^53 detects a one-unit threshold failure (0.561911ms)
+2026-12-03T22:41:36.4180329Z ✔ Missing transaction, mined receipt, block or state produces UNKNOWN (0.927851ms)
+2026-12-03T22:41:36.4180851Z ✔ A missing receipt is PENDING only when the transaction is unmined (0.195104ms)
+2026-12-03T22:41:36.4181344Z ✔ Reverted receipt cannot produce a completed swap verdict (0.160788ms)
+2026-12-03T22:41:36.4181859Z ✔ Wrong chain and incorrect raw RPC chain identity cannot pass (0.457577ms)
+2026-12-03T22:41:36.4182359Z ✔ Transaction, receipt and block hashes must agree independently (0.781721ms)
+2026-12-03T22:41:36.4182923Z ✔ Unresolved collection errors prevent complete evidence and a policy PASS (0.264888ms)
+2026-12-03T22:41:36.4183554Z ✔ Block membership, unique transaction list and canonical recheck are required (0.687292ms)
+2026-12-03T22:41:36.4184219Z ✔ Direct-router profile rejects native value, other routers, multicall and delegated transactions (0.804076ms)
+2026-12-03T22:41:36.4184869Z ✔ Sender code is observed at the block and contract/delegated senders are unsupported (0.404249ms)
+2026-12-03T22:41:36.4185521Z ✔ Contract and participant aliases cannot create contradictory code observations under different keys (1.517015ms)
+2026-12-03T22:41:36.4186134Z ✔ Required router, factory, token and pool code cannot be absent (1.27969ms)
+2026-12-03T22:41:36.4186888Z ✔ Router factory, pool factory, token order and fee must agree with the pinned deployment and call (1.336404ms)
+2026-12-03T22:41:36.4187607Z ✔ Missing getPool result, zero pool and conflicting factory pool never establish a supported binding (1.374901ms)
+2026-12-03T22:41:36.4188256Z ✔ Hash-bound state failures are partial and cannot silently use latest observations (1.764478ms)
+2026-12-03T22:41:36.4188897Z ✔ State key, method, address, calldata and return encoding are independently bound (1.782627ms)
+2026-12-03T22:41:36.4189497Z ✔ Receipt log hashes, index, ordering and removal state are independently checked (1.181423ms)
+2026-12-03T22:41:36.4190317Z ✔ Missing Transfer or Swap is incomplete evidence even when declared policy would fail (0.604314ms)
+2026-12-03T22:41:36.4191034Z ✔ Additional swaps or transfers are unsupported rather than attributed to the selected route (0.983199ms)
+2026-12-03T22:41:36.4191735Z ✔ Swap emitting pool and indexed sender/recipient must match independently observed identities (0.692686ms)
+2026-12-03T22:41:36.4192318Z ✔ Swap amount signs, field widths and signed tick padding are strict (1.656302ms)
+2026-12-03T22:41:36.4192805Z ✔ Properly sign-extended negative tick remains supported (0.379107ms)
+2026-12-03T22:41:36.4193375Z ✔ Swap full-fill amount and router minimum must be consistent with a successful receipt (0.565367ms)
+2026-12-03T22:41:36.4194002Z ✔ Each Transfer requires its exact emitter, participants and matching raw amount (2.226237ms)
+2026-12-03T22:41:36.4194861Z ✔ v3 output-before-payment-before-Swap ordering is required, not just matching amounts (0.418948ms)
+2026-12-03T22:41:36.4195533Z ✔ A well-formed allowance update from the input token is allowed without becoming a token movement (0.737914ms)
+2026-12-03T22:41:36.4196211Z ✔ An input-token allowance update before output transfer contradicts the v3 payment callback order (0.407748ms)
+2026-12-03T22:41:36.4197171Z ✔ Unknown events and unrelated or malformed allowance changes are unsupported (1.007426ms)
+2026-12-03T22:41:36.4197834Z ✔ No evidence schema or source-label shortcut promotes normalized claims to protocol support (0.307917ms)
+2026-12-03T22:41:36.4198517Z ✔ Malformed policy still fails as invalid input instead of returning a reassuring report (0.128528ms)
+2026-12-03T22:41:36.4199041Z ✔ amounts exceeding 2^53 remain exact integers (1.280035ms)
+2026-12-03T22:41:36.4199538Z ✔ strict canonical raw units reject decimals, signs, booleans and unsafe types (1.001612ms)
+2026-12-03T22:41:36.4200174Z ✔ validates normalized EVM identifiers and chain IDs (0.430643ms)
+2026-12-03T22:41:36.4200704Z ✔ policy normalization accepts explicit exact limits and optional reserve (0.283245ms)
+2026-12-03T22:41:36.4201271Z ✔ rejects unsupported policy schema, equal token pair, malformed values (0.378511ms)
+2026-12-03T22:41:36.4914327Z ✔ Windows quickstart is reachable and its PowerShell examples use the safe npm entry point (5.5415ms)
+2026-12-03T22:41:37.0178738Z ✔ portable operator replay works from a path with spaces and publishes consistent real reports (527.270359ms)
+2026-12-03T22:41:37.3604714Z ✔ an operator command failure warns about and preserves earlier reports, without creating fresh output (342.711098ms)
+2026-12-03T22:41:37.3733344Z ℹ tests 643
+2026-12-03T22:41:37.3733829Z ℹ suites 0
+2026-12-03T22:41:37.3735342Z ℹ pass 643
+2026-12-03T22:41:37.3749468Z ℹ fail 0
+2026-12-03T22:41:37.3761189Z ℹ cancelled 0
+2026-12-03T22:41:37.3762059Z ℹ skipped 0
+2026-12-03T22:41:37.3762446Z ℹ todo 0
+2026-12-03T22:41:37.3762992Z ℹ duration_ms 33041.471261
+2026-12-03T22:41:37.3902205Z ##[group]Run set -o pipefail
+2026-12-03T22:41:37.3902546Z [36;1mset -o pipefail[0m
+2026-12-03T22:41:37.3902816Z [36;1mnpm run demo 2>&1 | tee output/demo.log[0m
+2026-12-03T22:41:37.3921089Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:41:37.3921371Z ##[endgroup]
+2026-12-03T22:41:37.4651043Z 
+2026-12-03T22:41:37.4651421Z > aftercheck@0.2.0 demo
+2026-12-03T22:41:37.4652153Z > node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/demo.mjs
+2026-12-03T22:41:37.4652604Z 
+2026-12-03T22:41:37.5256215Z Historical Sepolia RPC observations; policies are supplied retrospectively.
+2026-12-03T22:41:37.5257318Z Replay runs with fetch and common Node networking entry points disabled.
+2026-12-03T22:41:37.6563146Z pass: SUCCEEDED / SUPPORTED / COMPLETE / PASS (CLI exit 0)
+2026-12-03T22:41:37.6564357Z   output/demo/pass/report.json and report.md
+2026-12-03T22:41:37.7845619Z violation: SUCCEEDED / SUPPORTED / COMPLETE / VIOLATION (CLI exit 2)
+2026-12-03T22:41:37.7847684Z   output/demo/violation/report.json and report.md
+2026-12-03T22:41:37.9015788Z reserve: SUCCEEDED / SUPPORTED / PARTIAL / UNKNOWN (CLI exit 3)
+2026-12-03T22:41:37.9026571Z   output/demo/reserve/report.json and report.md
+2026-12-03T22:41:37.9028416Z Same evidence digest for every policy: 0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093
+2026-12-03T22:41:37.9037773Z Open web/report-viewer.html locally and import one generated report.json.
+2026-12-03T22:41:37.9038704Z PASS concerns receipt-emitted amounts; reserve state, consensus and finality are not proved.
+2026-12-03T22:41:37.9153449Z ##[group]Run node scripts/check-public-example-inspection.mjs output/demo/pass
+2026-12-03T22:41:37.9154179Z [36;1mnode scripts/check-public-example-inspection.mjs output/demo/pass[0m
+2026-12-03T22:41:37.9173512Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:41:37.9173797Z ##[endgroup]
+2026-12-03T22:41:38.0036130Z Historical Sepolia evidence and saved reports replay consistently: scoped retrospective-policy PASS.
+2026-12-03T22:41:38.0037553Z No consensus proof, finality refresh or token balance semantics are established.
+2026-12-03T22:41:38.0126501Z ##[group]Run set -o pipefail
+2026-12-03T22:41:38.0127118Z [36;1mset -o pipefail[0m
+2026-12-03T22:41:38.0127540Z [36;1mnpm run demo:outcomes 2>&1 | tee output/outcome-demo.log[0m
+2026-12-03T22:41:38.0150769Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:41:38.0151265Z ##[endgroup]
+2026-12-03T22:41:38.0857800Z 
+2026-12-03T22:41:38.0858168Z > aftercheck@0.2.0 demo:outcomes
+2026-12-03T22:41:38.0858898Z > node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/outcome-demo.mjs
+2026-12-03T22:41:38.0859249Z 
+2026-12-03T22:41:38.1992893Z Replaying actual controlled local EVM captures; quotes are QuoterV2 simulations, not Trading API responses.
+2026-12-03T22:41:38.1994198Z Fetch and common Node networking entry points are disabled. No transaction is submitted.
+2026-12-03T22:41:38.3977153Z accepted: advisory=ALLOW_ADVISORY; binding=MATCH; execution=SUCCEEDED; outcome=PASS; actualOutputRaw=996999005991991025
+2026-12-03T22:41:38.5478920Z policy-violation: advisory=DENY; binding=MATCH; execution=SUCCEEDED; outcome=VIOLATION; actualOutputRaw=996997017979937173
+2026-12-03T22:41:38.7151824Z execution-mismatch: advisory=ALLOW_ADVISORY; binding=MISMATCH; execution=SUCCEEDED; outcome=UNKNOWN; actualOutputRaw=996995029973829448
+2026-12-03T22:41:38.8658860Z reserve-unknown: advisory=UNKNOWN; binding=MATCH; execution=SUCCEEDED; outcome=UNKNOWN; actualOutputRaw=996993041973667825
+2026-12-03T22:41:38.8660404Z Four complete records independently recomputed offline. Local observations are not public consensus or production assurance.
+2026-12-03T22:41:38.8888118Z ##[group]Run set -o pipefail
+2026-12-03T22:41:38.8888429Z [36;1mset -o pipefail[0m
+2026-12-03T22:41:38.8888704Z [36;1mnpm run cre:demo 2>&1 | tee output/cre-demo.log[0m
+2026-12-03T22:41:38.8905628Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:41:38.8905937Z ##[endgroup]
+2026-12-03T22:41:38.9697487Z 
+2026-12-03T22:41:38.9697867Z > aftercheck@0.2.0 cre:demo
+2026-12-03T22:41:38.9698496Z > node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/cre-demo.mjs
+2026-12-03T22:41:38.9698814Z 
+2026-12-03T22:41:39.0652462Z OFFLINE REPLAY OF RETAINED RPC_REHEARSAL — not a live CRE simulation.
+2026-12-03T22:41:39.0653518Z Recorded public HTTP/RPC observations are revalidated locally; no new chain read occurs.
+2026-12-03T22:41:39.0654190Z Fetch and common Node networking entry points are disabled (a rehearsal guard, not an OS sandbox).
+2026-12-03T22:41:39.2205884Z match: external MATCH; core PASS (unchanged); consumer exit 0
+2026-12-03T22:41:39.2206574Z   output/cre-demo/match/corroboration/report.md
+2026-12-03T22:41:39.3580627Z violation: external MATCH; core VIOLATION (unchanged); consumer exit 0
+2026-12-03T22:41:39.3581213Z   output/cre-demo/violation/corroboration/report.md
+2026-12-03T22:41:39.5175804Z reserve: external MATCH; core UNKNOWN (unchanged); consumer exit 0
+2026-12-03T22:41:39.5176284Z   output/cre-demo/reserve/corroboration/report.md
+2026-12-03T22:41:39.6630158Z mismatch: external MISMATCH; core PASS (unchanged); consumer exit 2
+2026-12-03T22:41:39.6630973Z   INTENTIONAL_MISMATCH: the expected pool was deliberately changed for a negative test; this is not a defect observed in the original capture.
+2026-12-03T22:41:39.6631525Z   output/cre-demo/mismatch/corroboration/report.md
+2026-12-03T22:41:39.8060046Z unavailable: external UNAVAILABLE; core PASS (unchanged); consumer exit 3
+2026-12-03T22:41:39.8060775Z   output/cre-demo/unavailable/corroboration/report.md
+2026-12-03T22:41:39.8061789Z 5 retained cases replayed. Official CRE execution remains dependent on authentication and a successful simulator run.
+2026-12-03T22:41:39.8266280Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-03T22:41:39.8266952Z with:
+2026-12-03T22:41:39.8267239Z   name: verification-47219873476-1
+2026-12-03T22:41:39.8267556Z   path: output/
+2026-12-03T22:41:39.8267815Z   if-no-files-found: error
+2026-12-03T22:41:39.8268055Z   retention-days: 30
+2026-12-03T22:41:39.8268297Z   compression-level: 6
+2026-12-03T22:41:39.8268519Z   overwrite: false
+2026-12-03T22:41:39.8268728Z   include-hidden-files: false
+2026-12-03T22:41:39.8269007Z ##[endgroup]
+2026-12-03T22:41:39.9508625Z (node:4861) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T22:41:39.9509645Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T22:41:39.9648516Z With the provided path, there will be 95 files uploaded
+2026-12-03T22:41:39.9651850Z Artifact name is valid!
+2026-12-03T22:41:39.9652394Z Root directory input is valid!
+2026-12-03T22:41:40.4838142Z Beginning upload of artifact content to blob storage
+2026-12-03T22:41:40.6395130Z (node:4861) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T22:41:40.7300382Z Uploaded bytes 983253
+2026-12-03T22:41:40.7468905Z Finished uploading artifact content to blob storage!
+2026-12-03T22:41:40.7470132Z SHA256 digest of uploaded artifact zip is 674ee413dcc4478ea2913ce44fe1a081ef8238c13470e8982cca14d9d1afb5d0
+2026-12-03T22:41:40.7470924Z Finalizing artifact upload
+2026-12-03T22:41:41.0898856Z Artifact verification-47219873476-1.zip successfully finalized. Artifact ID 15782285288
+2026-12-03T22:41:41.0899686Z Artifact verification-47219873476-1 has been successfully uploaded! Final size is 983253 bytes. Artifact ID is 15782285288
+2026-12-03T22:41:41.0903078Z Artifact download URL: https://github.com/denchik37/aftercheck/actions/runs/47219873476/artifacts/15782285288
+2026-12-03T22:41:41.1059865Z Post job cleanup.
+2026-12-03T22:41:41.2022792Z (node:4874) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T22:41:41.2023882Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T22:41:41.2304043Z Post job cleanup.
+2026-12-03T22:41:41.2955131Z [command]/usr/bin/git version
+2026-12-03T22:41:41.2985511Z git version 2.56.1
+2026-12-03T22:41:41.3011337Z Temporarily overriding HOME='/home/runner/work/_temp/cb128067-b13a-4539-b172-1264e7cae498' before making global git config changes
+2026-12-03T22:41:41.3012351Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:41:41.3015577Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aftercheck/aftercheck
+2026-12-03T22:41:41.3044680Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:41:41.3071260Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:41:41.3277612Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:41:41.3321487Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:41:41.3527136Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:41:41.3548156Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:41:41.3852203Z Cleaning up orphan processes
+2026-12-03T22:41:41.4118778Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
