@@ -39,6 +39,23 @@ and disposable local EVM calls are recorded separately from these live budgets.
 
 ## Clean functional checkpoint
 
+### Public source identity
+
+Publication used the authenticated GitHub Git Data API because the local shell
+had no Git push credential. That interface recreated commit metadata and parent
+identifiers, so the local test commit IDs differ from the public commit IDs.
+**Each complete source tree and file mode was preserved exactly and independently
+read back from GitHub.** Original execution/browser records retain their actual
+local identities. [The complete publication mapping](evidence/source-publication.json)
+provides the explicit correspondence; no test was backdated or relabeled.
+
+| Actual tested source | Public equivalent | Identical Git tree |
+|---|---|---|
+| Clean Node/EVM: `f7f91857ae4e0c912d29f6959262f04ee04c7164` | [`18454aa26505678242fe191dfab820796db95987`](https://github.com/denchik37/aftercheck/commit/18454aa26505678242fe191dfab820796db95987) | `1241753a9d19079a90d7fc5c50a8773497157bdf` |
+| Final clean browser/records: `ded5bf1c0a2084da25f54aed074c2fa135a43ce4` | [`72ada6637cade4b285721ab21eca91a15ca7f427`](https://github.com/denchik37/aftercheck/commit/72ada6637cade4b285721ab21eca91a15ca7f427) | `ea19bc62114251862d00fef6cf8927f5b7610e1d` |
+
+### Actual local execution
+
 The complete functional checkout is local commit
 `f7f91857ae4e0c912d29f6959262f04ee04c7164`, exact tree
 `1241753a9d19079a90d7fc5c50a8773497157bdf`. It was tested from a detached,

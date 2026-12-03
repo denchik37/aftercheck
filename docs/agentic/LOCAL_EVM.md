@@ -16,9 +16,11 @@ any signer, EVM or compiler from this directory.
 
 The test setup creates ERC-20 and Permit2 allowances **only on that disposable
 chain**. The process does not accept a user-supplied endpoint or private key and
-never reads the user's provider configuration. Anvil's isolated unlocked test
-accounts cannot reach public chain funds. The subprocess is terminated on success
-or error. There is no public transaction broadcast, public RPC use or provider fee.
+never reads the user's provider configuration. It sends only to that fresh
+loopback chain and does not broadcast to a public network. Test account keys and
+addresses are not inherently restricted to one chain. The subprocess is terminated
+on success or error. There is no public transaction broadcast, public RPC use or
+provider fee.
 
 Each case freezes the original owner policy and agent proposal through
 `createIntent`, writes them before acquiring a quote, calls the real local

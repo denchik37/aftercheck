@@ -8,6 +8,12 @@ clean checkout at local commit `ded5bf1c0a2084da25f54aed074c2fa135a43ce4`, tree
 records `workingTreeHasChanges: false`. Fresh `npm ci --ignore-scripts --no-audit
 --no-fund` and committed-asset verification both succeeded.
 
+The byte-identical public source is
+[`72ada6637cade4b285721ab21eca91a15ca7f427`](https://github.com/denchik37/aftercheck/commit/72ada6637cade4b285721ab21eca91a15ca7f427).
+Commit metadata changed during Git API publication; the independently verified
+source tree did not. [The mapping](evidence/source-publication.json) preserves
+that distinction without changing the original test record.
+
 | Final measurement | Observed result |
 |---|---|
 | Browser | Chromium 152.0.7977.0, same pinned fallback binary documented below |
