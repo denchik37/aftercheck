@@ -1,8 +1,8 @@
 {
   "schemaVersion": "aftercheck.browser-build.v1",
-  "sourceDigest": "e10bd20375263954c51712e46c807414f1170bc7002fcb37437e8e5ab85704f0",
+  "sourceDigest": "ec97b58681e582c121db9e7fa63462d47b3cfd7446355c5f976808392db3f219",
   "typescript": "5.9.3",
-  "generatorDigest": "9ea8135bfb4bf360f05c947b423cf70ee243f4ed9b7ab73de09fdc4665188b12",
+  "generatorDigest": "61c979d547e0f82bf7374ec677de7defb20cd57cde622f58e5fe8b9c7f3023d2",
   "sources": [
     {
       "path": "src/amounts.ts",
@@ -27,6 +27,46 @@
     {
       "path": "src/json-codec.ts",
       "sha256": "c385f8024f444fe9af1a32463fe886c809d5aad63dc8c170b69608dc0f322638"
+    },
+    {
+      "path": "src/outcome-api-json.ts",
+      "sha256": "1dd2ef0db290b47de9ce92a6d8ba14aa2849497fe71bf0235135ee8df563eeef"
+    },
+    {
+      "path": "src/outcome-contracts.ts",
+      "sha256": "cd4bc21a2e5dfe66851398ff5eee412f6a82db4f534639875961f16849760bd2"
+    },
+    {
+      "path": "src/outcome-deployments.ts",
+      "sha256": "a70a01914906c707760e4f3035fc8dc6c70be99db25c6d6e8e109a4a4e2f8457"
+    },
+    {
+      "path": "src/outcome-engine.ts",
+      "sha256": "5e7814b4f1ad93685977dd870d7d2546652c6316fc69814ca8497bc2384e47e3"
+    },
+    {
+      "path": "src/outcome-package.ts",
+      "sha256": "624543ceaa0659c9e0d0dc40f90bab58b2f1c2a2de316b419d172c07528ef385"
+    },
+    {
+      "path": "src/outcome-preflight-state.ts",
+      "sha256": "c9449745b2deb1644db1bfbdf9681cf4882455ea456f748741993bbc17e532dd"
+    },
+    {
+      "path": "src/outcome-quote.ts",
+      "sha256": "fd210675aaca6067b9ad22bb3e6d5926b38b2a15dddde480a9bd0f455f827080"
+    },
+    {
+      "path": "src/outcome-reconcile.ts",
+      "sha256": "da380dd75dbe36562e53c81cb7333ae4c57ff985140354e86f9be99449f010a5"
+    },
+    {
+      "path": "src/outcome-router.ts",
+      "sha256": "962c4945f45a27aad0e30d6f52f61dbf4b8301b6f36d31797d86c80f0c60b69f"
+    },
+    {
+      "path": "src/outcome-workspace.ts",
+      "sha256": "3baca36fdd715867c0f7f8fb111206fcb359f23633e182b1dc3731c8b43035f5"
     },
     {
       "path": "src/policy.ts",
@@ -83,6 +123,56 @@
       "path": "assets/json-codec.js",
       "bytes": 5320,
       "sha256": "e767ef7410cb7c866a4cb00ac36f557d556e24d9baa1619a1991d1a6af9b586f"
+    },
+    {
+      "path": "assets/outcome-api-json.js",
+      "bytes": 4198,
+      "sha256": "f9c392007f7e211fd56d65f5fa7c1d702f6f03776d60f67b80ba9ee0838501a7"
+    },
+    {
+      "path": "assets/outcome-contracts.js",
+      "bytes": 18283,
+      "sha256": "ff4931dc79121bba23f9fdffb5d2d382cdb9fd35b90600e1b08eb74e9211a6c7"
+    },
+    {
+      "path": "assets/outcome-deployments.js",
+      "bytes": 2031,
+      "sha256": "71e8b3989518288f65d5262b1475f9d1e46b26ed63c726aaf949d9ecb0b896af"
+    },
+    {
+      "path": "assets/outcome-engine.js",
+      "bytes": 20589,
+      "sha256": "88e8bd7d1cab36d172a561162346331fc15526289395dfcb6461800bb57050f3"
+    },
+    {
+      "path": "assets/outcome-package.js",
+      "bytes": 8442,
+      "sha256": "7e5c88a85e3912683193228cb103ddad6ea43630aa35b4637a3cff9ef8b3e5c3"
+    },
+    {
+      "path": "assets/outcome-preflight-state.js",
+      "bytes": 11205,
+      "sha256": "659b3ad090c658e8e91a1f5243f22bec43dda4720ab9c53a0381e8d4c89484f0"
+    },
+    {
+      "path": "assets/outcome-quote.js",
+      "bytes": 11004,
+      "sha256": "3fba1fbc14fe79980f83025f953aabaf929fb56c8ed7240f91bd1973a0670a18"
+    },
+    {
+      "path": "assets/outcome-reconcile.js",
+      "bytes": 30869,
+      "sha256": "be6d63e045caf4d268fdf3dbf0a878e1a6744103311ed85cc169ee09c2cd6e3a"
+    },
+    {
+      "path": "assets/outcome-router.js",
+      "bytes": 8336,
+      "sha256": "80daa282f1e5f464cec0cdab67bd9fa5a1668009f69b9dd2b2ece025b71e5fb7"
+    },
+    {
+      "path": "assets/outcome-workspace.js",
+      "bytes": 36436,
+      "sha256": "1943cb0f1e16aa486d681dd48ddd7d017bc5c9507546667cb6ded7caf07f992f"
     },
     {
       "path": "assets/policy.js",

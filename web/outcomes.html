@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>Aftercheck — Outcome Contracts</title>
+  <link rel="stylesheet" href="./workspace.css">
+  <link rel="stylesheet" href="./outcomes.css">
+  <script type="module" src="./assets/outcome-workspace.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#outcome-workspace">Skip to outcome workspace</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="./" aria-label="Aftercheck home"><span class="brand-mark" aria-hidden="true">✓</span> Aftercheck</a>
+      <nav class="workflow-nav" aria-label="Aftercheck workflows"><a href="./inspector.html">Inspect a transaction</a><a href="./outcomes.html" aria-current="page">Evaluate an agent operation</a></nav>
+      <span class="environment-tag">READ ONLY · LOCAL EVALUATION</span>
+    </div>
+  </header>
+  <main class="wrap" id="outcome-workspace">
+    <section class="outcome-intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">Aftercheck Outcome Contracts</p><h1 id="page-title">Your instructions.<br>The exact action.<br>The financial outcome.</h1><p>Connect an owner's policy to an agent's proposal, a Uniswap quote and the transaction that actually happened.</p></div>
+      <div class="intro-note"><span class="intro-rule"></span><p>A successful transaction is one fact.<br>Meeting your financial instructions is another.</p><span class="quiet-tag">POLICY → ACTION → EVIDENCE</span></div>
+    </section>
+
+    <section class="sample-strip" aria-labelledby="samples-title">
+      <div><h2 id="samples-title">Explore a complete operation</h2><p>Actual executions on an isolated local EVM. Quotes come from its local Quoter; these are not live Trading API swaps.</p></div>
+      <div class="sample-actions"><button id="sample-accepted" type="button">Compliant execution</button><button id="sample-violation" type="button">Policy violation</button><button id="sample-mismatch" type="button">Changed transaction</button><button id="sample-unknown" type="button">Unknown reserve</button></div>
+    </section>
+
+    <div class="source-tools"><label class="file-control" for="operation-file">Import an operation or package <input id="operation-file" type="file" accept=".json,application/json" aria-describedby="import-help"></label><button id="new-operation" type="button" class="button-subtle">Create a new operation</button></div>
+    <p id="import-help" class="help">Local JSON, up to 8 MB. Policy and intent hashes are checked before evaluation. No file is uploaded.</p>
+    <p id="operation-status" class="progress" role="status" aria-live="polite">Choose a controlled example, import a record, or define your instructions below.</p>
+    <div id="operation-error" class="error" role="alert" hidden></div>
+
+    <section class="journey" aria-label="Operation lifecycle"><ol>
+      <li><button type="button" data-stage="intent" disabled><span>01</span>Intent<small>Not recorded</small></button></li>
+      <li><button type="button" data-stage="quote" disabled><span>02</span>Quote<small>Not acquired</small></button></li>
+      <li><button type="button" data-stage="preflight" disabled><span>03</span>Preflight<small>Unavailable</small></button></li>
+      <li><button type="button" data-stage="prepared" disabled><span>04</span>Prepared action<small>Not prepared</small></button></li>
+      <li><button type="button" data-stage="execution" disabled><span>05</span>Execution<small>Not registered</small></button></li>
+      <li><button type="button" data-stage="outcome" disabled><span>06</span>Outcome<small>Not observed</small></button></li>
+      <li><button type="button" data-stage="evidence" disabled><span>07</span>Evidence<small>Not available</small></button></li>
+    </ol></section>
+
+    <section id="operation-results" class="result-zone" aria-labelledby="results-title">
+      <div class="result-context"><div><p id="mode-label" class="eyebrow">No operation loaded</p><h2 id="results-title">From instruction to outcome</h2></div><span id="operation-identity">Ready when you are</span></div>
+      <div class="result-grid">
+        <div class="result-block"><span>Advisory preflight</span><strong id="preflight-decision">NOT EVALUATED</strong><p id="preflight-note">A proposal assessment will appear after a quote is recorded.</p></div>
+        <div id="binding-block" class="result-block"><span>Prepared-action binding</span><strong id="execution-binding">NOT PREPARED</strong><p id="binding-note">The included sender, target, chain, value and calldata must match.</p></div>
+        <div id="verdict-block" class="result-block"><span>Financial-policy verdict</span><strong id="outcome-verdict">NOT EVALUATED</strong><p id="verdict-note">Execution evidence is required for an observed financial outcome.</p></div>
+      </div>
+      <div class="result-facts"><span>Execution <strong id="execution-status">NOT OBSERVED</strong></span><span>Support <strong id="protocol-support">NOT ASSESSED</strong></span><span>Evidence <strong id="evidence-coverage">NOT LOADED</strong></span><span>Finality <strong id="observation-finality">NOT OBSERVED</strong></span></div>
+      <p id="binding-warning" class="binding-warning" hidden></p>
+    </section>
+
+    <section id="comparison-section" class="card comparison-card" aria-labelledby="comparison-title">
+      <div class="section-heading"><div><p class="eyebrow">Financial instructions, reconciled</p><h2 id="comparison-title">Required. Proposed. Prepared. Observed.</h2></div><span class="quiet-tag">EXACT RAW UNITS</span></div>
+      <p class="section-note">Each column has its own evidence. A quoted estimate is never substituted for received output.</p>
+      <div class="comparison-scroll" tabindex="0" role="region" aria-label="Financial condition comparison"><table id="financial-comparison"><thead><tr><th scope="col">Condition</th><th scope="col">Owner required</th><th scope="col">Agent proposed</th><th scope="col">Prepared action</th><th scope="col">Actual observed</th><th scope="col">Finding</th></tr></thead><tbody id="comparison-rows"><tr><td colspan="6" class="empty-note">No operation recorded.</td></tr></tbody></table></div>
+      <p id="comparison-note" class="help">Amounts use token base units. Full addresses and all evidence are retained below.</p>
+    </section>
+
+    <div class="operation-columns">
+      <section id="quote-section" class="card" aria-labelledby="quote-title"><div class="section-heading"><h2 id="quote-title">Quote &amp; prepared action</h2><span class="quiet-tag">UNIVERSAL ROUTER 2.1.2</span></div><dl id="quote-facts" class="identity-list"><div><dt>Quote</dt><dd>Awaiting an operation and quote.</dd></div></dl><div class="action-row"><button id="prepare-action" type="button" disabled>Inspect prepared transaction</button><button id="refresh-quote" type="button" disabled>Start quote refresh</button></div><p class="help">Refreshing preserves the frozen instructions and clears the previous prepared action and assessment. Import the new quote record to continue.</p><details class="local-guide"><summary>Get a live quote with the local client</summary><p>Download your frozen operation, run the read-only local quote client with your own Uniswap API key, then import the resulting record. Set <code>AFTERCHECK_UNISWAP_API_KEY</code> in your local environment.</p><pre id="quote-command" class="command">See the Outcome Contracts setup guide for local quote acquisition.</pre><p class="help">This browser does not request, store or transmit an API key.</p></details></section>
+      <section id="execution-section" class="card" aria-labelledby="execution-title"><div class="section-heading"><h2 id="execution-title">External execution</h2><span class="quiet-tag">OBSERVE &amp; MATCH</span></div><p class="section-note">Register a transaction executed outside Aftercheck. Registration alone does not establish that it was included or matched the prepared action.</p><label for="external-tx-hash">Transaction hash</label><input id="external-tx-hash" class="mono" type="text" autocomplete="off" spellcheck="false" maxlength="66" placeholder="0x…" disabled><label id="replacement-control" class="checkbox-label" hidden><input id="replacement-hash" type="checkbox">This hash replaces the current registration.</label><button id="register-transaction" type="button" disabled>Register external hash</button><p id="execution-reference" class="help">No execution reference.</p><label class="file-control evidence-import" for="execution-file">Import collected execution evidence <input id="execution-file" type="file" accept=".json,application/json" disabled></label><p class="help">Use the bounded local collector with <code>AFTERCHECK_RPC_URL</code>, then import the evidence or updated operation record. No wallet access or broadcasting occurs here.</p><details class="local-guide"><summary>Collect using the local client</summary><pre id="collect-command" class="command">Register a transaction hash to prepare the collection command.</pre></details></section>
+    </div>
+
+    <details id="authoring" class="card authoring" open><summary><span>Define the owner's policy &amp; agent proposal</span><span id="revision-label" class="quiet-tag">NEW OPERATION</span></summary><p class="section-note">Freeze these instructions before obtaining a quote. Changing a field invalidates current results and requires a new revision. Local timestamps and supplied agent labels are not authenticated consent.</p>
+      <form id="operation-form" novalidate>
+        <div class="form-grid"><fieldset><legend>Owner's financial policy</legend>
+          <label for="policy-id">Policy ID</label><input id="policy-id" name="policy-id" type="text" value="owner-policy" maxlength="96" autocomplete="off">
+          <div class="field-pair"><div><label for="chain-id">Chain</label><select id="chain-id"><option value="11155111">Ethereum Sepolia · 11155111</option value="31337">Isolated local EVM · 31337</option></select></div><div><label for="quote-max-age">Maximum quote age (seconds)</label><input id="quote-max-age" type="text" inputmode="numeric" value="30" maxlength="4"></div></div>
+          <label for="owner-account">Allowed account</label><input id="owner-account" class="mono" type="text" autocomplete="off" spellcheck="false" maxlength="42" placeholder="0x…">
+          <label for="owner-recipient">Required recipient</label><input id="owner-recipient" class="mono" type="text" autocomplete="off" spellcheck="false" maxlength="42" placeholder="0x…">
+          <label for="token-in">Input token address</label><input id="token-in" class="mono" type="text" autocomplete="off" spellcheck="false" maxlength="42" placeholder="0x…">
+          <label for="token-out">Output token address</label><input id="token-out" class="mono" type="text" autocomplete="off" spellcheck="false" maxlength="42" placeholder="0x…">
+          <div class="field-pair"><div><label for="owner-max-input">Maximum input · raw</label><input id="owner-max-input" type="text" inputmode="numeric" value="1000000" maxlength="78"></div><div><label for="owner-min-output">Minimum received · raw</label><input id="owner-min-output" type="text" inputmode="numeric" value="1" maxlength="78"></div></div>
+          <label for="owner-router">Allowed router · version 2.1.2</label><input id="owner-router" class="mono" type="text" value="0x7e4f6c5e954da5c61b3423d81e2277431ac043f3" maxlength="42" spellcheck="false">
+          <label for="operation-duration">Operation expires after (seconds)</label><input id="operation-duration" type="text" inputmode="numeric" value="1800" maxlength="7">
+          <label class="checkbox-label"><input id="reserve-required" type="checkbox">Require an immediate post-transaction reserve</label><div id="reserve-fields" hidden><label for="owner-reserve">Minimum remaining input · raw</label><input id="owner-reserve" type="text" inputmode="numeric" value="0" maxlength="78"><p class="help reserve-warning">Without transaction-boundary state this required check remains UNKNOWN.</p></div>
+          <label class="checkbox-label"><input id="gas-required" type="checkbox">Limit actual gas cost</label><div id="gas-fields" hidden><label for="owner-gas">Maximum actual gas cost · wei</label><input id="owner-gas" type="text" inputmode="numeric" value="10000000000000000" maxlength="78"></div>
+          <label class="checkbox-label"><input id="approval-required" type="checkbox">Require existing Permit2 allowance evidence</label>
+        </fieldset><fieldset><legend>Agent's proposal</legend>
+          <label for="operation-id">Operation ID</label><input id="operation-id" type="text" value="agent-operation" maxlength="96" autocomplete="off">
+          <label for="agent-id">Agent/source label</label><input id="agent-id" type="text" value="agent-1" maxlength="96" autocomplete="off"><p class="help">A supplied label, not authenticated agent identity.</p>
+          <label for="decision-origin">Decision origin</label><select id="decision-origin"><option value="human_mediated">Human mediated</option><option value="autonomous">Autonomous agent</option><option value="deterministic_simulator">Controlled simulator</option></select>
+          <label for="proposed-input">Proposed exact input · raw</label><input id="proposed-input" type="text" inputmode="numeric" value="1000000" maxlength="78">
+          <label for="proposed-recipient">Proposed recipient</label><input id="proposed-recipient" class="mono" type="text" autocomplete="off" spellcheck="false" maxlength="42" placeholder="0x…">
+          <label for="operation-purpose">Purpose (optional)</label><textarea id="operation-purpose" rows="3" maxlength="1000" placeholder="What should this swap accomplish?"></textarea>
+          <div class="profile-note"><h3>One explicit execution profile</h3><p>Positive exact input. One V3 pool. Direct EOA payer. ERC-20 input and output. Zero native value.</p><p>Calldata, source evidence and the actual route are checked independently. A quoted route may be unsupported.</p></div>
+          <button id="freeze-operation" class="button-primary" type="submit">Freeze policy &amp; proposal</button><p id="freeze-help" class="help">Creates a new local operation with immutable instruction digests.</p>
+        </fieldset></div>
+      </form>
+    </details>
+
+    <section id="checks-section" class="card section-gap" aria-labelledby="checks-title"><div class="section-heading"><h2 id="checks-title">Findings &amp; evidence limits</h2><span id="finding-count" class="quiet-tag">NO RESULT</span></div><div class="check-columns"><div><h3>Preflight assessment</h3><ul id="preflight-checks" class="checks"><li class="empty-note">No recorded quote.</li></ul></div><div><h3>Observed outcome</h3><ul id="outcome-checks" class="checks"><li class="empty-note">No execution evidence.</li></ul></div></div><details><summary>Trust, chronology &amp; observation limits</summary><ul id="outcome-limitations" class="limitations"><li>A digest checks record integrity; it does not authenticate consent or evidence sources.</li></ul></details></section>
+
+    <section id="evidence-section" class="card section-gap" aria-labelledby="evidence-title"><div class="section-heading"><h2 id="evidence-title">Inspect the complete record</h2><span class="quiet-tag">PORTABLE &amp; RECOMPUTABLE</span></div><dl id="operation-provenance" class="identity-list"><div><dt>Provenance</dt><dd>No operation loaded.</dd></div></dl><div class="source-details"><details><summary>Frozen policy &amp; intent</summary><pre id="operation-json" class="raw-json">No operation.</pre></details><details><summary>Retained quote request &amp; response</summary><pre id="quote-json" class="raw-json">No quote.</pre></details><details><summary>Exact prepared transaction</summary><pre id="prepared-json" class="raw-json">No prepared action.</pre></details><details><summary>Preflight state &amp; execution observations</summary><pre id="execution-json" class="raw-json">No observations.</pre></details><details><summary>Recomputed assessments</summary><pre id="assessments-json" class="raw-json">No assessment.</pre></details></div></section>
+
+    <section id="export-section" class="export-zone section-gap" aria-labelledby="export-title"><div><p class="eyebrow">Independent replay</p><h2 id="export-title">Take the evidence. Recompute the findings.</h2><p>The Outcome Package contains the frozen instructions, retained quote, exact action, observations and evaluator identity. Replay uses captured timestamps and makes no live freshness claim.</p><div class="action-row"><button id="download-package" type="button" class="button-primary" disabled>Download Outcome Package</button><button id="download-operation" type="button" disabled>Frozen operation JSON</button><button id="download-record" type="button" disabled>Working record JSON</button></div><p id="download-status" class="help" role="status">A valid current record is required.</p></div><div><p class="command-label">REPLAY LOCALLY · NODE.JS 24+</p><pre class="command">npm run outcome -- replay outcome-package.json output/replay</pre><p class="help">Run from a prepared Aftercheck checkout. No API key, hosted app or RPC connection is required.</p></div></section>
+    <footer><span>Aftercheck · Outcome Contracts</span><a href="./inspector.html">Inspect a historical transaction</a><span>Research prototype · not audited</span></footer>
+  </main>
+  <noscript><p class="noscript">JavaScript is required to validate and recompute an operation in this browser.</p></noscript>
+</body>
+</html>

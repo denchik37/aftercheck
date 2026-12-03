@@ -13,7 +13,9 @@ const outputs = new Map();
 const sources = new Map();
 const allowed = new Set([
   'browser-engine', 'json-codec', 'evidence-core', 'verify-core', 'uniswap', 'policy',
-  'values', 'report', 'amounts', 'token-precision', 'browser-export', 'browser-workspace'
+  'values', 'report', 'amounts', 'token-precision', 'browser-export', 'browser-workspace',
+  'outcome-workspace','outcome-contracts','outcome-router','outcome-api-json','outcome-quote','outcome-package',
+  'outcome-engine','outcome-deployments','outcome-preflight-state','outcome-reconcile'
 ]);
 
 function compile(name) {
@@ -69,6 +71,7 @@ compile('browser-engine');
 // The UI entry is integrated after the core parity checkpoint. Any present UI
 // source participates in the same reproducibility and minimal-dependency gate.
 if (existsSync(resolve(root, 'src/browser-workspace.ts'))) compile('browser-workspace');
+if (existsSync(resolve(root, 'src/outcome-workspace.ts'))) compile('outcome-workspace');
 
 const sourceList = [...sources.values()].sort((a, b) => a.path.localeCompare(b.path, 'en'));
 const generatorDigest = sha256(readFileSync(fileURLToPath(import.meta.url)));
@@ -96,5 +99,7 @@ for (const filename of readdirSync(directory)) {
 }
 if (failures.length) throw new Error(`Browser assets are stale or unreviewed: ${failures.join(', ')}`);
 const total = [...outputs.values()].reduce((sum, text) => sum + Buffer.byteLength(text, 'utf8'), 0);
-if (total > 250_000) throw new Error('Browser assets exceed the 250,000-byte publication budget');
+// Two separately loaded workflows now share this publication. The historical
+// inspector still loads its original graph; the new graph is loaded by outcomes.
+if (total > 320_000) throw new Error('Browser assets exceed the 320,000-byte two-workflow publication budget');
 console.log(`${check ? 'Verified' : 'Built'} ${outputs.size} browser assets, ${total} bytes; source digest ${manifest.sourceDigest}`);

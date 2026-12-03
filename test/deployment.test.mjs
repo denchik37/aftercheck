@@ -57,14 +57,21 @@ test('static publication includes only reviewed browser modules, genuine evidenc
   walk(web);
   const manifest = JSON.parse(read('web/assets/browser-build.json'));
   const approvedModules = ['browser-engine', 'json-codec', 'evidence-core', 'verify-core', 'uniswap',
-    'policy', 'values', 'report', 'amounts', 'browser-export', 'browser-workspace', 'token-precision'];
+    'policy', 'values', 'report', 'amounts', 'browser-export', 'browser-workspace', 'token-precision',
+    'outcome-workspace','outcome-contracts','outcome-router','outcome-api-json','outcome-quote','outcome-package',
+    'outcome-engine','outcome-deployments','outcome-preflight-state','outcome-reconcile'];
   const approvedAssets = approvedModules.map(name => 'assets/' + name + '.js');
+  const outcomeCases=[['accepted','accepted'],['violation','policy-violation'],['mismatch','execution-mismatch'],['unknown','reserve-unknown']];
+  const outcomeFiles=outcomeCases.map(([name])=>'evidence/outcome-'+name+'.json');
   assert.deepEqual(manifest.assets.map(asset => asset.path).sort(), approvedAssets.sort());
   assert.deepEqual(published.sort(), ['inspector.html', 'workspace.css', 'report-viewer.html', 'evidence/sepolia.json',
+    'outcomes.html','outcomes.css',...outcomeFiles,
     'assets/browser-build.json', ...approvedAssets, ...cases.map(([name]) => 'samples/' + name + '.json')].sort());
-  // Deliberate budgets include the 184 kB retained capture and a small native ES-module graph.
+  // Two separately loaded native workflows plus four complete local-EVM packages.
+  // The new packages include both pre-execution and actual runtime observations.
   const bytes = published.reduce((sum, path) => sum + readFileSync(new URL(path, web)).length, 0);
-  assert.ok(bytes < 512 * 1024, 'Keep the complete static workspace below 512 KiB');
+  assert.ok(bytes < 3 * 1024 * 1024, 'Keep both static workflows and complete controlled packages below 3 MiB');
+  for(const[name,fixture]of outcomeCases)assert.deepEqual(readFileSync(new URL('evidence/outcome-'+name+'.json',web)),readFileSync(new URL('examples/outcomes/'+fixture+'/outcome-package.json',root)),'Controlled sample must preserve the exported package exactly');
   assert.ok(readFileSync(new URL('evidence/sepolia.json', web)).length < 256 * 1024);
   for (const asset of manifest.assets) {
     const data = readFileSync(new URL(asset.path, web));
