@@ -90,7 +90,7 @@ function validateRequest(endpoint: TradingEndpoint, input: unknown): void {
     exactKeys(body, ['walletAddress', 'token', 'amount', 'chainId', 'includeGasInfo', 'urgency'], ['walletAddress', 'token', 'amount', 'chainId']);
     address(body.walletAddress); address(body.token); amount(body.amount); chain(body.chainId);
     if (body.includeGasInfo !== undefined && typeof body.includeGasInfo !== 'boolean') fail('TRADING_API_INVALID_REQUEST');
-    if (body.urgency !== undefined && !['NORMAL', 'FAST', 'URGENT', 'normal', 'fast', 'urgent'].includes(body.urgency as string)) fail('TRADING_API_INVALID_REQUEST');
+    if (body.urgency !== undefined && !['NORMAL', 'FAST', 'URGENT'].includes(body.urgency as string)) fail('TRADING_API_INVALID_REQUEST');
   } else {
     exactKeys(body, ['quote', 'deadline', 'simulateTransaction', 'refreshGasPrice', 'safetyMode', 'swapSource'], ['quote']);
     const quote = record(body.quote);

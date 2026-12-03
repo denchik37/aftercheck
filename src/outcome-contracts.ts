@@ -165,16 +165,17 @@ export async function recordQuote(operationInput: unknown, input: {revision: num
 }
 export async function parseQuoteEvidence(value: unknown, operation: Operation): Promise<QuoteEvidence> {
   const q = requireRecord(detach(value), 'quote');
+  const bindingSnapshot=detach(operation);
   exactFields(q, ['schemaVersion','operationId','policyDigest','intentDigest','revision','acquiredAt','source','routerVersion','requestText','responseText','digest'],['approval']);
   if (q.schemaVersion !== 'aftercheck.quote-evidence.v1' || q.routerVersion !== OUTCOME_ROUTER_VERSION || !['UNISWAP_TRADING_API','LOCAL_EVM_SIMULATION','SYNTHETIC_FIXTURE'].includes(q.source as string)) throw new TypeError('OUTCOME_UNSUPPORTED_QUOTE_SCHEMA');
   identifier(q.operationId); hash32(q.policyDigest); hash32(q.intentDigest); revision(q.revision); timestamp(q.acquiredAt);
   for (const field of ['requestText','responseText']) if (typeof q[field] !== 'string' || new TextEncoder().encode(q[field] as string).length > 1_000_000) throw new TypeError('OUTCOME_QUOTE_SIZE_LIMIT');
   if(q.approval!==undefined){const a=requireRecord(q.approval,'approval evidence');exactFields(a,['endpoint','requestText','responseText','acquiredAt']);if(a.endpoint!=='/check_approval'||typeof a.requestText!=='string'||typeof a.responseText!=='string'||new TextEncoder().encode(a.requestText).length>1_000_000||new TextEncoder().encode(a.responseText).length>1_000_000)throw new TypeError('OUTCOME_INVALID_APPROVAL_EVIDENCE');if(timestamp(a.acquiredAt)<(q.acquiredAt as number))throw new TypeError('OUTCOME_APPROVAL_CHRONOLOGY');}
-  if ((q.acquiredAt as number) < operation.intent.createdAt) throw new TypeError('OUTCOME_QUOTE_PRECEDES_INTENT');
+  if ((q.acquiredAt as number) < bindingSnapshot.intent.createdAt) throw new TypeError('OUTCOME_QUOTE_PRECEDES_INTENT');
   const {digest, ...payload} = q;
   if (hash32(digest) !== await outcomeDigest(payload)) throw new TypeError('OUTCOME_QUOTE_DIGEST_MISMATCH');
   const quote = q as unknown as QuoteEvidence;
-  checkArtifactBinding(quote, operation);
+  checkArtifactBinding(quote, bindingSnapshot);
   return immutable(quote);
 }
 export function parseExecutionTransaction(value: unknown): ExecutionTransaction {
@@ -211,7 +212,15 @@ export async function registerExecution(operationInput: unknown, preparedInput: 
   const history = detach(historyInput), prepared = preparedInput === null ? null : detach(preparedInput);
   const operation = await parseOperation(operationInput);
   if (history.length > 15) throw new TypeError('OUTCOME_REGISTRATION_LIMIT');
-  if (prepared) checkArtifactBinding(prepared, operation);
+  if (prepared) {
+    checkArtifactBinding(prepared, operation);
+    const p=requireRecord(prepared,'prepared');
+    exactFields(p,['schemaVersion','operationId','policyDigest','intentDigest','quoteDigest','transaction','calldataDigest','profileId','routerVersion','evaluatorVersion','preparedAt','digest'],['acquisition']);
+    if(p.schemaVersion!=='aftercheck.prepared-execution.v1'||p.profileId!==OUTCOME_PROFILE||p.routerVersion!==OUTCOME_ROUTER_VERSION||p.evaluatorVersion!==OUTCOME_EVALUATOR)throw new TypeError('OUTCOME_UNSUPPORTED_PREPARED_SCHEMA');
+    hash32(p.quoteDigest);timestamp(p.preparedAt);
+    const tx=parseExecutionTransaction(p.transaction),{digest,...payload}=p;
+    if(canonicalJson(tx)!==canonicalJson(p.transaction)||hash32(digest)!==await outcomeDigest(payload)||hash32(p.calldataDigest)!==await digestBytes(Uint8Array.from(tx.data.slice(2).match(/../g)??[],h=>parseInt(h,16))))throw new TypeError('OUTCOME_PREPARED_DIGEST_MISMATCH');
+  }
   const target = hash32(transactionHash);
   const references = history.map(item => parseExecutionReference(item));
   const duplicate = references.find(item => item.chainId === operation.intent.chainId && item.transactionHash === target);
@@ -224,6 +233,7 @@ export async function registerExecution(operationInput: unknown, preparedInput: 
   const own = references.filter(item => item.intentDigest === operation.intentDigest);
   if (own.length > 0 && predecessor === null) throw new TypeError('OUTCOME_REPLACEMENT_REFERENCE_REQUIRED');
   if (own.length && own.at(-1)!.transactionHash !== predecessor) throw new TypeError('OUTCOME_REPLACEMENT_NOT_CURRENT');
+  if (own.length && registeredAt < own.at(-1)!.registeredAt) throw new TypeError('OUTCOME_REGISTRATION_TIME_REVERSED');
   if (timestamp(registeredAt) < operation.intent.createdAt || (prepared && registeredAt < prepared.preparedAt)) throw new TypeError('OUTCOME_INVALID_REGISTRATION_TIME');
   references.push({schemaVersion: 'aftercheck.execution-reference.v1', operationId: operation.intent.operationId, policyDigest: operation.policyDigest, intentDigest: operation.intentDigest,
     preparedDigest: prepared?.digest ?? null, chainId: operation.intent.chainId, transactionHash: target, registeredAt, replaces: predecessor});
