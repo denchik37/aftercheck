@@ -1,0 +1,23 @@
+{
+  "name": "aftercheck-outcome-local-evm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Disposable loopback-only Uniswap execution harness; excluded from the Aftercheck verifier runtime",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "setup": "node setup.mjs",
+    "compile": "node compile.mjs",
+    "demo": "node --disable-warning=ExperimentalWarning --experimental-strip-types run.mjs"
+  },
+  "dependencies": {
+    "@foundry-rs/anvil": "1.7.1",
+    "@openzeppelin/contracts": "5.0.2",
+    "@uniswap/v2-core": "1.0.1",
+    "@uniswap/v3-core": "1.0.1",
+    "@uniswap/v3-periphery": "1.4.4",
+    "ethers": "6.17.0",
+    "solc": "0.8.26",
+    "solc-0.8.17": "npm:solc@0.8.17"
+  }
+}
