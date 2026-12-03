@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "aftercheck.live-qualification-plan.v1",
+  "branch": "qualification/f1-sepolia-01",
+  "phase": "phase-01",
+  "grant": {
+    "assignment": "f1-live-2026-12-03",
+    "grant": "phase-01",
+    "ceiling": {"TRADING_API": 25, "PUBLIC_RPC": 150},
+    "previouslyConsumed": {"TRADING_API": 1, "PUBLIC_RPC": 0},
+    "allocated": {"TRADING_API": 3, "PUBLIC_RPC": 30}
+  },
+  "priorEvidence": "https://github.com/denchik37/aftercheck/actions/runs/47178018659",
+  "purpose": "Read-only Sepolia feasibility using the public API documentation account. No ownership, execution authority or production policy is implied.",
+  "account": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+  "amountInRaw": "1000000",
+  "illustrativeMinOutputRaw": "1",
+  "fallbackPool": "0x3289680dd4d6c10bb19b899729cda5eef58aeff1",
+  "fallbackFee": 500
+}
