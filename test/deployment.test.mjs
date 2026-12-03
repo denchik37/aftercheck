@@ -59,15 +59,23 @@ test('static publication includes only reviewed browser modules, genuine evidenc
   const approvedModules = ['browser-engine', 'json-codec', 'evidence-core', 'verify-core', 'uniswap',
     'policy', 'values', 'report', 'amounts', 'browser-export', 'browser-workspace', 'token-precision',
     'outcome-workspace','outcome-contracts','outcome-router','outcome-api-json','outcome-quote','outcome-package',
-    'outcome-engine','outcome-deployments','outcome-preflight-state','outcome-reconcile','outcome-token-boundary'];
+    'outcome-engine','outcome-deployments','outcome-preflight-state','outcome-reconcile','outcome-token-boundary','outcome-feedback'];
   const approvedAssets = approvedModules.map(name => 'assets/' + name + '.js');
   const outcomeCases=[['accepted','accepted'],['violation','policy-violation'],['mismatch','execution-mismatch'],['unknown','reserve-unknown']];
   const outcomeFiles=outcomeCases.map(([name])=>'evidence/outcome-'+name+'.json');
+  // Exact separately retained actual development captures; source and full
+  // experiment chronology are documented in F1_PROTECTION_GAP.md. No scaled data.
+  const protectionCases=[['protection-gap','4aedebe8017c10fa931d8e397ac401a5acf23936bfd2375eead1830ca940661d'],
+    ['protected-positive','444e74ab3329b1e7c7a938475553117c385d74d67b90cf218455f34855d1c58b']];
+  for(const[name,hash]of protectionCases){
+    const file='evidence/outcome-'+name+'.json';outcomeFiles.push(file);
+    assert.equal(createHash('sha256').update(readFileSync(new URL(file,web))).digest('hex'),hash,'New controlled sample bytes must retain their original capture identity');
+  }
   assert.deepEqual(manifest.assets.map(asset => asset.path).sort(), approvedAssets.sort());
   assert.deepEqual(published.sort(), ['inspector.html', 'workspace.css', 'report-viewer.html', 'evidence/sepolia.json',
     'outcomes.html','outcomes.css',...outcomeFiles,
     'assets/browser-build.json', ...approvedAssets, ...cases.map(([name]) => 'samples/' + name + '.json')].sort());
-  // Two separately loaded native workflows plus four complete local-EVM packages.
+  // Two separately loaded native workflows plus six complete local-EVM packages.
   // The new packages include both pre-execution and actual runtime observations.
   const bytes = published.reduce((sum, path) => sum + readFileSync(new URL(path, web)).length, 0);
   assert.ok(bytes < 3 * 1024 * 1024, 'Keep both static workflows and complete controlled packages below 3 MiB');

@@ -15,7 +15,8 @@ const allowed = new Set([
   'browser-engine', 'json-codec', 'evidence-core', 'verify-core', 'uniswap', 'policy',
   'values', 'report', 'amounts', 'token-precision', 'browser-export', 'browser-workspace',
   'outcome-workspace','outcome-contracts','outcome-router','outcome-api-json','outcome-quote','outcome-package',
-  'outcome-engine','outcome-deployments','outcome-preflight-state','outcome-reconcile','outcome-token-boundary'
+  'outcome-engine','outcome-deployments','outcome-preflight-state','outcome-reconcile','outcome-token-boundary',
+  'outcome-feedback'
 ]);
 
 function compile(name) {

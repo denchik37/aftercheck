@@ -30,6 +30,28 @@ CASES = {
     "violation": ("VIOLATION", "MATCH"),
     "mismatch": ("UNKNOWN", "MISMATCH"),
     "unknown": ("UNKNOWN", "MATCH"),
+    "protection-gap": ("VIOLATION", "MATCH"),
+    "protected-positive": ("PASS", "MATCH"),
+}
+# Independent raw expectations from the retained executions and local arithmetic
+# oracle. Do not derive expected comparison values from the feedback under test.
+# Order: quoted output, owner minimum, effective encoded minimum, intended output.
+COMPARISON_AMOUNTS = {
+    "accepted": ("996999005991991025", "990000000000000000", "990000000000000000", "996999005991991025"),
+    "violation": ("996997017979937173", "1000000000000000000", "990000000000000000", "996997017979937173"),
+    "mismatch": ("996995029973829448", "990000000000000000", "990000000000000000", None),
+    "unknown": ("996993041973667825", "990000000000000000", "990000000000000000", "996993041973667825"),
+    "protection-gap": ("996997017979937173", "996000000000000000", "990000000000000000", "991059641994297716"),
+    "protected-positive": ("996999005991991025", "996000000000000000", "996000000000000000", "996999005991991025"),
+}
+PROTECTION_SAMPLE_SHA256 = {
+    "protection-gap": "4aedebe8017c10fa931d8e397ac401a5acf23936bfd2375eead1830ca940661d",
+    "protected-positive": "444e74ab3329b1e7c7a938475553117c385d74d67b90cf218455f34855d1c58b",
+}
+OUTPUT_FIELDS = {
+    "quotedOutput": "output-quote", "ownerMinimum": "output-owner-minimum",
+    "effectiveEncodedMinimum": "output-effective-minimum", "observedOutput": "output-observed",
+    "ownerMinusEncoded": "output-protection-gap", "ownerMinusObserved": "output-shortfall",
 }
 
 
@@ -51,6 +73,8 @@ def exact_decimal_18(raw):
 
 
 def exact_decimal(raw, decimals):
+    if raw.startswith("-"):
+        return "-" + exact_decimal(raw[1:], decimals)
     padded = raw.zfill(decimals + 1)
     fraction = padded[-decimals:].rstrip("0")
     return padded[:-decimals] + ("." + fraction if fraction else "")
@@ -92,10 +116,16 @@ def await_record(page, expected_error=None):
 def expect_cleared(page):
     expect(page.locator("body")).to_have_attribute("data-evaluation-complete", "false")
     expect(page.locator("#outcome-verdict")).to_have_text("NOT EVALUATED")
-    for selector in ("#download-package", "#download-operation", "#download-record"):
+    for selector in ("#download-package", "#download-operation", "#download-record", "#download-feedback"):
         expect(page.locator(selector)).to_be_disabled()
     expect(page.locator("#comparison-rows")).to_have_text("No valid frozen operation.")
     expect(page.locator("#assessments-json")).to_have_text("No current record.")
+    expect(page.locator("#feedback-json")).to_have_text("No current record.")
+    for element in OUTPUT_FIELDS.values():
+        target = page.locator("#" + element)
+        expect(target).to_have_text("Unavailable")
+        expect(target).to_have_attribute("data-status", "UNAVAILABLE")
+        require(target.get_attribute("data-raw") is None, "Reset retained a comparison quantity: " + element)
     expect(page.locator(".cell-display")).to_have_count(0)
 
 
@@ -133,6 +163,72 @@ def replay(path, out, expected):
             "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"}
 
 
+def assert_feedback(page, name, package):
+    """Assert additive output attribution and independent exact integer deltas."""
+    feedback = json.loads(page.locator("#feedback-json").text_content())
+    require(feedback["schemaVersion"] == "aftercheck.operation-feedback.v1", "Unexpected feedback schema")
+    require(feedback["reports"] == {"preflight": package["preflight"], "outcome": package["outcome"]}, "Feedback amended historical reports")
+    require(feedback["executionAuthority"] == "NONE" and feedback["assessment"]["timeBasis"] == "CAPTURED", "Feedback invented current authority or time")
+    quoted, owner, encoded, observed = COMPARISON_AMOUNTS[name]
+    values = dict(zip(("quotedOutput", "ownerMinimum", "effectiveEncodedMinimum", "observedOutput"), (quoted, owner, encoded, observed)))
+    values["ownerMinusEncoded"] = str(int(owner) - int(encoded))
+    values["ownerMinusObserved"] = None if observed is None else str(int(owner) - int(observed))
+    values["protectionGap"] = str(max(0, int(owner) - int(encoded)))
+    values["observedShortfall"] = None if observed is None else str(max(0, int(owner) - int(observed)))
+    comparison = feedback["comparison"]
+    for field, raw in values.items():
+        amount = comparison[field]
+        status = "NOT_COMPARABLE" if raw is None else "ESTABLISHED"
+        require(amount["amountRaw"] == raw and amount["status"] == status, name + ": wrong independent feedback amount/status for " + field)
+        require(amount["token"] == package["record"]["operation"]["policy"]["tokenOut"], name + ": comparison token changed")
+        if field in OUTPUT_FIELDS:
+            target = page.locator("#" + OUTPUT_FIELDS[field])
+            expect(target).to_have_attribute("data-status", status)
+            if raw is None:
+                expect(target).to_have_text("Unavailable")
+                require(target.get_attribute("data-raw") is None, "Unbound output retained a displayed raw amount")
+            else:
+                expect(target).to_have_attribute("data-raw", raw)
+                expect(target.locator(".cell-value")).to_have_text(raw + " raw")
+                expect(target.locator(".cell-display")).to_have_attribute("data-decimal", exact_decimal_18(raw))
+    actual_raw = "996995029973829448" if name == "mismatch" else observed
+    require(comparison["actualTransactionOutput"]["amountRaw"] == actual_raw and comparison["actualTransactionOutput"]["status"] == "ESTABLISHED", "Separate actual transaction output was lost")
+    require(comparison["favorableQuoteProtectionGap"] is (name == "protection-gap"), "Quote-below-owner case was confused with favorable-quote protection gap")
+    if name == "mismatch":
+        require(comparison["observedOutput"]["reasonCode"] == "EXECUTION_BINDING_MISMATCH", "Mismatch output attribution lost its reason")
+        expect(page.locator("#output-observed-note")).to_contain_text("does not bind to the prepared action")
+    if name in PROTECTION_SAMPLE_SHA256:
+        require(comparison["protection"]["minHopPriceX36"] is None, "Retained protection experiment no longer uses the explicit empty hop array")
+        expect(page.locator("#preflight-decision")).to_have_text("DENY" if name == "protection-gap" else "ALLOW ADVISORY")
+    if name == "protection-gap":
+        require(int(quoted) >= int(owner) > int(encoded) and int(encoded) <= int(observed) < int(owner), "Protection experiment inequalities no longer hold")
+        require("PROTECTION_GAP" in feedback["preflightReasonCodes"] and "OBSERVED_OUTPUT_SHORTFALL" in feedback["outcomeReasonCodes"], "Protection feedback omitted actionable reasons")
+        expect(page.locator("#output-comparison-context")).to_contain_text("The quote meets the owner minimum")
+    return feedback
+
+
+def replay_feedback(package_path, feedback_path, out, expected):
+    """Recompute an actual browser feedback download in a separate offline process."""
+    payload = feedback_path.read_text()
+    require(payload == canonical(expected), "Downloaded feedback differs from current UI canonical feedback")
+    destination = out / (feedback_path.stem + "-replay")
+    env = dict(os.environ)
+    env["NODE_OPTIONS"] = "--import=" + str(ROOT / "scripts/offline-guard.mjs")
+    completed = subprocess.run(
+        ["node", "--disable-warning=ExperimentalWarning", "--experimental-strip-types", "bin/outcome.mjs", "feedback", str(package_path), str(destination)],
+        cwd=ROOT, env=env, capture_output=True, text=True, timeout=40,
+    )
+    (out / (feedback_path.stem + "-cli.log")).write_text(completed.stdout + completed.stderr)
+    require(completed.returncode == 0, "Feedback CLI export failed: " + completed.stderr)
+    require((destination / "operation-feedback.json").read_text() == payload, "Browser/CLI canonical feedback bytes differ")
+    package = json.loads(package_path.read_text())
+    require((destination / "outcome-record.json").read_text() == canonical(package["record"]), "Feedback export changed the retained complete record")
+    return {"file": feedback_path.name, "sha256": sha256(feedback_path.read_bytes()), "package": package_path.name,
+            "exitCode": completed.returncode, "canonicalFeedbackParity": True, "unchangedRecord": True,
+            "timeBasis": expected["assessment"]["timeBasis"], "executionAuthority": expected["executionAuthority"],
+            "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local", action="store_true", help="Explicit loopback mode; no deployed site is accessed")
@@ -147,7 +243,7 @@ def main():
     summary = {"schemaVersion": "aftercheck.outcome-browser-test.v1", "result": "FAIL",
                "mode": "LOCAL_HTTP", "startedAt": datetime.now(timezone.utc).isoformat(),
                "checks": [], "requests": [], "offlineRequests": [], "pageErrors": [],
-               "dialogs": [], "screenshots": [], "replays": []}
+               "dialogs": [], "screenshots": [], "replays": [], "feedbackReplays": [], "samples": {}}
     browser = playwright = server = page = None
     device = "startup"
 
@@ -156,6 +252,7 @@ def main():
 
     try:
         summary["sourceRevision"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        summary["sourceTree"] = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True).strip()
         summary["workingTreeHasChanges"] = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True))
         summary["harnessSha256"] = sha256(Path(__file__).read_bytes())
         manifest = json.loads((WEB / "assets/browser-build.json").read_text())
@@ -187,15 +284,27 @@ def main():
             summary["retainedPublicPackage"] = {"file": args.live_package.name, "sha256": sha256(live_package_bytes),
                 "preflight": live_package["preflight"]["decision"], "preparedBytes": 602, "profileRevision": live_record["preflightState"]["profileRevision"], "execution": "NOT_OBSERVED"}
         for name, (verdict, binding) in CASES.items():
-            package = json.loads((WEB / f"evidence/outcome-{name}.json").read_text())
+            sample_bytes = (WEB / f"evidence/outcome-{name}.json").read_bytes()
+            package = json.loads(sample_bytes)
+            if name in PROTECTION_SAMPLE_SHA256:
+                require(sha256(sample_bytes) == PROTECTION_SAMPLE_SHA256[name], "Protection sample is not the exact retained package: " + name)
             require(package["schemaVersion"] == "aftercheck.outcome-package.v1", "Samples must be complete, verified packages")
             require(package["outcome"]["verdict"] == verdict and package["outcome"]["binding"] == binding, "Wrong controlled scenario: " + name)
             require(package["outcome"]["execution"] == "SUCCEEDED", "Scenario must retain an actual successful local execution")
             require(package["record"]["quote"]["source"] == "LOCAL_EVM_SIMULATION", "Scenario mislabels quote source")
             require(package["record"]["executionEvidence"]["environment"] == "LOCAL_EVM", "Scenario mislabels execution environment")
             require(package["record"]["operation"]["intent"]["chainId"] == 31337, "Controlled scenario is not isolated local chain")
+            quoted, owner, encoded, observed = COMPARISON_AMOUNTS[name]
+            require(json.loads(package["record"]["quote"]["responseText"])["amountOutRaw"] == quoted, "Independent quoted-output expectation changed: " + name)
+            require(package["record"]["operation"]["policy"]["minOutputRaw"] == owner, "Frozen owner requirement changed: " + name)
+            require(package["outcome"]["effects"]["encodedMinimumRaw"] == encoded, "Retained encoded floor changed: " + name)
+            if observed is not None:
+                require(package["outcome"]["effects"]["amountOutRaw"] == observed, "Independent observed-output expectation changed: " + name)
             fixtures[name] = package
-        checked("four controlled samples identify real local execution and local simulation quote")
+            summary["samples"][name] = {"file": f"outcome-{name}.json", "sha256": sha256(sample_bytes),
+                "quoteSource": package["record"]["quote"]["source"], "executionEnvironment": package["record"]["executionEvidence"]["environment"],
+                "quotedOutput": quoted, "ownerMinimum": owner, "effectiveEncodedMinimum": encoded, "intendedObservedOutput": observed}
+        checked("six controlled samples retain exact local execution packages and independent raw comparison expectations")
         server = ThreadingHTTPServer(("127.0.0.1", 0), partial(StaticOnly, directory=str(WEB)))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         origin = f"http://127.0.0.1:{server.server_port}/"
@@ -259,6 +368,8 @@ def main():
                 expect(page.locator("#precision-provenance")).to_contain_text("matched runtime observations")
                 recomputed = json.loads(page.locator("#assessments-json").text_content())
                 require(recomputed == {"preflight": package["preflight"], "outcome": package["outcome"]}, "UI reports do not match independently replayed package")
+                feedback = assert_feedback(page, name, package)
+                checked(name + ": four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution")
                 if name == "mismatch":
                     expect(page.locator("#binding-warning")).to_be_visible()
                     expect(page.locator("#binding-warning")).to_contain_text("Actual transaction policy = " + package["outcome"]["actualPolicyVerdict"])
@@ -269,10 +380,19 @@ def main():
                 checked(name + ": recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table")
                 phase["name"] = "offline"
                 context.set_offline(True)
-                if device == "desktop" or name == "accepted":
+                if device == "desktop" or name in ("accepted", "protection-gap", "protected-positive"):
                     path = downloaded(page, out, device + "-" + name + ".json")
                     summary["replays"].append(replay(path, out, verdict))
+                    feedback_path = downloaded(page, out, device + "-" + name + "-feedback.json", "#download-feedback")
+                    summary["feedbackReplays"].append(replay_feedback(path, feedback_path, out, feedback))
                     checked(name + ": actual browser download reproduces full canonical CLI package without network")
+                    checked(name + ": actual feedback download equals separate-process offline canonical feedback and preserves the record")
+                if name == "protection-gap":
+                    screenshot = out / (device + "-protection-gap-comparison.png")
+                    # Capture the complete responsive comparison element, so the
+                    # narrow single-column view retains all four values/deltas.
+                    page.locator("#comparison-section").screenshot(path=screenshot)
+                    summary["screenshots"].append(screenshot.name)
                 if name == "accepted":
                     page.evaluate("window.scrollTo(0, 0)")
                     screenshot = out / (device + "-overview.png")
@@ -437,11 +557,18 @@ def main():
                 imported_path = downloaded(page, out, device + "-public-inspection.json")
                 require(json.loads(imported_path.read_text()) == live_package, "Public browser export changed the retained complete package")
                 summary["replays"].append(replay(imported_path, out, "UNKNOWN"))
+                public_feedback = json.loads(page.locator("#feedback-json").text_content())
+                require(public_feedback["comparison"]["observedOutput"]["amountRaw"] is None and public_feedback["executionAuthority"] == "NONE", "Unsigned public inspection fabricated an observed output or authority")
+                expect(page.locator("#output-observed")).to_have_text("Unavailable")
+                require(page.locator("#output-observed").get_attribute("data-raw") is None, "Unsigned public inspection displays an observed raw amount")
+                public_feedback_path = downloaded(page, out, device + "-public-inspection-feedback.json", "#download-feedback")
+                summary["feedbackReplays"].append(replay_feedback(imported_path, public_feedback_path, out, public_feedback))
                 page.evaluate("window.scrollTo(0, 0)")
                 screenshot = out / (device + "-public-inspection.png")
                 page.screenshot(path=screenshot)
                 summary["screenshots"].append(screenshot.name)
                 checked("retained public v2 unsigned inspection imports offline, preserves all 602 calldata bytes and exact reports, displays captured USDC/WETH precision with raw values, downloads and replays identically without claiming execution")
+                checked("retained public unsigned feedback downloads and recomputes identically offline with observed output unavailable")
 
                 # Deliberately altered negative inputs are tests, never new live
                 # provider observations. They are not exported as public evidence.
@@ -475,7 +602,7 @@ def main():
             context.close()
 
         summary["result"] = "PASS"
-        print(f"PASS: {len(summary['checks'])} browser checks; {len(summary['replays'])} complete CLI replay comparisons; zero offline requests")
+        print(f"PASS: {len(summary['checks'])} browser checks; {len(summary['replays'])} complete CLI replay comparisons; {len(summary['feedbackReplays'])} canonical feedback comparisons; zero offline requests")
         return 0
     except Exception as error:
         summary["error"] = str(error)

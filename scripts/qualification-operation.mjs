@@ -5,7 +5,15 @@ import {createIntent} from '../src/outcome-contracts.ts';
 import {createTestnetOperation, TESTNET_OPERATION_CANDIDATE} from '../src/outcome-testnet.ts';
 import {SEPOLIA_CANDIDATE} from '../src/outcome-deployments.ts';
 
+/** This runner's committed inputs and Actions artifacts are public-repository
+ * material. A privacy label is not an encryption or private delivery mechanism. */
+export function assertPublicQualificationDisclosure(plan) {
+  if(plan.schemaVersion==='aftercheck.live-owner-plan.v1'&&plan.disclosure!=='PUBLIC_APPROVED')
+    throw new Error('OWNER_QUALIFICATION_PUBLIC_DISCLOSURE_REQUIRED');
+}
+
 export async function qualificationOperation(plan, startedAt) {
+  assertPublicQualificationDisclosure(plan);
   if (plan.schemaVersion === 'aftercheck.live-owner-plan.v1') {
     if (plan.preparationMode !== 'SIMULATED' || plan.rpcScope !== 'PREFLIGHT_V2') throw new Error('OWNER_QUALIFICATION_REQUIRES_SIMULATED_PREFLIGHT');
     const prepared = await createTestnetOperation(plan.ownerParameters, startedAt);

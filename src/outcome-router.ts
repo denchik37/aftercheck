@@ -41,6 +41,56 @@ export interface OutcomeRouterAction {
   minHopPriceX36: string | null;
 }
 
+/** Additive interpretation; existing decoder and v1 report fields are unchanged. */
+export interface OutcomeOutputProtection {
+  version: 'aftercheck.ur-output-protection.v1';
+  status: 'ESTABLISHED' | 'UNSUPPORTED';
+  amountOutMinimumRaw: string;
+  minHopPriceX36: string | null;
+  /** Mathematical diagnostic; may exceed uint256 when status is UNSUPPORTED. */
+  hopMinimumRaw: string | null;
+  effectiveMinimumRaw: string | null;
+  /** Checked hop-multiplication ceiling; null means that check is absent.
+   * Other EVM/pool bounds and actual liquidity still apply. */
+  maximumOutputRaw: string | null;
+  reasonCode: 'OUTPUT_MINIMUM_EXCEEDS_SIGNED_DELTA' | 'HOP_PROTECTION_ARITHMETIC_INFEASIBLE' | null;
+}
+
+/**
+ * Exact raw-unit lower bound for a successfully executed, decoded one-hop action.
+ * This helper does not qualify a deployment, token behavior, state or execution.
+ * Callers must retain those independent qualifications and the existing advisory.
+ *
+ * At pinned router commit 802fe4c18f47300e0f183e2a42e9146ec2ea9fc3,
+ * V3SwapRouter.v3SwapExactInput compares floor(output * 1e36 / originalInput)
+ * with the hop floor and independently checks amountOutMinimum. Thus the hop
+ * lower bound is ceil(price * originalInput / 1e36); use bigint before dividing.
+ * A nonempty array also runs Solidity's checked output multiplication, even for
+ * an explicit zero price. Empty and [0] therefore have different upper bounds.
+ * The router's checked negation of the signed pool delta excludes 2^255 output.
+ * These arithmetic bounds do not assert that a pool can supply any given output.
+ * Malformed quantities are rejected using the same validators as the decoder.
+ */
+export function effectiveOutcomeOutputProtection(action: OutcomeRouterAction): OutcomeOutputProtection {
+  const amountIn = positiveAmount(action.amountInRaw, 'amountInRaw');
+  if (amountIn > OUTCOME_MAX_INPUT) throw new RangeError('Exact input exceeds the Permit2 uint160 payment bound');
+  const minimum = rawAmount(action.amountOutMinimumRaw, 'amountOutMinimumRaw');
+  const hopPrice = action.minHopPriceX36 === null ? null : rawAmount(action.minHopPriceX36, 'minHopPriceX36');
+  const hopMinimum = hopPrice === null ? null
+    : (hopPrice * amountIn + OUTCOME_PRICE_PRECISION - 1n) / OUTCOME_PRICE_PRECISION;
+  const effective = hopMinimum !== null && hopMinimum > minimum ? hopMinimum : minimum;
+  const maximum = hopPrice === null ? null : ((1n << 256n) - 1n) / OUTCOME_PRICE_PRECISION;
+  const reasonCode: OutcomeOutputProtection['reasonCode'] = maximum !== null && effective > maximum
+    ? 'HOP_PROTECTION_ARITHMETIC_INFEASIBLE'
+    : effective > (1n << 255n) - 1n ? 'OUTPUT_MINIMUM_EXCEEDS_SIGNED_DELTA' : null;
+  return Object.freeze({version: 'aftercheck.ur-output-protection.v1',
+    status: reasonCode === null ? 'ESTABLISHED' : 'UNSUPPORTED',
+    amountOutMinimumRaw: minimum.toString(), minHopPriceX36: hopPrice?.toString() ?? null,
+    hopMinimumRaw: hopMinimum?.toString() ?? null,
+    effectiveMinimumRaw: reasonCode === null ? effective.toString() : null,
+    maximumOutputRaw: maximum?.toString() ?? null, reasonCode});
+}
+
 export interface OutcomeRouterDecode {
   supported: boolean;
   reason: string | null;

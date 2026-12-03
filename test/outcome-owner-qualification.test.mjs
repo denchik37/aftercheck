@@ -1,13 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {qualificationOperation} from '../scripts/qualification-operation.mjs';
+import {qualificationOperation,assertPublicQualificationDisclosure} from '../scripts/qualification-operation.mjs';
 import {getQuote, createTradingClient} from '../src/outcome-agent.ts';
 
 const time=1796333231;
 // Synthetic owner-input shape only; these addresses imply no ownership.
 const parameters={schemaVersion:'aftercheck.testnet-parameters.v1',operationId:'synthetic-owner-flow',policyId:'synthetic-policy',agentId:'synthetic-agent',account:'0x'+'11'.repeat(20),recipient:'0x'+'22'.repeat(20),amountInRaw:'1000000',maxInputRaw:'1000000',minOutputRaw:'20000000000000',quoteMaxAgeSeconds:60,validForSeconds:3600};
-const plan={schemaVersion:'aftercheck.live-owner-plan.v1',preparationMode:'SIMULATED',rpcScope:'PREFLIGHT_V2',ownerParameters:parameters};
+const plan={schemaVersion:'aftercheck.live-owner-plan.v1',disclosure:'PUBLIC_APPROVED',preparationMode:'SIMULATED',rpcScope:'PREFLIGHT_V2',ownerParameters:parameters};
+
+test('public owner acquisition refuses missing or private disclosure before reading owner inputs',async()=>{
+  for(const disclosure of [undefined,'PRIVATE_PENDING_REVIEW','PUBLIC','']){
+    const privatePlan={...plan,disclosure,get ownerParameters(){throw Error('OWNER_INPUT_WAS_READ');}};
+    assert.throws(()=>assertPublicQualificationDisclosure(privatePlan),/OWNER_QUALIFICATION_PUBLIC_DISCLOSURE_REQUIRED/);
+    await assert.rejects(qualificationOperation(privatePlan,time),/OWNER_QUALIFICATION_PUBLIC_DISCLOSURE_REQUIRED/);
+  }
+});
 
 test('owner qualification freezes the original explicit policy before the production adapter dispatches',async()=>{
   const selected=await qualificationOperation(plan,time),op=selected.operation;

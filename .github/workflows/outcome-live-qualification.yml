@@ -27,7 +27,9 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import {readFileSync} from 'node:fs';
+          import {assertPublicQualificationDisclosure} from './scripts/qualification-operation.mjs';
           const p=JSON.parse(readFileSync('.github/qualification/active.json','utf8'));
+          assertPublicQualificationDisclosure(p);
           if(p.branch!==process.env.GITHUB_REF_NAME||process.env.GITHUB_RUN_ATTEMPT!=='1')throw Error('GRANT_BRANCH_OR_ATTEMPT_MISMATCH');
           const url=`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/outcome-live-qualification.yml/runs?branch=${encodeURIComponent(p.branch)}&event=push&per_page=100`;
           const r=await fetch(url,{headers:{authorization:`Bearer ${process.env.GH_TOKEN}`,accept:'application/vnd.github+json'},redirect:'error'});

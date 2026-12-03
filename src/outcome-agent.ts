@@ -15,6 +15,8 @@ import {collectOutcomeEvidence} from './outcome-collect.ts';
 export {createIntent,prepareExecution,registerExecution} from './outcome-contracts.ts';
 export {evaluatePreflight,verifyOutcome} from './outcome-engine.ts';
 export {exportOutcomePackage,replayOutcomePackage,evaluateRecord} from './outcome-package.ts';
+export {operationFeedback} from './outcome-feedback.ts';
+export {normalizedOutcomeAction} from './outcome-action-ports.ts';
 export {createTradingClient};
 
 export interface AcquisitionResult {record:OutcomeRecord;attempts:readonly TradingAttempt[];errors:string[];}

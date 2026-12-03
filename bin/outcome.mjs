@@ -2,7 +2,7 @@
 import {resolve} from 'node:path';
 import {readJsonFile} from '../src/io.ts';
 import {canonicalJson} from '../src/json-codec.ts';
-import {writeOutcomeDirectory,writeTestnetTemplateDirectory} from '../src/output.ts';
+import {writeOutcomeDirectory,writeTestnetTemplateDirectory,writeFeedbackDirectory} from '../src/output.ts';
 import {createIntent,parseOperation,registerExecution} from '../src/outcome-contracts.ts';
 import {parseOutcomeRecord,evaluateRecord,replayOutcomePackage,outcomePackageFiles} from '../src/outcome-package.ts';
 
@@ -17,6 +17,7 @@ register <outcome-record.json> <tx-hash> <output-directory> [--replace <previous
 collect  <outcome-record.json> <output-directory>
 export   <outcome-record.json> <output-directory>
 replay   <outcome-package.json> <output-directory>
+feedback <record-or-package.json> <output-directory> [--environment <environment.json>]
 
 Quote/inspect-quote require AFTERCHECK_UNISWAP_API_KEY; optional preflight reads and collect
 use AFTERCHECK_RPC_URL. Credentials remain in the local process. No signing,
@@ -29,7 +30,10 @@ Inspect-quote retains unsigned API construction without simulation and cannot
 establish advisory ALLOW. It does not sign approvals or alter the owner policy.
 Final outcome exit: 0 PASS, 2 VIOLATION, 3 UNKNOWN/incomplete, 1 invalid input.
 Preflight/quote exit: 0 ALLOW_ADVISORY, 2 DENY, 3 unavailable/unsupported.
-Replay recomputes findings at the captured time without network access.`;
+Replay and feedback recompute at the captured time without network access.
+Feedback exports additive machine-readable findings; no owner requirement is
+changed and no action is prepared, reserved or submitted. An explicit environment
+enables the normalized coordination view; absent identity remains unavailable.`;
 const now=()=>Math.floor(Date.now()/1000);
 const json=value=>canonicalJson(value)+'\n';
 const read=path=>readJsonFile(resolve(path));
@@ -43,7 +47,31 @@ try{
   if(args.length===1&&['--help','-h'].includes(command)){console.log(usage);}
   else{
     let record,out,acquisitionLog=null;
-    if(command==='create-testnet'){
+    if(command==='feedback'){
+      if(args.length!==3&&args.length!==5)throw new Error('OUTCOME_INVALID_ARGUMENTS');
+      if(args.length===5&&args[3]!=='--environment')throw new Error('OUTCOME_INVALID_ARGUMENTS');
+      const input=await read(args[1]);
+      record=input?.schemaVersion==='aftercheck.outcome-package.v1'?(await replayOutcomePackage(input)).record:await parseOutcomeRecord(input);
+      const {operationFeedback}=await import('../src/outcome-feedback.ts');
+      const {normalizedOutcomeAction}=await import('../src/outcome-action-ports.ts');
+      const feedback=await operationFeedback(record);
+      const normalized=await normalizedOutcomeAction(record,args.length===5?{environment:await read(args[4])}:{});
+      await writeFeedbackDirectory(resolve(args[2]),{
+        'outcome-record.json':json(record),'operation-feedback.json':json(feedback),'normalized-action.json':json(normalized),
+        'README.txt':[
+          'Aftercheck structured agent feedback','',
+          'The record is unchanged. Feedback and normalized action are additive projections from the shared evaluator.',
+          'Assessment uses the captured evaluation time. It does not refresh quote, state, allowance or finality observations.',
+          'Read the complete per-check findings and explicit unavailable values; a recorded advisory allow is not current execution permission.',
+          'Missing explicit environment identity prevents a coordination-ready normalized action. No instance identity is invented.',
+          'Required future ordering: supported prepared action -> favorable current preflight -> atomic shared reservation -> durable external handoff.',
+          'No reservation coordinator, wallet, signature, approval or broadcast is supplied by this export.',
+          'Replay the separate unchanged Outcome Package to verify the original v1 reports.',''
+        ].join('\n')
+      });
+      console.log(`Saved captured operation feedback; preflight=${feedback.assessment.preflight.decision}; executionAuthority=NONE.`);
+      process.exitCode=0;
+    }else if(command==='create-testnet'){
       if(args.length!==3)throw new Error('OUTCOME_INVALID_ARGUMENTS');
       const {createTestnetOperation}=await import('../src/outcome-testnet.ts');
       const prepared=await createTestnetOperation(await read(args[1]),now());
@@ -111,7 +139,7 @@ try{
       record=await recordFrom(await read(args[1]));out=args[3];
       record={...record,registrations:await registerExecution(record.operation,record.prepared,args[2],now(),record.registrations,args[5]??null),executionEvidence:null};
     }else throw new Error('OUTCOME_INVALID_COMMAND');
-    if(command!=='create-testnet'){
+    if(command!=='create-testnet'&&command!=='feedback'){
     const files=await outcomePackageFiles(record);files['outcome-record.json']=json(record);if(acquisitionLog)files['acquisition-log.json']=json(acquisitionLog);
     await writeOutcomeDirectory(resolve(out),files);
     const {preflight,outcome}=await evaluateRecord(record);

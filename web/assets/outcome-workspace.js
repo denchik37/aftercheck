@@ -6,17 +6,21 @@ import { decodeOutcomeRouter, OUTCOME_PROFILE } from "./outcome-router.js";
 import { inspectQuote } from "./outcome-quote.js";
 import { qualifiedOutcomeDeployment } from "./outcome-deployments.js";
 import { PUBLIC_OUTCOME_PROFILE_REVISION, SEPOLIA_USDC, SEPOLIA_WETH } from "./outcome-token-boundary.js";
-import { parseOutcomeRecord, evaluateRecord, exportOutcomePackage, replayOutcomePackage } from "./outcome-package.js";
+import { operationFeedback } from "./outcome-feedback.js";
+import { parseOutcomeRecord, exportOutcomePackage, replayOutcomePackage } from "./outcome-package.js";
 // The browser evaluates local data. Only these explicitly selected, same-origin
 // controlled examples use fetch; transport, RPC, wallets and signing stay out.
 const SAMPLES = {
     accepted: './evidence/outcome-accepted.json',
     violation: './evidence/outcome-violation.json',
     mismatch: './evidence/outcome-mismatch.json',
-    unknown: './evidence/outcome-unknown.json'
+    unknown: './evidence/outcome-unknown.json',
+    'protection-gap': './evidence/outcome-protection-gap.json',
+    'protected-positive': './evidence/outcome-protected-positive.json'
 };
 let record = null;
 let reports = null;
+let feedback = null;
 let sequence = 0;
 let pendingController = null;
 let frozenRevision = 0;
@@ -88,6 +92,16 @@ function renderChecks(id, checks, fallback) {
         const reason = document.createElement('p');
         reason.textContent = check.reason;
         item.append(heading, reason);
+        const coded = feedback?.checks.find(finding => finding.phase === (id === 'preflight-checks' ? 'PREFLIGHT' : 'OUTCOME') && finding.checkId === check.id);
+        if (coded) {
+            item.dataset.reasonCode = coded.reasonCode;
+            if (check.result !== 'PASS') {
+                const code = document.createElement('code');
+                code.className = 'check-reason-code';
+                code.textContent = coded.reasonCode;
+                item.append(code);
+            }
+        }
         if (check.required !== undefined || check.observed !== undefined) {
             const amounts = document.createElement('p');
             amounts.className = 'check-id';
@@ -155,10 +169,59 @@ function amountCell(raw, token, note) {
     const units = verifiedDisplayUnits();
     if (!units || raw === null || raw === undefined || (token !== units.tokenIn && token !== units.tokenOut))
         return cell(raw, note);
-    const decimal = rawToDecimal(raw, token === units.tokenIn ? units.inputDecimals : units.outputDecimals);
+    const negative = raw.startsWith('-');
+    const decimal = (negative ? '-' : '') + rawToDecimal(negative ? raw.slice(1) : raw, token === units.tokenIn ? units.inputDecimals : units.outputDecimals);
     return { ...cell(raw, note), decimal, display: units.kind === 'PUBLIC_TESTNET'
             ? `${decimal} ${token === units.tokenIn ? 'USDC' : 'WETH'}`
             : `${decimal} ${token === units.tokenIn ? 'input' : 'output'} ${decimal === '1' ? 'token' : 'tokens'}` };
+}
+function renderOutputComparison() {
+    const fields = [
+        ['output-quote', 'quotedOutput'], ['output-owner-minimum', 'ownerMinimum'],
+        ['output-effective-minimum', 'effectiveEncodedMinimum'], ['output-observed', 'observedOutput'],
+        ['output-protection-gap', 'ownerMinusEncoded'], ['output-shortfall', 'ownerMinusObserved']
+    ];
+    for (const [id, key] of fields) {
+        const target = el(id), quantity = feedback?.comparison[key];
+        target.replaceChildren();
+        target.dataset.status = quantity?.status ?? 'UNAVAILABLE';
+        delete target.dataset.raw;
+        if (quantity?.amountRaw !== null && quantity?.amountRaw !== undefined) {
+            const formatted = amountCell(quantity.amountRaw, quantity.token, '');
+            target.dataset.raw = quantity.amountRaw;
+            if (formatted.display) {
+                const human = document.createElement('span');
+                human.className = 'cell-display';
+                human.textContent = formatted.display;
+                human.dataset.decimal = formatted.decimal;
+                target.append(human);
+            }
+            const raw = document.createElement('span');
+            raw.className = 'cell-value';
+            raw.textContent = `${quantity.amountRaw} raw`;
+            target.append(raw);
+        }
+        else
+            target.textContent = 'Unavailable';
+        if (key === 'ownerMinusEncoded' || key === 'ownerMinusObserved') {
+            target.parentElement.dataset.tone = quantity?.amountRaw && BigInt(quantity.amountRaw) > 0n ? 'violation' : 'neutral';
+        }
+    }
+    const comparison = feedback?.comparison;
+    set('output-effective-note', comparison?.protection?.status === 'ESTABLISHED'
+        ? comparison.protection.minHopPriceX36 === null
+            ? 'The ABI minimum under the complete reviewed action.'
+            : 'Includes the ABI minimum and the per-hop price constraint.'
+        : 'Complete supported output protection has not been established.');
+    set('output-observed-note', !record?.executionEvidence ? 'No execution evidence has been collected.'
+        : reports?.outcome.binding !== 'MATCH' ? 'This execution does not bind to the prepared action. See its separate actual-transaction findings below.'
+            : comparison?.observedOutput.amountRaw === null ? 'The retained evidence cannot establish this output.'
+                : 'Supported receipt-scoped output from the matching action.');
+    set('output-comparison-context', !comparison
+        ? 'No current financial comparison. A quote does not establish an execution outcome.'
+        : comparison.favorableQuoteProtectionGap === true
+            ? `The quote meets the owner minimum, but the effective encoded protection is lower. Advisory decision: ${describe(feedback.assessment.preflight.decision)}. The owner requirement remains unchanged.`
+            : 'These quantities retain their separate sources. Differences are exact output-token quantities; no price conversion, loss valuation or capital reservation is implied.');
 }
 function renderComparison() {
     const table = el('comparison-rows');
@@ -193,7 +256,7 @@ function renderComparison() {
     };
     const rows = [
         { id: 'input', label: 'Input spent', cells: [amountCell(p.maxInputRaw, p.tokenIn, 'Maximum · raw'), amountCell(i.amountInRaw, i.tokenIn, 'Exact input · raw'), amountCell(prepared?.amountInRaw, prepared?.tokenIn, 'Decoded · raw'), amountCell(actual?.amountInRaw, actual?.tokenIn, 'Receipt-scoped · raw')], finding: lookup('maxInputRaw', 'preparedInput', 'quoteInput') },
-        { id: 'output', label: 'Output received', cells: [amountCell(p.minOutputRaw, p.tokenOut, 'Minimum · raw'), cell('No output guarantee', 'Exact-input proposal'), amountCell(prepared?.amountOutMinimumRaw, prepared?.tokenOut, 'Encoded minimum · raw'), amountCell(actual?.amountOutRaw, actual?.tokenOut, 'Receipt-scoped · raw')], finding: lookup('minOutputRaw', 'encodedOutputProtection', 'quoteOutput') },
+        { id: 'output', label: 'Output received', cells: [amountCell(p.minOutputRaw, p.tokenOut, 'Minimum · raw'), cell('No output guarantee', 'Exact-input proposal'), amountCell(prepared?.amountOutMinimumRaw, prepared?.tokenOut, 'ABI minimum · raw'), amountCell(actual?.amountOutRaw, actual?.tokenOut, 'Receipt-scoped · raw')], finding: lookup('minOutputRaw', 'encodedOutputProtection', 'quoteOutput') },
         { id: 'recipient', label: 'Recipient', cells: [cell(p.recipient), cell(i.recipient), cell(prepared?.recipient), cell(actual?.recipient)], finding: lookup('recipient', 'preparedRecipient', 'intentRecipient') },
         { id: 'account', label: 'Paying account', cells: [cell(p.account), cell(i.account), cell(tx?.from), cell(typeof observedTx?.from === 'string' ? observedTx.from : null)], finding: lookup('account', 'preparedSender', 'intentAccount') },
         { id: 'chain', label: 'Chain ID', cells: [cell(String(p.chainId)), cell(String(i.chainId)), cell(tx ? String(tx.chainId) : null), cell(observed ? String(observed.chainId) : null)], finding: lookup('chainId', 'preparedChain', 'intentChain') },
@@ -265,9 +328,9 @@ function updateLifecycle() {
     }
 }
 function render() {
-    const ready = record !== null && reports !== null;
+    const ready = record !== null && reports !== null && feedback !== null;
     document.body.dataset.evaluationComplete = String(ready);
-    for (const id of ['download-package', 'download-operation', 'download-record'])
+    for (const id of ['download-package', 'download-operation', 'download-record', 'download-feedback'])
         button(id).disabled = !ready;
     for (const id of ['external-tx-hash', 'execution-file'])
         input(id).disabled = !ready || (id === 'execution-file' && !record?.registrations.length);
@@ -286,6 +349,7 @@ function render() {
     set('execution-reference', latest ? `${record.registrations.length} registration(s) · Latest: ${latest.transactionHash}${latest.replaces ? ` · Replaces ${latest.replaces}` : ''}` : 'No execution reference.');
     updateLifecycle();
     renderComparison();
+    renderOutputComparison();
     if (!ready) {
         set('mode-label', 'No current frozen operation');
         set('results-title', 'From instruction to outcome');
@@ -305,7 +369,7 @@ function render() {
             delete el(id).dataset.tone;
         listFacts('quote-facts', [['Quote', 'Awaiting a frozen operation and retained quote.']]);
         listFacts('operation-provenance', [['Provenance', 'No current frozen operation.']]);
-        for (const id of ['operation-json', 'quote-json', 'prepared-json', 'execution-json', 'assessments-json'])
+        for (const id of ['operation-json', 'quote-json', 'prepared-json', 'execution-json', 'assessments-json', 'feedback-json'])
             set(id, 'No current record.');
         renderChecks('preflight-checks', [], 'No current assessment.');
         renderChecks('outcome-checks', [], 'No execution evidence.');
@@ -366,6 +430,7 @@ function render() {
     set('prepared-json', current.prepared ? pretty(current.prepared) : 'No prepared action.');
     set('execution-json', pretty({ preflightState: current.preflightState, registrations: current.registrations, executionEvidence: current.executionEvidence }));
     set('assessments-json', pretty(reports));
+    set('feedback-json', pretty(feedback));
     renderChecks('preflight-checks', preflight.checks, 'No current assessment.');
     renderChecks('outcome-checks', outcome.checks, 'No observed execution findings.');
     set('finding-count', `${preflight.checks.length} PREFLIGHT · ${outcome.checks.length} OUTCOME`);
@@ -415,6 +480,7 @@ function begin(status) {
     sequence++;
     record = null;
     reports = null;
+    feedback = null;
     el('operation-error').hidden = true;
     set('operation-error', '');
     clearSelection();
@@ -438,6 +504,7 @@ function showError(error, ticket) {
         return;
     record = null;
     reports = null;
+    feedback = null;
     pendingController = null;
     if (!editing) {
         draftRevision = Math.max(draftRevision, frozenRevision + 1);
@@ -452,11 +519,13 @@ function showError(error, ticket) {
 }
 async function accept(next, ticket, status, fill = true) {
     const validated = await parseOutcomeRecord(next);
-    const assessed = await evaluateRecord(validated);
+    const nextFeedback = await operationFeedback(validated);
+    const assessed = nextFeedback.reports;
     if (ticket !== sequence)
         return;
     record = validated;
     reports = assessed;
+    feedback = nextFeedback;
     pendingController = null;
     frozenRevision = Math.max(validated.operation.policy.revision, validated.operation.intent.revision);
     draftRevision = frozenRevision;
@@ -696,6 +765,12 @@ button('download-record').addEventListener('click', () => {
     if (record) {
         download('outcome-record.json', record);
         set('download-status', 'Working record downloaded for local collection or later import.');
+    }
+});
+button('download-feedback').addEventListener('click', () => {
+    if (record && feedback) {
+        download('operation-feedback.json', feedback);
+        set('download-status', 'Structured feedback downloaded for the captured operation. It grants no execution or reservation authority.');
     }
 });
 button('download-package').addEventListener('click', async () => {

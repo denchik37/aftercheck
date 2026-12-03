@@ -1,8 +1,8 @@
 {
   "schemaVersion": "aftercheck.browser-build.v1",
-  "sourceDigest": "21eb936e347aad97cf5471e4769dee761a89058260e19a6ef401779f94addda7",
+  "sourceDigest": "00dcba30df6d48fde535eaae88c9cdaadb926cba1f3f12beaaa6524633dc7775",
   "typescript": "5.9.3",
-  "generatorDigest": "f31fb0661992c81156752971d602253d60de84934564dd98461632c293763983",
+  "generatorDigest": "2cc89417b98327f6b5c1b162a9b180c183285d92c9ab552cfebdf1ce18ab4922",
   "sources": [
     {
       "path": "src/amounts.ts",
@@ -45,6 +45,10 @@
       "sha256": "c2de6f20ebe3fcbe1292dc7a33b3c7283c9c6a4dbc85161476b96881944bb7bf"
     },
     {
+      "path": "src/outcome-feedback.ts",
+      "sha256": "caaf0c207dfd28a3044ffb1dc34adcbb64676d2d222fcb912b75fe6669c22d4b"
+    },
+    {
       "path": "src/outcome-package.ts",
       "sha256": "624543ceaa0659c9e0d0dc40f90bab58b2f1c2a2de316b419d172c07528ef385"
     },
@@ -62,7 +66,7 @@
     },
     {
       "path": "src/outcome-router.ts",
-      "sha256": "13d48b1b799343d50eb493caec68ba2cf3046a4199d6aaac006503d66457953e"
+      "sha256": "025792b254084be3b486152f5a4b2c3114e62ded068f724af8c42e2e35deea6e"
     },
     {
       "path": "src/outcome-token-boundary.ts",
@@ -70,7 +74,7 @@
     },
     {
       "path": "src/outcome-workspace.ts",
-      "sha256": "f3966a83bf553baf3add6cc8f7dfc22cd01be49e84df107c422068052b1e873a"
+      "sha256": "d963be5112dcf390edcf0636b87bfe13b627fcca6d662552866a953149a42903"
     },
     {
       "path": "src/policy.ts",
@@ -149,6 +153,11 @@
       "sha256": "daf49d5b75d4e11b0fcc6620169dfc845091205d7e059a239af2a6954c1806f2"
     },
     {
+      "path": "assets/outcome-feedback.js",
+      "bytes": 17205,
+      "sha256": "1319fc3ea5e1e025478a17aa24ef86a92ea89fecc41e11f1e05acc78da4ef404"
+    },
+    {
       "path": "assets/outcome-package.js",
       "bytes": 8442,
       "sha256": "7e5c88a85e3912683193228cb103ddad6ea43630aa35b4637a3cff9ef8b3e5c3"
@@ -170,8 +179,8 @@
     },
     {
       "path": "assets/outcome-router.js",
-      "bytes": 9600,
-      "sha256": "635fc2c395ab7ae02b9ad20f13e3e96cae84f6a258f50cc1f9d3bba15dddb3eb"
+      "bytes": 11988,
+      "sha256": "4b1339d3ef0e3010617fe9df48b6f81c68fc9a2c46545c97cdc65a6fc3d267d6"
     },
     {
       "path": "assets/outcome-token-boundary.js",
@@ -180,8 +189,8 @@
     },
     {
       "path": "assets/outcome-workspace.js",
-      "bytes": 44448,
-      "sha256": "a0a4845cb66d4e9c3e149eae8aa8c645f1d6d4bc4dd0e92020f826d9130e184f"
+      "bytes": 48862,
+      "sha256": "cb75b6edfacfd538d47b20b91baf4f085469123180c8b9d780a2f338c82b80a2"
     },
     {
       "path": "assets/policy.js",

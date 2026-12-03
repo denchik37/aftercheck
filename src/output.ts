@@ -5,6 +5,7 @@ const MANAGED = new Set(['evidence.json', 'policy.json', 'report.json', 'report.
 const OUTCOME_MANAGED = new Set(['outcome-record.json','outcome-package.json','manifest.json','operation.json','intent.json','policy.json','quote.json','prepared-execution.json','preflight-state.json','preflight.json','registrations.json','execution-evidence.json','outcome.json','outcome.md','README.txt','acquisition-log.json']);
 const JOURNAL_MANAGED = new Set(['operation-journal.json','journal-facts.json','active-outcome-record.json','historical-outcome-package.json','README.txt']);
 const TESTNET_TEMPLATE_MANAGED = new Set(['owner-parameters.json','policy.json','proposal.json','operation.json','outcome-record.json','candidate-profile.json','README.txt']);
+const FEEDBACK_MANAGED = new Set(['outcome-record.json','operation-feedback.json','normalized-action.json','reference-response.json','README.txt']);
 const MAX_FILE_BYTES = 8_000_000;
 const MAX_TOTAL_BYTES = 16_000_000;
 type DirectoryIdentity = {dev: number; ino: number} | null;
@@ -52,6 +53,10 @@ export async function writeTestnetTemplateDirectory(path:string,files:Record<str
   const existing = await inspectDirectory(resolve(path),TESTNET_TEMPLATE_MANAGED);
   if(existing !== null && (await fs.readdir(resolve(path))).length)throw new Error('OUTCOME_TESTNET_OUTPUT_ALREADY_EXISTS');
   return writeManagedDirectory(path,files,TESTNET_TEMPLATE_MANAGED);
+}
+/** Derived agent/coordination projections are separate from v1 package files. */
+export async function writeFeedbackDirectory(path:string,files:Record<string,string>):Promise<void>{
+  return writeManagedDirectory(path,files,FEEDBACK_MANAGED);
 }
 async function writeManagedDirectory(path:string,files:Record<string,string>,managed:ReadonlySet<string>):Promise<void>{
   if (typeof path !== 'string' || path.length === 0) throw new Error('INVALID_OUTPUT_PATH');
