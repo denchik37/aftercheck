@@ -322,10 +322,16 @@ function validateCapture(j: OperationJournal, next: JournalSnapshot, failureReas
     if (record.registrations.length < previous.registrations.length || canonicalJson(record.registrations.slice(0, previous.registrations.length)) !== canonicalJson(previous.registrations)) throw new TypeError('OUTCOME_EXECUTION_HISTORY_CANNOT_BE_ERASED');
     if (previous.executionEvidence && !record.executionEvidence && !projection.observationInvalidated && record.registrations.length === previous.registrations.length) throw new TypeError('OUTCOME_OBSERVATION_REQUIRES_INVALIDATION');
   }
+  const priorEvidence=previous.executionEvidence;
+  // A genuinely unincluded transaction has no prior block claim to invalidate.
+  // Partially specified or conflicting inclusion identity never qualifies, and
+  // any already observed receipt/block/canonical hash retains the old rule.
+  const priorPendingWithoutInclusion=priorEvidence!==null&&priorEvidence.receipt===null&&priorEvidence.block===null&&priorEvidence.canonicalBlockHash===null&&
+    priorEvidence.transaction!==null&&priorEvidence.transaction.blockHash===null&&priorEvidence.transaction.blockNumber===null&&priorEvidence.transaction.transactionIndex===null;
   if (record.executionEvidence && previous.executionEvidence && record.executionEvidence.digest !== previous.executionEvidence.digest &&
     record.executionEvidence.transactionHash === previous.executionEvidence.transactionHash &&
     (record.executionEvidence.block?.hash !== previous.executionEvidence.block?.hash || record.executionEvidence.canonicalBlockHash !== previous.executionEvidence.canonicalBlockHash) &&
-    !projection.observationInvalidated) throw new TypeError('OUTCOME_OBSERVATION_REQUIRES_INVALIDATION');
+    !projection.observationInvalidated&&!priorPendingWithoutInclusion) throw new TypeError('OUTCOME_OBSERVATION_REQUIRES_INVALIDATION');
   const kind = captureKind(previous, record);
   return kind === 'PREFLIGHT_EVALUATED' && record.quote === null && failureReason ? 'QUOTE_UNAVAILABLE' : kind;
 }

@@ -264,6 +264,53 @@ test('CR-09/14 missing receipt and later replacement ambiguity preserve maximum 
   assert.notEqual((await x.run('clock','EXPIRE_UNUSED',{reservationId:id},T+4000)).decision,'ACCEPTED');
 });
 
+test('CR-09 captured matched pending evidence retains the hold and can later settle; missing support never becomes PASS',async()=>{
+  const x=await setup(),admitted=await hold(x),id=admitted.reservationId;await handoff(x,id);
+  const full=x.f.operations[0].full,time=Math.max(T,full.executionEvidence.acquiredAt);
+  const pendingEvidence={...structuredClone(full.executionEvidence),transaction:{...full.executionEvidence.transaction,blockHash:null,blockNumber:null,transactionIndex:null},
+    receipt:null,block:null,canonicalBlockHash:null,finalizedBlock:null,state:[],collectionErrors:[]};
+  const pending={...full,executionEvidence:await reseal(pendingEvidence)};
+  let j=x.state.operations[0].journal;
+  j=await captureOperationRecord(j,pending,{expectedHead:j.head,recordedAt:time,idempotencyKey:'captured-pending'});
+  const observedPending=await x.run('operator','OBSERVE_OPERATION',{reservationId:id,journal:j},time);
+  assert.equal(observedPending.decision,'ACCEPTED');assert.equal(x.state.lane.status,'ACTIVE');
+  assert.equal(x.state.reservations[0].state,'PENDING');assert.equal(observedPending.capacityAfter.outstandingRaw,UNIT.toString());
+  const pendingFacts=x.state.reservations[0].settlement;
+  assert.equal(pendingFacts.binding,'MATCH');assert.equal(pendingFacts.execution,'PENDING');
+  assert.equal(pendingFacts.support,'UNSUPPORTED');assert.equal(pendingFacts.coverage,'PARTIAL');
+  assert.equal(pendingFacts.financialVerdict,'UNKNOWN');assert.equal(pendingFacts.observedInputDebitRaw,null);
+  assert.notEqual((await x.run('clock','CANCEL_UNUSED',{reservationId:id},time)).decision,'ACCEPTED');
+  assert.equal(x.state.reservations[0].state,'PENDING');
+  j=x.state.operations[0].journal;
+  j=await captureOperationRecord(j,full,{expectedHead:j.head,recordedAt:time,idempotencyKey:'included-after-pending'});
+  const included=await x.run('operator','OBSERVE_OPERATION',{reservationId:id,journal:j},time);
+  assert.equal(included.decision,'ACCEPTED');assert.equal(x.state.reservations[0].state,'SETTLED_AWAITING_SNAPSHOT');
+  assert.equal(included.capacityAfter.outstandingRaw,UNIT.toString());
+  assert.equal((await closeOne(x,id)).decision,'ACCEPTED');assert.equal(x.state.reservations[0].state,'CLOSED_SETTLED');
+});
+
+test('CR-09 the pending exception excludes mismatches, conflicting pending identity, unknown observations and unsupported terminal evidence',async()=>{
+  for(const kind of ['mismatched-pending','conflicting-pending','unknown','unsupported-terminal']){
+    const x=await setup(),admitted=await hold(x),id=admitted.reservationId;await handoff(x,id);
+    const full=x.f.operations[0].full,time=Math.max(T,full.executionEvidence.acquiredAt);
+    let evidence=structuredClone(full.executionEvidence);
+    if(kind==='unsupported-terminal')evidence.state.find(row=>row.key==='tokenIn.code').result='0x00';
+    else {
+      evidence={...evidence,transaction:{...evidence.transaction,blockHash:null,blockNumber:null,transactionIndex:null},
+        receipt:null,block:null,canonicalBlockHash:null,finalizedBlock:null,state:[],collectionErrors:[]};
+      if(kind==='mismatched-pending')evidence.transaction.input='0x';
+      if(kind==='conflicting-pending')evidence.transaction.blockNumber='0x1';
+      if(kind==='unknown')evidence.transaction=null;
+    }
+    let j=x.state.operations[0].journal;
+    j=await captureOperationRecord(j,{...full,executionEvidence:await reseal(evidence)},{expectedHead:j.head,recordedAt:time,idempotencyKey:kind});
+    const result=await x.run('operator','OBSERVE_OPERATION',{reservationId:id,journal:j},time);
+    assert.equal(result.reasonCode,'EXECUTION_EXPOSURE_DISPUTED',kind);assert.notEqual(result.decision,'ACCEPTED',kind);
+    assert.equal(x.state.lane.status,'FROZEN',kind);assert.equal(x.state.reservations[0].state,'DISPUTED',kind);
+    assert.equal(result.capacityAfter.outstandingRaw,UNIT.toString(),kind);
+  }
+});
+
 test('IN-05 synthetic delayed successful execution retains its financial VIOLATION and settles the observed debit',async()=>{
   const x=await setup(),admitted=await hold(x),id=admitted.reservationId;assert.equal(admitted.decision,'ACCEPTED');await handoff(x,id);
   // Synthetic delay exceeds the original 300-second owner quote freshness but
