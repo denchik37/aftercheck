@@ -2,6 +2,29 @@
 
 **Experimental, read-only financial verification for supported Uniswap swaps.** Aftercheck connects financial instructions with observed execution and produces exact, reproducible PASS / VIOLATION / UNKNOWN findings. The shared browser/Node engine supports a historical transaction inspector and a separately versioned prospective operation workflow. It is not audited and does not establish safety for real funds.
 
+## Integration Conformance — 4 December 2026
+
+The additive [F2 conformance workflow](docs/conformance/README.md) compares retained
+Uniswap observations with release-reviewed profiles and explains transport,
+acquisition, compatibility, changed invariants, freshness and evidence coverage.
+It reuses the F1 financial interpreter and preserves the original reports.
+
+```sh
+npm run conformance -- baseline
+npm run demo:conformance
+npm run conformance -- inspect path/to/outcome-package.json output/compatibility-review
+```
+
+Open the generated `compatibility.html` locally or replay its portable
+`conformance-package.json` independently. No network request is made by inspection,
+demo or replay. The isolated view leaves the existing browser workspace unchanged.
+The separately gated acquisition command requires a new bounded grant. A fresh
+genuine F2 probe and full G4 acceptance remain blocked; no F2 deployment is claimed.
+See [current F2 readiness](docs/conformance/READINESS.md),
+[acceptance](docs/conformance/ACCEPTANCE.md), and
+[F1/F3/F4 interfaces](docs/conformance/CONTRACT.md). Earlier dated checkpoints below
+retain their original scope and are not current request authorizations.
+
 ## Outcome Contracts — product upgrade, 3 December 2026
 
 **Owner policy → Agent proposal → Quote → Exact prepared action → External execution → Verified outcome.**

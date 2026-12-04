@@ -260,3 +260,41 @@ deadline mismatch remains unresolved by evidence; request headroom is not treate
 as a fix. Every future acquired action must independently satisfy its original
 frozen expiry. Readiness and privacy prerequisites are recorded separately from
 support for the action's command semantics.
+
+## Integration Conformance — 4 December 2026
+
+F2 now turns retained response and prepared-action evidence into separately
+versioned compatibility observations. It uses the same reviewed F1 decoder,
+registry, runtime checks and financial reports. [Operator workflow and scope](docs/conformance/README.md).
+No new Trading API or public RPC request was made for this implementation.
+
+Review of genuine retained observations confirms that the actual returned
+deadline must be decoded and checked against the frozen owner expiry. Earlier
+outside-validity denials remain denials. A later preparation within a separately
+authorized validity window does not repair earlier evidence or demonstrate that
+the API will always honor the requested deadline. F2 records the requested and
+returned values and retains the original policy finding.
+
+Actual selection between the independently reviewed fee-100 and fee-500 profiles
+is a supported route variation when the quote, preparation and stored state agree.
+A historical quote paired with the other profile's state remains conflicted.
+Likewise, an unsupported quote-embedded action and a supported separate `/swap`
+preparation retain distinct exact bytes; the verifier never removes a sweep or
+metadata suffix to manufacture support.
+
+Receipt gas cost is reported in native base units as `gasUsed × effectiveGasPrice`
+beside the retained API estimate. A difference is informative, not proof of an
+upstream cause, and it does not create an owner gas cap. Financial outcome and
+captured finality remain separate. No account-associated amounts, transaction
+references or private captures are introduced into this public feedback.
+
+Current official troubleshooting documentation distinguishes source error codes
+that HTTP status alone cannot identify. A bodyless 404 is not proven NO_ROUTE;
+422 alone is construction-or-simulation rejection. F2 retains only bounded,
+allowlisted `errorCode` values linked to the exact failed attempt and excludes
+arbitrary provider error text. [Official references and pinned source review](docs/conformance/EXTERNAL_REFERENCES.md).
+
+The useful next external check is a newly authorized two-request quote/preparation
+probe with zero RPC. It would establish fresh API provenance while keeping current
+runtime continuity UNKNOWN. Retained genuine evidence and injected transport tests
+do not close that gate. [Source-bound readiness and remaining authorization](docs/conformance/READINESS.md).

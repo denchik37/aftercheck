@@ -51,6 +51,10 @@ jobs:
         run: |
           set -o pipefail
           npm run cre:demo 2>&1 | tee output/cre-demo.log
+      - name: Recompute retained and synthetic compatibility observations offline
+        run: |
+          set -o pipefail
+          npm run demo:conformance 2>&1 | tee output/conformance-demo.log
       - name: Retain verification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -98,6 +102,9 @@ jobs:
           git rev-parse HEAD > output/browser/source-revision.txt
           "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-inspector.py --out output/browser \
             --evidence examples/sepolia/evidence.json --policy examples/sepolia/policy-pass.json
+      - name: Exercise local compatibility reports and replay actual downloads offline
+        run: |
+          "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-conformance-workspace.py --out output/conformance-browser
       - name: Verify HTTP delivery and local report privacy
         run: |
           "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-hosted-inspector.py \
@@ -113,6 +120,7 @@ jobs:
             output/browser-workspace/
             output/hosted-local/
             output/outcome-browser/
+            output/conformance-browser/
           if-no-files-found: error
           retention-days: 30
   outcome-evm:
