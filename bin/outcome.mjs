@@ -83,7 +83,7 @@ try{
           'Owner account, recipient, exact amounts, minimum, freshness and validity came from explicit supplied parameters.',
           'Policy and intent were frozen locally before quote acquisition. Their timestamps are local claims, not independently witnessed consent.',
           'No quote was acquired, action prepared, approval signed, transaction submitted or funds moved.',
-          'Candidate: Sepolia test USDC to WETH, one V3 pool at fee 500, Universal Router 2.1.2. Current per-action qualification is still required.',
+          'Candidate: Sepolia test USDC to WETH, one registered V3 pool, Universal Router 2.1.2. The actual quote selects an explicit profile revision; current per-action qualification is still required.',
           'Use a separate disposable externally controlled test account with Sepolia ETH for gas and the selected test USDC amount.',
           'Existing external ERC-20 allowance to Permit2 and Permit2 allowance to this router must cover the amount and deadline. Aftercheck never creates approvals.',
           'Do not reuse an old feasibility quote or expired prepared calldata. Acquire a fresh quote for this frozen owner account and policy.',

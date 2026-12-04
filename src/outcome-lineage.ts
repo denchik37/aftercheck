@@ -10,7 +10,7 @@ import {
 } from './outcome-contracts.ts';
 import {OUTCOME_PROFILE, OUTCOME_ROUTER_VERSION, decodeOutcomeRouter} from './outcome-router.ts';
 import {qualifiedOutcomeDeployment} from './outcome-deployments.ts';
-import {PUBLIC_OUTCOME_PROFILE_REVISION} from './outcome-token-boundary.ts';
+import {isPublicOutcomeProfileRevision, type PublicOutcomeProfileRevision} from './outcome-token-boundary.ts';
 import {parseOutcomeRecord, evaluateRecord, type OutcomeRecord} from './outcome-package.ts';
 import {evaluatePreflight, type AgentOutcomeReport} from './outcome-engine.ts';
 
@@ -36,7 +36,7 @@ export interface ProfileReference {
   evaluatorVersion: typeof OUTCOME_EVALUATOR;
   registryEntryDigest: string | null;
   qualification: 'REGISTERED' | 'UNQUALIFIED';
-  profileRevision?: typeof PUBLIC_OUTCOME_PROFILE_REVISION;
+  profileRevision?: PublicOutcomeProfileRevision;
   digest: string;
 }
 export interface ExecutableDebit {
@@ -160,11 +160,11 @@ function assertEnvironment(record: OutcomeRecord, environment: OutcomeEnvironmen
   if (record.quote?.source === 'UNISWAP_TRADING_API' && environment.kind !== 'PUBLIC_TESTNET') throw new TypeError('OUTCOME_ENVIRONMENT_QUOTE_MISMATCH');
   if (record.executionEvidence && record.executionEvidence.environment !== environment.kind) throw new TypeError('OUTCOME_ENVIRONMENT_EVIDENCE_MISMATCH');
 }
-function publicRevision(record: OutcomeRecord): typeof PUBLIC_OUTCOME_PROFILE_REVISION | undefined {
-  const state = record.preflightState, evidence = record.executionEvidence;
-  return (state?.schemaVersion === 'aftercheck.preflight-state.v2' && 'profileRevision' in state && state.profileRevision === PUBLIC_OUTCOME_PROFILE_REVISION) ||
-    (evidence?.schemaVersion === 'aftercheck.execution-evidence.v2' && 'profileRevision' in evidence && evidence.profileRevision === PUBLIC_OUTCOME_PROFILE_REVISION)
-    ? PUBLIC_OUTCOME_PROFILE_REVISION : undefined;
+function publicRevision(record: OutcomeRecord): PublicOutcomeProfileRevision | undefined {
+  const state=record.preflightState, evidence=record.executionEvidence;
+  if(state?.schemaVersion==='aftercheck.preflight-state.v2'&&isPublicOutcomeProfileRevision(state.profileRevision))return state.profileRevision;
+  if(evidence?.schemaVersion==='aftercheck.execution-evidence.v2'&&isPublicOutcomeProfileRevision(evidence.profileRevision))return evidence.profileRevision;
+  return undefined;
 }
 async function profileReference(record: OutcomeRecord, environment: OutcomeEnvironment): Promise<ProfileReference> {
   const p = record.operation.policy;

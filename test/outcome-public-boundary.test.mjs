@@ -11,28 +11,28 @@ import {qualifiedOutcomeDeployment} from '../src/outcome-deployments.ts';
 import {outcomeDigest} from '../src/outcome-contracts.ts';
 import {tokenBoundaryRequests, assessTokenBoundary, SEPOLIA_USDC, SEPOLIA_WETH, SEPOLIA_USDC_IMPLEMENTATION,
   SEPOLIA_USDC_SIGNATURE_CHECKER, USDC_PROXY_IMPLEMENTATION_SLOT, USDC_PROXY_UPGRADED_TOPIC} from '../src/outcome-token-boundary.ts';
-import {PUBLIC_OUTCOME_PROFILE_REVISION} from '../src/outcome-token-boundary.ts';
+import {PUBLIC_OUTCOME_PROFILE_REVISION,PUBLIC_OUTCOME_PROFILE_REVISION_100} from '../src/outcome-token-boundary.ts';
 import {canonicalJson} from '../src/json-codec.ts';
 import {payload, deployment, policy, sender, recipient, ar, uint, tokenIn, tokenOut, router, factory, permit2, pool, approvalTopic} from './helpers/outcome-evidence-fixture.mjs';
 
 const code = '0x6001600055';
 const codeHash = '0x' + createHash('sha256').update(Buffer.from(code.slice(2), 'hex')).digest('hex');
-function publicDeployment() {
-  return deployment({chainId:11155111,environment:'PUBLIC_TESTNET',router:SEPOLIA_OUTCOME_ROUTER,profileRevision:PUBLIC_OUTCOME_PROFILE_REVISION,
-    tokenIn:SEPOLIA_USDC,tokenOut:SEPOLIA_WETH,fee:500,factory:'0x0227628f3f023bb0b980b67d528571c95c6dac1c',
-    permit2:'0x000000000022d473030f116ddee9f6b43ac78ba3',pool:'0x3289680dd4d6c10bb19b899729cda5eef58aeff1',
+function publicDeployment(fee=500) {
+  return deployment({chainId:11155111,environment:'PUBLIC_TESTNET',router:SEPOLIA_OUTCOME_ROUTER,profileRevision:fee===100?PUBLIC_OUTCOME_PROFILE_REVISION_100:PUBLIC_OUTCOME_PROFILE_REVISION,
+    tokenIn:SEPOLIA_USDC,tokenOut:SEPOLIA_WETH,fee,factory:'0x0227628f3f023bb0b980b67d528571c95c6dac1c',
+    permit2:'0x000000000022d473030f116ddee9f6b43ac78ba3',pool:fee===100?'0xfeed501c2b21d315f04946f85fc6416b640240b5':'0x3289680dd4d6c10bb19b899729cda5eef58aeff1',
     tokenInProxy:{schemaVersion:'aftercheck.usdc-proxy-profile.v1',implementation:SEPOLIA_USDC_IMPLEMENTATION,
       implementationSlot:USDC_PROXY_IMPLEMENTATION_SLOT,implementationRuntimeHash:codeHash,
       signatureChecker:SEPOLIA_USDC_SIGNATURE_CHECKER,signatureCheckerRuntimeHash:codeHash}});
 }
-function fixture() {
-  const d=publicDeployment(),e=payload();
+function fixture(fee=500) {
+  const d=publicDeployment(fee),e=payload();
   const swaps=new Map([[tokenIn,d.tokenIn],[tokenOut,d.tokenOut],[router,d.router],[factory,d.factory],[permit2,d.permit2],[pool,d.pool]]);
   const replace=value=>typeof value==='string'?[...swaps].reduce((s,[from,to])=>s.replaceAll(from.slice(2),to.slice(2)),value):Array.isArray(value)?value.map(replace):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,replace(v)])):value;
   const mapped=replace(e);
-  mapped.schemaVersion='aftercheck.execution-evidence.v2';mapped.profileRevision=PUBLIC_OUTCOME_PROFILE_REVISION;mapped.chainId=11155111;mapped.rpcChainId='0xaa36a7';mapped.transaction.chainId='0xaa36a7';
-  mapped.transaction.input=encodeOutcomeRouter({tokenIn:d.tokenIn,tokenOut:d.tokenOut,recipient,fee:500,amountInRaw:'500',amountOutMinimumRaw:'300',deadline:'2000000100',minHopPriceX36:null});
-  const results={'factory.pool':ar(d.pool),'pool.factory':ar(d.factory),'pool.token0':ar(d.tokenIn),'pool.token1':ar(d.tokenOut),'pool.fee':'0x'+uint(500)};
+  mapped.schemaVersion='aftercheck.execution-evidence.v2';mapped.profileRevision=d.profileRevision;mapped.chainId=11155111;mapped.rpcChainId='0xaa36a7';mapped.transaction.chainId='0xaa36a7';
+  mapped.transaction.input=encodeOutcomeRouter({tokenIn:d.tokenIn,tokenOut:d.tokenOut,recipient,fee,amountInRaw:'500',amountOutMinimumRaw:'300',deadline:'2000000100',minHopPriceX36:null});
+  const results={'factory.pool':ar(d.pool),'pool.factory':ar(d.factory),'pool.token0':ar(d.tokenIn),'pool.token1':ar(d.tokenOut),'pool.fee':'0x'+uint(fee)};
   mapped.state=outcomeStateRequests(d,sender).map(r=>({...r,params:[...r.params,{blockHash:mapped.block.hash,requireCanonical:true}],result:r.key==='sender.code'?'0x':r.key.endsWith('.code')?code:results[r.key]}));
   const parent={hash:mapped.block.parentHash,number:'0x7f',parentHash:'0x'+'e'.repeat(64),timestamp:'0x773593f4'};
   mapped.tokenBoundary={schemaVersion:'aftercheck.token-boundary.v1',observations:tokenBoundaryRequests(d,mapped.block).map(r=>({...r,result:r.key==='parent.header'?parent:r.key==='included.upgrades'?[]:r.key.endsWith('.code')?code:ar(d.tokenInProxy.implementation)}))};
@@ -205,14 +205,14 @@ test('Collector projects provider metadata away from retained parent header and 
   assert.equal(JSON.stringify(captured).includes('privateDiagnostic'),false);
 });
 
-function preflightFixture(){
-  const {e,d}=fixture();
+function preflightFixture(fee=500){
+  const {e,d}=fixture(fee);
   const operation={intent:{chainId:11155111,account:sender,tokenIn:d.tokenIn,amountInRaw:'500',createdAt:1999999990},policy:{quoteMaxAgeSeconds:60}};
   const values={'token.allowance':'0x'+uint(500),'permit2.allowance':'0x'+uint(500)+uint(2000000100)+uint(0),'token.balance':'0x'+uint(500),
     'token.proxy.slot':ar(SEPOLIA_USDC_IMPLEMENTATION),'token.proxy.implementation':ar(SEPOLIA_USDC_IMPLEMENTATION),'token.proxy.admin':ar(recipient),
     'token.paused':'0x'+uint(0),'token.blacklist.account':'0x'+uint(0),'token.blacklist.permit2':'0x'+uint(0),'token.blacklist.pool':'0x'+uint(0),
     'tokenIn.decimals':'0x'+uint(6),'tokenOut.decimals':'0x'+uint(18)};
-  const state={schemaVersion:'aftercheck.preflight-state.v2',profileRevision:PUBLIC_OUTCOME_PROFILE_REVISION,chainId:11155111,acquiredAt:e.acquiredAt,
+  const state={schemaVersion:'aftercheck.preflight-state.v2',profileRevision:d.profileRevision,chainId:11155111,acquiredAt:e.acquiredAt,
     block:{hash:e.block.hash,number:e.block.number,parentHash:e.block.parentHash,timestamp:e.block.timestamp},canonicalBlockHash:e.block.hash,errors:[],
     state:preflightStateRequests(operation,d).map(r=>({key:r.key,method:r.method,params:[r.prefix,...(r.extraParams??[]),{blockHash:e.block.hash,requireCanonical:true}],result:r.key==='sender.code'?'0x':r.key.endsWith('.code')?code:values[r.key]}))};
   return{d,operation,state};
@@ -262,4 +262,24 @@ test('A v1 preflight snapshot cannot import v2 storage observations or change it
   const {state}=preflightFixture();state.schemaVersion='aftercheck.preflight-state.v1';await assert.rejects(parsePreflightState(await sealPreflightState(state)));
   const r=await assessPreflight(s=>{s.state.find(r=>r.key==='token.proxy.slot').params[2]='latest';});assert.equal(r.conflict,true);
   const casing=await assessPreflight(s=>{const p=s.state.find(r=>r.key==='token.proxy.slot').params[2];p.requirecanonical=p.requireCanonical;delete p.requireCanonical;});assert.equal(casing.conflict,true);
+});
+
+test('Separate fee-100 revision retains old entry digest and scopes complete synthetic preflight and collection',async()=>{
+ const registered=qualifiedOutcomeDeployment(11155111,SEPOLIA_OUTCOME_ROUTER,'PUBLIC_V2',PUBLIC_OUTCOME_PROFILE_REVISION_100);
+ assert.equal(registered.pool,'0xfeed501c2b21d315f04946f85fc6416b640240b5');assert.equal(registered.fee,100);assert.equal(registered.runtimeHashes.pool,'0x2c67ad87d2d58a4544fd8e65ab80b0edc4ac86beb4507c9af7c730297e5fd671');
+ const {e,d,p}=fixture(100),rpc=reader(e);
+ const evidence=await collectOutcomeEvidence(rpc,e.transactionHash,d,{environment:'PUBLIC_TESTNET',acquiredAt:e.acquiredAt});
+ assert.equal(rpc.calls.length,31);assert.equal(evidence.profileRevision,PUBLIC_OUTCOME_PROFILE_REVISION_100);
+ const result=await reconcileExecution(evidence,p,d);
+ assert.equal(result.coverage,'COMPLETE');assert.equal(result.effects.fee,100);assert.equal(result.effects.amountInRaw,'500');assert.equal(result.effects.amountOutRaw,'350');
+ assert.equal((await reconcileExecution(evidence,p,publicDeployment())).effects,null);
+ const {operation,state}=preflightFixture(100),calls=[];
+ const current=await collectPreflightState({async call(method,params){calls.push({method,params});if(method==='eth_chainId')return'0xaa36a7';if(method==='eth_getBlockByNumber')return state.block;
+ const row=state.state.find(r=>r.method===method&&canonicalJson(r.params)===canonicalJson(params));assert.ok(row);return row.result;}},operation,d,()=>state.acquiredAt);
+ assert.equal(calls.length,25);assert.equal(current.profileRevision,PUBLIC_OUTCOME_PROFILE_REVISION_100);
+ const good=await assessPreflightState(current,operation,d,state.acquiredAt,2000000100n);
+ assert.equal(good.conflict,false);assert.ok(good.checks.every(c=>c.result==='PASS'));
+ assert.ok(calls.some(r=>r.method==='eth_getCode'&&r.params[0]===registered.pool));
+ assert.ok(calls.some(r=>r.method==='eth_call'&&r.params[0].data==='0xfe575a87'+registered.pool.slice(2).padStart(64,'0')));
+ assert.equal((await assessPreflightState(current,operation,publicDeployment(),state.acquiredAt,2000000100n)).conflict,true);
 });

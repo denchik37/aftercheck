@@ -36,7 +36,7 @@ if(canonicalJson(parseJson(await readFile(join(dir,'outcome-record.json'),'utf8'
 const summary=parseJson(await readFile(join(dir,'summary.json'),'utf8'));
 if(typeof summary.feasibilityOnly!=='boolean'||summary.executionAuthority!=='NONE')throw new Error('PUBLICATION_AUTHORITY_SCOPE_CONFLICT');
 const ledger=parseJson(await readFile(join(dir,'request-ledger.json'),'utf8'));
-if(ledger.schemaVersion!=='aftercheck.request-budget.v1'||!Array.isArray(ledger.attempts)||ledger.attempts.length>175)throw new Error('PUBLICATION_BUDGET_CONFLICT');
+if(ledger.schemaVersion!=='aftercheck.request-budget.v1'||!Array.isArray(ledger.attempts)||ledger.attempts.length>225)throw new Error('PUBLICATION_BUDGET_CONFLICT');
 const used={TRADING_API:ledger.attempts.filter(a=>a.resource==='TRADING_API').length,PUBLIC_RPC:ledger.attempts.filter(a=>a.resource==='PUBLIC_RPC').length};
 const semantic=replay.record.prepared?decodeOutcomeRouter(replay.record.prepared.transaction.data,replay.record.prepared.transaction.from,replay.record.preflightState?.schemaVersion==='aftercheck.preflight-state.v2'?{allowApiMetadata:true}:undefined):null;
 if(summary.quoteAcquired!==(replay.record.quote!==null)||summary.prepared!==(replay.record.prepared!==null)||canonicalJson(summary.quoteView)!==canonicalJson(replay.record.quote?inspectQuote(replay.record.quote):null)||canonicalJson(summary.preparedSemantics)!==canonicalJson(semantic)||summary.rpcAttempts!==used.PUBLIC_RPC)throw new Error('PUBLICATION_SEMANTICS_CONFLICT');

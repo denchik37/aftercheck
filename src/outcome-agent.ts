@@ -4,7 +4,7 @@ import {parseOperation,parseQuoteEvidence,recordQuote,prepareExecution,detach,ty
 import {parseApiJson} from './outcome-api-json.ts';
 import {inspectQuote} from './outcome-quote.ts';
 import {createTradingClient,buildQuoteRequest,type TradingClient,type TradingAttempt} from './outcome-trading-api.ts';
-import {qualifiedOutcomeDeployment} from './outcome-deployments.ts';
+import {qualifiedOutcomeDeployment,QUALIFIED_OUTCOME_DEPLOYMENTS} from './outcome-deployments.ts';
 import {decodeOutcomeRouter} from './outcome-router.ts';
 import {PUBLIC_OUTCOME_PROFILE_REVISION} from './outcome-token-boundary.ts';
 import {collectPreflightState} from './outcome-preflight-state.ts';
@@ -60,7 +60,11 @@ export async function getQuote(operationInput:unknown,client:TradingClient,optio
       prepared=await prepareExecution(operation,quote,{chainId:tx.chainId,from:tx.from,to:tx.to,data:tx.data,value},now(),{endpoint:'/swap',requestText:swap.requestText,responseText:swap.responseText});
     }catch(error){errors.push(error instanceof Error&&/^[A-Z_]{1,80}$/.test(error.message)?error.message:'TRADING_PREPARATION_UNAVAILABLE');}
   }
-  const deployment=qualifiedOutcomeDeployment(i.chainId,operation.policy.router,'PUBLIC_V2',PUBLIC_OUTCOME_PROFILE_REVISION);let preflightState:OutcomeRecord['preflightState']=null;
+  // A new acquisition qualifies the actual route, never a fallback pool.
+  // Existing captured records retain their stored revision and original reports.
+  const deployment=QUALIFIED_OUTCOME_DEPLOYMENTS.find(d=>d.environment==='PUBLIC_TESTNET'&&d.chainId===i.chainId&&d.router===operation.policy.router&&view.supported&&d.pool===view.pool&&d.fee===view.fee&&d.tokenIn===view.tokenIn&&d.tokenOut===view.tokenOut);
+  if(view.supported&&!deployment)errors.push('OUTCOME_ROUTE_PROFILE_UNQUALIFIED');
+  let preflightState:OutcomeRecord['preflightState']=null;
   if(options.rpc&&deployment&&view.supported){try{preflightState=await collectPreflightState(options.rpc,operation,deployment,now);}catch{errors.push('PREFLIGHT_COLLECTION_UNAVAILABLE');}}
   const record=await parseOutcomeRecord({operation,quote,prepared,preflightState,evaluatedAt:now(),registrations:[],executionEvidence:null});
   return {record,attempts:client.attempts,errors};
@@ -68,7 +72,9 @@ export async function getQuote(operationInput:unknown,client:TradingClient,optio
 export async function collectAgentOutcome(recordInput:unknown,rpc:RpcReader):Promise<OutcomeRecord>{
   const record=await parseOutcomeRecord(recordInput),reference=record.registrations.at(-1);
   if(!reference)throw new Error('OUTCOME_EXECUTION_REFERENCE_REQUIRED');
-  const deployment=qualifiedOutcomeDeployment(record.operation.policy.chainId,record.operation.policy.router,'PUBLIC_V2',PUBLIC_OUTCOME_PROFILE_REVISION);
+  const preflightRevision=record.preflightState?.profileRevision,evidenceRevision=record.executionEvidence?.profileRevision;
+  if(preflightRevision&&evidenceRevision&&preflightRevision!==evidenceRevision)throw new Error('OUTCOME_PROFILE_REVISION_CONFLICT');
+  const deployment=qualifiedOutcomeDeployment(record.operation.policy.chainId,record.operation.policy.router,'PUBLIC_V2',preflightRevision??evidenceRevision??PUBLIC_OUTCOME_PROFILE_REVISION);
   if(!deployment)throw new Error('OUTCOME_DEPLOYMENT_UNQUALIFIED');
   const executionEvidence=await collectOutcomeEvidence(rpc,reference.transactionHash,deployment,{environment:deployment.environment,acquiredAt:Math.floor(Date.now()/1000)});
   return parseOutcomeRecord({...record,executionEvidence});

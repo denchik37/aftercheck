@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {candidate,predictedRuntime,predictCandidateRuntime,candidateRequests,verifyCandidateCapture,collectCandidate} from '../scripts/outcome-pool-delta.mjs';
 import {readFile} from 'node:fs/promises';
-import {parseJson} from '../src/json-codec.ts';
+import {parseJson,canonicalJson} from '../src/json-codec.ts';
 const block={hash:'0x'+'ab'.repeat(32),number:'0x1234',parentHash:'0x'+'cd'.repeat(32),timestamp:'0x123456'};
 const word=v=>'0x'+BigInt(v).toString(16).padStart(64,'0');
 const base='docs/agentic/evidence/live-2026-12-03/phase-01/public-observations.json';
@@ -42,4 +42,15 @@ test('wrong chain and unavailable reads stop without retry and retain explicit f
  let i=0;await assert.rejects(collectCandidate({call:async()=>{i++;return '0x1';}},async()=>{}));assert.equal(i,1);
  let retained; i=0;await assert.rejects(collectCandidate({call:async()=>{i++;if(i===1)return '0xaa36a7';throw new Error('upstream private body');}},async c=>{retained=structuredClone(c);}),/POOL_DELTA_READ_UNAVAILABLE/);
  assert.equal(i,2);assert.equal(retained.observations[1].error,'POOL_DELTA_READ_UNAVAILABLE');assert.ok(!JSON.stringify(retained).includes('upstream'));
+});
+
+test('Retained actual public contract-only capture replays and all job-backup digests agree',async()=>{
+ const root='docs/agentic/evidence/pool100-2026-12-04';
+ const {createHash}=await import('node:crypto');
+ const hashes=JSON.parse(await readFile(root+'/sha256.json','utf8'));
+ for(const [name,wanted]of Object.entries(hashes))assert.equal('0x'+createHash('sha256').update(await readFile(root+'/'+name)).digest('hex'),wanted);
+ const capture=parseJson(await readFile(root+'/capture.json','utf8'));
+ const saved=parseJson(await readFile(root+'/proof.json','utf8'));
+ assert.equal(canonicalJson(await verifyCandidateCapture(capture)),canonicalJson(saved));
+ const l=parseJson(await readFile(root+'/request-ledger.json','utf8'));assert.equal(l.attempts.length,13);assert.ok(l.attempts.every(a=>a.resource==='PUBLIC_RPC'&&a.status==='RESPONDED'&&a.httpStatus===200));
 });

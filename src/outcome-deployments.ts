@@ -1,8 +1,8 @@
 import type {QualifiedDeployment} from './outcome-reconcile.ts';
-import {PUBLIC_OUTCOME_PROFILE_REVISION, USDC_PROXY_IMPLEMENTATION_SLOT} from './outcome-token-boundary.ts';
+import {PUBLIC_OUTCOME_PROFILE_REVISION, PUBLIC_OUTCOME_PROFILE_REVISION_100, USDC_PROXY_IMPLEMENTATION_SLOT} from './outcome-token-boundary.ts';
 
 /** Trusted evaluator registry. Imported packages cannot add runtime qualifications. */
-export const QUALIFIED_OUTCOME_DEPLOYMENTS: readonly QualifiedDeployment[] = [{
+const deployments: QualifiedDeployment[] = [{
   "chainId": 31337,
   "router": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
   "factory": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
@@ -53,6 +53,11 @@ export const QUALIFIED_OUTCOME_DEPLOYMENTS: readonly QualifiedDeployment[] = [{
     signatureCheckerRuntimeHash: '0xbab3386ca1c930bf704954390d5411b3d30a82f3b8be4a1810f8ef17f499bd04'
   }
 }];
+
+// The new pool changes only the proved pool program/identity and explicit revision.
+deployments.push({...deployments[1]!,pool:'0xfeed501c2b21d315f04946f85fc6416b640240b5',fee:100,profileRevision:PUBLIC_OUTCOME_PROFILE_REVISION_100,
+  runtimeHashes:{...deployments[1]!.runtimeHashes,pool:'0x2c67ad87d2d58a4544fd8e65ab80b0edc4ac86beb4507c9af7c730297e5fd671'}});
+export const QUALIFIED_OUTCOME_DEPLOYMENTS: readonly QualifiedDeployment[] = deployments;
 
 for(const deployment of QUALIFIED_OUTCOME_DEPLOYMENTS){Object.freeze(deployment.runtimeHashes);if(deployment.tokenInProxy)Object.freeze(deployment.tokenInProxy);Object.freeze(deployment);}
 Object.freeze(QUALIFIED_OUTCOME_DEPLOYMENTS);

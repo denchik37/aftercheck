@@ -11,7 +11,7 @@ import {getQuote, createTradingClient} from '../src/outcome-agent.ts';
 import {encodeOutcomeRouter} from '../src/outcome-router.ts';
 import {evaluateRecord} from '../src/outcome-package.ts';
 import {sealPreflightState} from '../src/outcome-preflight-state.ts';
-import {PUBLIC_OUTCOME_PROFILE_REVISION} from '../src/outcome-token-boundary.ts';
+import {PUBLIC_OUTCOME_PROFILE_REVISION,PUBLIC_OUTCOME_PROFILE_REVISION_100} from '../src/outcome-token-boundary.ts';
 import {prepareExecution} from '../src/outcome-contracts.ts';
 import {RequestBudget, requestBudgetFromEnvironment} from '../src/outcome-request-budget.ts';
 
@@ -34,22 +34,23 @@ function quoteBody(op){
 }
 async function acquire(options={}){
   const o=await operation(options.validity??300),calls=[],body=quoteBody(o.operation);
+  if(options.routeFee!==undefined){body.quote.route[0][0].fee=String(options.routeFee);body.quote.route[0][0].address=options.routePool;}
   const client=createTradingClient({apiKey:'synthetic-integration-credential-only',fetchImpl:async(url,init)=>{
     const path=new URL(url).pathname.split('/').at(-1),request=JSON.parse(init.body);calls.push({path,request});
     if(path==='quote')return jsonResponse(body);
     if(path==='check_approval')return jsonResponse({requestId:'synthetic-approval',approval:null,cancel:null});
     assert.equal(path,'swap');
-    const deadline=options.returnedDeadline==='beyond-owner'?o.operation.intent.expiresAt+1:request.deadline+1;
-    const data=encodeOutcomeRouter({tokenIn:candidate.tokenIn,tokenOut:candidate.tokenOut,recipient:account,fee:500,amountInRaw:'500',amountOutMinimumRaw:'300',deadline:String(deadline),minHopPriceX36:null})+suffix(options.metadataMismatch?mismatchedQuoteId:quoteId);
+    const deadline=options.returnedDeadline==='default-30m'?o.operation.intent.createdAt+1803:options.returnedDeadline==='beyond-owner'?o.operation.intent.expiresAt+1:request.deadline+1;
+    const data=encodeOutcomeRouter({tokenIn:candidate.tokenIn,tokenOut:candidate.tokenOut,recipient:account,fee:options.routeFee??500,amountInRaw:'500',amountOutMinimumRaw:'300',deadline:String(deadline),minHopPriceX36:null})+suffix(options.metadataMismatch?mismatchedQuoteId:quoteId);
     return jsonResponse({requestId:'synthetic-swap',swap:{chainId:11155111,from:account,to:candidate.router,value:'0x00',data}});
   }});
-  const acquired=await getQuote(o.operation,client,{now:()=>o.now,...(options.inspection?{preparationMode:'UNSIGNED_INSPECTION'}:{})});
+  const acquired=await getQuote(o.operation,client,{now:()=>o.now,...(options.rpc?{rpc:options.rpc}:{}),...(options.inspection?{preparationMode:'UNSIGNED_INSPECTION'}:{})});
   // This intentionally incomplete synthetic state opts into the public source
   // revision without fabricating runtime readiness. Assertions inspect the
   // independently relevant metadata, construction-mode and deadline findings.
   const state=await sealPreflightState({schemaVersion:'aftercheck.preflight-state.v2',profileRevision:PUBLIC_OUTCOME_PROFILE_REVISION,chainId:11155111,acquiredAt:o.now,
     block:{hash:'0x'+'b'.repeat(64),parentHash:'0x'+'c'.repeat(64),number:'0x100',timestamp:'0x'+o.now.toString(16)},canonicalBlockHash:'0x'+'b'.repeat(64),state:[],errors:[]});
-  const record={...acquired.record,preflightState:state};
+  const record=options.rpc?acquired.record:{...acquired.record,preflightState:state};
   return {...o,acquired,record,calls,assessment:(await evaluateRecord(record)).preflight};
 }
 
@@ -169,4 +170,22 @@ test('An occupied or symlinked budget staging file prevents dispatch and cannot 
     await assert.rejects(fetch('https://trade-api.gateway.uniswap.org/v1/quote',{method:'POST',body:'{}'}));
     assert.equal(dispatched,0);assert.equal(await readFile(outside,'utf8'),'UNCHANGED');assert.equal(await exists(path),false);
   }finally{await rm(dir,{recursive:true,force:true});}
+});
+
+test('A returned default-duration deadline remains DENY under a shorter frozen policy',async()=>{
+ const r=await acquire({validity:600,returnedDeadline:'default-30m'});
+ const deadline=r.assessment.checks.find(c=>c.id==='deadline');
+ assert.equal(deadline.result,'VIOLATION');assert.equal(BigInt(deadline.observed)-BigInt(deadline.required),1203n);assert.equal(r.assessment.decision,'DENY');
+ assert.equal(r.calls.find(c=>c.path==='swap').request.deadline,r.operation.intent.expiresAt-5);
+});
+test('Live adapter selects actual fee-100 revision and never reads a fallback pool for an unsupported route',async()=>{
+ const calls=[];const block={hash:'0x'+'b'.repeat(64),parentHash:'0x'+'c'.repeat(64),number:'0x100',timestamp:'0x'+Math.floor(Date.now()/1000).toString(16)};
+ const rpc={async call(method,params){calls.push({method,params});if(method==='eth_chainId')return'0xaa36a7';if(method==='eth_getBlockByNumber')return block;return'0x';}};
+ const r=await acquire({routeFee:100,routePool:'0xfeed501c2b21d315f04946f85fc6416b640240b5',rpc});
+ assert.equal(r.record.preflightState.profileRevision,PUBLIC_OUTCOME_PROFILE_REVISION_100);
+ assert.equal(calls.length,25);assert.ok(calls.some(r=>r.method==='eth_getCode'&&r.params[0]==='0xfeed501c2b21d315f04946f85fc6416b640240b5'));
+ assert.ok(!calls.some(r=>r.method==='eth_getCode'&&r.params[0]===candidate.pool));
+ assert.notEqual(r.assessment.decision,'ALLOW_ADVISORY');
+ calls.length=0;const unsupported=await acquire({routeFee:100,routePool:'0x'+'1'.repeat(40),rpc});
+ assert.equal(calls.length,0);assert.equal(unsupported.record.preflightState,null);assert.ok(unsupported.acquired.errors.includes('OUTCOME_ROUTE_PROFILE_UNQUALIFIED'));assert.notEqual(unsupported.assessment.decision,'ALLOW_ADVISORY');
 });

@@ -7,7 +7,7 @@ import {parseOutcomeRecord, evaluateRecord, type OutcomeRecord} from './outcome-
 import {evaluatePreflight} from './outcome-engine.ts';
 import {inspectQuote} from './outcome-quote.ts';
 import {qualifiedOutcomeDeployment} from './outcome-deployments.ts';
-import {PUBLIC_OUTCOME_PROFILE_REVISION} from './outcome-token-boundary.ts';
+import {isPublicOutcomeProfileRevision} from './outcome-token-boundary.ts';
 import {decodeOutcomeRouter, effectiveOutcomeOutputProtection, type OutcomeRouterAction, type OutcomeOutputProtection} from './outcome-router.ts';
 
 export type FeedbackReasonCode =
@@ -114,7 +114,7 @@ function preparedAction(record: OutcomeRecord): OperationFeedback['preparedActio
   const tx = record.prepared.transaction, p = record.operation.policy;
   const revision = record.preflightState?.schemaVersion === 'aftercheck.preflight-state.v2' ? record.preflightState.profileRevision :
     record.executionEvidence?.schemaVersion === 'aftercheck.execution-evidence.v2' ? record.executionEvidence.profileRevision : undefined;
-  const publicV2 = revision === PUBLIC_OUTCOME_PROFILE_REVISION;
+  const publicV2 = isPublicOutcomeProfileRevision(revision);
   const d = qualifiedOutcomeDeployment(tx.chainId, tx.to, publicV2 ? 'PUBLIC_V2' : undefined, revision);
   if (!d || tx.to !== p.router) return unavailable('UNSUPPORTED', 'PROFILE_UNQUALIFIED');
   const decoded = decodeOutcomeRouter(tx.data, tx.from, d.environment === 'PUBLIC_TESTNET' ? {allowApiMetadata: true} : undefined);

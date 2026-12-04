@@ -3,7 +3,7 @@ import {quantity, type StateObservation, type RpcReader} from './evidence-core.t
 import {canonicalJson} from './json-codec.ts';
 import {detach, exactFields, dataHex, digestBytes, outcomeDigest, timestamp, immutable, type Operation, type Finding} from './outcome-contracts.ts';
 import type {QualifiedDeployment} from './outcome-reconcile.ts';
-import {proxyPreflightRequests, proxyAddressResult, runtimeMatches, PUBLIC_OUTCOME_PROFILE_REVISION, type TokenBoundaryDeployment} from './outcome-token-boundary.ts';
+import {proxyPreflightRequests, proxyAddressResult, runtimeMatches, isPublicOutcomeProfileRevision, type TokenBoundaryDeployment} from './outcome-token-boundary.ts';
 
 export interface PreflightState {
   schemaVersion: 'aftercheck.preflight-state.v1' | 'aftercheck.preflight-state.v2'; chainId: number; acquiredAt: number;
@@ -34,7 +34,7 @@ export async function parsePreflightState(input:unknown): Promise<PreflightState
   const v2=p.schemaVersion==='aftercheck.preflight-state.v2';
   exactFields(p,['schemaVersion','chainId','acquiredAt','block','canonicalBlockHash','state','errors','digest',...(v2?['profileRevision']:[])]);
   if((!v2&&p.schemaVersion!=='aftercheck.preflight-state.v1')||(v2&&p.chainId!==11155111))throw new TypeError('OUTCOME_UNSUPPORTED_STATE_SCHEMA');
-  if(v2&&p.profileRevision!==PUBLIC_OUTCOME_PROFILE_REVISION)throw new TypeError('OUTCOME_UNSUPPORTED_PUBLIC_PROFILE_REVISION');
+  if(v2&&!isPublicOutcomeProfileRevision(p.profileRevision))throw new TypeError('OUTCOME_UNSUPPORTED_PUBLIC_PROFILE_REVISION');
   chainId(p.chainId);timestamp(p.acquiredAt);requireRecord(p.block,'state block');
   if(p.canonicalBlockHash!==null)hash32(p.canonicalBlockHash);
   if(!Array.isArray(p.state)||p.state.length>(v2?26:16)||!Array.isArray(p.errors)||p.errors.length>(v2?26:16))throw new TypeError('OUTCOME_STATE_LIMIT');

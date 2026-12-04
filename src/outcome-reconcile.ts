@@ -3,7 +3,7 @@ import {quantity} from './evidence-core.ts';
 import {canonicalJson} from './json-codec.ts';
 import {dataHex, detach, digestBytes, exactFields, immutable, outcomeDigest, timestamp, type Finding} from './outcome-contracts.ts';
 import {decodeOutcomeRouter, OUTCOME_PROFILE, OUTCOME_PRICE_PRECISION, SEPOLIA_OUTCOME_ROUTER} from './outcome-router.ts';
-import {assessTokenBoundary, parseUsdcProxyProfile, validateTokenBoundary, SEPOLIA_USDC, SEPOLIA_WETH, PUBLIC_OUTCOME_PROFILE_REVISION,
+import {assessTokenBoundary, parseUsdcProxyProfile, validateTokenBoundary, SEPOLIA_USDC, SEPOLIA_WETH, PUBLIC_OUTCOME_PROFILE_REVISION, PUBLIC_OUTCOME_PROFILE_REVISION_100, isPublicOutcomeProfileRevision,
   type UsdcProxyProfile, type TokenBoundaryEvidence, type TokenBoundaryDeployment} from './outcome-token-boundary.ts';
 
 export interface OutcomeStateObservation {key: string; method: 'eth_call' | 'eth_getCode'; params: unknown[]; result?: string; error?: string;}
@@ -82,7 +82,7 @@ function validatePayload(input: unknown): OutcomeEvidencePayload {
   if ((!v2 && p.schemaVersion !== 'aftercheck.execution-evidence.v1') || !['LOCAL_EVM','PUBLIC_TESTNET','SYNTHETIC_FIXTURE'].includes(p.environment as string)) throw new TypeError('OUTCOME_UNSUPPORTED_EVIDENCE_SCHEMA');
   if (![31337, 11155111].includes(chainId(p.chainId)) || (p.environment === 'LOCAL_EVM' && p.chainId !== 31337) || (p.environment === 'PUBLIC_TESTNET' && p.chainId !== 11155111)) throw new TypeError('OUTCOME_UNSUPPORTED_EVIDENCE_CHAIN');
   if (v2 && (p.chainId !== 11155111 || p.environment === 'LOCAL_EVM')) throw new TypeError('OUTCOME_UNSUPPORTED_EVIDENCE_CHAIN');
-  if (v2 && p.profileRevision !== PUBLIC_OUTCOME_PROFILE_REVISION) throw new TypeError('OUTCOME_UNSUPPORTED_PUBLIC_PROFILE_REVISION');
+  if (v2 && !isPublicOutcomeProfileRevision(p.profileRevision)) throw new TypeError('OUTCOME_UNSUPPORTED_PUBLIC_PROFILE_REVISION');
   if (v2 && p.tokenBoundary !== null) validateTokenBoundary(p.tokenBoundary);
   hash32(p.transactionHash); timestamp(p.acquiredAt);
   if (p.rpcChainId !== null) quantity(p.rpcChainId);
@@ -144,8 +144,10 @@ export function parseQualifiedDeployment(input: QualifiedDeployment): QualifiedD
   if (new Set(RUNTIME_KEYS.map(key => out[key])).size !== RUNTIME_KEYS.length || ![100,500,3000,10000].includes(p.fee as number)) throw new TypeError('OUTCOME_UNQUALIFIED_DEPLOYMENT_IDENTITIES');
   if (out.environment === 'PUBLIC_TESTNET' && out.router !== SEPOLIA_OUTCOME_ROUTER) throw new TypeError('OUTCOME_UNQUALIFIED_PUBLIC_ROUTER');
   if (out.environment === 'PUBLIC_TESTNET') {
-    if (out.tokenIn !== SEPOLIA_USDC || out.tokenOut !== SEPOLIA_WETH || out.fee !== 500) throw new TypeError('OUTCOME_UNQUALIFIED_PUBLIC_TOKEN_PAIR');
-    if (out.profileRevision !== PUBLIC_OUTCOME_PROFILE_REVISION) throw new TypeError('OUTCOME_UNSUPPORTED_PUBLIC_PROFILE_REVISION');
+if (!isPublicOutcomeProfileRevision(out.profileRevision)) throw new TypeError('OUTCOME_UNSUPPORTED_PUBLIC_PROFILE_REVISION');
+    if (out.tokenIn !== SEPOLIA_USDC || out.tokenOut !== SEPOLIA_WETH ||
+      (out.profileRevision===PUBLIC_OUTCOME_PROFILE_REVISION && out.fee!==500) ||
+      (out.profileRevision===PUBLIC_OUTCOME_PROFILE_REVISION_100 && (out.fee!==100 || out.pool!=='0xfeed501c2b21d315f04946f85fc6416b640240b5'))) throw new TypeError('OUTCOME_UNQUALIFIED_PUBLIC_TOKEN_PAIR');
     out.tokenInProxy = parseUsdcProxyProfile(p.tokenInProxy);
   } else if (p.tokenInProxy !== undefined || p.profileRevision !== undefined) throw new TypeError('OUTCOME_PROXY_PROFILE_ENVIRONMENT_MISMATCH');
   return immutable(out);
