@@ -35,7 +35,7 @@ There is no exclusion that silently substitutes synthetic acquisition for it.
 | IN-02 | A new action with changed router/runtime/proxy/metadata/exact-input identity receives F1 nonfavorable findings. Its F2 diagnostic cannot alter the prior report or trusted registry. A stale monitor cannot supply current admission |
 | IN-07 | Original F1 packages/journals and F2 exports replay offline with unchanged historical results; F3 reservation replay is outside this branch's scope |
 | IN-08 | Full original Node, deterministic browser-build, retrospective inspector, F1 workspace, actual controlled execution, protection-gap and optional-integration isolation gates remain applicable |
-| IN-09 | Isolated inert Compatibility HTML, escaped source text, no remote assets/scripts, exact public source/diff/artifact review, no new browser bundle or coordinator authority |
+| IN-09 | Isolated inert Compatibility HTML, escaped source text and Markdown controls, end-to-end hostile request-ID export regression, no remote assets/scripts, exact public source/diff/artifact review, no new browser bundle or coordinator authority |
 
 The absence of a mutable ban list is deliberate. IN-02 is enforced by the same
 per-action F1 checks for the observed affected dependency; a diagnostic does not

@@ -21,7 +21,7 @@ The inherited source and successful Verify runs `47310547935` and `47310557758`
 were authenticated before editing. The first complete local verification source was
 `000b661b6b3f8f0b1abaef57af404a580a601c89`, tree
 `744d6b288f348c7b5da9746bd57116aa02de1244`. Subsequent changes before initial publication
-only sanitized and completed documentation/evidence. Functional source is
+only sanitized and completed documentation/evidence. The initial functional source is
 `e8086fffd9fe7fdfe30bf07625597e7c9b0ae878`, tree
 `f8ed729edcc3c908f532e1199115ced4ca53e1d5`.
 
@@ -29,9 +29,9 @@ Authenticated Git Data publication recreates commit metadata. The complete file
 trees and modes are checked against local snapshots; the original local source
 pins above are not relabeled as GitHub SHAs. The stacked PR records the resulting
 public head, tree, source mapping and final exact-head push/PR CI. An earlier
-unpublished documentation snapshot is excluded from publication. Runtime and
-browser source remain byte-identical to the verified local functional source;
-the later CF-07 assertion-only extension is recorded separately below.
+unpublished documentation snapshot is excluded from publication. The later CF-07
+test extension and Markdown presentation correction are recorded separately below.
+F1, financial interpretation, comparison semantics and browser assets are unchanged.
 
 ## Current engineering verification
 
@@ -42,10 +42,16 @@ assertions for no-route, quote simulation rejection and ambiguous swap construct
 plus exact transport statuses. It changed only a test, not runtime behavior.
 Clean source `f96de7dc4b1ee3b18cf0927bf137ca6ae8fc54fa`, tree
 `97b1d42fb9ddd19c828e05c92342e4683159efb5`, then passed **723/723** with zero
-failures/skips. The final suite contains **70 F2 tests plus 653 inherited tests**.
+failures/skips. A final export review then found active Markdown image syntax in
+an otherwise valid synthetic upstream request ID. The presentation helper now
+escapes Markdown controls while preserving original JSON/report values. Its
+end-to-end regression and clean full verification at local source
+`7bc64ccd9a34a6be6e3e09d83e0da6480462c5ce`, tree
+`e7e17fed27720ae2f91c726b247ab0c3a7f66e61`, passed **724/724**, zero failures/skips.
+The final suite contains **71 F2 tests plus 653 inherited tests**.
 Earlier 712-test development verification preceded the independent regressions.
 
-The final local Compatibility browser run passed **five states and five actual
+The clean local Compatibility browser run at `000b661b` passed **five states and five actual
 download/replay cases**, desktop and mobile, with **zero external requests and
 zero page errors** in Chromium **158.0.8127.0**. Its summary records the clean
 source above. Desktop/mobile screenshots were visually inspected. The demo also
@@ -77,11 +83,22 @@ executed the complete unchanged 602-byte metadata format. These are isolated loc
 transactions, not public-chain dispatch. The adverse outcome remains a financial
 VIOLATION even though its transaction succeeded.
 
-The final test/documentation descendant receives a separate complete push/PR CI
-run. Its exact source, **723-test** results, job/skip statuses and source-tree
-comparison are recorded on [PR #49](https://github.com/denchik37/aftercheck/pull/49).
-The earlier run above is not relabeled as validation of later files. No required
-job was skipped or retried at this implementation checkpoint.
+A second checkpoint at `4f9a2e92dd459d92820220583491db1837da2b5c`, tree
+`4c6ab9e19a1782a2623030d3aaccf12256b5d562`, passed **723/723** and all the same
+browser/EVM gates in [push 47332195860](https://github.com/denchik37/aftercheck/actions/runs/47332195860)
+and [PR 47332202773](https://github.com/denchik37/aftercheck/actions/runs/47332202773).
+PR merge `8f81288ad09a4d377308e3320bde1dbe574aaaf3` has the identical complete tree.
+[CRE 47332202776](https://github.com/denchik37/aftercheck/actions/runs/47332202776)
+built successfully and skipped authenticated simulation. No required job failed,
+was skipped or was retried in either checkpoint.
+
+That checkpoint precedes the final Markdown safety correction. The corrected
+delivery receives a separate complete push/PR CI run. Its exact source,
+**724-test** results, job/skip statuses and source-tree comparison are recorded on
+[PR #49](https://github.com/denchik37/aftercheck/pull/49). Earlier runs are not
+relabeled as validation of later files. Canonical report/package identities remain
+unchanged by the Markdown-only rendering correction; derived text bytes are tied
+to the source revision used to render them.
 
 ## Retained failures and resulting corrections
 
@@ -96,6 +113,7 @@ job was skipped or retried at this implementation checkpoint.
 | Grant could expire between quote and swap | Revalidate authorization immediately before every actual dispatch |
 | Final directory rename could replace a concurrently created empty destination | Exclusive output-directory claim, pending marker and authoritative package last; interrupted publication remains incomplete |
 | A file could become a FIFO between metadata inspection and open | Nonblocking no-follow descriptor open followed by regular-file/inode verification |
+| An upstream request ID could become an active remote image in derived Markdown | Escape Markdown controls as literal text; end-to-end source/compare/export/replay regression preserves exact JSON evidence and safe HTML |
 
 These are local development/review failures, not observed upstream incidents.
 An initial chronology regression also had an incorrect test premise because the

@@ -69,6 +69,12 @@ and F2 results rather than trusting a producer's verdict. Updating every outer
 digest cannot make a fabricated report authentic. Hashes detect content changes;
 they do not independently authenticate the API, RPC provider or local chronology.
 
+Derived Markdown renders upstream values as literal text, including image/link
+and code-fence control characters. HTML separately escapes its values and forbids
+remote resources. Original source strings and canonical JSON reports/packages
+remain unchanged. Reproduce convenience-file bytes with their named source
+revision; a presentation safety fix is not a new financial interpretation.
+
 The F2 report records the original F1 preflight and outcome without changing
 their historical evaluation context. Its separate `outcomeAcquiredAt` prevents a
 later receipt from being described as available at preflight time. A requested
