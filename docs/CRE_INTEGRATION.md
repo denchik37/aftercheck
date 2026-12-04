@@ -271,11 +271,20 @@ No code path converts an RPC rehearsal or unit fixture into a CRE simulation.
 ## CI and evidence
 
 [Optional CRE](../.github/workflows/cre.yml) compiles the actual SDK workflow to
-WASM and retains its log and hash. On trusted push/manual runs, a separately
-configured private API key enables genuine reference, mismatch and unavailable
-simulations followed by Aftercheck consumption. Without that key, the artifact
-and job summary explicitly record `BLOCKED`, `officialSimulationExecuted:false`.
-A successful availability-check job is not proof that a simulation occurred.
+WASM and retains its log and hash on ordinary applicable push and PR runs.
+Since the 4 December 2026 integration review, genuine reference, mismatch and
+unavailable simulations require an explicit `workflow_dispatch` with the boolean
+`run_public_simulation` input selected (default: false), a separately authorized
+public-acquisition budget, and the privately configured API key. A merge or push
+does not authorize those public-RPC calls. The actual simulator and all three
+result-consumption checks remain available for an authorized manual run.
+GitHub's [input context preserves boolean values](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
+
+When explicitly dispatched without that key, the artifact and job summary
+record `BLOCKED`, `officialSimulationExecuted:false`. On automatic CI the
+simulation job is intentionally not executed; it is not counted as a passing
+simulation. The earlier dated authenticated results remain historical evidence.
+The integrated release uses zero new public RPC or Trading API acquisition.
 
 The independent core CI runs its normal verification, offline demo and browser
 checks. New deterministic tests cover shared parsing/comparison, workflow

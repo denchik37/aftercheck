@@ -4,6 +4,12 @@ on:
     branches: [main, feature/chainlink-cre-corroboration]
   pull_request:
   workflow_dispatch:
+    inputs:
+      run_public_simulation:
+        description: 'Run public-RPC CRE simulations only with a separately authorized acquisition budget'
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -49,7 +55,9 @@ jobs:
   simulate:
     name: CRE simulation availability and execution
     needs: compile
-    if: github.event_name != 'pull_request'
+    # Compilation and offline verification remain automatic. A repository push
+    # is not permission to acquire public-chain observations using stored keys.
+    if: github.event_name == 'workflow_dispatch' && inputs.run_public_simulation == true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

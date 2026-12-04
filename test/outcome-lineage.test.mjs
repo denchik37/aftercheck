@@ -253,6 +253,40 @@ test('conflicting block replacements require an explicit invalidation and cannot
   await assert.rejects(captureOperationRecord(j, {...r, executionEvidence: conflict}, opts(j, 'replace')), /REQUIRES_INVALIDATION/);
   await assert.rejects(captureOperationRecord(j, {...r, executionEvidence: null}, opts(j, 'drop')), /REQUIRES_INVALIDATION/);
 });
+test('a captured pending transaction may gain its first inclusion while retaining the original pending snapshot and transaction association',async()=>{
+  const time=Math.max(T,r.executionEvidence.acquiredAt),payload={...structuredClone(r.executionEvidence),
+    transaction:{...r.executionEvidence.transaction,blockHash:null,blockNumber:null,transactionIndex:null},
+    receipt:null,block:null,canonicalBlockHash:null,finalizedBlock:null,state:[],collectionErrors:[]};
+  const pending={...r,executionEvidence:await reseal(payload)};
+  let j=await handoff();j=await captureOperationRecord(j,pending,opts(j,'pending-captured',time));
+  const pendingDigest=j.snapshots.at(-1).record.executionEvidence.digest;
+  const facts=await settlementFacingFacts(j);assert.equal(facts.execution,'PENDING');assert.equal(facts.binding,'MATCH');
+  assert.equal(facts.financialVerdict,'UNKNOWN');assert.equal(facts.observedInputDebitRaw,null);
+  const included=await captureOperationRecord(j,r,opts(j,'first-inclusion',time));
+  assert.equal(included.events.at(-1).kind,'OUTCOME_RECONCILED');
+  assert(included.snapshots.some(s=>s.record.executionEvidence?.digest===pendingDigest));
+  assert.deepEqual((await projectOperationJournal(included)).attempt.transactionHashes,[r.registrations[0].transactionHash]);
+  assert.equal((await settlementFacingFacts(included)).execution,'SUCCEEDED');
+  assert.equal((await parseOperationJournal(included)).digest,included.digest);
+  const changed=await reseal({...r.executionEvidence,canonicalBlockHash:'0x'+'66'.repeat(32)});
+  await assert.rejects(captureOperationRecord(included,{...r,executionEvidence:changed},opts(included,'changed-after-inclusion',time)),/REQUIRES_INVALIDATION/);
+});
+test('partially specified or conflicting prior inclusion cannot use the pending-to-included exception',async()=>{
+  const time=Math.max(T,r.executionEvidence.acquiredAt);
+  for(const kind of ['partial-block-hash','partial-number','partial-index','receipt','block','canonical','transaction-unavailable']){
+    const payload={...structuredClone(r.executionEvidence),transaction:{...r.executionEvidence.transaction,blockHash:null,blockNumber:null,transactionIndex:null},
+      receipt:null,block:null,canonicalBlockHash:null,finalizedBlock:null,state:[],collectionErrors:[]};
+    if(kind==='partial-block-hash')payload.transaction.blockHash=r.executionEvidence.transaction.blockHash;
+    if(kind==='partial-number')payload.transaction.blockNumber=r.executionEvidence.transaction.blockNumber;
+    if(kind==='partial-index')payload.transaction.transactionIndex=r.executionEvidence.transaction.transactionIndex;
+    if(kind==='receipt')payload.receipt=r.executionEvidence.receipt;
+    if(kind==='block')payload.block={...r.executionEvidence.block,hash:'0x'+'66'.repeat(32)};
+    if(kind==='canonical')payload.canonicalBlockHash='0x'+'66'.repeat(32);
+    if(kind==='transaction-unavailable')payload.transaction=null;
+    const j=await create({...r,executionEvidence:await reseal(payload)});
+    await assert.rejects(captureOperationRecord(j,r,opts(j,'cannot-replace-'+kind,time)),/REQUIRES_INVALIDATION/,kind);
+  }
+});
 test('a matched financial violation still exposes actual consumption without emitting a release instruction', async () => {
   const record = await loadRecord('policy-violation');
   const j = await createOperationJournal(environment, record, {coordinationDomain: 'tests', recordedAt: record.executionEvidence.acquiredAt, idempotencyKey: 'import'});

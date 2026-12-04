@@ -142,3 +142,17 @@ test('DigitalOcean launch files describe the same static-only manual release', (
   assert.doesNotMatch(deployTemplate, /deploy_on_push:/);
   assert.match(deployTemplate, /repo_clone_url: https:\/\/github\.com\/denchik37\/aftercheck\.git/);
 });
+
+test('ordinary CI cannot dispatch authenticated public-RPC CRE simulation', () => {
+  const workflow = read('.github/workflows/cre.yml');
+  const [compile, simulate] = workflow.split(/^  simulate:\s*$/m);
+  assert.ok(simulate, 'The optional simulator remains available for an authorized manual run');
+  assert.match(compile, /workflow_dispatch:\s+inputs:\s+run_public_simulation:[\s\S]*?default: false\s+type: boolean/);
+  assert.match(compile, /^  compile:\s*$/m);
+  assert.doesNotMatch(compile, /^    if:/m, 'The ordinary compilation gate remains unconditional');
+  assert.doesNotMatch(compile, /secrets\.CRE_API_KEY|scripts\/cre-simulate\.mjs/);
+  assert.match(simulate, /^    if: github\.event_name == 'workflow_dispatch' && inputs\.run_public_simulation == true$/m);
+  assert.match(simulate, /secrets\.CRE_API_KEY/);
+  assert.equal((simulate.match(/node scripts\/cre-simulate\.mjs /g) ?? []).length, 3);
+  assert.match(simulate, /Consume and verify actual simulation results/);
+});
