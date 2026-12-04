@@ -14,14 +14,14 @@ engineering CI, but no new Trading API/RPC dispatch, merge or deployment.
 | F1 parent, PR #47 | `d59a3534a26c7711f9750ccdf9f4084af2316f10` |
 | F1 tree | `159200077c5d36202eddc08cef14301ffd294976` |
 | F2 branch | `feat/integration-conformance-monitor` |
-| PR base | `feat/outcome-contracts` |
+| PR base | `feat/outcome-contracts`; [stacked draft PR #49](https://github.com/denchik37/aftercheck/pull/49) |
 | Separate workstream | PR #46 remains untouched |
 
 The inherited source and successful Verify runs `47310547935` and `47310557758`
-were authenticated before editing. The full local verification source was
+were authenticated before editing. The first complete local verification source was
 `000b661b6b3f8f0b1abaef57af404a580a601c89`, tree
-`744d6b288f348c7b5da9746bd57116aa02de1244`. Subsequent changes before publication
-only sanitize and complete documentation/evidence. Functional source is
+`744d6b288f348c7b5da9746bd57116aa02de1244`. Subsequent changes before initial publication
+only sanitized and completed documentation/evidence. Functional source is
 `e8086fffd9fe7fdfe30bf07625597e7c9b0ae878`, tree
 `f8ed729edcc3c908f532e1199115ced4ca53e1d5`.
 
@@ -29,15 +29,21 @@ Authenticated Git Data publication recreates commit metadata. The complete file
 trees and modes are checked against local snapshots; the original local source
 pins above are not relabeled as GitHub SHAs. The stacked PR records the resulting
 public head, tree, source mapping and final exact-head push/PR CI. An earlier
-unpublished documentation snapshot is excluded from publication; runtime and
-test source remain byte-identical to the verified local functional source.
+unpublished documentation snapshot is excluded from publication. Runtime and
+browser source remain byte-identical to the verified local functional source;
+the later CF-07 assertion-only extension is recorded separately below.
 
 ## Current engineering verification
 
-Clean-source `npm run verify` passed **722/722** tests, **zero failures/skips**, on
-Node **v24.22.3**, including TypeScript and deterministic existing browser assets.
-The suite contains 69 F2 tests in addition to the 653 inherited tests. Earlier
-712-test development verification preceded the final independent regressions.
+The first clean-source `npm run verify` passed **722/722** tests, **zero
+failures/skips**, on Node **v24.22.3**, including TypeScript and deterministic
+existing browser assets. A final CF-07 traceability check added direct positive
+assertions for no-route, quote simulation rejection and ambiguous swap construction,
+plus exact transport statuses. It changed only a test, not runtime behavior.
+Clean source `f96de7dc4b1ee3b18cf0927bf137ca6ae8fc54fa`, tree
+`97b1d42fb9ddd19c828e05c92342e4683159efb5`, then passed **723/723** with zero
+failures/skips. The final suite contains **70 F2 tests plus 653 inherited tests**.
+Earlier 712-test development verification preceded the independent regressions.
 
 The final local Compatibility browser run passed **five states and five actual
 download/replay cases**, desktop and mobile, with **zero external requests and
@@ -47,9 +53,35 @@ checks fixed independent expected statuses before publishing its summary.
 Original browser assets remain **319,363 / 320,000 bytes** and no runtime or
 development dependencies changed. [Machine-readable local record](evidence/local-verification.json).
 
-Final push/PR CI must additionally pass the inherited retrospective/F1 browser
-and actual isolated-EVM gates. Their exact statuses and source identities are
-recorded in the PR and final delivery record, separately from this local run.
+## Published implementation CI
+
+Published implementation head **`9d8951d42c910ea9adcb6e1a2e47ddfb55a6673c`**, tree
+**`1fb8ebc7be4429e66dbeeec7608daf59083821e6`**, completed every required Verify job:
+
+| Run | Actual source | Result |
+| --- | --- | --- |
+| [Push Verify 47331125381](https://github.com/denchik37/aftercheck/actions/runs/47331125381) | Exact published head | test, browser and outcome-evm **SUCCESS**, first attempt |
+| [PR Verify 47331225834](https://github.com/denchik37/aftercheck/actions/runs/47331225834) | Merge `4a62229c0aced475f2a95a6b15ddaa85f801d093`, identical complete tree | test, browser and outcome-evm **SUCCESS**, first attempt |
+| [Optional CRE 47331225908](https://github.com/denchik37/aftercheck/actions/runs/47331225908) | Same PR merge/tree | Actual SDK-to-WASM build **SUCCESS**; authenticated simulation **SKIPPED** by the PR event condition |
+
+Both Verify runs passed **722/722** Node tests at that checkpoint. Browser gates
+passed 40 complete browser/Node parity cases; 46 historical workspace checks with
+18 actual export replays; 103 F1 workspace checks with 14 package and 14 feedback
+comparisons; 75 inspector cases; five F2 states with five actual downloaded-package
+replays; and 44 local HTTP/privacy checks, including 36 browser checks.
+
+Each EVM job passed the public-source proof tests and actual clock regression,
+executed four real disposable baseline operations, passed three protection-gap
+tests with the actual positive/adverse/mover experiment and offline replay, and
+executed the complete unchanged 602-byte metadata format. These are isolated local
+transactions, not public-chain dispatch. The adverse outcome remains a financial
+VIOLATION even though its transaction succeeded.
+
+The final test/documentation descendant receives a separate complete push/PR CI
+run. Its exact source, **723-test** results, job/skip statuses and source-tree
+comparison are recorded on [PR #49](https://github.com/denchik37/aftercheck/pull/49).
+The earlier run above is not relabeled as validation of later files. No required
+job was skipped or retried at this implementation checkpoint.
 
 ## Retained failures and resulting corrections
 
@@ -77,7 +109,7 @@ records stay private; public tests preserve the applicable deterministic failure
 | --- | --- |
 | G0 baseline | Reviewed actual repository/checkpoint, official API/source semantics and narrow admitted profiles; access budget remains explicit |
 | G1 F1 semantic freeze | Inherited stable F1 contracts/registry/decoder/lifecycle/debit/settlement ports; no shared-core amendment in F2 |
-| G2 F1 controlled loop | Inherited actual four-case EVM and protection-gap evidence; final F2-source regression remains mandatory |
+| G2 F1 controlled loop | Actual four-case EVM, protection-gap and metadata executions passed at the published F2 implementation pin; final descendant regression tracked separately |
 | G3 F1 release candidate | Inherited genuine API/profile qualification. Owner-local public-testnet acceptance is a separate private record; public fixtures and deployment claims are not expanded here |
 | G4 F2 acceptance | Local implementation and retained/synthetic verification available; **BLOCKED** for CF-02 fresh genuine probe; no full G4 claim |
 | G5 F3 acceptance | Outside this branch; F2 neither implements nor certifies the concurrent coordinator |

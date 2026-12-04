@@ -112,5 +112,19 @@
     "browser": "LOOPBACK_ONLY_FOR_HTML_AND_DOWNLOADS_THEN_OFFLINE",
     "replay": "NODE_ENTRY_POINT_GUARD_NOT_OS_SANDBOX"
   },
-  "scope": "Local source verification. Final published-head CI and actual EVM gates are recorded separately. No fresh F2 probe or deployment."
+  "scope": "Local source verification. Final published-head CI and actual EVM gates are recorded separately. No fresh F2 probe or deployment.",
+  "finalCf07Acceptance": {
+    "localSourceSha": "f96de7dc4b1ee3b18cf0927bf137ca6ae8fc54fa",
+    "sourceTree": "97b1d42fb9ddd19c828e05c92342e4683159efb5",
+    "workingTreeDirty": false,
+    "command": "npm run verify",
+    "tests": 723,
+    "passed": 723,
+    "failed": 0,
+    "skipped": 0,
+    "typecheck": "PASS",
+    "browserAssets": "PASS",
+    "changes": "One additional test group and exact transport assertions; runtime and browser source unchanged.",
+    "logSha256": "831bb460a0b4c2046100f997424ae369c158b9fcc44460a2e7ddacc0f2e1834d"
+  }
 }
