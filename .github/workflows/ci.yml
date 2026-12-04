@@ -141,6 +141,10 @@ jobs:
           node --test scripts/outcome-local-evm/runtime-proof.test.mjs scripts/outcome-local-evm/public-runtime-proof.test.mjs scripts/outcome-local-evm/public-signature-proof.test.mjs
       - name: Reproduce local clock skew and verify explicit block scheduling
         run: node --experimental-strip-types --test scripts/outcome-local-evm/local-clock.test.mjs
+      - name: Reproduce timestamp-dependent liquidity setup gas and bounded control
+        run: |
+          set -o pipefail
+          node --experimental-strip-types --test scripts/outcome-local-evm/capital-setup-gas.test.mjs 2>&1 | tee scripts/outcome-local-evm/output/capital-setup-gas-tests.log
       - name: Execute four real disposable loopback-only operations
         run: |
           set -o pipefail
@@ -173,6 +177,8 @@ jobs:
             scripts/outcome-local-evm/output/metadata-suffix-*/
             scripts/outcome-local-evm/output/metadata-execution.log
             scripts/outcome-local-evm/output/clock-regression-*/
+            scripts/outcome-local-evm/output/capital-setup-gas-*/
+            scripts/outcome-local-evm/output/capital-setup-gas-tests.log
             scripts/outcome-local-evm/output/protection-gap-*/
             scripts/outcome-local-evm/output/protection-gap-tests.log
             scripts/outcome-local-evm/output/compiled/public-*.json

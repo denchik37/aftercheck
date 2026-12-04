@@ -28,6 +28,11 @@ const load = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'
 const json = value => JSON.stringify(value, (_key, v) => typeof v === 'bigint' ? v.toString() : v, 2) + '\n';
 const save = async (directory, name, value) => {const target = resolve(directory, name); await mkdir(dirname(target), {recursive: true, mode: 0o700}); await writeFile(target, json(value), {mode: 0o600});};
 export const CAPITAL_DEMO_UNITS = 10n ** 18n;
+// Test-harness setup only. A first V3 mint performs additional timestamp-
+// dependent oracle work when inclusion crosses a second after estimation.
+// A fixed bounded allowance avoids an unpadded stale estimate; no failed
+// transaction is retried and no coordinator/verifier gains gas or send authority.
+export const CAPITAL_LOCAL_LIQUIDITY_GAS_LIMIT = 1_000_000n;
 export const CAPITAL_DEMO_PARAMETERS = Object.freeze({chainId: 31337, decimals: 18,
   treasuryRaw: (1_000_000n * CAPITAL_DEMO_UNITS).toString(), reserveRaw: (400_000n * CAPITAL_DEMO_UNITS).toString(),
   clockRaw: (400_000n * CAPITAL_DEMO_UNITS).toString(), echoRaw: (350_000n * CAPITAL_DEMO_UNITS).toString(),
@@ -151,7 +156,7 @@ export async function startCapitalHarness(outputDirectory, options = {}) {
     const poolAddress=(await factory.getPool(inputAsset,outputAsset,3000)).toLowerCase(),pool=new Contract(poolAddress,artifacts.pool.abi,signer);
     await setup('initialize pool',()=>pool.initialize(Q96));
     await setup('fund helper A',()=>a.transfer(helper.target,2n*BigInt(p.liquidityRaw)));await setup('fund helper B',()=>b.transfer(helper.target,2n*BigInt(p.liquidityRaw)));
-    await setup('seed V3 liquidity',()=>helper.seed(poolAddress,BigInt(p.liquidityRaw)));
+    await setup('seed V3 liquidity',()=>helper.seed(poolAddress,BigInt(p.liquidityRaw),{gasLimit:CAPITAL_LOCAL_LIQUIDITY_GAS_LIMIT}));
     const treasury=BigInt(options.treasuryRaw??p.treasuryRaw);
     const excess=(await tokenIn.balanceOf(account))-treasury;
     await setup('set exact disposable treasury balance',()=>tokenIn.transfer(sink,excess));

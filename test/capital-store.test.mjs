@@ -9,6 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {initializeCapitalStore, CapitalStore} from '../src/capital-store.ts';
 import {replayCapitalPackage, sealCapitalEvent, sealCapitalPackage} from '../src/capital-package.ts';
 import {canonicalJson} from '../src/json-codec.ts';
+import {captureOperationRecord} from '../src/outcome-lineage.ts';
 import {fixtureCapital, fixtureSnapshot, initialBlock, T, UNIT, H, q} from './helpers/capital-fixture.mjs';
 
 const helper = fileURLToPath(new URL('./helpers/capital-process.mjs', import.meta.url));
@@ -146,6 +147,108 @@ test('CR-15 concurrent snapshot adoption and hold serialize under expected revis
     assert.equal(activeTotal(x.store.read(x.tokens.operator)), 40n * UNIT);
   }
   x.store.close();
+});
+
+test('CR-15 independent processes serialize qualified closure against a competing snapshot in both orders (synthetic financial evidence)', {timeout: 60000}, async t => {
+  for (const first of ['closure', 'snapshot']) await t.test(first + ' commits first', {timeout: 30000}, async t => {
+    // The processes and SQLite transactions are real. Financial RPC observations
+    // and the retained one-unit F1 execution are explicitly synthetic fixtures.
+    const x = await initialized(t, {amounts: [UNIT.toString()]});
+    const held = await x.store.execute(x.tokens.clock, holdRequest(x, 0, 'hold-before-closure-race'));
+    assert.equal(held.decision, 'ACCEPTED');
+    assert.equal((await x.run('clock', 'HANDOFF', {reservationId: held.reservationId,
+      expectedJournalHead: x.fixture.operations[0].prepared.head, attemptId: 'closure-race-attempt'}, 'handoff-before-closure-race')).decision, 'ACCEPTED');
+    const full = x.fixture.operations[0].full;
+    assert.ok(full, 'Use the retained one-unit fixture; resized fixtures have no terminal execution.');
+    const now = Math.max(T, full.executionEvidence.acquiredAt);
+    let journal = x.store.read(x.tokens.operator).operations[0].journal;
+    journal = await captureOperationRecord(journal, {...full, executionEvidence: null},
+      {expectedHead: journal.head, recordedAt: now, idempotencyKey: 'reported-transaction'});
+    journal = await captureOperationRecord(journal, full,
+      {expectedHead: journal.head, recordedAt: now, idempotencyKey: 'observed-execution'});
+    x.store.close();
+    const store = new CapitalStore(x.directory, {clock: () => now});
+    t.after(() => store.close());
+    const command = (fields, key) => ({...fields, idempotencyKey: key, expectedLaneRevision: store.read(x.tokens.operator).revision});
+    const observed = await store.execute(x.tokens.operator, command({kind: 'OBSERVE_OPERATION', reservationId: held.reservationId, journal}, 'observe-before-race'));
+    assert.equal(observed.reasonCode, 'TERMINAL_EFFECT_AWAITS_SNAPSHOT');
+    assert.equal(store.read(x.tokens.operator).reservations[0].state, 'SETTLED_AWAITING_SNAPSHOT');
+    assert.equal(observed.capacityAfter.outstandingRaw, UNIT.toString());
+
+    const before = store.read(x.tokens.operator), eventCount = store.events(x.tokens.operator).length;
+    const terminalBlock = full.executionEvidence.block;
+    // A later synthetic observation includes the terminal block plus another
+    // unassigned two-unit change. It must remain the accepted balance basis.
+    const laterBlock = {...terminalBlock, number: q(BigInt(terminalBlock.number) + 1n),
+      hash: H('67'), parentHash: terminalBlock.hash, transactions: [H('68')]};
+    const closure = await fixtureSnapshot(before.lane.laneId, 99n * UNIT, before.lane.snapshotId, terminalBlock, [initialBlock], now);
+    const snapshot = await fixtureSnapshot(before.lane.laneId, 97n * UNIT, before.lane.snapshotId, laterBlock, [terminalBlock, initialBlock], now);
+    const requests = {
+      closure: command({kind: 'RECONCILE_SNAPSHOT', snapshot: closure, settlementReservationIds: [held.reservationId]}, 'racing-qualified-closure'),
+      snapshot: command({kind: 'RECONCILE_SNAPSHOT', snapshot, settlementReservationIds: []}, 'racing-later-snapshot')
+    };
+    assert.equal(requests.closure.expectedLaneRevision, requests.snapshot.expectedLaneRevision);
+    const second = first === 'closure' ? 'snapshot' : 'closure', a = await worker(t), b = await worker(t);
+    assert.notEqual(a.child.pid, b.child.pid);
+    const gate = join(x.root, 'release-first-transaction');
+    assert.equal((await a.message({mode: 'execute', directory: x.directory, token: x.tokens.operator,
+      command: requests[first], now, timeoutMs: 5000, transactionGate: gate})).transactionAcquired, true);
+    assert.equal((await b.message({mode: 'execute', directory: x.directory, token: x.tokens.operator,
+      command: requests[second], now, timeoutMs: 5000, notifyBeforeExecute: true})).executionRequested, true);
+    await writeFile(gate, 'release', {mode: 0o600});
+    const responses = await Promise.all([a.done, b.done]);
+    for (const response of responses) {
+      assert.equal(response.code, 0, response.stderr); assert.ok(response.answer.result, response.answer.error);
+    }
+    assert.equal(responses[0].answer.result.decision, 'ACCEPTED');
+    assert.equal(responses[1].answer.result.decision, 'UNAVAILABLE');
+    assert.equal(responses[1].answer.result.reasonCode, 'STALE_LANE_REVISION');
+    const raced = store.read(x.tokens.operator), racedEvents = store.events(x.tokens.operator, {afterSequence: eventCount});
+    assert.equal(raced.revision, before.revision + 1);
+    assert.equal(raced.snapshots.length, before.snapshots.length + 1);
+    assert.equal(raced.lane.snapshotId, requests[first].snapshot.id);
+    assert.equal(raced.operations[0].journal.head, journal.head);
+    assert.equal(racedEvents.length, 2);
+    assert.equal(racedEvents[0].command.idempotencyKey, requests[first].idempotencyKey);
+    assert.equal(racedEvents[1].beforeStateDigest, racedEvents[1].afterStateDigest, 'The stale contender must not overwrite any committed state.');
+    const winningCapacity = responses[0].answer.result.capacityAfter;
+    if (first === 'closure') {
+      assert.equal(raced.reservations[0].state, 'CLOSED_SETTLED'); assert.equal(activeTotal(raced), 0n);
+      assert.equal(winningCapacity.balanceRaw, (99n * UNIT).toString());
+      assert.equal(winningCapacity.advisoryAvailableRaw, (59n * UNIT).toString());
+    } else {
+      assert.equal(raced.reservations[0].state, 'SETTLED_AWAITING_SNAPSHOT'); assert.equal(activeTotal(raced), UNIT);
+      assert.equal(winningCapacity.balanceRaw, (97n * UNIT).toString());
+      assert.equal(winningCapacity.advisoryAvailableRaw, (56n * UNIT).toString());
+      assert.equal(winningCapacity.conservativeDoubleCountingPossible, true);
+    }
+    // Reconcile from the actual committed basis. A refresh-first loser must
+    // close against that newer block, never reinstate its old 99-unit snapshot.
+    const rebased = await fixtureSnapshot(raced.lane.laneId, 97n * UNIT, raced.lane.snapshotId, laterBlock, [terminalBlock], now);
+    const finalResult = await store.execute(x.tokens.operator, command({kind: 'RECONCILE_SNAPSHOT', snapshot: rebased,
+      settlementReservationIds: first === 'closure' ? [] : [held.reservationId]}, 'retry-from-committed-snapshot'));
+    assert.equal(finalResult.decision, 'ACCEPTED');
+    const finalState = store.read(x.tokens.operator);
+    assert.equal(finalState.revision, before.revision + 2);
+    assert.equal(finalState.lane.snapshotId, rebased.id);
+    assert.equal(finalState.reservations[0].state, 'CLOSED_SETTLED'); assert.equal(activeTotal(finalState), 0n);
+    assert.equal(finalState.reservations[0].closedSnapshotId, first === 'closure' ? closure.id : rebased.id);
+    assert.equal(finalState.reservations[0].requestedDebitRaw, UNIT.toString());
+    assert.equal(finalState.operations[0].journal.head, journal.head);
+    assert.equal(finalResult.capacityAfter.balanceRaw, (97n * UNIT).toString());
+    assert.equal(finalResult.capacityAfter.reserveFloorRaw, (40n * UNIT).toString());
+    assert.equal(finalResult.capacityAfter.outstandingRaw, '0');
+    assert.equal(finalResult.capacityAfter.advisoryAvailableRaw, (57n * UNIT).toString(), 'Closure must not subtract the one-unit debit again.');
+    assert.equal(finalResult.capacityAfter.conservativeDoubleCountingPossible, false);
+    const sql = new DatabaseSync(x.dbPath, {readOnly: true});
+    assert.equal(sql.prepare('SELECT COUNT(*) AS count FROM executions').get().count, 1);
+    assert.equal(sql.prepare('SELECT state FROM reservations').get().state, 'CLOSED_SETTLED');
+    assert.deepEqual(sql.prepare('PRAGMA foreign_key_check').all(), []); sql.close();
+    const exported = await store.exportEvidence(x.tokens.operator);
+    assert.equal(exported.config.sourceClass, 'SYNTHETIC');
+    assert.equal(exported.events.filter(event => event.result.reasonCode === 'SNAPSHOT_ADOPTED_AND_SETTLEMENTS_CLOSED').length, 1);
+    assert.deepEqual((await replayCapitalPackage(exported)).state, finalState);
+  });
 });
 
 test('CR-16 bounded SQLite busy failure creates no mutation and recovers after independent writer release', {timeout: 30000}, async t => {

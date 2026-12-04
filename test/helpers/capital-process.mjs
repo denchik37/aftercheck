@@ -1,5 +1,6 @@
 /** Test-only independent process; credentials travel over private IPC, never argv/logs. */
 import {readFile} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 
 let lock;
@@ -39,10 +40,25 @@ process.on('message', async request => {
       send({status: replay.status, eventCount: replay.eventCount, state: replay.state, trust: replay.trust}, true); return;
     }
     const {CapitalStore} = await import('../../src/capital-store.ts');
-    const store = new CapitalStore(request.directory, {timeoutMs: request.timeoutMs ?? 3000, clock: () => request.now});
+    let gated = false;
+    const store = new CapitalStore(request.directory, {timeoutMs: request.timeoutMs ?? 3000, clock: () => {
+      // The store samples its clock after BEGIN IMMEDIATE. This test-only gate
+      // holds that transaction until a competing process announces execution,
+      // so both possible serialization orders can be exercised deliberately.
+      if (request.transactionGate && !gated) {
+        gated = true; send({transactionAcquired: true});
+        const deadline = performance.now() + 5000, signal = new Int32Array(new SharedArrayBuffer(4));
+        while (!existsSync(request.transactionGate)) {
+          if (performance.now() > deadline) throw new Error('CAPITAL_TEST_TRANSACTION_GATE_TIMEOUT');
+          Atomics.wait(signal, 0, 0, 10);
+        }
+      }
+      return request.now;
+    }});
     if (request.mode === 'read') {
       const state = store.read(request.token); store.close(); send({state}, true); return;
     }
+    if (request.notifyBeforeExecute) send({executionRequested: true});
     const result = await store.execute(request.token, request.command);
     store.close();
     // The effect committed, but no result crosses IPC. Parent must use the same
