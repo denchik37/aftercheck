@@ -213,7 +213,7 @@ test('CF-03 mismatched acquisition version cannot be accepted by the stale revie
   const record = await syntheticPublic();
   const baseline = await createConformanceBaseline('sepolia-usdc-weth-500-2026-12-03.v1');
   const sourceBefore = stable(record);
-  for (const requestedRouterVersion of ['2.0.0', '2.1.1', '2.2.0', '99.0.0']) {
+  for (const requestedRouterVersion of ['2.0', '2.0.0', '2.1.1', '2.2.0', '99.0.0']) {
     const observation = await observeOutcome(record, {...publicOptions(record), apiContext: {
       origin: CONFORMANCE_API_ORIGIN, requestedRouterVersion, provenance: 'TRANSPORT_CAPTURE'
     }});

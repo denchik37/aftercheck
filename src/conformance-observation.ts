@@ -68,7 +68,7 @@ export async function observeOutcome(input: unknown, options: ObserveOptions): P
   let apiContext:ApiContext|null=o.apiContext===undefined?(record.quote?.source==='UNISWAP_TRADING_API'?{origin:CONFORMANCE_API_ORIGIN,requestedRouterVersion:record.quote.routerVersion,provenance:'F1_VERSION_RECORD'}:null):o.apiContext;
   if(apiContext!==null){
     exactFields(requireRecord(apiContext,'API context'),['origin','requestedRouterVersion','provenance']);
-    if(apiContext.origin!==CONFORMANCE_API_ORIGIN||typeof apiContext.requestedRouterVersion!=='string'||!/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(apiContext.requestedRouterVersion)||!['F1_VERSION_RECORD','TRANSPORT_CAPTURE'].includes(apiContext.provenance))throw new TypeError('CONFORMANCE_INVALID_API_CONTEXT');
+    if(apiContext.origin!==CONFORMANCE_API_ORIGIN||typeof apiContext.requestedRouterVersion!=='string'||!/^\d{1,3}\.\d{1,3}(?:\.\d{1,3})?$/.test(apiContext.requestedRouterVersion)||!['F1_VERSION_RECORD','TRANSPORT_CAPTURE'].includes(apiContext.provenance))throw new TypeError('CONFORMANCE_INVALID_API_CONTEXT');
   }
   if(o.provenance==='FRESH_TRADING_API'&&(attempts.length===0||apiContext?.provenance!=='TRANSPORT_CAPTURE'))throw new TypeError('CONFORMANCE_FRESH_PROVENANCE_REQUIRED');
   const remoteDiagnostics:RemoteDiagnostic[]=[...(o.remoteDiagnostics??[])];
