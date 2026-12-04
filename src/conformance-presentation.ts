@@ -15,7 +15,9 @@ export function compatibilityView(report:ConformanceReport){
     findings:report.findings,limitations:report.limitations,executionAuthority:report.executionAuthority,currentOperationAdmission:report.currentOperationAdmission,admission:'Every later operation requires current F1 verification. This report grants no execution authority.'});
 }
 export type CompatibilityView = ReturnType<typeof compatibilityView>;
-const md=(s:unknown)=>String(s).replace(/\\/g,'\\\\').replace(/\|/g,'\\|').replace(/[\r\n]/g,' ').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// Render evidence as text, including request IDs from an untrusted upstream.
+// Escaping HTML alone does not stop Markdown image/link or code-fence syntax.
+const md=(s:unknown)=>String(s).replace(/[\\`*_{}\[\]()!#+.\-|]/g,'\\$&').replace(/[\r\n]/g,' ').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 export function renderConformanceMarkdown(report:ConformanceReport):string{
   const v=compatibilityView(report);
   return [

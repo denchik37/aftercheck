@@ -12,6 +12,7 @@ import {compareConformance} from '../src/conformance-compare.ts';
 import {exportConformancePackage, replayConformance, conformancePackageFiles} from '../src/conformance-package.ts';
 import {renderConformanceHtml, compatibilityView} from '../src/conformance-presentation.ts';
 import {sealOutcomeEvidence} from '../src/outcome-reconcile.ts';
+import {recordQuote, prepareExecution} from '../src/outcome-contracts.ts';
 
 const root=resolve(import.meta.dirname,'..');
 const source=()=>readFile(new URL('../examples/outcomes/accepted/outcome-package.json',import.meta.url),'utf8').then(JSON.parse);
@@ -92,4 +93,30 @@ test('IN-09 isolated presentation escapes hostile evidence and contains no execu
   assert.ok(html.includes('&lt;script&gt;'));assert.match(html,/default-src 'none'/);assert.match(html,/form-action 'none'/);
   assert.equal(compatibilityView(p.report).originalF1.policyVerdict,'PASS');
   assert.equal(compatibilityView(p.report).dimensions.length,6);
+});
+test('IN-09 actual upstream request ID stays inert through comparison and Markdown package export',async()=>{
+  const original=JSON.parse(await readFile(new URL('../docs/agentic/evidence/live-2026-12-03/phase-04/outcome-package.json',import.meta.url),'utf8'));
+  // Explicitly synthetic upstream text; no report is hand-edited and no URL is fetched.
+  const record=structuredClone(original.record),body=JSON.parse(record.quote.responseText);
+  const hostile='![x](https://example.invalid/x)';body.requestId=hostile;
+  const responseText=JSON.stringify(body),quote=record.quote,prepared=record.prepared;
+  record.quote=await recordQuote(record.operation,{revision:quote.revision,acquiredAt:quote.acquiredAt,source:quote.source,requestText:quote.requestText,responseText,approval:quote.approval});
+  record.prepared=await prepareExecution(record.operation,record.quote,prepared.transaction,prepared.preparedAt,prepared.acquisition);
+  record.registrations=[];record.executionEvidence=null;
+  const baseline=await createConformanceBaseline('sepolia-usdc-weth-500-2026-12-03.v1');
+  const options={id:'synthetic-markdown-export',provenance:'SYNTHETIC_FIXTURE',evaluatedAt:latest(record),maxAgeSeconds:300};
+  const previous=await observeOutcome(original,{...options,id:'retained-markdown-comparison',provenance:'RETAINED_TRADING_API'});
+  const observation=await observeOutcome(record,options);
+  const p=await exportConformancePackage(baseline,observation,previous),files=await conformancePackageFiles(p);
+  assert.equal(p.report.semantic.status,'COMPATIBLE');assert.equal(p.report.comparison.status,'EXPECTED_VARIATION');
+  assert.equal(p.report.findings.find(f=>f.code==='OBSERVED_VALUE_CHANGED'&&f.invariant==='comparison.quoteRequestId')?.actual,hostile);
+  assert.equal(p.observation.input.quote.responseText,responseText);
+  const exported=JSON.parse(files['conformance-package.json']);
+  assert.equal(exported.observation.input.quote.responseText,responseText);
+  assert.equal(JSON.parse(exported.observation.input.quote.responseText).requestId,hostile);
+  assert.equal((await replayConformance(exported)).digest,p.digest);
+  assert.ok(!files['compatibility.html'].includes('<img'));
+  assert.ok(!files['compatibility.html'].includes('src="https://example.invalid/x"'));
+  assert.ok(!files['compatibility.md'].includes(hostile),'Export must not retain active Markdown image syntax');
+  assert.ok(files['compatibility.md'].includes('\\[x\\]'),'The image label must be literal, not an active Markdown link');
 });
