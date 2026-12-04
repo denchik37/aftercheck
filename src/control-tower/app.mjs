@@ -16,6 +16,7 @@ import {compatibilityView} from '../conformance-presentation.ts';
 import {TowerAuthoringStore, TOWER_ACTORS} from './authoring.ts';
 import {openTowerRuntime} from './runtime.mjs';
 import {towerSamples} from './samples.mjs';
+import {createStateReader} from './state.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const now = () => Math.floor(Date.now()/1000);
@@ -61,7 +62,7 @@ export async function createTowerApp(sessionDirectory) {
   const asset={environmentId:initial.lane.environmentId,chainId:c.environment.chainId,address:c.inputAsset,decimals:c.candidateSnapshot.facts.tokenDecimals};
   const authoring=new TowerAuthoringStore(join(resolve(sessionDirectory),'authoring'),asset);
   const instance=randomBytes(16).toString('hex'),baseline=await createConformanceBaseline('local-uniswap-2.1.2-v1');
-  let busy=false, stateRequest=null;
+  let busy=false;
   const conformanceCache=new Map(),historyCache=new Map();
   async function conformance(operation) {
     const key=operation.journalHead;
@@ -121,7 +122,7 @@ export async function createTowerApp(sessionDirectory) {
       agents,operations,activity,compatibility,evidenceSamples:towerSamples.catalog,
       executionAuthorized:false,publicAcquisitionRequests:0,ownerChoices:c.ownerChoices};
   }
-  async function state(){if(stateRequest)return stateRequest;stateRequest=buildState();try{return await stateRequest;}finally{stateRequest=null;}}
+  const stateReader=createStateReader(buildState),state=stateReader.read;
   async function command(input){
     const command=parseTowerCommand(input),{kind,idempotencyKey:key,expectedLaneRevision:revision}=command;
     if(busy)throw new Error('TOWER_COMMAND_BUSY');
@@ -165,7 +166,11 @@ export async function createTowerApp(sessionDirectory) {
       else result=await runtime.execute(kind,revision,key,kind==='CANCEL_UNUSED'?{reservationId:command.reservationId}:{});
       result={...result,executionAuthorized:false};authoring.finishRequest(key,result);return {result};
     }catch(error){const result={decision:'UNAVAILABLE',reasonCode:safeError(error),executionAuthorized:false};authoring.finishRequest(key,result);throw new Error(result.reasonCode);}
-    finally{busy=false;}
+    finally{
+      // A command may have committed even if a later acknowledgement failed.
+      // Post-command reads must not reuse a projection started before it.
+      stateReader.invalidate();busy=false;
+    }
   }
   async function exportPackage(kind,operationId){
     if(kind==='capital')return {filename:'capital-package.json',package:await runtime.exportCapital()};

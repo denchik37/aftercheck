@@ -364,3 +364,13 @@ These are source-bound development findings, not an audit or deployment claim.
 The [Control Tower acceptance record](docs/control-tower/EVIDENCE.md) distinguishes
 development runs, clean-source verification, actual local execution, retained
 historical samples and synthetic display-fault tests.
+
+Clean-checkout qualification caught a redundant transport test importing the
+application's isolated EVM dependency into the root-only verifier test job. That
+import/test was removed; the same real command grammar remains exercised in the
+isolated application suite. A separate deterministic read-race test confirms that
+a state read begun before a command cannot satisfy the post-commit refresh, and
+that late completion of an old read cannot clear a newer in-flight read. The
+service now invalidates its coalesced read slot after every completed command,
+including an error after partial commit. This does not retroactively diagnose an
+earlier development browser failure that lacked enough error detail.

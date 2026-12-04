@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {request as httpRequest} from 'node:http';
 import {createTowerServer} from '../src/control-tower/server.mjs';
-import {parseTowerCommand} from '../src/control-tower/app.mjs';
 
 // Transport tests use an inert application adapter. Financial decisions and
 // durable owner/agent authorization are exercised separately through the actual
@@ -63,24 +62,6 @@ test('CT-11 explicit configuration cannot bind the operator service beyond the s
     await assert.rejects(createTowerServer({app,port}),/TOWER_LOOPBACK_REQUIRED/);
   }
   await assert.rejects(createTowerServer({app,accessCode:'weak'}),/TOWER_ACCESS_CODE/);
-});
-
-test('CT-03/11 the real application command parser excludes execution, paths, invented actors and malformed roots',()=>{
-  const base={kind:'PAUSE',idempotencyKey:'qa-safe',expectedLaneRevision:0};
-  for(const value of [null,[],true,'PAUSE',{},
-    {...base,kind:'EXECUTE_TRANSACTION'},{...base,kind:'SIGN_TRANSACTION'},
-    {...base,kind:'FORCE_RELEASE'},{...base,kind:'UNFREEZE'},
-    {...base,storeDirectory:'/private/store'},{...base,executor:'arbitrary-command'},
-    {...base,token:'external-credential'},{...base,expectedLaneRevision:-1},
-    {...base,expectedLaneRevision:Number.MAX_SAFE_INTEGER+1},
-    {...base,idempotencyKey:'../escape'},{...base,idempotencyKey:'x'.repeat(49)},
-    {...base,kind:'RUN_AGENT',actorId:'operator',protectionMode:'OWNER_FLOOR'},
-    {...base,kind:'RUN_AGENT',actorId:'clock',protectionMode:'BYPASS_DENIAL'},
-    {...base,kind:'ACTIVATE_MANDATE',reviewId:'unreviewed'},
-    {...base,kind:'CANCEL_UNUSED',reservationId:'arbitrary-path'}]) {
-    assert.throws(()=>parseTowerCommand(value));
-  }
-  assert.equal(parseTowerCommand(base).kind,'PAUSE');
 });
 
 test('CT-03/11 transport authenticates reads and uses HttpOnly SameSite local sessions',async t=>{
