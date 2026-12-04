@@ -15,6 +15,10 @@ It exports both F1 and coordinator evidence for independent offline replay.
 This is cooperative advisory accounting, not custody or onchain spending
 enforcement. The Control Tower dashboard and public deployment remain separate.
 
+[Source-bound acceptance and evidence](docs/capital/ACCEPTANCE_2026-12-04.md) ·
+[F4 API and event handoff](docs/capital/F4_HANDOFF.md) ·
+[Coordinator security boundary](docs/capital/SECURITY.md).
+
 ## Outcome Contracts — product upgrade, 3 December 2026
 
 **Owner policy → Agent proposal → Quote → Exact prepared action → External execution → Verified outcome.**

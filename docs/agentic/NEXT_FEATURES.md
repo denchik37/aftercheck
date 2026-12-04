@@ -5,8 +5,8 @@ lifecycle journal. The approved next implementation order is **F1 → F3 → F4*
 
 | Step | Scope | Dependency and current boundary |
 |---|---|---|
-| F1: Outcome-bound swaps | Freeze intent/policy, qualify the exact action, give financial feedback, bind external execution and replay supported outcomes | Finish the remaining source-bound F1 gates and stabilize identity, debit, attempt and settlement interfaces. |
-| F3: Shared capital reservations | Cooperatively coordinate one shared capital lane using persistent atomic admission and safe settlement accounting | Implemented on the dedicated feature candidate; [actual interfaces, local demonstration and scoped qualification](../capital/README.md). Merge and deployment are separate. |
+| F1: Outcome-bound swaps | Freeze intent/policy, qualify the exact action, give financial feedback, bind external execution and replay supported outcomes | Pinned F1 candidate `d59a353` supplies the qualified identity, debit, attempt and settlement interfaces used by F3; F1 public/deployment claims retain their separately recorded scope. |
+| F3: Shared capital reservations | Cooperatively coordinate one shared capital lane using persistent atomic admission and safe settlement accounting | Implemented on the dedicated feature candidate; [source-bound acceptance, gates and evidence](../capital/ACCEPTANCE_2026-12-04.md), [F4 integration handoff](../capital/F4_HANDOFF.md). Merge and deployment are separate. |
 | F4: Control Tower | A thin operator experience for mandate, obligations, agents, activity, operations and evidence | Follows functioning F1/F3 mechanisms; consumes their results instead of adding another financial engine. It remains planned. |
 
 Essential per-action conformance remains inside F1. **F2 monitoring is a separate
@@ -84,7 +84,11 @@ loses a version-specific field. Probe schedules, alerts, dependency-drift detect
 and upgrade recommendations belong to that later feature. No scheduled monitoring
 is currently running or claimed.
 
-## Feature 3: shared capital reservations
+## Earlier F1 planning notes for Feature 3
+
+The following conceptual extension notes are retained from F1. The delivered
+F3 contract, exact state names, actual tests and narrower supported scope are
+defined by the current Capital Coordinator records linked above.
 
 The E1–E7 ports expose the identities, complete prepared debit bound and observed
 facts needed by a future cooperative coordinator. Financial values remain exact

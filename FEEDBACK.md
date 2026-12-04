@@ -283,3 +283,13 @@ owner minimum. A separate simultaneous 100-unit race allows either process to
 win. Final source-bound execution, regression and replay results are recorded in
 the Capital Coordinator acceptance documentation; this feedback is a development
 observation, not a production or deployment claim.
+
+Final CI also exposed timestamp-sensitive gas work during the disposable pool's
+first liquidity mint. Replaying the same signed setup transaction from the same
+pre-mint state succeeded at the estimate timestamp and exhausted gas one second
+later. A traced control established the extra oracle work, and a bounded setup
+gas allowance resolved the reproducible failure. The
+[actual three-branch regression](scripts/outcome-local-evm/capital-setup-gas.test.mjs)
+and [source-bound acceptance](docs/capital/ACCEPTANCE_2026-12-04.md) retain the
+failed receipt and correction. This finding concerns local liquidity setup;
+F1 financial semantics and coordinator admission were unchanged.

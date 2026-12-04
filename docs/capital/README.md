@@ -2,6 +2,12 @@
 
 F3 adds one persistent, advisory capital lane for cooperating local agents. It consumes the existing Outcome Contracts profile, journal and maximum executable debit. The retrospective inspector and F1 financial semantics retain their existing formats.
 
+The [source-bound acceptance record](ACCEPTANCE_2026-12-04.md) contains the actual
+test/CI results, CR/IN/CT matrix, financial demonstrations, preserved failures and
+portable evidence. The [F4 handoff](F4_HANDOFF.md) documents exact APIs and return
+variants; the [security boundary](SECURITY.md) records authority, trust and limits.
+The dated C1–C3 sections below preserve the earlier incremental checkpoints.
+
 ## Run the local demonstration
 
 Use Node 24.22.3 or a compatible Node 24 release. From a clean checkout, install the pinned verifier and isolated execution tooling, then compile the existing reviewed contracts:
