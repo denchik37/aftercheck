@@ -161,6 +161,7 @@ test('Every failed HTTP request consumes one attempt, preserves its distinction 
       assert.equal(JSON.stringify(r).includes('private-provider'), false);
       assert.equal(JSON.stringify(r).includes('private-request-id'), false);
       const report = await compareConformance(r.baseline, r.observation);
+      assert.equal(report.transport.status, ({401: 'AUTH_ERROR', 403: 'FORBIDDEN', 404: 'UNAVAILABLE', 422: 'UNAVAILABLE', 429: 'RATE_LIMITED', 503: 'UNAVAILABLE', 504: 'TIMEOUT'})[status]);
       if (status === 404) assert.notEqual(report.acquisition.status, 'NO_ROUTE');
       if (status === 422) assert.notEqual(report.acquisition.status, 'SIMULATION_REJECTED');
     } finally { await rm(c.dir, {recursive: true, force: true}); }
@@ -182,6 +183,35 @@ test('Only documented allowlisted errorCode can classify no route; malformed and
       if (known) assert.equal(r.observation.remoteDiagnostics[0].code, body.errorCode);
       assert.equal(JSON.stringify(r).includes('private-details'), false);
       assert.equal(JSON.stringify(r).includes('invented-sensitive-code'), false);
+    } finally { await rm(c.dir, {recursive: true, force: true}); }
+  }
+});
+
+test('CF-07 explicit no-route, observed quote simulation rejection and ambiguous swap construction remain distinct', async () => {
+  for (const [scenario, expected, requests] of [
+    ['no-route', 'NO_ROUTE', 1],
+    ['simulation', 'SIMULATION_REJECTED', 1],
+    ['swap-rejection', 'BUILD_OR_SIMULATION_REJECTED', 2]
+  ]) {
+    const c = await setup();
+    try {
+      const endpoints = [];
+      const r = await c.run({fetchImpl: async (url) => {
+        endpoints.push(new URL(url).pathname);
+        if (scenario === 'no-route') return json({errorCode: 'NoRouteFoundError'}, 404);
+        if (url.endsWith('/swap')) return json({detail: 'synthetic-unspecified-build-or-simulation-failure'}, 422);
+        const quote = quoteBody();
+        if (scenario === 'simulation') quote.quote.txFailureReasons = ['SYNTHETIC_SIMULATION_FAILED'];
+        return json(quote);
+      }});
+      const report = await compareConformance(r.baseline, r.observation);
+      assert.equal(report.acquisition.status, expected, scenario);
+      assert.equal(endpoints.length, requests, scenario);
+      assert.equal(report.transport.status, scenario === 'simulation' ? 'OK' : 'UNAVAILABLE');
+      assert.notEqual(report.semantic.status, 'COMPATIBLE');
+      assert.equal(r.observation.input.prepared, null);
+      assert.equal(report.currentOperationAdmission, 'NEVER_FROM_MONITOR');
+      assert.equal(JSON.stringify(r).includes('synthetic-unspecified-build-or-simulation-failure'), false);
     } finally { await rm(c.dir, {recursive: true, force: true}); }
   }
 });
