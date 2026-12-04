@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {candidate,predictedRuntime,predictCandidateRuntime,candidateRequests,verifyCandidateCapture,collectCandidate} from '../scripts/outcome-pool-delta.mjs';
 import {readFile} from 'node:fs/promises';
+import {parseJson} from '../src/json-codec.ts';
 const block={hash:'0x'+'ab'.repeat(32),number:'0x1234',parentHash:'0x'+'cd'.repeat(32),timestamp:'0x123456'};
 const word=v=>'0x'+BigInt(v).toString(16).padStart(64,'0');
 const base='docs/agentic/evidence/live-2026-12-03/phase-01/public-observations.json';
@@ -22,6 +23,7 @@ test('candidate prediction reproduces the reviewed full-program and masked-artif
 test('synthetic candidate fixture exercises exact 13-call proof; no live claim',async()=>{
  const c=await fixture();assert.equal(c.observations.length,13);
  const p=await verifyCandidateCapture(c);assert.equal(p.observedRuntimeSha256,predictedRuntime);
+ assert.deepEqual(await verifyCandidateCapture(parseJson(JSON.stringify(c))),p);
  let i=0;const actual=await collectCandidate({call:async(method,params)=>{const r=c.observations[i++];assert.equal(method,r.method);assert.deepEqual(params,r.params);return r.result;}},async()=>{});
  assert.equal(i,13);assert.deepEqual(actual,c);
 });

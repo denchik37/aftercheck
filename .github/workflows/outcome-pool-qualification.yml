@@ -1,7 +1,7 @@
 name: F1 public pool delta qualification
 on:
   push:
-    branches: ['qualification/f1-pool100-01']
+    branches: ['qualification/f1-pool100-02']
     paths: ['scripts/outcome-pool-delta.mjs']
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           node --input-type=module <<'JS'
-          if(process.env.GITHUB_REF_NAME!=='qualification/f1-pool100-01'||process.env.GITHUB_RUN_ATTEMPT!=='1')throw Error('GRANT_BRANCH_OR_ATTEMPT_MISMATCH');
+          if(process.env.GITHUB_REF_NAME!=='qualification/f1-pool100-02'||process.env.GITHUB_RUN_ATTEMPT!=='1')throw Error('GRANT_BRANCH_OR_ATTEMPT_MISMATCH');
           const url='https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY+'/actions/workflows/outcome-pool-qualification.yml/runs?branch='+encodeURIComponent(process.env.GITHUB_REF_NAME)+'&event=push&per_page=100';
           const r=await fetch(url,{headers:{authorization:'Bearer '+process.env.GH_TOKEN,accept:'application/vnd.github+json'},redirect:'error'});if(!r.ok)throw Error('GRANT_HISTORY_UNAVAILABLE');
           const body=await r.json();if(body.total_count!==1||String(body.workflow_runs[0].id)!==process.env.GITHUB_RUN_ID)throw Error('GRANT_ALREADY_USED_OR_AMBIGUOUS');

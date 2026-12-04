@@ -55,7 +55,7 @@ export async function predictCandidateRuntime(){
  for(const [offsets,from,to]of groups)for(const off of offsets){
   assert.ok(!seen.has(off));seen.add(off);assert.equal(old[off-1],0x7f);
   assert.equal(old.subarray(off,off+32).toString('hex'),word(from));
-  assert.deepEqual(subs.get(off),{start:off,length:32,value:abi(from)});
+  assert.equal(canonicalJson(subs.get(off)),canonicalJson({start:off,length:32,value:abi(from)}));
   masked.fill(0,off,off+32);Buffer.from(word(to),'hex').copy(expected,off);
  }
  assert.equal(seen.size,subs.size);assert.equal(hash(masked),maskedArtifact);assert.equal(hash(expected),predictedRuntime);
@@ -76,13 +76,13 @@ export function candidateRequests(block){
  ...Object.entries({factory:'0xc45a0155',token0:'0x0dfe1681',token1:'0xd21220a7',fee:'0xddca3f43',tickSpacing:'0xd0c93a7c',maxLiquidityPerTick:'0x70cf754a'}).map(([k,data])=>call('pool.'+k,candidate.pool,data))];
 }
 export async function verifyCandidateCapture(capture){
- assert.equal(capture.schemaVersion,'aftercheck.pool-delta-observations.v1');assert.deepEqual(capture.candidate,candidate);
+ assert.equal(capture.schemaVersion,'aftercheck.pool-delta-observations.v1');assert.equal(canonicalJson(capture.candidate),canonicalJson(candidate));
  const b=header(capture.block),r=capture.observations;assert.equal(r.length,13);
  const want=[{key:'chain.before',method:'eth_chainId',params:[]},{key:'block.before',method:'eth_getBlockByNumber',params:['latest',false]},...candidateRequests(b),
  {key:'block.after',method:'eth_getBlockByNumber',params:[b.number,false]},{key:'chain.after',method:'eth_chainId',params:[]}];
  assert.equal(want.length,r.length);
  const rows=new Map();
- for(let i=0;i<want.length;i++){const {result,...request}=r[i];assert.deepEqual(request,want[i]);assert.ok(result!==undefined);rows.set(request.key,result);}
+ for(let i=0;i<want.length;i++){const {result,...request}=r[i];assert.equal(canonicalJson(request),canonicalJson(want[i]));assert.ok(result!==undefined);rows.set(request.key,result);}
  assert.equal(rows.get('chain.before'),'0xaa36a7');assert.equal(rows.get('chain.after'),'0xaa36a7');
  assert.deepEqual(header(rows.get('block.before')),b);assert.deepEqual(header(rows.get('block.after')),b);
  const p=await predictCandidateRuntime();
@@ -115,11 +115,11 @@ if(isMain){
  const mode=process.argv[2];if(mode==='replay'){
   const capture=parseJson(await readFile(process.argv[3],'utf8'));console.log(canonicalJson(await verifyCandidateCapture(capture)));
  }else{
-  assert.equal(mode,'collect');assert.equal(process.env.GITHUB_REF_NAME,'qualification/f1-pool100-01');assert.equal(process.env.GITHUB_RUN_ATTEMPT,'1');assert.equal(process.env.POOL_DELTA_ONE_SHOT,'reviewed');
+  assert.equal(mode,'collect');assert.equal(process.env.GITHUB_REF_NAME,'qualification/f1-pool100-02');assert.equal(process.env.GITHUB_RUN_ATTEMPT,'1');assert.equal(process.env.POOL_DELTA_ONE_SHOT,'reviewed');
   await predictCandidateRuntime(); // Zero dispatch if the historical proof or prediction disagrees.
   const source=execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim();assert.equal(source,process.env.GITHUB_SHA);
   const output=join(repo,'output/pool100-qualification');await mkdir(output,{recursive:false});
-  const grant={assignment:'f1-live-2026-12-03',grant:'public-pool100-delta-01',ceiling:{TRADING_API:25,PUBLIC_RPC:200},previouslyConsumed:{TRADING_API:14,PUBLIC_RPC:118},allocated:{TRADING_API:0,PUBLIC_RPC:13}};
+  const grant={assignment:'f1-live-2026-12-03',grant:'public-pool100-delta-02',ceiling:{TRADING_API:25,PUBLIC_RPC:200},previouslyConsumed:{TRADING_API:14,PUBLIC_RPC:118},allocated:{TRADING_API:0,PUBLIC_RPC:13}};
   const save=async(name,value)=>{const p=join(output,name);await writeFile(p+'.next',canonicalJson(value)+'\n',{flag:'wx',mode:0o600});await rename(p+'.next',p);};
   await save('source.json',{source,grant,runId:process.env.GITHUB_RUN_ID,executionAuthority:'NONE'});
   const budget=new RequestBudget(join(output,'request-ledger.json'),grant);await budget.snapshot();
