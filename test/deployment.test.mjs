@@ -1,12 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
+import {mkdtemp, mkdir, writeFile, rm} from 'node:fs/promises';
+import {join, basename} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {verifyEvidence} from '../src/verify.ts';
 import {canonicalJson} from '../src/json.ts';
+import {createTowerServer} from '../src/control-tower/server.mjs';
 
 const root = new URL('../', import.meta.url);
 const web = new URL('web/', root);
@@ -73,10 +76,10 @@ test('static publication includes only reviewed browser modules, genuine evidenc
   }
   assert.deepEqual(manifest.assets.map(asset => asset.path).sort(), approvedAssets.sort());
   assert.deepEqual(published.sort(), ['inspector.html', 'workspace.css', 'report-viewer.html', 'evidence/sepolia.json',
-    'outcomes.html','outcomes.css',...outcomeFiles,
+    'outcomes.html','outcomes.css','control-tower.html','control-tower.css','control-tower.js',...outcomeFiles,
     'assets/browser-build.json', ...approvedAssets, ...cases.map(([name]) => 'samples/' + name + '.json')].sort());
-  // Two separately loaded native workflows plus six complete local-EVM packages.
-  // The new packages include both pre-execution and actual runtime observations.
+  // The original complete distribution budget is unchanged. The local operator
+  // UI additionally has its own 120,000-byte budget in check:control-tower.
   const bytes = published.reduce((sum, path) => sum + readFileSync(new URL(path, web)).length, 0);
   assert.ok(bytes < 3 * 1024 * 1024, 'Keep both static workflows and complete controlled packages below 3 MiB');
   for(const[name,fixture]of outcomeCases)assert.deepEqual(readFileSync(new URL('evidence/outcome-'+name+'.json',web)),readFileSync(new URL('examples/outcomes/'+fixture+'/outcome-package.json',root)),'Controlled sample must preserve the exported package exactly');
@@ -95,6 +98,36 @@ test('static publication includes only reviewed browser modules, genuine evidenc
   assert.match(html, /LOCAL REPORTS · NO UPLOADS/);
   assert.match(html, /Hosted page and public sample downloads use the network/);
   assert.match(html, /Importing a saved report processes its contents on this device without uploading them/);
+});
+
+// This filesystem mutation shares the same sequential test file as the exact
+// publication inventory above. Other test workers cannot observe a transient
+// unlisted marker while checking that inventory.
+test('CT-11 unlisted private JSON under the web tree is never a public asset', async t => {
+  const directory = await mkdtemp(join(fileURLToPath(web), 'publication-test-'));
+  t.after(() => rm(directory, {recursive:true, force:true}));
+  await mkdir(join(directory, 'credentials'), {mode:0o700});
+  await writeFile(join(directory, 'credentials/operator.json'),
+    '{"testMarker":"UNLISTED_PUBLICATION_REGRESSION"}\n', {mode:0o600});
+  const app = {state:async () => ({}), command:async () => ({})};
+  const server = await createTowerServer({app});
+  t.after(() => server.close());
+  const response = await fetch(server.url + '/' + basename(directory) + '/credentials/operator.json');
+  assert.equal(response.status, 404);
+  assert.equal((await response.text()).includes('UNLISTED_PUBLICATION_REGRESSION'), false);
+  for (const path of ['/', '/inspector.html', '/outcomes.html', '/assets/browser-engine.js', '/evidence/outcome-protected-positive.json']) {
+    assert.equal((await fetch(server.url + path)).status, 200, 'Reviewed asset remains available: ' + path);
+  }
+  const legacy = await fetch(server.url + '/report-viewer.html');
+  assert.equal(legacy.status, 200);
+  assert.equal(await legacy.text(), html, 'Legacy viewer bytes remain unchanged');
+  const policy = legacy.headers.get('content-security-policy');
+  const scriptPolicy = policy.split(';').find(directive => directive.trim().startsWith('script-src')).trim().split(/\s+/).slice(1);
+  const expectedHashes = [...html.matchAll(/<script id="[^"]+">([\s\S]*?)<\/script>/g)]
+    .map(match => "'sha256-" + createHash('sha256').update(match[1], 'utf8').digest('base64') + "'");
+  assert.equal(expectedHashes.length, 3);
+  assert.deepEqual(scriptPolicy.sort(), expectedHashes.sort(), 'Only the three exact reviewed inline scripts are permitted');
+  assert.match(policy, /connect-src 'none'/);
 });
 
 test('browser workspace restricts networking and keeps imported values inert', () => {

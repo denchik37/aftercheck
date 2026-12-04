@@ -261,8 +261,13 @@ export async function applyCapitalCommand(stateInput:CapitalState,commandInput:u
       }
       // Old terminal closure remains historically recorded; invalidation restores exposure.
       op.journal=j;r.journalHead=j.head;r.transactionHashes=[...hashes];r.settlement=facts;
+      // F1 cannot establish runtime support before a receipt exists. A matched,
+      // nonconflicting pending observation therefore retains unresolved exposure
+      // rather than treating missing terminal evidence as a proved dispute.
+      const observedEvidence=projection.active.record.executionEvidence;
+      const pendingObservation=facts.execution==='PENDING'&&facts.binding==='MATCH'&&facts.coverage!=='CONFLICTED'&&observedEvidence?.receipt===null;
       if(newInvalidation||changedClosedTerminal||facts.observationInvalidated||projection.attempt.replacementAmbiguity||facts.binding==='MISMATCH'||facts.coverage==='CONFLICTED'||
-        facts.execution==='REVERTED'||(projection.active.record.executionEvidence&&facts.support!=='SUPPORTED')){
+        facts.execution==='REVERTED'||(observedEvidence&&facts.support!=='SUPPORTED'&&!pendingObservation)){
         r.state='DISPUTED';r.reasonCode='EXECUTION_EXPOSURE_DISPUTED';freeze(state,r.reasonCode);refuse(r.reasonCode);break;
       }
       if(facts.exposure==='MATCHED_EXECUTION_OBSERVED'&&facts.observedInputDebitRaw!==null){

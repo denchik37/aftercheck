@@ -286,3 +286,15 @@ a local commit with different metadata. Matched tree identities and separate
 CI runs preserve that distinction; account attribution does not claim that the
 owner manually authored the code. See [Control Tower checkpoints](docs/control-tower/PLAN.md)
 and the later source-bound acceptance record for achieved versus outstanding work.
+
+## Control Tower implementation and review
+
+AI-assisted work extended the existing Aftercheck F1/F2/F3 code into the local
+Control Tower application. Parallel implementation/review covered browser UX,
+operator transport/authoring, independent strategy execution, pending lifecycle
+recovery and executable acceptance. Human-facing records distinguish actual
+local EVM/browser results from retained and synthetic examples. No account-
+associated private probe capture or private project instruction document is
+published. New UI assets use CSS and system fonts; no external visual asset or
+new root runtime dependency was introduced. This is an extension of existing
+work with preserved history, not a claim of independent unaided authorship.
