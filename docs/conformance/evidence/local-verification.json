@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "aftercheck.conformance-local-verification.v1",
+  "date": "2026-12-04",
+  "localSourceSha": "000b661b6b3f8f0b1abaef57af404a580a601c89",
+  "sourceTree": "744d6b288f348c7b5da9746bd57116aa02de1244",
+  "workingTreeDirty": false,
+  "runtime": {
+    "node": "v24.22.3",
+    "chromium": "158.0.8127.0"
+  },
+  "verify": {
+    "command": "npm run verify",
+    "tests": 722,
+    "passed": 722,
+    "failed": 0,
+    "skipped": 0,
+    "typecheck": "PASS",
+    "browserAssets": "PASS",
+    "browserBytes": 319363,
+    "browserLimit": 320000,
+    "logSha256": "e56d8c8c2684fc7d64a1c5b7a8bf705c4aba33cee3e4f14ee193d584ebf68bb7"
+  },
+  "compatibilityBrowser": {
+    "command": "python scripts/test-conformance-workspace.py --chromium <installed-chromium> --out <new-evidence-directory>",
+    "result": "PASS",
+    "cases": 5,
+    "downloadsReplayed": 5,
+    "blockedExternalRequests": 0,
+    "pageErrors": 0,
+    "summarySha256": "36b7355edc40cc3b153c0be7fd0dc42ab631a9cf03033c130c7b1758b522dbbe",
+    "casesVerified": [
+      {
+        "name": "controlled-compatible",
+        "dimensions": {
+          "transport": "OK",
+          "acquisition": "PREPARED_ACTION_OBSERVED",
+          "semantics": "COMPATIBLE",
+          "baseline-comparison": "UNCHANGED",
+          "freshness": "FRESH",
+          "evidence-coverage": "COMPLETE_FOR_PROFILE"
+        },
+        "findings": 2,
+        "offlineDesktopAndMobile": true,
+        "downloadSha256": "94c167b5e55db0471ce725a6bc3aa82e1ae04a4abc78f2a9fbea0f113c1d005f",
+        "replayDigest": "0x3c233989742e88e2d3f10455ef14f1074924521499930bed8c05d78d83acf1f8"
+      },
+      {
+        "name": "retained-api-preparation",
+        "dimensions": {
+          "transport": "OK",
+          "acquisition": "PREPARATION_REQUIRED",
+          "semantics": "COMPATIBLE",
+          "baseline-comparison": "UNCHANGED",
+          "freshness": "FRESH",
+          "evidence-coverage": "COMPLETE_FOR_PROFILE"
+        },
+        "findings": 10,
+        "offlineDesktopAndMobile": true,
+        "downloadSha256": "dc8c12daebebaf06173428f46666a663c74aaeb2604b54ae368781193b9cd715",
+        "replayDigest": "0x946153cc3fef63e568f7550176b67039448a044f51772dd230a1e3b37fffd783"
+      },
+      {
+        "name": "retained-stale",
+        "dimensions": {
+          "transport": "OK",
+          "acquisition": "PREPARED_ACTION_OBSERVED",
+          "semantics": "COMPATIBLE",
+          "baseline-comparison": "UNCHANGED",
+          "freshness": "STALE",
+          "evidence-coverage": "COMPLETE_FOR_PROFILE"
+        },
+        "findings": 3,
+        "offlineDesktopAndMobile": true,
+        "downloadSha256": "8080e2d44eab1f9a90328593984ff442ab2bd810043889e570e0bfa80f2f01af",
+        "replayDigest": "0x6e3a4ee889ce449ddb81e0ca04b4e2a7d1fd0b13ceaaaa8b11b9dcd2014a5454"
+      },
+      {
+        "name": "synthetic-unsupported",
+        "dimensions": {
+          "transport": "OK",
+          "acquisition": "PREPARED_ACTION_OBSERVED",
+          "semantics": "UNSUPPORTED",
+          "baseline-comparison": "NOT_COMPARABLE",
+          "freshness": "FRESH",
+          "evidence-coverage": "PARTIAL"
+        },
+        "findings": 2,
+        "offlineDesktopAndMobile": true,
+        "downloadSha256": "9ea974cfa0db20e3a889fd1bfb978a7ee414772ada25c5cab1832d9400f48e49",
+        "replayDigest": "0x3ff519a108a9a747e360530a408f3b84d5f66c62231e7d56671716d735f293b0"
+      },
+      {
+        "name": "synthetic-auth-failure",
+        "dimensions": {
+          "transport": "AUTH_ERROR",
+          "acquisition": "UNAVAILABLE",
+          "semantics": "UNKNOWN",
+          "baseline-comparison": "NOT_COMPARABLE",
+          "freshness": "FRESH",
+          "evidence-coverage": "PARTIAL"
+        },
+        "findings": 3,
+        "offlineDesktopAndMobile": true,
+        "downloadSha256": "13b053ebac9c264e6294146466dc6c7ff52ba2cad3f3e297202122472785b6c5",
+        "replayDigest": "0xd86a7ce363d2a8c22f1a669b14ad91d5728db8dd64afabb7c5e11bdcd5bde760"
+      }
+    ]
+  },
+  "network": {
+    "tradingApi": 0,
+    "publicRpc": 0,
+    "browser": "LOOPBACK_ONLY_FOR_HTML_AND_DOWNLOADS_THEN_OFFLINE",
+    "replay": "NODE_ENTRY_POINT_GUARD_NOT_OS_SANDBOX"
+  },
+  "scope": "Local source verification. Final published-head CI and actual EVM gates are recorded separately. No fresh F2 probe or deployment."
+}
