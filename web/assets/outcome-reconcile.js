@@ -4,7 +4,7 @@ import { quantity } from "./evidence-core.js";
 import { canonicalJson } from "./json-codec.js";
 import { dataHex, detach, digestBytes, exactFields, immutable, outcomeDigest, timestamp } from "./outcome-contracts.js";
 import { decodeOutcomeRouter, OUTCOME_PROFILE, OUTCOME_PRICE_PRECISION, SEPOLIA_OUTCOME_ROUTER } from "./outcome-router.js";
-import { assessTokenBoundary, parseUsdcProxyProfile, validateTokenBoundary, SEPOLIA_USDC, SEPOLIA_WETH, PUBLIC_OUTCOME_PROFILE_REVISION } from "./outcome-token-boundary.js";
+import { assessTokenBoundary, parseUsdcProxyProfile, validateTokenBoundary, SEPOLIA_USDC, SEPOLIA_WETH, PUBLIC_OUTCOME_PROFILE_REVISION, PUBLIC_OUTCOME_PROFILE_REVISION_100, isPublicOutcomeProfileRevision } from "./outcome-token-boundary.js";
 const RUNTIME_KEYS = ['router', 'factory', 'permit2', 'tokenIn', 'tokenOut', 'pool'];
 export const OUTCOME_TX_KEYS = ['hash', 'from', 'to', 'input', 'value', 'blockHash', 'blockNumber', 'transactionIndex', 'chainId', 'type', 'authorizationList', 'nonce', 'gas', 'gasPrice', 'maxFeePerGas', 'maxPriorityFeePerGas'];
 export const OUTCOME_LOG_KEYS = ['address', 'topics', 'data', 'blockHash', 'blockNumber', 'transactionHash', 'transactionIndex', 'logIndex', 'removed'];
@@ -55,7 +55,7 @@ function validatePayload(input) {
         throw new TypeError('OUTCOME_UNSUPPORTED_EVIDENCE_CHAIN');
     if (v2 && (p.chainId !== 11155111 || p.environment === 'LOCAL_EVM'))
         throw new TypeError('OUTCOME_UNSUPPORTED_EVIDENCE_CHAIN');
-    if (v2 && p.profileRevision !== PUBLIC_OUTCOME_PROFILE_REVISION)
+    if (v2 && !isPublicOutcomeProfileRevision(p.profileRevision))
         throw new TypeError('OUTCOME_UNSUPPORTED_PUBLIC_PROFILE_REVISION');
     if (v2 && p.tokenBoundary !== null)
         validateTokenBoundary(p.tokenBoundary);
@@ -135,10 +135,12 @@ export function parseQualifiedDeployment(input) {
     if (out.environment === 'PUBLIC_TESTNET' && out.router !== SEPOLIA_OUTCOME_ROUTER)
         throw new TypeError('OUTCOME_UNQUALIFIED_PUBLIC_ROUTER');
     if (out.environment === 'PUBLIC_TESTNET') {
-        if (out.tokenIn !== SEPOLIA_USDC || out.tokenOut !== SEPOLIA_WETH || out.fee !== 500)
-            throw new TypeError('OUTCOME_UNQUALIFIED_PUBLIC_TOKEN_PAIR');
-        if (out.profileRevision !== PUBLIC_OUTCOME_PROFILE_REVISION)
+        if (!isPublicOutcomeProfileRevision(out.profileRevision))
             throw new TypeError('OUTCOME_UNSUPPORTED_PUBLIC_PROFILE_REVISION');
+        if (out.tokenIn !== SEPOLIA_USDC || out.tokenOut !== SEPOLIA_WETH ||
+            (out.profileRevision === PUBLIC_OUTCOME_PROFILE_REVISION && out.fee !== 500) ||
+            (out.profileRevision === PUBLIC_OUTCOME_PROFILE_REVISION_100 && (out.fee !== 100 || out.pool !== '0xfeed501c2b21d315f04946f85fc6416b640240b5')))
+            throw new TypeError('OUTCOME_UNQUALIFIED_PUBLIC_TOKEN_PAIR');
         out.tokenInProxy = parseUsdcProxyProfile(p.tokenInProxy);
     }
     else if (p.tokenInProxy !== undefined || p.profileRevision !== undefined)

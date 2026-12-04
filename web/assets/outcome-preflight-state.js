@@ -3,7 +3,7 @@ import { chainId, hash32, requireRecord } from "./values.js";
 import { quantity } from "./evidence-core.js";
 import { canonicalJson } from "./json-codec.js";
 import { detach, exactFields, dataHex, digestBytes, outcomeDigest, timestamp, immutable } from "./outcome-contracts.js";
-import { proxyPreflightRequests, proxyAddressResult, runtimeMatches, PUBLIC_OUTCOME_PROFILE_REVISION } from "./outcome-token-boundary.js";
+import { proxyPreflightRequests, proxyAddressResult, runtimeMatches, isPublicOutcomeProfileRevision } from "./outcome-token-boundary.js";
 const word = (value) => value.slice(2).padStart(64, '0');
 const requestParams = (r, blockHash) => [r.prefix, ...(r.extraParams ?? []), { blockHash, requireCanonical: true }];
 export function preflightStateRequests(operation, deployment) {
@@ -27,7 +27,7 @@ export async function parsePreflightState(input) {
     exactFields(p, ['schemaVersion', 'chainId', 'acquiredAt', 'block', 'canonicalBlockHash', 'state', 'errors', 'digest', ...(v2 ? ['profileRevision'] : [])]);
     if ((!v2 && p.schemaVersion !== 'aftercheck.preflight-state.v1') || (v2 && p.chainId !== 11155111))
         throw new TypeError('OUTCOME_UNSUPPORTED_STATE_SCHEMA');
-    if (v2 && p.profileRevision !== PUBLIC_OUTCOME_PROFILE_REVISION)
+    if (v2 && !isPublicOutcomeProfileRevision(p.profileRevision))
         throw new TypeError('OUTCOME_UNSUPPORTED_PUBLIC_PROFILE_REVISION');
     chainId(p.chainId);
     timestamp(p.acquiredAt);

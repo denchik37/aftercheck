@@ -11,6 +11,10 @@ export const SEPOLIA_USDC_IMPLEMENTATION = '0xda317c1d3e835dd5f1be459006471acaa1
 export const SEPOLIA_USDC_SIGNATURE_CHECKER = '0x36939d5a1ca73901058f3fa2ba0b7546e7144d7a';
 /** Append a new revision when semantics or any public runtime pin changes. */
 export const PUBLIC_OUTCOME_PROFILE_REVISION = 'sepolia-usdc-weth-500-2026-12-03.v1';
+export const PUBLIC_OUTCOME_PROFILE_REVISION_100 = 'sepolia-usdc-weth-100-2026-12-04.v1';
+export function isPublicOutcomeProfileRevision(v) {
+    return v === PUBLIC_OUTCOME_PROFILE_REVISION || v === PUBLIC_OUTCOME_PROFILE_REVISION_100;
+}
 const HEADER_KEYS = ['hash', 'number', 'parentHash', 'timestamp'];
 const LOG_KEYS = ['address', 'topics', 'data', 'blockHash', 'blockNumber', 'transactionHash', 'transactionIndex', 'logIndex', 'removed'];
 const aw = (a) => a.slice(2).padStart(64, '0');

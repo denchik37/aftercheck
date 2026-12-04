@@ -8,7 +8,7 @@ import { parseOutcomeRecord, evaluateRecord } from "./outcome-package.js";
 import { evaluatePreflight } from "./outcome-engine.js";
 import { inspectQuote } from "./outcome-quote.js";
 import { qualifiedOutcomeDeployment } from "./outcome-deployments.js";
-import { PUBLIC_OUTCOME_PROFILE_REVISION } from "./outcome-token-boundary.js";
+import { isPublicOutcomeProfileRevision } from "./outcome-token-boundary.js";
 import { decodeOutcomeRouter, effectiveOutcomeOutputProtection } from "./outcome-router.js";
 const ref = (domain, value) => outcomeDigest({ domain, value });
 const unique = (values) => [...new Set(values)];
@@ -34,7 +34,7 @@ function preparedAction(record) {
     const tx = record.prepared.transaction, p = record.operation.policy;
     const revision = record.preflightState?.schemaVersion === 'aftercheck.preflight-state.v2' ? record.preflightState.profileRevision :
         record.executionEvidence?.schemaVersion === 'aftercheck.execution-evidence.v2' ? record.executionEvidence.profileRevision : undefined;
-    const publicV2 = revision === PUBLIC_OUTCOME_PROFILE_REVISION;
+    const publicV2 = isPublicOutcomeProfileRevision(revision);
     const d = qualifiedOutcomeDeployment(tx.chainId, tx.to, publicV2 ? 'PUBLIC_V2' : undefined, revision);
     if (!d || tx.to !== p.router)
         return unavailable('UNSUPPORTED', 'PROFILE_UNQUALIFIED');
