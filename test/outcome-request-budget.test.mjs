@@ -30,3 +30,17 @@ test('concurrent clients cannot consume the final grant twice',async()=>{
   assert.equal(results.filter(r=>r.status==='fulfilled').length,1);assert.equal((await new RequestBudget(path,g).snapshot()).attempts.length,1);
  }finally{await rm(dir,{recursive:true,force:true});}
 });
+
+test('explicit amended RPC ceiling preserves the original grant and enforces the new ceiling',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'aftercheck-budget-amended-'));try{
+  const path=join(dir,'ledger.json');
+  const g={...grant,ceiling:{TRADING_API:25,PUBLIC_RPC:200},previouslyConsumed:{TRADING_API:14,PUBLIC_RPC:199},allocated:{TRADING_API:0,PUBLIC_RPC:1}};
+  assert.throws(()=>new RequestBudget(path,{...g,ceiling:{TRADING_API:25,PUBLIC_RPC:201}}),/BUDGET_INVALID_GRANT/);
+  assert.throws(()=>new RequestBudget(path,{...g,allocated:{TRADING_API:0,PUBLIC_RPC:2}}),/BUDGET_INVALID_GRANT/);
+  assert.throws(()=>new RequestBudget(path,{...g,ceiling:{TRADING_API:26,PUBLIC_RPC:200}}),/BUDGET_INVALID_GRANT/);
+  const b=new RequestBudget(path,g);await b.reserve('PUBLIC_RPC','eth_chainId');
+  await assert.rejects(b.reserve('PUBLIC_RPC','eth_chainId'),/REQUEST_BUDGET_EXHAUSTED/);
+  const original=new RequestBudget(join(dir,'old.json'),grant);await original.snapshot();
+  await assert.rejects(new RequestBudget(join(dir,'old.json'),{...grant,ceiling:{TRADING_API:25,PUBLIC_RPC:200}}).snapshot(),/GRANT_CONFLICT/);
+ }finally{await rm(dir,{recursive:true,force:true});}
+});

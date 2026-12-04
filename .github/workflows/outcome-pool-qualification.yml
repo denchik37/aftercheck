@@ -1,0 +1,51 @@
+name: F1 public pool delta qualification
+on:
+  push:
+    branches: ['qualification/f1-pool100-01']
+    paths: ['scripts/outcome-pool-delta.mjs']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: aftercheck-outcome-live-qualification
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24'
+      - name: Test proof and budget offline before any public read
+        run: node --experimental-strip-types --import ./scripts/offline-guard.mjs --test test/outcome-pool-delta.test.mjs test/outcome-request-budget.test.mjs
+      - name: Reject reused grant
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          if(process.env.GITHUB_REF_NAME!=='qualification/f1-pool100-01'||process.env.GITHUB_RUN_ATTEMPT!=='1')throw Error('GRANT_BRANCH_OR_ATTEMPT_MISMATCH');
+          const url='https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY+'/actions/workflows/outcome-pool-qualification.yml/runs?branch='+encodeURIComponent(process.env.GITHUB_REF_NAME)+'&event=push&per_page=100';
+          const r=await fetch(url,{headers:{authorization:'Bearer '+process.env.GH_TOKEN,accept:'application/vnd.github+json'},redirect:'error'});if(!r.ok)throw Error('GRANT_HISTORY_UNAVAILABLE');
+          const body=await r.json();if(body.total_count!==1||String(body.workflow_runs[0].id)!==process.env.GITHUB_RUN_ID)throw Error('GRANT_ALREADY_USED_OR_AMBIGUOUS');
+          JS
+      - name: Collect only public contract identity and runtime
+        env:
+          POOL_DELTA_ONE_SHOT: reviewed
+        run: |
+          mkdir -p output
+          node --experimental-strip-types scripts/outcome-pool-delta.mjs collect
+      - name: Replay captured public proof without networking
+        run: node --experimental-strip-types --import ./scripts/offline-guard.mjs scripts/outcome-pool-delta.mjs replay output/pool100-qualification/capture.json
+      - name: Preserve public evidence and ledger including failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pool100-qualification-${{ github.run_id }}
+          path: output/pool100-qualification/
+          if-no-files-found: warn
+          retention-days: 30
