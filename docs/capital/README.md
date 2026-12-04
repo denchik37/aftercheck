@@ -35,3 +35,21 @@ These are implementation references, not independent evidence that a provider or
 `node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/capital-contracts.test.mjs test/capital-observer.test.mjs` exercises exact accounting, identities, immutable policy fields, strict input schemas, token/runtime qualification, ancestry, canonical conflicts and source separation. Synthetic tests are identified as such. Actual local execution, persistent coordination, lifecycle and portable replay are separate subsequent checkpoints.
 
 No additional Trading API requests, public RPC calls, public transactions, paid resources or deployment are part of this feature's local qualification.
+
+## Checkpoint C2–C3 — persistent admission, handoff and replay
+
+The pure transition engine, SQLite store and coordinator package now implement the supported lifecycle. `REGISTER_OPERATION` requires an authenticated operator and a frozen initial F1 intent. The owning agent may append preparation under that exact policy and intent. Admission recalculates the complete F1 action and current assessment under the SQLite write lock. Handoff stores the F1 journal event and capital transition in the same commit.
+
+The database uses WAL, full synchronization and serialized `BEGIN IMMEDIATE` writes. An uncertain reply after commit is recovered with the same idempotency key and payload. The response exposes the historical result and current reservation state separately; it never restores current execution authority. Authentication precedes sensitive lookups. The accepted local filesystem boundary requires private directories, database files and credentials; it does not isolate processes that share an operating-system user or prevent an operator from creating an unrelated second store.
+
+Supported matching successful executions retain their whole hold until an accepted canonical snapshot includes the terminal block. A financial VIOLATION can still consume capital. Reverted attempts and ambiguous replacements have no qualified zero-debit resolution and remain disputed. Canonical contradictions and observation invalidation freeze the lane, including invalidation bundled with a later re-observation. A previously closed hold becomes disputed when its closure basis is invalidated. Automatic reconstruction/unfreeze is not implemented.
+
+### Commit-time freshness correction
+
+The first development demonstration exposed a real defect: checking for an unchanged wall-clock second caused larger F1 journal validation to retry indefinitely. The corrected store evaluates once under the database lock. The engine returns the minimum of F1's existing `feedback.assessment.validThrough`, snapshot age bounds and any hold expiry. The store checks this bound immediately before committing; expiration rolls back the whole transaction. Non-admission observations can finish across a second boundary. Transactions remain limited to 30 seconds. Replay independently recomputes the bound and checks the recorded local commit-window sample. This sample is not external chronology evidence.
+
+### Executed persistence and adversarial checks
+
+Actual child processes exercise oversubscription, stale concurrent snapshot/admission requests, busy timeout, lost response after a successful commit, restart after handoff, and exit during an uncommitted SQL write. Financial input/settlement adversarial tests use separately labeled synthetic observations and the existing F1 parser; no fabricated completed transaction is represented as actual execution. Historical replay runs in a separate process with network entry points disabled and no active database access. Fully rehashed inconsistent decisions, references, event order and settlement closures are rejected by recomputation.
+
+The fixed schema and APIs remain bounded: one lane per authoritative store, at most 64 outstanding holds, at most 512 retained events, and the existing strict 8 MB JSON envelope. Hitting a limit fails closed; this MVP does not silently prune unresolved exposure. `getCapitalView()` supplies exact amounts, snapshot provenance, commitments and attention items. `CapitalStore.events()` exposes authenticated, ordered, paginated actual events for an operator interface.
