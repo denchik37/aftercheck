@@ -16,7 +16,8 @@ application has no signing, approval or broadcast command.
 
 [Operator click-through](DEMO.md) · [Architecture and transport](ARCHITECTURE.md) ·
 [Security and limits](SECURITY.md) · [Acceptance](ACCEPTANCE.md) ·
-[Source and evidence index](EVIDENCE.md) · [Implementation checkpoints](PLAN.md)
+[Readiness and gate scope](READINESS.md) · [Source and evidence index](EVIDENCE.md) ·
+[Implementation checkpoints](PLAN.md) · [Delivery handoff](CONTINUATION.md)
 
 ## First run on Linux
 

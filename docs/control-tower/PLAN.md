@@ -61,6 +61,24 @@ Every row needs source-bound executed evidence before completion is claimed.
 F3 component acceptance alone is not full F4 browser acceptance. Public-testnet
 prospective execution and hosted-product acceptance remain distinct gates.
 
+## Completed local delivery
+
+M0–M5 are complete for the declared local profile at published implementation
+`2ae2ef4031c45c04772c6a4b12a421c44fdf5b3c`, tree
+`f1d3f632d5da2974ac5ed0c8930b203a01ab4f3a`. The
+[source and evidence index](EVIDENCE.md) records two independent fresh checkouts,
+795 root tests, the six preserved browser suites, all fourteen runtime steps,
+six actual Control Tower app/runtime tests, and 279 Control Tower browser
+checks with eleven downloaded/replayed packages and 22 screenshots. Actual CI
+and artifact identities are recorded separately from local results.
+
+The preceding complete candidate's root-only CI failure is preserved, together
+with the dependency-isolation correction and deterministic state-read race
+regression. Earlier development runs remain explicitly dirty/source-limited.
+The final documentation/evidence follow-up changes no implementation source.
+The [readiness map](READINESS.md) distinguishes local acceptance from outstanding
+public/prospective and hosted release prerequisites; full G6 remains unclaimed.
+
 ## Review and eventual merge order
 
 PR #50 is based on the F3 branch and includes F2 as an explicit merge parent.

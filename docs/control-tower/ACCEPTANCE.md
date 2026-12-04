@@ -81,8 +81,7 @@ npm run verify
 node --disable-warning=ExperimentalWarning --experimental-strip-types \
   --test test/control-tower-authoring.test.mjs test/control-tower-transport.test.mjs
 
-node --disable-warning=ExperimentalWarning --experimental-strip-types \
-  --test scripts/control-tower/runtime.test.mjs
+npm run test:tower
 
 python3 scripts/test-control-tower.py --out output/control-tower-browser
 ```

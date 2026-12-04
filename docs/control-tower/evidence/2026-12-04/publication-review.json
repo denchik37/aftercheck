@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "aftercheck.f4-final-publication-review.v1",
+  "implementationRevision": "2ae2ef4031c45c04772c6a4b12a421c44fdf5b3c",
+  "implementationTree": "f1d3f632d5da2974ac5ed0c8930b203a01ab4f3a",
+  "result": "PASS",
+  "actualPrivateValuesComparedInMemory": 98,
+  "privateDocumentsCompared": 11,
+  "privateDocumentFragmentsCompared": 312,
+  "privateValuesNamesAndFingerprintsDisclosed": false,
+  "reviewedFiles": 537,
+  "reviewedContentBytes": 38703848,
+  "archiveMemberTypesAndPathsReviewed": true,
+  "pngTextAndExifReviewed": true,
+  "archives": [
+    {
+      "path": "ci-review.tar.xz",
+      "bytes": 169296,
+      "sha256": "d3f4752b0f50e0a7f3abe81c4acc5fee3084b5d93e6bd9df5d421fa9c49fc12c",
+      "regularFiles": 53,
+      "uncompressedBytes": 1711471
+    },
+    {
+      "path": "development-record.tar.xz",
+      "bytes": 53884,
+      "sha256": "4ce2dcc10ebf4e7138b89a96e815219f1637c976261f498c043416b75aba8d91",
+      "regularFiles": 56,
+      "uncompressedBytes": 408059
+    },
+    {
+      "path": "local-browser-and-qa.tar.xz",
+      "bytes": 4752624,
+      "sha256": "a9a7bd6837ff6e03f0f3a9ce960684637393e75a402fd78eb5a559e453d0e741",
+      "regularFiles": 93,
+      "uncompressedBytes": 14979768
+    },
+    {
+      "path": "local-runtime.tar.xz",
+      "bytes": 191640,
+      "sha256": "a17799de6f25e3232140e082e2a4b6d594d57affa9c9f83f94b3776021e347f2",
+      "regularFiles": 316,
+      "uncompressedBytes": 20825568
+    }
+  ],
+  "findings": [],
+  "limitations": "Bounded content and metadata review, not an audit or absolute confidentiality proof. Application-source review was completed before implementation publication; this record reviews the documentation/evidence follow-up."
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "aftercheck.f4-delivery-artifact-manifest.v1",
+  "implementationSource": "2ae2ef4031c45c04772c6a4b12a421c44fdf5b3c",
+  "implementationTree": "f1d3f632d5da2974ac5ed0c8930b203a01ab4f3a",
+  "hash": "SHA-256",
+  "scope": "All ordinary files in this directory except this manifest and SHA256SUMS. Each archive additionally records internal member hashes.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 9043,
+      "sha256": "659d2d67424052831c1bfc7bdf61ea653f61d8dd95fed0cd32913d35665119f5",
+      "mediaType": "text/markdown"
+    },
+    {
+      "path": "browser-summary.json",
+      "bytes": 36978,
+      "sha256": "904a6a530bf9469d78e0b6fc210fe35e09bfdbe37c490aaeec75c0256c2dbacf",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "ci-review.tar.xz",
+      "bytes": 169296,
+      "sha256": "d3f4752b0f50e0a7f3abe81c4acc5fee3084b5d93e6bd9df5d421fa9c49fc12c",
+      "mediaType": "application/x-tar"
+    },
+    {
+      "path": "ci-summary.json",
+      "bytes": 20091,
+      "sha256": "8a998cadfd3df0ab62eb4178ef6967e5778a05cbdbc91b9b3a9003eab5d1dcc6",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "development-record.tar.xz",
+      "bytes": 53884,
+      "sha256": "4ce2dcc10ebf4e7138b89a96e815219f1637c976261f498c043416b75aba8d91",
+      "mediaType": "application/x-tar"
+    },
+    {
+      "path": "local-browser-and-qa.tar.xz",
+      "bytes": 4752624,
+      "sha256": "a9a7bd6837ff6e03f0f3a9ce960684637393e75a402fd78eb5a559e453d0e741",
+      "mediaType": "application/x-tar"
+    },
+    {
+      "path": "local-runtime.tar.xz",
+      "bytes": 191640,
+      "sha256": "a17799de6f25e3232140e082e2a4b6d594d57affa9c9f83f94b3776021e347f2",
+      "mediaType": "application/x-tar"
+    },
+    {
+      "path": "publication-review.json",
+      "bytes": 1706,
+      "sha256": "c237c6af522abf566ca6be3946af4bd32f00e4c182cab6dae8d7b98fea934fd4",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "qa-archive-review.json",
+      "bytes": 1198,
+      "sha256": "92fe7302e82746d06f70be2105da3863c9b49db345a00eb5dbf3553c1f9aa3f8",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "runtime-archive-review.json",
+      "bytes": 1282,
+      "sha256": "27dd2d73b4171a73106d450acd2f01c780968fc6fe7c34a0753199c16b43c8bd",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "runtime-summary.json",
+      "bytes": 8360,
+      "sha256": "5fdb1e6c647fb0b997ce99bb38ca1626608ca6e3227714bd8edb60ecca2852ad",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "screenshots/desktop-overview.png",
+      "bytes": 185660,
+      "sha256": "f7b9fc805b5f639b8ba5c9b390683ddb6b514b4bfce856b904266705acbf14ef",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "screenshots/desktop-protection-gap.png",
+      "bytes": 223593,
+      "sha256": "002aeb5d2cafccba39a8b975e72fc195b3d3ad45d1deb713eff151cc5612aa2a",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "screenshots/mobile-operation.png",
+      "bytes": 204301,
+      "sha256": "2bcddcc41a49f3642d05f064cde04ac21f6630e7d09760fe3f2616b69c71a14c",
+      "mediaType": "image/png"
+    }
+  ]
+}
