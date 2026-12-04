@@ -2,6 +2,19 @@
 
 **Experimental, read-only financial verification for supported Uniswap swaps.** Aftercheck connects financial instructions with observed execution and produces exact, reproducible PASS / VIOLATION / UNKNOWN findings. The shared browser/Node engine supports a historical transaction inspector and a separately versioned prospective operation workflow. It is not audited and does not establish safety for real funds.
 
+## Capital Coordinator — local feature candidate, 4 December 2026
+
+The [Capital Coordinator guide](docs/capital/README.md) adds persistent SQLite
+commitments for independent cooperating agents on one shared capital lane.
+Clock, Echo and Tide use the existing F1 evaluator; the coordinator atomically
+admits compatible requests, retains uncertain exposure and closes an executed
+hold only when a qualified balance snapshot incorporates its effect.
+`npm run demo:capital` runs the local **Tomorrow Is Payday** scenario and a separate
+actual two-process oversubscription race after the documented isolated-tool setup.
+It exports both F1 and coordinator evidence for independent offline replay.
+This is cooperative advisory accounting, not custody or onchain spending
+enforcement. The Control Tower dashboard and public deployment remain separate.
+
 ## Outcome Contracts — product upgrade, 3 December 2026
 
 **Owner policy → Agent proposal → Quote → Exact prepared action → External execution → Verified outcome.**
@@ -22,8 +35,8 @@ identities. The explicit public v2 profile includes USDC proxy continuity and th
 observed quote-ID trailer; default SAFE sweep output remains unsupported.
 [Durable operation lineage](docs/agentic/LINEAGE.md) and an
 [owner-input preparation command](docs/agentic/TESTNET_PREPARATION.md) expose
-stable coordination interfaces. **No public swap was submitted and the new
-feature has not been deployed.** Live feasibility does not establish an
+stable coordination interfaces. **The new feature has not been deployed.**
+The linked public feasibility records do not themselves establish an
 owner-controlled prospective public-testnet outcome.
 
 ```bash

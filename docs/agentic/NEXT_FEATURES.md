@@ -6,7 +6,7 @@ lifecycle journal. The approved next implementation order is **F1 → F3 → F4*
 | Step | Scope | Dependency and current boundary |
 |---|---|---|
 | F1: Outcome-bound swaps | Freeze intent/policy, qualify the exact action, give financial feedback, bind external execution and replay supported outcomes | Finish the remaining source-bound F1 gates and stabilize identity, debit, attempt and settlement interfaces. |
-| F3: Shared capital reservations | Cooperatively coordinate one shared capital lane using persistent atomic admission and safe settlement accounting | Follows stable F1 ports. The coordinator, shared holds and snapshot settlement are not implemented. |
+| F3: Shared capital reservations | Cooperatively coordinate one shared capital lane using persistent atomic admission and safe settlement accounting | Implemented on the dedicated feature candidate; [actual interfaces, local demonstration and scoped qualification](../capital/README.md). Merge and deployment are separate. |
 | F4: Control Tower | A thin operator experience for mandate, obligations, agents, activity, operations and evidence | Follows functioning F1/F3 mechanisms; consumes their results instead of adding another financial engine. It remains planned. |
 
 Essential per-action conformance remains inside F1. **F2 monitoring is a separate
@@ -15,21 +15,23 @@ probes and alerts are not a prerequisite for the scoped F1 → F3 → F4 path an
 not currently running.
 
 Control Tower is the approved operator-facing product direction built on
-Aftercheck. Its planned **Tomorrow Is Payday** story uses a fictional treasury:
+Aftercheck. The **Tomorrow Is Payday** local demonstration uses a fictional treasury:
 1,000,000 illustrative units, a 400,000 required uncommitted reserve and 600,000
 initial strategy capacity. Three reference strategies propose 400,000, 350,000
-and 200,000 units against that common lane. These are approved scenario targets,
-not actual owner balances, current commitments, monetary savings or an implemented
-three-agent integration. The actual event ordering must determine which future
-requests fit. The shared reserve is a coordinator accounting condition and does
+and 200,000 units against that common lane. The F3 candidate implements these
+relationships with actual disposable local assets and independent processes;
+they do not describe owner balances, customer liabilities or monetary savings.
+The actual event ordering determines which requests fit. The shared reserve is a coordinator accounting condition and does
 not replace an F1 transaction-boundary reserve proof.
 
 The stronger local F1 demonstration, its separate positive control and preserved
 earlier violation are documented in [F1_PROTECTION_GAP.md](F1_PROTECTION_GAP.md).
 The additive [financial feedback and action ports](FINANCIAL_FEEDBACK_AND_ACTION_PORTS.md)
 expose exact comparison values, constructive WAIT responses and conservative
-admission/settlement inputs. Their development evidence does not establish F3 or
-F4 delivery. The later service responsibilities below remain design.
+admission/settlement inputs. Those F1 records do not by themselves establish F3 or
+F4 delivery. The [Capital Coordinator record](../capital/README.md) governs actual
+F3 support and its narrower implementation choices; the conceptual extension
+discussion below is preserved as design context. F4 remains planned.
 
 ## Implemented F1 extension ports
 

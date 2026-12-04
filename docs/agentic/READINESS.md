@@ -1,5 +1,12 @@
 # F1.1 prospective compatibility continuation — 4 December 2026
 
+**Historical F1 checkpoint.** The figures and achieved/planned statements below
+describe the earlier F1 qualification checkpoint and are retained as its record.
+They are not current request-dispatch authorization. The subsequent dedicated
+F3 candidate is documented in [Capital Coordinator](../capital/README.md), with
+separate local-only evidence, source identities and acceptance. It consumes no
+public RPC or Trading API allocation.
+
 This is an additive engineering checkpoint in the existing open PR #47,
 not a new product or a completed public execution. The previous complete
 readiness record is preserved verbatim in

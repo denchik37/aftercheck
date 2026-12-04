@@ -1,0 +1,19 @@
+{
+  "status": "FAILED",
+  "stage": "OBSERVE_OPERATION after actual external local execution",
+  "error": "CAPITAL_DEMO_RETRY_LIMIT",
+  "cause": "The first store implementation required the expensive asynchronous F1 validation to complete within an unchanged integer wall-clock second; repeated known clock rollback errors exhausted the bounded demo retry budget.",
+  "observed": [
+    "Clock accepted400k",
+    "Echo denied350k",
+    "Tide accepted200k",
+    "durable handoff survived store reopen",
+    "actual local Clock MATCH/SUCCEEDED/PASS and independently measured debit400k"
+  ],
+  "notAchieved": [
+    "snapshot closure",
+    "portable replay",
+    "second 100-unit race"
+  ],
+  "sourceBound": "Working candidate; source hashes were not saved before this first failing run. Final acceptance must use a later pinned run."
+}

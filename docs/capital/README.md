@@ -2,6 +2,53 @@
 
 F3 adds one persistent, advisory capital lane for cooperating local agents. It consumes the existing Outcome Contracts profile, journal and maximum executable debit. The retrospective inspector and F1 financial semantics retain their existing formats.
 
+## Run the local demonstration
+
+Use Node 24.22.3 or a compatible Node 24 release. From a clean checkout, install the pinned verifier and isolated execution tooling, then compile the existing reviewed contracts:
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm ci --prefix scripts/outcome-local-evm --ignore-scripts --no-audit --no-fund
+npm run setup --prefix scripts/outcome-local-evm
+npm run compile --prefix scripts/outcome-local-evm
+npm run demo:capital
+```
+
+The setup step retrieves pinned public contract sources; it does not contact a public blockchain or Trading API. Once the tooling is installed, `npm run demo:capital` is the normal one-command demonstration. In Windows PowerShell, invoke `npm.cmd` if that installation's `npm.ps1` is blocked; no execution-policy change is required. Native Windows execution remains separately unverified until explicitly recorded.
+
+The command starts fresh loopback-only Anvil processes, provisions plain 18-decimal test assets and actual Uniswap contracts, and runs Clock, Echo and Tide as separate Node processes. The reserve is 400,000 of an observed 1,000,000-unit treasury. Clock's 400,000 hold leaves 200,000; Echo's 350,000 proposal is refused; Tide's 200,000 fits. An explicit separate execution harness submits Clock's frozen action after durable handoff. Its successful receipt still leaves the hold outstanding. A hash-bound canonical balance observation then incorporates the debit and atomically closes Clock: balance 600,000, remaining hold 200,000, available zero.
+
+A second fresh environment performs the actual simultaneous 100/40/35 race. Either client may win. If Echo wins, its proven unused hold is canceled before a separately identified ordered Clock 40-unit settlement demonstration. That continuation ends at balance 60, reserve 40, no holds and available 20. The race winner is never predetermined.
+
+The output directory contains separate public-reviewable `evidence/` directories and local `private-store`, `private-credentials`, and `private-requests` directories. Do not publish those private directories. CI uploads only explicitly named evidence paths. The evidence includes independent expectations, actual execution records, operator stages, a separate F1 dossier, a coordinator package, and separate-process network-guarded replay results. Plain test units are not dollars or real payroll liabilities.
+
+For subsequent operator inspection, use the displayed scenario directory:
+
+```sh
+npm run capital -- view --directory output/capital-EXAMPLE/tomorrow-is-payday
+npm run capital -- events --directory output/capital-EXAMPLE/tomorrow-is-payday
+npm run capital -- export --directory output/capital-EXAMPLE/tomorrow-is-payday --out historical-capital.json
+npm run replay:capital -- historical-capital.json
+```
+
+Generic exports report source revision `UNRECORDED` unless the SDK exporter is supplied a verified source revision. The rehearsed demonstration supplies its actual Git revision and source-file digests. The replay script disables network entry points; the demonstration additionally invokes it with Node's read-only filesystem permissions. No replay opens or restores the live coordinator store.
+
+## Interfaces for Control Tower
+
+| Consumer need | Actual interface |
+|---|---|
+| Treasury, reserve, commitments, available capacity, deficits and attention | `getCapitalView(store.read(token), evaluatedAt)` |
+| Mandate activation/pause/revision | `store.execute(token, ACTIVATE_POLICY / PAUSE / RESUME)` |
+| Owner-approved frozen operation | `REGISTER_OPERATION` with the initial F1 journal |
+| Agent preparation and shared admission | `UPDATE_OPERATION`, then `ASSESS_AND_HOLD` with expected journal head and lane revision |
+| External handoff and uncertain response | `HANDOFF`, `MARK_UNCERTAIN`; read the committed journal before any external executor request |
+| Observation and safe settlement | `OBSERVE_OPERATION`, then `RECONCILE_SNAPSHOT` with explicit qualifying reservation IDs |
+| Ordered actual activity | `store.events(token, {afterSequence, limit})`; the operator CLI provides a compact projection |
+| Operation / attempt drilldown | Authoritative `state.operations[].journal`, `state.reservations[]`, and existing F1 projections |
+| Historical evidence | `store.exportEvidence(token, {sourceRevision})`, `replayCapitalPackage(package)` |
+
+All mutation requests contain `idempotencyKey` and `expectedLaneRevision`. Revision mismatch returns an unavailable result without silently applying a stale request. The caller rereads and uses a new request key for changed payload. After a lost response, retry the unchanged request/key and inspect the historical result plus current state. Agent clients consume actual structured refusals and wait with the owner minimum unchanged. `RUN AGENTS` can invoke `runCapitalAgent()`/the documented reference processes; it must not imply a wallet execution request. This is a domain handoff, not a completed Control Tower dashboard.
+
 ## Checkpoint C1 — identities, observation and exact accounting
 
 Prepared on 2026-12-04 from F1 commit `d59a3534a26c7711f9750ccdf9f4084af2316f10`, tree `159200077c5d36202eddc08cef14301ffd294976`. This is a separate feature branch. Nothing here establishes a merge, hosted deployment or public-chain coordination.
