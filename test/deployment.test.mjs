@@ -57,14 +57,29 @@ test('static publication includes only reviewed browser modules, genuine evidenc
   walk(web);
   const manifest = JSON.parse(read('web/assets/browser-build.json'));
   const approvedModules = ['browser-engine', 'json-codec', 'evidence-core', 'verify-core', 'uniswap',
-    'policy', 'values', 'report', 'amounts', 'browser-export', 'browser-workspace', 'token-precision'];
+    'policy', 'values', 'report', 'amounts', 'browser-export', 'browser-workspace', 'token-precision',
+    'outcome-workspace','outcome-contracts','outcome-router','outcome-api-json','outcome-quote','outcome-package',
+    'outcome-engine','outcome-deployments','outcome-preflight-state','outcome-reconcile','outcome-token-boundary','outcome-feedback'];
   const approvedAssets = approvedModules.map(name => 'assets/' + name + '.js');
+  const outcomeCases=[['accepted','accepted'],['violation','policy-violation'],['mismatch','execution-mismatch'],['unknown','reserve-unknown']];
+  const outcomeFiles=outcomeCases.map(([name])=>'evidence/outcome-'+name+'.json');
+  // Exact separately retained actual development captures; source and full
+  // experiment chronology are documented in F1_PROTECTION_GAP.md. No scaled data.
+  const protectionCases=[['protection-gap','4aedebe8017c10fa931d8e397ac401a5acf23936bfd2375eead1830ca940661d'],
+    ['protected-positive','444e74ab3329b1e7c7a938475553117c385d74d67b90cf218455f34855d1c58b']];
+  for(const[name,hash]of protectionCases){
+    const file='evidence/outcome-'+name+'.json';outcomeFiles.push(file);
+    assert.equal(createHash('sha256').update(readFileSync(new URL(file,web))).digest('hex'),hash,'New controlled sample bytes must retain their original capture identity');
+  }
   assert.deepEqual(manifest.assets.map(asset => asset.path).sort(), approvedAssets.sort());
   assert.deepEqual(published.sort(), ['inspector.html', 'workspace.css', 'report-viewer.html', 'evidence/sepolia.json',
+    'outcomes.html','outcomes.css',...outcomeFiles,
     'assets/browser-build.json', ...approvedAssets, ...cases.map(([name]) => 'samples/' + name + '.json')].sort());
-  // Deliberate budgets include the 184 kB retained capture and a small native ES-module graph.
+  // Two separately loaded native workflows plus six complete local-EVM packages.
+  // The new packages include both pre-execution and actual runtime observations.
   const bytes = published.reduce((sum, path) => sum + readFileSync(new URL(path, web)).length, 0);
-  assert.ok(bytes < 512 * 1024, 'Keep the complete static workspace below 512 KiB');
+  assert.ok(bytes < 3 * 1024 * 1024, 'Keep both static workflows and complete controlled packages below 3 MiB');
+  for(const[name,fixture]of outcomeCases)assert.deepEqual(readFileSync(new URL('evidence/outcome-'+name+'.json',web)),readFileSync(new URL('examples/outcomes/'+fixture+'/outcome-package.json',root)),'Controlled sample must preserve the exported package exactly');
   assert.ok(readFileSync(new URL('evidence/sepolia.json', web)).length < 256 * 1024);
   for (const asset of manifest.assets) {
     const data = readFileSync(new URL(asset.path, web));
@@ -126,4 +141,18 @@ test('DigitalOcean launch files describe the same static-only manual release', (
   assert.match(deployTemplate, /^spec:/);
   assert.doesNotMatch(deployTemplate, /deploy_on_push:/);
   assert.match(deployTemplate, /repo_clone_url: https:\/\/github\.com\/denchik37\/aftercheck\.git/);
+});
+
+test('ordinary CI cannot dispatch authenticated public-RPC CRE simulation', () => {
+  const workflow = read('.github/workflows/cre.yml');
+  const [compile, simulate] = workflow.split(/^  simulate:\s*$/m);
+  assert.ok(simulate, 'The optional simulator remains available for an authorized manual run');
+  assert.match(compile, /workflow_dispatch:\s+inputs:\s+run_public_simulation:[\s\S]*?default: false\s+type: boolean/);
+  assert.match(compile, /^  compile:\s*$/m);
+  assert.doesNotMatch(compile, /^    if:/m, 'The ordinary compilation gate remains unconditional');
+  assert.doesNotMatch(compile, /secrets\.CRE_API_KEY|scripts\/cre-simulate\.mjs/);
+  assert.match(simulate, /^    if: github\.event_name == 'workflow_dispatch' && inputs\.run_public_simulation == true$/m);
+  assert.match(simulate, /secrets\.CRE_API_KEY/);
+  assert.equal((simulate.match(/node scripts\/cre-simulate\.mjs /g) ?? []).length, 3);
+  assert.match(simulate, /Consume and verify actual simulation results/);
 });

@@ -43,6 +43,10 @@ jobs:
           npm run demo 2>&1 | tee output/demo.log
       - name: Validate persisted public example output
         run: node scripts/check-public-example-inspection.mjs output/demo/pass
+      - name: Recompute controlled Outcome Contracts with networking disabled
+        run: |
+          set -o pipefail
+          npm run demo:outcomes 2>&1 | tee output/outcome-demo.log
       - name: Replay retained optional corroboration without networking or CRE packages
         run: |
           set -o pipefail
@@ -58,7 +62,7 @@ jobs:
   browser:
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     env:
       AFTERCHECK_BROWSER_VENV: /tmp/aftercheck-browser-venv
     steps:
@@ -85,6 +89,9 @@ jobs:
       - name: Exercise transaction workspace and replay its actual exported packages offline
         run: |
           "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-browser-workspace.py --local --out output/browser-workspace
+      - name: Exercise Outcome Contracts and replay downloaded packages offline
+        run: |
+          "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-outcome-workspace.py --local --out output/outcome-browser --live-package docs/agentic/evidence/live-2026-12-03/phase-04/outcome-package.json
       - name: Inspect reports in an offline disposable browser
         run: |
           mkdir -p output/browser
@@ -105,5 +112,64 @@ jobs:
             output/browser-core/
             output/browser-workspace/
             output/hosted-local/
+            output/outcome-browser/
+          if-no-files-found: error
+          retention-days: 30
+  outcome-evm:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - name: Install isolated pinned execution tooling
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix scripts/outcome-local-evm --ignore-scripts --no-audit --no-fund
+      - name: Compile pinned official contracts
+        run: |
+          npm run setup --prefix scripts/outcome-local-evm
+          npm run compile --prefix scripts/outcome-local-evm
+          node scripts/outcome-local-evm/compile-public-permit2.mjs
+          node scripts/outcome-local-evm/compile-public-signature-checker.mjs
+      - name: Verify public source comparisons without blockchain requests
+        run: |
+          node --test scripts/outcome-local-evm/runtime-proof.test.mjs scripts/outcome-local-evm/public-runtime-proof.test.mjs scripts/outcome-local-evm/public-signature-proof.test.mjs
+      - name: Reproduce local clock skew and verify explicit block scheduling
+        run: node --experimental-strip-types --test scripts/outcome-local-evm/local-clock.test.mjs
+      - name: Execute four real disposable loopback-only operations
+        run: |
+          set -o pipefail
+          npm run demo --prefix scripts/outcome-local-evm 2>&1 | tee scripts/outcome-local-evm/output/controlled-run.log
+      - name: Execute favorable-quote protection gap and replay both complete packages offline
+        run: |
+          set -o pipefail
+          node --experimental-strip-types --test scripts/outcome-local-evm/protection-gap.test.mjs 2>&1 | tee scripts/outcome-local-evm/output/protection-gap-tests.log
+      - name: Execute complete API metadata format on the disposable local EVM
+        run: |
+          set -o pipefail
+          node --experimental-strip-types scripts/outcome-local-evm/run-metadata-suffix.mjs 2>&1 | tee scripts/outcome-local-evm/output/metadata-execution.log
+      - name: Retain controlled execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: outcome-evm-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            scripts/outcome-local-evm/output/cases/
+            scripts/outcome-local-evm/output/qualification.json
+            scripts/outcome-local-evm/output/runtime-source-comparison.json
+            scripts/outcome-local-evm/output/execution-record.json
+            scripts/outcome-local-evm/output/compiled/source-hashes.json
+            scripts/outcome-local-evm/output/controlled-run.log
+            scripts/outcome-local-evm/output/metadata-suffix-*/
+            scripts/outcome-local-evm/output/metadata-execution.log
+            scripts/outcome-local-evm/output/clock-regression-*/
+            scripts/outcome-local-evm/output/protection-gap-*/
+            scripts/outcome-local-evm/output/protection-gap-tests.log
+            scripts/outcome-local-evm/output/compiled/public-*.json
           if-no-files-found: error
           retention-days: 30

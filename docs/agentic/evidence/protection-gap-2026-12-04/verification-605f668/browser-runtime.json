@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-03T22:44:47.589868+00:00",
+  "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "pythonVersion": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "playwrightVersion": "1.62.0",
+  "chromiumExecutable": "/tmp/chromium",
+  "chromiumVersion": "Chromium 152.0.7977.0",
+  "chromiumSha256": "0144b4a0f456005a8185bb6a4629e909c8dd1f162b557364aaf5f1b12d4c1dc6",
+  "nodeVersion": "v24.22.3",
+  "npmVersion": "11.19.1",
+  "browserRuntimeAcquisition": "Existing primary Python/Playwright installation and previously retained /tmp/chromium reused. No Python, Playwright, or browser download/install performed for this verification.",
+  "chromiumPriorRecord": "Matches prior final-qa-4f599c4 binary SHA256 0144b4a0f456005a8185bb6a4629e909c8dd1f162b557364aaf5f1b12d4c1dc6"
+}

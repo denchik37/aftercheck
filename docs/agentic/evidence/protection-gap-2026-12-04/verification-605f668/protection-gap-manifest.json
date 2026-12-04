@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "aftercheck.local-experiment-manifest.v1",
+  "experiment": "PROTECTION_GAP",
+  "source": {
+    "commit": "605f66881a5943be3421cd05993d93fed57492e8",
+    "tree": "3689d4488bbc1c982b169e5bdf13bd4514b838b1",
+    "workingTreeDirty": false,
+    "sourceFilesSha256": {
+      "scripts/outcome-local-evm/compile.mjs": "eafcc0edf1079f350d596c10077afa876a4ba204ee5655a5ca5ebff7d7a54187",
+      "scripts/outcome-local-evm/contracts/ControlledAssets.sol": "117c3242edb811c6310285dab85ae86ca484cd2b15f83e300b2c68af2d55d3d5",
+      "scripts/outcome-local-evm/local-amm-oracle.mjs": "a70dd67ea66d02946447f46f8681e4141061325b40e66bd4c630e42487de2f84",
+      "scripts/outcome-local-evm/local-clock.mjs": "6f57a2836399d5770e03b6926442e2cbfdb6810d27fc060817befcdbbc93f674",
+      "scripts/outcome-local-evm/package-lock.json": "39bee4d087a8fc76acf06cbe0a534d6980af6eecb3aa042462ea73aced7de6a3",
+      "scripts/outcome-local-evm/package.json": "d372b08a61b3e5da82f9d2f04da0e39d918c94c8442cf08e67faa496e70096aa",
+      "scripts/outcome-local-evm/protection-gap.test.mjs": "6eae7d1808931f53991a4dcad615244bd2be64e40e646dd22cdd37a58da9e756",
+      "scripts/outcome-local-evm/run-protection-gap.mjs": "a2763f1eddb3d78a11cfc7d37b50bee3d187d4b3dc3e087088f81bd821308d41",
+      "scripts/outcome-local-evm/runtime-proof.mjs": "948848d974cf6dbf1e4b4324f7b2440f5129afefabbfb6c7d5abd9548228f03c",
+      "scripts/outcome-local-evm/setup.mjs": "bee1206924964335909fdfb83520bbae58c571d14398078ebcedbe47edab5e65",
+      "src/amounts.ts": "3e96687bf76db258e4edb037007e4aebb82c1fcdf5fd8f9d3f27f171f4954012",
+      "src/browser-engine.ts": "fccbf85cde9661380f3de86793ba3d1b95a92ef2b3cbd70961a2c2379a5577fd",
+      "src/browser-export.ts": "71159e154950506c884fc3ac41bd6eca18a1051e076975b5e90bbc98fcfc6097",
+      "src/browser-workspace.ts": "a6bd9a046807c49861241c157e20e129beba00cfa60dd944aa06c04a95cfbdd4",
+      "src/collect.ts": "94f9206513eed69af7907f664d24dd3a2136f5a0edaa761def53238d221ab363",
+      "src/corroboration.ts": "0b857ea27eac87f7c235ac38e6e4e9e261e3407f4b69fc4a22e62ef4191cc0d3",
+      "src/evaluate.ts": "f025baac2fee8cb30068f2cbf0d84636e214172d9909aa12fbbe73968c495ef0",
+      "src/evidence-core.ts": "e33548d04f8780afc0f6c4865adeb6773d19c4c2b93b6046040e9edf8959e7a1",
+      "src/evidence.ts": "f097ed536873cbe63d4a8d7eee85672f9d3d592d8855eaeb669eb2c41d944013",
+      "src/inspect.ts": "25c3ab203ecd25355f504ce1045cd4d6d4e1824cf686f983cbca8d0681ff850c",
+      "src/io.ts": "bdccbaf8b5ba0f070f2ba2b6ea869629d49857027f8d919c7cea7975affcac5a",
+      "src/json-codec.ts": "c385f8024f444fe9af1a32463fe886c809d5aad63dc8c170b69608dc0f322638",
+      "src/json.ts": "c020ea609481a77db4a1551bb9c52f72ab322c8cbaa3f150589411a8bc79c3a3",
+      "src/outcome-action-ports.ts": "4049b3586f87c0ae6eaee6bd5ac3c1a64fc4c69bffa43738ad2c3d0bbeb2c120",
+      "src/outcome-agent.ts": "0be0aa0c7f8404fd3bb11e4b5faa9b1dc58b874d1169e7ca0a9fadc585d7f687",
+      "src/outcome-api-json.ts": "1dd2ef0db290b47de9ce92a6d8ba14aa2849497fe71bf0235135ee8df563eeef",
+      "src/outcome-collect.ts": "cab6923d87f76f2d3e64d9e4bfd5f547d8f56e29ada56348434803dc8a30c034",
+      "src/outcome-contracts.ts": "cd4bc21a2e5dfe66851398ff5eee412f6a82db4f534639875961f16849760bd2",
+      "src/outcome-deployments.ts": "6c750b5f1fdfc71d4108ad85b8c2c801f4032489c6acf303810a8161de3ee0ee",
+      "src/outcome-engine.ts": "c2de6f20ebe3fcbe1292dc7a33b3c7283c9c6a4dbc85161476b96881944bb7bf",
+      "src/outcome-feedback.ts": "caaf0c207dfd28a3044ffb1dc34adcbb64676d2d222fcb912b75fe6669c22d4b",
+      "src/outcome-journal-file.ts": "1bc7b6418aaa535a133070941c019e56afc803f06a813bb7c3741731326a73d4",
+      "src/outcome-lineage.ts": "4fc300bdf98fe248e0ad46b9d9541ac22a89c802fe839e8f7d7e82a4eb2f0aa0",
+      "src/outcome-package.ts": "624543ceaa0659c9e0d0dc40f90bab58b2f1c2a2de316b419d172c07528ef385",
+      "src/outcome-preflight-state.ts": "fe87a93210e4b6ecf473cd15d0cf10fc5cd8c7545fe02617bf635641d842deae",
+      "src/outcome-quote.ts": "dfeac822c6a679d164eeb2735337b88030c5236d3a524ee96a73aceff3ad00c1",
+      "src/outcome-reconcile.ts": "80365f064ecb72625f56c2515ac287d5c81db6bb7839fab5c3cbc9f93b022faf",
+      "src/outcome-request-budget.ts": "4f1c773a7d6a2be58ff2292ddbabbffba0dbc776e26944adb70c0147547b1a5e",
+      "src/outcome-router.ts": "025792b254084be3b486152f5a4b2c3114e62ded068f724af8c42e2e35deea6e",
+      "src/outcome-testnet.ts": "2b284985bafbb76eae17b86ccbf425bae3d91aa8334bdb9aa0e93e001441258c",
+      "src/outcome-token-boundary.ts": "7b2d70e0c3f5e31f17815cf0f245aac8c65a0071d8ec4f6aee8d9745a3262fe8",
+      "src/outcome-trading-api.ts": "fd30de9b70df3a10966a1794d6271615bb02cc69eb0a22210f0f648a5f264631",
+      "src/outcome-workspace.ts": "d963be5112dcf390edcf0636b87bfe13b627fcca6d662552866a953149a42903",
+      "src/output.ts": "cab1a833df8c95fdd7f9e9edc199740b5eca7a2542030cbe30c00d976ffdf8bf",
+      "src/policy.ts": "7a54c54fc10dcd3da9856b09e29b91d0969fddb4e529c4e93b4e959e31dfdd3e",
+      "src/report.ts": "4020059f4eb0d9697c6931551cf1c37c4ffd9928ff44ae09d88642044e768311",
+      "src/rpc.ts": "fb59b26dad316a1d432babd4d2711b0232d7615b2cdb7d421d40912da581e3de",
+      "src/token-precision.ts": "9e84d2dc85ff6f9ae05d5bf393360c7f3af5004e17b3075bed68cd6477207ff9",
+      "src/uniswap.ts": "bc1bb8380ffe04fa9a803a7dc864c2e9ee348d04db1c7b7d487a5a26aa3dfc3a",
+      "src/values.ts": "b45927d058520466b80879727cd119878ea3e4be7e7f3e9f60d59e696fb6fd0a",
+      "src/verify-core.ts": "cda9fce2176f1a6b4690cf3d7cae7cddd2a4f264a7dbd1caf7744fcc65a5bf8d",
+      "src/verify.ts": "b8188051625910fcad45e3a1b686ee7b46eb5343354fcc4716c60de270e87619"
+    }
+  },
+  "files": {
+    "adverse-protection-gap/actual-execution.json": {
+      "sha256": "2bb3f67e4e749b09523245650a93a6e1e1e80d06527499d221e36f69d104d992",
+      "bytes": 25316
+    },
+    "adverse-protection-gap/clock-before-send.json": {
+      "sha256": "b519d97b9efb2818793ad6582c975250d8d11647af3838c8be2b4374f46eb5c7",
+      "bytes": 402
+    },
+    "adverse-protection-gap/denied-action-override-before-move.json": {
+      "sha256": "714fab9b9521a44eb82e44412651db9db3f44527584f2c2bc8ff29e55326edde",
+      "bytes": 1860
+    },
+    "adverse-protection-gap/execution-evidence.json": {
+      "sha256": "47412b9a8edb65c7c2b87f3b388a29b037bee9ba2f9d5d33b042b4b838df4a07",
+      "bytes": 176581
+    },
+    "adverse-protection-gap/independent-measurements.json": {
+      "sha256": "9882030d4aed2a97cd5bf63917f72b3d3d51a8c77e48bdf65a5a18ea75ab00ae",
+      "bytes": 1227
+    },
+    "adverse-protection-gap/operation-before-quote.json": {
+      "sha256": "c454408bedfb18cb976b612175f9f7a1ddb011b11b0f35ec05486e9057551c2b",
+      "bytes": 1890
+    },
+    "adverse-protection-gap/outcome-from-actual-run.json": {
+      "sha256": "44fe0e06c31d2eca14f7bb1aa0a49a428f40c892fa21c0426db4791ff9ab872b",
+      "bytes": 5629
+    },
+    "adverse-protection-gap/outcome-record.json": {
+      "sha256": "ff4fb9611ddf0bddb5c49cbaaf03224fe474d5f2b1fb7e41409e9ec0d2e30f69",
+      "bytes": 351780
+    },
+    "adverse-protection-gap/package/execution-evidence.json": {
+      "sha256": "7d7d5359f2d89de2c47eb166d5dfa44fc8ab09b116d35f52db1ac9016ab63d2a",
+      "bytes": 174479
+    },
+    "adverse-protection-gap/package/intent.json": {
+      "sha256": "3abd5b723db50e2fef765f20b90fe55034f1b52f005f3f2397db73ca3370f507",
+      "bytes": 782
+    },
+    "adverse-protection-gap/package/manifest.json": {
+      "sha256": "48848bbb5b23776683204920b9777e8e911ca09bc184d8a10d743945dd1109bf",
+      "bytes": 1461
+    },
+    "adverse-protection-gap/package/operation.json": {
+      "sha256": "91e77863b43e683d5c822c013572edbdf1a2b95dcf817d4ce7181e05ec5f94db",
+      "bytes": 1671
+    },
+    "adverse-protection-gap/package/outcome-package.json": {
+      "sha256": "4478eea90617a5022470f64507b53676745948a5841eecb2371def6025ff5dc6",
+      "bytes": 364623
+    },
+    "adverse-protection-gap/package/outcome.json": {
+      "sha256": "0a505e3079f37d17731796a016c681686cb21e2f33c130055aa6a2cb1dbf7460",
+      "bytes": 4959
+    },
+    "adverse-protection-gap/package/outcome.md": {
+      "sha256": "4acb1c684f1d86e8199a0fc74012fd454db9e069420c5b0ab6cc1a4f0c2cc956",
+      "bytes": 3366
+    },
+    "adverse-protection-gap/package/policy.json": {
+      "sha256": "579363f196b884ee3b54d834355e69b52797875bf0c756a33f4f896e7f3468c5",
+      "bytes": 659
+    },
+    "adverse-protection-gap/package/preflight-state.json": {
+      "sha256": "89e4d9fc5ce6afd7564db3357d7cca7ee5cb2b1325fdd9bec56a7842c08cac8b",
+      "bytes": 169614
+    },
+    "adverse-protection-gap/package/preflight.json": {
+      "sha256": "ff2c943139e40ebe87db9099d0c3add4cd530aec3806dd1173b53ae81ae72cf4",
+      "bytes": 6206
+    },
+    "adverse-protection-gap/package/prepared-execution.json": {
+      "sha256": "891406d709592db1a6fb2d161075a8778bcf3e9d7ef250ffaa70b8d15717ad42",
+      "bytes": 2001
+    },
+    "adverse-protection-gap/package/quote.json": {
+      "sha256": "21c03699a19d1034d81b259a26d174cfeb97e7b573129ebbea92829a83360d27",
+      "bytes": 3393
+    },
+    "adverse-protection-gap/package/README.txt": {
+      "sha256": "a9682bd057016f9ea708e08639daddef97b22325979273976fc064b624f41fe1",
+      "bytes": 1207
+    },
+    "adverse-protection-gap/package/registrations.json": {
+      "sha256": "191c9c10f146e0989745adf1e76443def7f436429c1b553d878585d9d83af319",
+      "bytes": 511
+    },
+    "adverse-protection-gap/post-move-measurement/quoter-observation.json": {
+      "sha256": "c58959b0228a9a608b88c82925f502b6cdeee765ef45c3d992b2728ec55638d3",
+      "bytes": 1200
+    },
+    "adverse-protection-gap/post-move-measurement/quoter-request-before-read.json": {
+      "sha256": "5ed2e22f8081db738382230b10d36a351afe80d1ae1870f124ec5f1c99897154",
+      "bytes": 624
+    },
+    "adverse-protection-gap/preflight-before-send.json": {
+      "sha256": "db60c8380a61751be6fec196153e72c4fa0e82f6d5d4198e7b09ded2f58faf3e",
+      "bytes": 7761
+    },
+    "adverse-protection-gap/preflight-state-before-send.json": {
+      "sha256": "309c7d5ad252cd89d2091026abe5d77e2fcce95e0ebba210d4ced426031d3498",
+      "bytes": 170776
+    },
+    "adverse-protection-gap/prepared-before-send.json": {
+      "sha256": "69a40f754e2cad66c1d17c9432fef90f446665c16a539e170f41694373eaeefc",
+      "bytes": 2083
+    },
+    "adverse-protection-gap/prospective-record-before-execution.json": {
+      "sha256": "ad73f6110f6b8c8ef3d482d5b7676e964a63b5fb7f4df87c7916f97e96ae8301",
+      "bytes": 176798
+    },
+    "adverse-protection-gap/quote-before-send.json": {
+      "sha256": "ff079e588bac3d262bd4fefee7f440b08b912e165482b207f8be36c8d9324d06",
+      "bytes": 3438
+    },
+    "adverse-protection-gap/quoter-observation.json": {
+      "sha256": "43aa76f066ab4a54c564f6f77ddf6a8643d7dd54b97f97a31d1de28473e8a8fa",
+      "bytes": 1200
+    },
+    "adverse-protection-gap/quoter-request-before-read.json": {
+      "sha256": "b8580056ed0cc5af74764c3119b6799977c1317ddcec9e936bcc676bd0aa977e",
+      "bytes": 624
+    },
+    "adverse-protection-gap/state-after-market-move-before-send.json": {
+      "sha256": "57cd628fea39a53f00ebc99b1b6e633cb3892d88f7e30148277d5ef1fb73c604",
+      "bytes": 7344
+    },
+    "adverse-protection-gap/state-at-quote.json": {
+      "sha256": "a853e2a01333e5501a798733aa07bab198781381ce21457ea78248641c8adbb6",
+      "bytes": 7343
+    },
+    "compiler-source-manifest.json": {
+      "sha256": "ccb276f37b9642c128b474747b65bd9eefce0d8e729023281c3163360cff3dd6",
+      "bytes": 25495
+    },
+    "events.json": {
+      "sha256": "2c7032f5e795fb01b0518f760771c58525147389124b2f92fb0d9b47da504b4b",
+      "bytes": 5336
+    },
+    "market-move/actual-execution.json": {
+      "sha256": "0cfa5c386d28b77816148ead11a5ff2db5d6dfb42ded1d70c493b1b19cca55a2",
+      "bytes": 25266
+    },
+    "market-move/clock-before-send.json": {
+      "sha256": "5445c28819e1fdf5352a745c64ab5c72ad2697287eacbbaf8f799ba0db359912",
+      "bytes": 402
+    },
+    "market-move/prepared-before-send.json": {
+      "sha256": "a9ec2de9347d1e7f207a25864a4f2acf38e865b6a557001729592a4815d71d72",
+      "bytes": 1582
+    },
+    "market-move/quoter-observation.json": {
+      "sha256": "3b63e0df1895723f893f24dbab63fedabcf9c68200d4f30e1a90b367d3109c46",
+      "bytes": 1212
+    },
+    "market-move/quoter-request-before-read.json": {
+      "sha256": "d170dadd9b8046ed77281a256a45fb516d9f208826fb1b6e314bb8f2543243ab",
+      "bytes": 624
+    },
+    "market-move/state-before.json": {
+      "sha256": "d5117d7123497075013b0b25969b458623a94fddf331d49c6536bb681463ff68",
+      "bytes": 7312
+    },
+    "parameters-before-execution.json": {
+      "sha256": "646109bdd3e378e1154b72bf49c4b614237fc08da00a2fe42b90326dc997a383",
+      "bytes": 527
+    },
+    "positive-control/actual-execution.json": {
+      "sha256": "116199a2d74fe8454e26eab2b4ffc305591aa468b6a7b36505db68c5a8d4cafc",
+      "bytes": 25310
+    },
+    "positive-control/clock-before-send.json": {
+      "sha256": "4d56f80c4c0af5317d18a741430a71e327b097110a70a9416e6d385ae0db6b1b",
+      "bytes": 402
+    },
+    "positive-control/execution-evidence.json": {
+      "sha256": "f2a21cf156b46f238d141761ae9b8338abf584177f6bae86cc59b6e8938f4232",
+      "bytes": 176580
+    },
+    "positive-control/independent-measurements.json": {
+      "sha256": "0c1757ff28bd0ff20dcc0ed619444de24dfc36502c75a2fc4f7db7f6818023c2",
+      "bytes": 1120
+    },
+    "positive-control/operation-before-quote.json": {
+      "sha256": "0416f4009878c086e2fd1f9fea36ef0b0c7a88544ed7a19ad4c1849d2abde8bc",
+      "bytes": 1807
+    },
+    "positive-control/outcome-from-actual-run.json": {
+      "sha256": "383f4fe470a1fd07dfbaacb06f63a27232756ebba9c61390d956da0edc4d4021",
+      "bytes": 5608
+    },
+    "positive-control/outcome-record.json": {
+      "sha256": "f0670c8d6dd96225568971bcd602c84fb1a121b130b607476165a9c6d716c915",
+      "bytes": 351678
+    },
+    "positive-control/package/execution-evidence.json": {
+      "sha256": "31531e8e26af308286febed8b3b77fe77f801ae93573999be10e2814b82b0b9c",
+      "bytes": 174478
+    },
+    "positive-control/package/intent.json": {
+      "sha256": "5fc9244e70d199df64489bb4966960a76ff5ea54220a2febf7461cb6771c15da",
+      "bytes": 705
+    },
+    "positive-control/package/manifest.json": {
+      "sha256": "b341b27d006408a272a69c69d12877bf63adf89497dde842340a4feb4de054d7",
+      "bytes": 1461
+    },
+    "positive-control/package/operation.json": {
+      "sha256": "0f5c8afbd0330e0cc1f2c1c12b1b6396c181040397365ffe553431158042daf8",
+      "bytes": 1588
+    },
+    "positive-control/package/outcome-package.json": {
+      "sha256": "09c52b605cf1c561bd1354e6b6a751cb562b3f7bd1fb2265b929d79e21c752bb",
+      "bytes": 364499
+    },
+    "positive-control/package/outcome.json": {
+      "sha256": "c62ef70aa593f60173a26860c96d9875e110d524fdd0886d4060fc6aabb65170",
+      "bytes": 4938
+    },
+    "positive-control/package/outcome.md": {
+      "sha256": "cd52570e008c51dcdde1945d45a3d341a15344932218a07523c3f2db6b6ff31d",
+      "bytes": 3345
+    },
+    "positive-control/package/policy.json": {
+      "sha256": "9dfd933254c723f405ef25b3800d05069584c712494b9f089d5f4d84f1701a42",
+      "bytes": 653
+    },
+    "positive-control/package/preflight-state.json": {
+      "sha256": "7d5d38a76d86561c11563049909c90ad2f85909b2ec87fbfd62f0a9051ac5512",
+      "bytes": 169614
+    },
+    "positive-control/package/preflight.json": {
+      "sha256": "e9c03c0e32f9271a948fc211cc5b70339f6b5e7fc69a254fb305c490ca0d284c",
+      "bytes": 6205
+    },
+    "positive-control/package/prepared-execution.json": {
+      "sha256": "fdc1a12b22495c9b26cb76cf31c5b0834c3e75ec5c81344701d3671b7918afde",
+      "bytes": 1995
+    },
+    "positive-control/package/quote.json": {
+      "sha256": "20035b155360da70d6ab3b77db207409b3d05dd0f627fe622d541a9ccfcd9739",
+      "bytes": 3387
+    },
+    "positive-control/package/README.txt": {
+      "sha256": "a9682bd057016f9ea708e08639daddef97b22325979273976fc064b624f41fe1",
+      "bytes": 1207
+    },
+    "positive-control/package/registrations.json": {
+      "sha256": "58ccb8fdc81b13667e40a040e1da0764805383d73eeabee5d5d2f8052bc05f65",
+      "bytes": 505
+    },
+    "positive-control/preflight-before-send.json": {
+      "sha256": "c9bd76c4376e65b0029d3108301b5d4b0b4c09121a35549141e779b0370f2f22",
+      "bytes": 7760
+    },
+    "positive-control/preflight-state-before-send.json": {
+      "sha256": "0046b22dd3aab91c0732623402844c5bd54d22f29ac7220f4cea5eee08ad0f63",
+      "bytes": 170776
+    },
+    "positive-control/prepared-before-send.json": {
+      "sha256": "b50bc33c69e31f8b9d531bdf3f64473245ec108f8b2efef4a3e2793dac5236de",
+      "bytes": 2077
+    },
+    "positive-control/prospective-record-before-execution.json": {
+      "sha256": "10d1abfe6795d384d632da97b780f1e745842b5dbccad46e4f9ffa83f6fe3ab6",
+      "bytes": 176703
+    },
+    "positive-control/quote-before-send.json": {
+      "sha256": "f4252bf0ae20ac390135e7e1e1b52320c0e6df3b4ad400902bea3d1a2b70a971",
+      "bytes": 3432
+    },
+    "positive-control/quoter-observation.json": {
+      "sha256": "83b6cc04f8f5c6936c50ade04e79c1e01d23d84880358203bd250d2a4f388500",
+      "bytes": 1200
+    },
+    "positive-control/quoter-request-before-read.json": {
+      "sha256": "661745c0e437658ef0ac9decf5577ef6f066b8ea97ee24655dffc809eaaddc02",
+      "bytes": 624
+    },
+    "positive-control/state-at-quote.json": {
+      "sha256": "d617ae05bc39326789c5d629a0bacd5f678bd80157075a957a95ce503b4f563e",
+      "bytes": 7340
+    },
+    "qualification.json": {
+      "sha256": "847dfd31d85feb0c5d4da79bf4af061d37dad44f0cd398f72632fda702876334",
+      "bytes": 1019
+    },
+    "result.json": {
+      "sha256": "d410eb91d0218aa40e04854243f87081110f74c8c0e5ed315cc4bd9cbaaef86c",
+      "bytes": 9611
+    },
+    "runtime-observations.json": {
+      "sha256": "dabfe2ef2aba035eb669b4e462145a966ce4156f484350e9d8e7959261e61a2e",
+      "bytes": 183374
+    },
+    "runtime-source-comparison.json": {
+      "sha256": "617880166af445a5e8655ac2c6a3afccc50b8471cb872baa1ff183f72538c962",
+      "bytes": 13781
+    },
+    "setup-transactions.json": {
+      "sha256": "c9115bea126a0c94a630352fefd4b4aa5ccb05b31f59cc040ae6699c048fa658",
+      "bytes": 3300
+    },
+    "source-before.json": {
+      "sha256": "dee12587bff23b51d6b9399d6bec17487d189b3ec00398eb679952fa1e2956d7",
+      "bytes": 5385
+    }
+  },
+  "cases": [
+    {
+      "caseId": "positive-control",
+      "prospectiveRecord": "positive-control/prospective-record-before-execution.json",
+      "package": "positive-control/package/outcome-package.json",
+      "transactionHash": "0xe6c3d181f67b0eed5c9dd6db0358ffd208aebfc569ac7fb29260bb5b129bf0ae"
+    },
+    {
+      "caseId": "adverse-protection-gap",
+      "prospectiveRecord": "adverse-protection-gap/prospective-record-before-execution.json",
+      "package": "adverse-protection-gap/package/outcome-package.json",
+      "transactionHash": "0x81ebddfd0228e93d47448dca1e0fe03db2056ea3767f2b5cb7ad314f0b088cf4"
+    }
+  ]
+}

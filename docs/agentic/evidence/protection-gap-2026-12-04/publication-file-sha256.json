@@ -1,0 +1,99 @@
+{
+  "files": {
+    "archive-inventory.json": {
+      "bytes": 2577,
+      "sha256": "0c44ff8fed5f6976e2fffac6cc46baa654fa87dd69f968219d809b663b45c554"
+    },
+    "dev-attempt-01.files.json": {
+      "bytes": 4754,
+      "sha256": "97a5e0552ccda358b2a1f35a25ad527dcbb372cc2d6415c8a991a956fb3324bc"
+    },
+    "dev-attempt-01.tar.xz": {
+      "bytes": 60512,
+      "sha256": "4012dc5587613f5b50368bacb421f4c918f87e3b7d9ea0c74ede09982c995b20"
+    },
+    "dev-attempt-02.files.json": {
+      "bytes": 21406,
+      "sha256": "b17c41f1867506e96ffd491c7549f76c3c2a9b2c1c571f73e7ab52656ec4ef3e"
+    },
+    "dev-attempt-02.tar.xz": {
+      "bytes": 74252,
+      "sha256": "c851921d76a385b8c0e0129f0c2e66e3d8b09eb0e8e661dd4405cf89b13979fa"
+    },
+    "dev-attempt-03.files.json": {
+      "bytes": 21822,
+      "sha256": "bdbe0d4effd33b5b071b534c9f3022f7b118c5871d4df4b44a16b080a2cc13e3"
+    },
+    "dev-attempt-03.tar.xz": {
+      "bytes": 75048,
+      "sha256": "73528a1127dbac38174101c41da6479f30ac33b11c4f75685105078d0043b708"
+    },
+    "development-browser-desktop-comparison.png": {
+      "bytes": 160361,
+      "sha256": "a5cebbe5a72dca791390ded3f506a172006bd291b633b725b950b55083da5c94"
+    },
+    "development-browser-mobile-comparison.png": {
+      "bytes": 132721,
+      "sha256": "a21e72f47304a283e34b14e03ea28c8e68c3bc3f6b4dd0f615105fd84378e84e"
+    },
+    "development-browser-narrow-comparison.png": {
+      "bytes": 131963,
+      "sha256": "ac167c830b08475a2842f8ad9218acb04dc5ed1fc211930e041af8ae62322b96"
+    },
+    "development-browser-summary.json": {
+      "bytes": 47345,
+      "sha256": "f463c8480c1c8a59120744907c1dd9298386581bb13ee0ee81bcecea9328f5a3"
+    },
+    "development-browser.files.json": {
+      "bytes": 63895,
+      "sha256": "b19ccc955acbb09e5e58e0cdf90e1a4cd7001c33fbe61eb2a3f5f56e6cd7d0c4"
+    },
+    "development-browser.log": {
+      "bytes": 119,
+      "sha256": "e06542e520210dae811caa0d434cc85961464049d3a039ef0f15ed36038711e9"
+    },
+    "development-browser.tar.xz": {
+      "bytes": 1294272,
+      "sha256": "5a40ff9412888a14e63535d26456ba36d4abbf9bc3c6dbccb9295bf2a6543399"
+    },
+    "development-status.json": {
+      "bytes": 14121,
+      "sha256": "8f0f5faf8ace48c51826cbf8e7bc59a1e1efaf39c7d7fd8e78f25002063ee531"
+    },
+    "preservation-audit.json": {
+      "bytes": 115476,
+      "sha256": "0429395397fd0ce3e588d77032127671e3bf71e00c81f98041568c0636dbda69"
+    },
+    "publication-audit.json": {
+      "bytes": 2890,
+      "sha256": "ceae130e6e44a65d9ea154fc6b8522877ce79e2f73ded839ed6d4f4f2183ccb7"
+    },
+    "reference-consumer-audit.json": {
+      "bytes": 1154,
+      "sha256": "d8f44d972d2d02c2f511491700a3b9cab9c2d6c0d6edbde03ca50177d394922b"
+    },
+    "reference-consumer/README.txt": {
+      "bytes": 273,
+      "sha256": "5c923b1dc0d83809950df0ea063b0a53b97162d8bd843abc3767ddfdba93eace"
+    },
+    "reference-consumer/operation-feedback.json": {
+      "bytes": 40021,
+      "sha256": "dd5b762b597dd47660a7f075e2d5290d24a8918339bf6419f1e63d1ef8644985"
+    },
+    "reference-consumer/outcome-record.json": {
+      "bytes": 176798,
+      "sha256": "065841ee6108e277c694334d937146bdfc9c332d43c592efd17c74e682cb9b20"
+    },
+    "reference-consumer/reference-response.json": {
+      "bytes": 949,
+      "sha256": "76e272ccd83ef6143fa64aebd85e72da5d4ed48b1d520676bfbbaf5ea3b23f06"
+    },
+    "working-verify-failure.log": {
+      "bytes": 69927,
+      "sha256": "5ef83fdb7b4917e95f4da4c82850a4c0c03928a95e9bfd5e57f6a46ba58c98f9"
+    }
+  },
+  "schemaVersion": "aftercheck.publication-file-map.v1",
+  "scope": "This explicitly listed development archive set; later clean-source evidence is outside this map.",
+  "selfExcluded": "publication-file-sha256.json"
+}

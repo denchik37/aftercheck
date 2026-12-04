@@ -1,0 +1,20 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> aftercheck@0.2.0 cre:demo
+> node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/cre-demo.mjs
+
+OFFLINE REPLAY OF RETAINED RPC_REHEARSAL — not a live CRE simulation.
+Recorded public HTTP/RPC observations are revalidated locally; no new chain read occurs.
+Fetch and common Node networking entry points are disabled (a rehearsal guard, not an OS sandbox).
+match: external MATCH; core PASS (unchanged); consumer exit 0
+  output/cre-demo/match/corroboration/report.md
+violation: external MATCH; core VIOLATION (unchanged); consumer exit 0
+  output/cre-demo/violation/corroboration/report.md
+reserve: external MATCH; core UNKNOWN (unchanged); consumer exit 0
+  output/cre-demo/reserve/corroboration/report.md
+mismatch: external MISMATCH; core PASS (unchanged); consumer exit 2
+  INTENTIONAL_MISMATCH: the expected pool was deliberately changed for a negative test; this is not a defect observed in the original capture.
+  output/cre-demo/mismatch/corroboration/report.md
+unavailable: external UNAVAILABLE; core PASS (unchanged); consumer exit 3
+  output/cre-demo/unavailable/corroboration/report.md
+5 retained cases replayed. Official CRE execution remains dependent on authentication and a successful simulator run.

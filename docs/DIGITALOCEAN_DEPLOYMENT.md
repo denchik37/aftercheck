@@ -1,5 +1,49 @@
 # DigitalOcean static application deployment
 
+## Outcome Contracts deployment boundary — 3 December 2026
+
+The new `/outcomes.html` workspace is implemented and tested locally. **It has not
+been deployed or validated on this public origin.** This session did not access
+the provider account or change the app specification, hosting, secrets, DNS or
+paid resources. The prior public source record below remains historical.
+
+After the owner separately authorizes release:
+
+1. Review the Outcome Contracts PR and require the exact candidate's Verify jobs
+   (Node, browser and isolated EVM) and Optional CRE checks to pass. Retain the full
+   released SHA and its source tree. Merging and deployment are separate actions.
+2. In the authenticated existing application, record the current full deployment
+   ID/source SHA and confirm a specific previous deployment is selectable for
+   rollback. Do not rely on an old short-SHA screenshot.
+3. Use the existing static `web/` publication in `.do/app.yaml`. Its Git source is
+   `main` and automatic deploy-on-push remains disabled. No backend or API/RPC key
+   is needed; do not add one to static environment configuration. Publish only the
+   reviewed `web/` directory, which includes the original inspector/viewer and the
+   added Outcome Contracts assets and explicitly labeled controlled samples.
+4. Manually promote the reviewed released source using the existing app. Record
+   the new provider deployment ID and full source SHA, and retain the prior ID.
+5. From a separate browser/network context, verify TLS and exact served bytes for
+   `outcomes.html`, `outcomes.css`, `assets/browser-build.json`, every listed asset
+   and the four controlled `evidence/outcome-*.json` packages against the released
+   checkout. Match the root inspector and standalone viewer too. Provider identity
+   and public byte identity are separate observations.
+6. Exercise all four Outcome scenarios at desktop and mobile, compare every verdict
+   dimension, make a local edit/import, and download the actual package. Replay
+   that downloaded file with the released CLI while networking is disabled and
+   compare the complete reports. Confirm no evaluation-time upstream networking,
+   credential prompt or signer. Run the existing public historical acceptance
+   procedure below and preserve the new screenshots/downloads/observations.
+7. Record the observed deployed source and results in the feature readiness record.
+   If any source or behavior check fails, use the previously verified rollback
+   target and record what was actually restored. No rollback has been exercised
+   during this upgrade.
+
+The new automated Outcome harness currently runs explicit loopback acceptance;
+its `--local` result must not be relabeled as production acceptance. The public
+checks above remain an authorized release task. A hosted static workspace still
+acquires live quotes through the protected local CLI and imports their records.
+It does not establish a credential-bearing hosted Trading API integration.
+
 ## Current browser-verifier release — public acceptance 7 November 2026 IST
 
 The dedicated **existing** DigitalOcean App Platform static application is

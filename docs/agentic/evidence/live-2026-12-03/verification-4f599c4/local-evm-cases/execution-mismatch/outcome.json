@@ -1,0 +1,116 @@
+{
+  "actualPolicyVerdict": "VIOLATION",
+  "agentIdentity": "SUPPLIED_LABEL",
+  "binding": "MISMATCH",
+  "bindingDifferences": [
+    "data"
+  ],
+  "checks": [
+    {
+      "id": "chainId",
+      "observed": "31337",
+      "reason": "Included transaction chain compared with the owner policy.",
+      "required": "31337",
+      "result": "PASS"
+    },
+    {
+      "id": "account",
+      "observed": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "reason": "Included direct EOA payer compared with the owner policy.",
+      "required": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "result": "PASS"
+    },
+    {
+      "id": "recipient",
+      "observed": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "reason": "Decoded recipient reconciled with pool and token events.",
+      "required": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "result": "VIOLATION"
+    },
+    {
+      "id": "tokenPair",
+      "observed": "0x5fbdb2315678afecb367f032d93f642f64180aa3/0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "reason": "Qualified token identities compared with the owner policy.",
+      "required": "0x5fbdb2315678afecb367f032d93f642f64180aa3/0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "result": "PASS"
+    },
+    {
+      "id": "maxInputRaw",
+      "observed": "1000000000000000000",
+      "reason": "Exact receipt-emitted input amount compared with the maximum spend.",
+      "required": "1000000000000000000",
+      "result": "PASS"
+    },
+    {
+      "id": "minOutputRaw",
+      "observed": "996995029973829448",
+      "reason": "Exact receipt-emitted output amount compared with the original required minimum.",
+      "required": "990000000000000000",
+      "result": "PASS"
+    },
+    {
+      "id": "operationExpiration",
+      "observed": "1796333885",
+      "reason": "Captured inclusion block timestamp compared with the operation expiration.",
+      "required": "1796337484",
+      "result": "PASS"
+    },
+    {
+      "id": "intentExpiry",
+      "observed": "1796333885",
+      "reason": "Included block time compared with the frozen proposal expiration.",
+      "required": "1796337484",
+      "result": "PASS"
+    },
+    {
+      "id": "executionQuoteFreshness",
+      "observed": "1",
+      "reason": "Quote age at the observed execution time compared with the frozen freshness requirement.",
+      "required": "300",
+      "result": "PASS"
+    }
+  ],
+  "chronology": "LOCAL_CLAIM_NOT_EXTERNALLY_WITNESSED",
+  "coverage": "COMPLETE",
+  "effects": {
+    "amountInRaw": "1000000000000000000",
+    "amountOutRaw": "996995029973829448",
+    "encodedMinimumRaw": "990000000000000000",
+    "fee": 3000,
+    "gasCostWei": "150943187844110",
+    "pool": "0x0dac8fca3592681792d9f47aa621f42b2a847fc7",
+    "recipient": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+    "tokenIn": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "tokenOut": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512"
+  },
+  "evaluatorVersion": "aftercheck-outcomes/1.0.0",
+  "evidenceDigest": "0x9ffabe6dd0c53a3954d93bbb0a2274b39c4aa4b7220e5d417b68d4ce43aad564",
+  "execution": "SUCCEEDED",
+  "intentDigest": "0x3b4af63073abd378d6a33c33f84d49144704dfec66ab175752abca09b6f3b52a",
+  "intentProvenance": "RECORDED_PROSPECTIVELY_LOCAL",
+  "limitations": [
+    "RPC and local-EVM observations are not independently verified consensus, a state proof, or evidence-source authentication.",
+    "A matching digest establishes integrity, not historical consent. Local timestamps are not external witnesses.",
+    "Only chain, sender, target, native value and exact calldata bind the financial action. Nonce, fee fields, gas limit, transaction type and signature are not identity commitments; unsupported execution types are still rejected.",
+    "Receipt-emitted quantities are scoped to the pinned plain-token runtimes. Transaction-boundary reserves are not established.",
+    "Offline replay recomputes retained observations and does not refresh state or finality.",
+    "This operation ran only in an isolated local EVM with disposable test assets; it is not a public-testnet observation.",
+    "RPC values and retained local-EVM values are observations, not independent consensus or cryptographic state proofs. Integrity digests authenticate neither their source nor the original instructions.",
+    "Receipt-emitted amounts are evaluated only for the qualified plain-token runtime identities. They are not a general ERC-20 balance proof.",
+    "Hash-bound contract code and metadata are block-end observations. Transaction-boundary reserve and allowance state is not reconstructed.",
+    "Finality is a separate captured observation; offline replay cannot refresh canonicality, finality or quote freshness.",
+    "Pool prices and ticks are range-checked. This evaluator does not independently simulate the full AMM price and liquidity transition.",
+    "The supported transaction types are legacy, access-list and EIP-1559 (0, 1, 2). Blob and delegated-code transactions are excluded; their additional cost or execution semantics are not assessed.",
+    "The observed transaction differs from the frozen prepared action. Its separate actual-policy findings are not a verified outcome of the intended action."
+  ],
+  "observationFinality": "LOCAL_EVM_NO_CONSENSUS_FINALITY",
+  "operationId": "local-execution-mismatch",
+  "policyDigest": "0x1b999ed1891715a9fc86a8d65454910b9b4458786056f1be830b476ce0d147ef",
+  "preparedDigest": "0x0b2479348ab078139ad4453dfb758417346113a68dd75960508e2ab5cce5414d",
+  "quoteDigest": "0x2f8581c9f2fb7024240d663978fa854d45b4f70d2f770e0726c454d8cc430904",
+  "reasonCodes": [],
+  "schemaVersion": "aftercheck.agent-outcome.v1",
+  "support": "SUPPORTED",
+  "transactionHash": "0x31911b8ee22cb55032cd063e18cab244e53ba9cfeac1bd958b7d3a1a585f1cff",
+  "verdict": "UNKNOWN"
+}

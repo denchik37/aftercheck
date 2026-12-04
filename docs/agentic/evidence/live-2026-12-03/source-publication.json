@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "aftercheck.source-publication.v1",
+  "method": "Authenticated GitHub Git Data API; local git push credential unavailable",
+  "verification": "Each created blob SHA, complete Git tree SHA and file mode matched the local committed tree. Published refs were fetched for clean verification. GitHub commit metadata and parent mapping differ.",
+  "mappings": [
+    {
+      "localCommit": "5fd82b70c76912b33973696e7eede54864fbadc5",
+      "publicCommit": "c6dd1f64a9a1d94911638909d25663acea4e198a",
+      "identicalTree": "5f2cbc3775fdcd0a4cc45f682375586a8a935985"
+    },
+    {
+      "localCommit": "508de3b246b4d2d1d23316b017b87c2ce02319b0",
+      "publicCommit": "4e14a875f106f27a3fa5667684e4eab9725afeed",
+      "identicalTree": "a58ac4e73f065d81dc3327470607a7b935c930aa"
+    },
+    {
+      "localCommit": "ad088591f384f9baa8d0163f59684db3162e1c76",
+      "publicCommit": "fab9755140b3eba3a2681aeda60df4d269537b23",
+      "identicalTree": "3ba8bed7323c7ad22a24effa6d4d3a661e87884b"
+    },
+    {
+      "localCommit": "5cfefe662e6beb80058817ddb860ba871056deb1",
+      "publicCommit": "901cccf74c5d8ccf661e16a8fe9a5ddbf22cba9b",
+      "identicalTree": "2a15f76ab5c6427c2797f41eeec2c134132fe17f"
+    },
+    {
+      "localCommit": "f5b9942fbbb7aef430ef5af66d5bc92dbd1b8db6",
+      "publicCommit": "6c9246c1e20b3dc45c61b72f04702fbcef003c50",
+      "identicalTree": "e78c30de4b18515702417fede7b82429f4298708"
+    },
+    {
+      "localCommit": "c744ad5ce22144a793feff809a5403e6244cd28f",
+      "publicCommit": "4f599c40955634999b84d8f7b6e813e9a443b607",
+      "identicalTree": "002c1c7fbe811949e298b8e7201bcc01d942ed57"
+    }
+  ],
+  "limits": [
+    "Capture and execution records retain their original actual commit identities.",
+    "Source-tree equivalence is not a claim that the original local commit object was pushed unchanged.",
+    "No earlier history was fabricated, rewritten or backdated."
+  ]
+}

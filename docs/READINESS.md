@@ -1,5 +1,11 @@
 # Readiness checkpoint
 
+**3 December 2026 product upgrade:** current Outcome Contracts implementation,
+controlled execution, testing and unqualified live/deployment gates are recorded
+separately in [agentic/READINESS.md](agentic/READINESS.md). The event/submission
+sections below are dated historical records and are not the release status of
+that new feature.
+
 ## ETHGlobal submission handoff — 7 November 2026 IST
 
 | Deliverable | Actual state | Evidence / next owner checkpoint |

@@ -1,0 +1,44 @@
+{
+  "sourceCommit": "6c9246c1e20b3dc45c61b72f04702fbcef003c50",
+  "sourceTree": "e78c30de4b18515702417fede7b82429f4298708",
+  "workingTreeClean": true,
+  "trackedFilesUnchanged": true,
+  "freshRootInstall": true,
+  "freshHarnessInstall": true,
+  "verify": {
+    "passed": 599,
+    "failed": 0
+  },
+  "historicalDemo": "PASS",
+  "outcomeDemo": "PASS",
+  "creDemo": "PASS",
+  "runtimeProof": {
+    "status": "MATCHED_REVIEWED_RUNTIME_SOURCES",
+    "checks": 24
+  },
+  "signatureLibraryProof": "MATCHED_REVIEWED_READ_ONLY_LIBRARY",
+  "localEvmFourCases": "PASS",
+  "metadataSuffixActualExecution": "PASS",
+  "historicalBrowser": {
+    "checks": 46,
+    "offlineCliReplays": 18,
+    "result": "PASS"
+  },
+  "outcomeBrowser": {
+    "result": "FAIL",
+    "checksBeforeFailure": 12,
+    "replaysBeforeFailure": 4,
+    "reason": "Harness expected a deliberately visible frozen-refresh refusal to be hidden. Application retained the bound execution; no runtime page errors.",
+    "repairRequired": true
+  },
+  "notes": [
+    "The older CI Anvil chronology race remains a real recorded failure even though this original-pin controlled run passed.",
+    "Final revised-source checks follow separately; original evidence is not overwritten.",
+    "Dependency/source setup used permitted public packages and pinned source; runtime proof and evaluator replay stages used only retained local inputs."
+  ],
+  "publicApiAndRpcRequestsByQa": 0,
+  "runtimeProofTests": {
+    "passed": 14,
+    "failed": 0
+  }
+}

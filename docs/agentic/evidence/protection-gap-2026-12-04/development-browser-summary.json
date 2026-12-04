@@ -1,0 +1,1384 @@
+{
+  "schemaVersion": "aftercheck.outcome-browser-test.v1",
+  "result": "PASS",
+  "mode": "LOCAL_HTTP",
+  "startedAt": "2026-12-03T22:33:40.266817+00:00",
+  "checks": [
+    {
+      "device": "startup",
+      "case": "six controlled samples retain exact local execution packages and independent raw comparison expectations",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "initial workflow has no fabricated evaluation and disables future stages",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "accepted: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "accepted: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "accepted: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "accepted: actual feedback download equals separate-process offline canonical feedback and preserves the record",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "violation: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "violation: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "violation: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "violation: actual feedback download equals separate-process offline canonical feedback and preserves the record",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "mismatch: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "mismatch: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "mismatch: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "mismatch: actual feedback download equals separate-process offline canonical feedback and preserves the record",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "unknown: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "unknown: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "unknown: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "unknown: actual feedback download equals separate-process offline canonical feedback and preserves the record",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "protection-gap: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "protection-gap: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "protection-gap: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "protection-gap: actual feedback download equals separate-process offline canonical feedback and preserves the record",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "protected-positive: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "protected-positive: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "protected-positive: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "protected-positive: actual feedback download equals separate-process offline canonical feedback and preserves the record",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "policy edits clear assessments; new revision retains violating proposal and inert purpose",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "malformed, duplicate-key and unsupported imports remove prior findings and export",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "registered execution blocks quote refresh and keeps original association and evidence",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "pre-execution quote refresh preserves instructions and removes stale active preparation",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "unobserved token identities remain raw; preparation retains exact financial action without implying execution",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "execution evidence import binds to the registered operation and rejects another policy",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "explicit external-hash replacement records history and invalidates prior observation",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "late asynchronous file completion cannot restore superseded PASS",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "retained public v2 unsigned inspection imports offline, preserves all 602 calldata bytes and exact reports, displays captured USDC/WETH precision with raw values, downloads and replays identically without claiming execution",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "retained public unsigned feedback downloads and recomputes identically offline with observed output unavailable",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "explicit public test mutation missing-state falls back to exact raw-only values and cannot authorize handoff",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "explicit public test mutation missing-decimals falls back to exact raw-only values and cannot authorize handoff",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "explicit public test mutation stale-state falls back to exact raw-only values and cannot authorize handoff",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "explicit public test mutation runtime-conflict falls back to exact raw-only values and cannot authorize handoff",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "zero requests during offline edits, imports, registration and exports; zero runtime errors",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "initial workflow has no fabricated evaluation and disables future stages",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "accepted: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "accepted: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "accepted: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "accepted: actual feedback download equals separate-process offline canonical feedback and preserves the record",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "violation: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "violation: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "mismatch: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "mismatch: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "unknown: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "unknown: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "protection-gap: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "protection-gap: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "protection-gap: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "protection-gap: actual feedback download equals separate-process offline canonical feedback and preserves the record",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "protected-positive: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "protected-positive: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "protected-positive: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "protected-positive: actual feedback download equals separate-process offline canonical feedback and preserves the record",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "policy edits clear assessments; new revision retains violating proposal and inert purpose",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "malformed, duplicate-key and unsupported imports remove prior findings and export",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "registered execution blocks quote refresh and keeps original association and evidence",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "pre-execution quote refresh preserves instructions and removes stale active preparation",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "unobserved token identities remain raw; preparation retains exact financial action without implying execution",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "execution evidence import binds to the registered operation and rejects another policy",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "explicit external-hash replacement records history and invalidates prior observation",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "late asynchronous file completion cannot restore superseded PASS",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "retained public v2 unsigned inspection imports offline, preserves all 602 calldata bytes and exact reports, displays captured USDC/WETH precision with raw values, downloads and replays identically without claiming execution",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "retained public unsigned feedback downloads and recomputes identically offline with observed output unavailable",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "explicit public test mutation missing-state falls back to exact raw-only values and cannot authorize handoff",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "explicit public test mutation missing-decimals falls back to exact raw-only values and cannot authorize handoff",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "explicit public test mutation stale-state falls back to exact raw-only values and cannot authorize handoff",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "explicit public test mutation runtime-conflict falls back to exact raw-only values and cannot authorize handoff",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "zero requests during offline edits, imports, registration and exports; zero runtime errors",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "initial workflow has no fabricated evaluation and disables future stages",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "accepted: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "accepted: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "accepted: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "accepted: actual feedback download equals separate-process offline canonical feedback and preserves the record",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "violation: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "violation: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "mismatch: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "mismatch: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "unknown: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "unknown: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "protection-gap: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "protection-gap: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "protection-gap: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "protection-gap: actual feedback download equals separate-process offline canonical feedback and preserves the record",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "protected-positive: four independent raw quantities, signed owner differences, clamped gap/shortfall and separate actual-transaction attribution",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "protected-positive: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "protected-positive: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "protected-positive: actual feedback download equals separate-process offline canonical feedback and preserves the record",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "policy edits clear assessments; new revision retains violating proposal and inert purpose",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "malformed, duplicate-key and unsupported imports remove prior findings and export",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "registered execution blocks quote refresh and keeps original association and evidence",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "pre-execution quote refresh preserves instructions and removes stale active preparation",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "unobserved token identities remain raw; preparation retains exact financial action without implying execution",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "execution evidence import binds to the registered operation and rejects another policy",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "explicit external-hash replacement records history and invalidates prior observation",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "late asynchronous file completion cannot restore superseded PASS",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "zero requests during offline edits, imports, registration and exports; zero runtime errors",
+      "result": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/outcomes.html",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/workspace.css",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/outcomes.css",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-workspace.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/amounts.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-quote.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-deployments.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-token-boundary.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-feedback.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-package.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-api-json.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/evidence-core.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-engine.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-preflight-state.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-reconcile.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-accepted.json",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-violation.json",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-mismatch.json",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-unknown.json",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-protection-gap.json",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-protected-positive.json",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/outcomes.html",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/workspace.css",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/outcomes.css",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-workspace.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/amounts.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-quote.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-deployments.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-token-boundary.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-feedback.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-package.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/evidence-core.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-engine.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-api-json.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-preflight-state.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-reconcile.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-accepted.json",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-violation.json",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-mismatch.json",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-unknown.json",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-protection-gap.json",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-protected-positive.json",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/outcomes.html",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/workspace.css",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/outcomes.css",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-workspace.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/amounts.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-quote.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-deployments.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-token-boundary.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-feedback.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-package.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-api-json.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/evidence-core.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-engine.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-preflight-state.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:32927/assets/outcome-reconcile.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-accepted.json",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-violation.json",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-mismatch.json",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-unknown.json",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-protection-gap.json",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "sample",
+      "url": "http://127.0.0.1:32927/evidence/outcome-protected-positive.json",
+      "method": "GET"
+    }
+  ],
+  "offlineRequests": [],
+  "pageErrors": [],
+  "dialogs": [],
+  "screenshots": [
+    "desktop-overview.png",
+    "desktop-results.png",
+    "desktop-comparison.png",
+    "desktop-protection-gap-comparison.png",
+    "desktop-public-inspection.png",
+    "mobile-overview.png",
+    "mobile-results.png",
+    "mobile-comparison.png",
+    "mobile-protection-gap-comparison.png",
+    "mobile-public-inspection.png",
+    "narrow-overview.png",
+    "narrow-results.png",
+    "narrow-comparison.png",
+    "narrow-protection-gap-comparison.png"
+  ],
+  "replays": [
+    {
+      "file": "desktop-accepted.json",
+      "sha256": "8168d6c30b0df3c2cd697e2dc35cf6df1201e5ad3bd896df8e640b3f2db1c467",
+      "outcome": "PASS",
+      "preflight": "ALLOW_ADVISORY",
+      "binding": "MATCH",
+      "exitCode": 0,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-violation.json",
+      "sha256": "f6a8a981d7c798679c4baa8fb0c436d2cba63e5d9379696c703f973eec8ba5bd",
+      "outcome": "VIOLATION",
+      "preflight": "DENY",
+      "binding": "MATCH",
+      "exitCode": 2,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-mismatch.json",
+      "sha256": "44b9de842b48f59588873fea04f777153fc09e3ad1e2cc196e029ab3781bcc4c",
+      "outcome": "UNKNOWN",
+      "preflight": "ALLOW_ADVISORY",
+      "binding": "MISMATCH",
+      "exitCode": 3,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-unknown.json",
+      "sha256": "0c1985860699d4c77aa066e436b54fb2a497651fdaa2f1107e529c3ab9a4361d",
+      "outcome": "UNKNOWN",
+      "preflight": "UNKNOWN",
+      "binding": "MATCH",
+      "exitCode": 3,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-protection-gap.json",
+      "sha256": "4aedebe8017c10fa931d8e397ac401a5acf23936bfd2375eead1830ca940661d",
+      "outcome": "VIOLATION",
+      "preflight": "DENY",
+      "binding": "MATCH",
+      "exitCode": 2,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-protected-positive.json",
+      "sha256": "444e74ab3329b1e7c7a938475553117c385d74d67b90cf218455f34855d1c58b",
+      "outcome": "PASS",
+      "preflight": "ALLOW_ADVISORY",
+      "binding": "MATCH",
+      "exitCode": 0,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-public-inspection.json",
+      "sha256": "6bd90f4374f54dad2ac6bd3761b9056e0514700149b6b6733455a26c846a2df3",
+      "outcome": "UNKNOWN",
+      "preflight": "DENY",
+      "binding": "UNAVAILABLE",
+      "exitCode": 3,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "mobile-accepted.json",
+      "sha256": "8168d6c30b0df3c2cd697e2dc35cf6df1201e5ad3bd896df8e640b3f2db1c467",
+      "outcome": "PASS",
+      "preflight": "ALLOW_ADVISORY",
+      "binding": "MATCH",
+      "exitCode": 0,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "mobile-protection-gap.json",
+      "sha256": "4aedebe8017c10fa931d8e397ac401a5acf23936bfd2375eead1830ca940661d",
+      "outcome": "VIOLATION",
+      "preflight": "DENY",
+      "binding": "MATCH",
+      "exitCode": 2,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "mobile-protected-positive.json",
+      "sha256": "444e74ab3329b1e7c7a938475553117c385d74d67b90cf218455f34855d1c58b",
+      "outcome": "PASS",
+      "preflight": "ALLOW_ADVISORY",
+      "binding": "MATCH",
+      "exitCode": 0,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "mobile-public-inspection.json",
+      "sha256": "6bd90f4374f54dad2ac6bd3761b9056e0514700149b6b6733455a26c846a2df3",
+      "outcome": "UNKNOWN",
+      "preflight": "DENY",
+      "binding": "UNAVAILABLE",
+      "exitCode": 3,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "narrow-accepted.json",
+      "sha256": "8168d6c30b0df3c2cd697e2dc35cf6df1201e5ad3bd896df8e640b3f2db1c467",
+      "outcome": "PASS",
+      "preflight": "ALLOW_ADVISORY",
+      "binding": "MATCH",
+      "exitCode": 0,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "narrow-protection-gap.json",
+      "sha256": "4aedebe8017c10fa931d8e397ac401a5acf23936bfd2375eead1830ca940661d",
+      "outcome": "VIOLATION",
+      "preflight": "DENY",
+      "binding": "MATCH",
+      "exitCode": 2,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "narrow-protected-positive.json",
+      "sha256": "444e74ab3329b1e7c7a938475553117c385d74d67b90cf218455f34855d1c58b",
+      "outcome": "PASS",
+      "preflight": "ALLOW_ADVISORY",
+      "binding": "MATCH",
+      "exitCode": 0,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    }
+  ],
+  "feedbackReplays": [
+    {
+      "file": "desktop-accepted-feedback.json",
+      "sha256": "bca2a4c8c5cf1bfdf4ad69101f031cd8fa324443c0c6e48db55fcbf96147d6ec",
+      "package": "desktop-accepted.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-violation-feedback.json",
+      "sha256": "3007499ad46ddd54321c5abdcedea522ea1abe5201a5e2f73af4d6317f71611e",
+      "package": "desktop-violation.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-mismatch-feedback.json",
+      "sha256": "685f749f0e544880d46f42c9252e2fd20e459bff27c2ca7a721a0850e12e48e4",
+      "package": "desktop-mismatch.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-unknown-feedback.json",
+      "sha256": "20b614f1ef0b75b3ff6e327ea9d7c0b9ce9466eafd13ca1a1bf5a4de5d9ec346",
+      "package": "desktop-unknown.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-protection-gap-feedback.json",
+      "sha256": "acfc4131df1e61c1df3abbbfe1e20f70010304a94fea190c80a9425bc6aef6ed",
+      "package": "desktop-protection-gap.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-protected-positive-feedback.json",
+      "sha256": "77fe7f009b432856b86d5fe9e6af8cb823e0b6a1dd228fbc846345190308599b",
+      "package": "desktop-protected-positive.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-public-inspection-feedback.json",
+      "sha256": "5e0c2b9f42d9e9fb2359fbccfcac0bc668374557a70a50762d7365ba7526d31e",
+      "package": "desktop-public-inspection.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "mobile-accepted-feedback.json",
+      "sha256": "bca2a4c8c5cf1bfdf4ad69101f031cd8fa324443c0c6e48db55fcbf96147d6ec",
+      "package": "mobile-accepted.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "mobile-protection-gap-feedback.json",
+      "sha256": "acfc4131df1e61c1df3abbbfe1e20f70010304a94fea190c80a9425bc6aef6ed",
+      "package": "mobile-protection-gap.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "mobile-protected-positive-feedback.json",
+      "sha256": "77fe7f009b432856b86d5fe9e6af8cb823e0b6a1dd228fbc846345190308599b",
+      "package": "mobile-protected-positive.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "mobile-public-inspection-feedback.json",
+      "sha256": "5e0c2b9f42d9e9fb2359fbccfcac0bc668374557a70a50762d7365ba7526d31e",
+      "package": "mobile-public-inspection.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "narrow-accepted-feedback.json",
+      "sha256": "bca2a4c8c5cf1bfdf4ad69101f031cd8fa324443c0c6e48db55fcbf96147d6ec",
+      "package": "narrow-accepted.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "narrow-protection-gap-feedback.json",
+      "sha256": "acfc4131df1e61c1df3abbbfe1e20f70010304a94fea190c80a9425bc6aef6ed",
+      "package": "narrow-protection-gap.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "narrow-protected-positive-feedback.json",
+      "sha256": "77fe7f009b432856b86d5fe9e6af8cb823e0b6a1dd228fbc846345190308599b",
+      "package": "narrow-protected-positive.json",
+      "exitCode": 0,
+      "canonicalFeedbackParity": true,
+      "unchangedRecord": true,
+      "timeBasis": "CAPTURED",
+      "executionAuthority": "NONE",
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    }
+  ],
+  "samples": {
+    "accepted": {
+      "file": "outcome-accepted.json",
+      "sha256": "8168d6c30b0df3c2cd697e2dc35cf6df1201e5ad3bd896df8e640b3f2db1c467",
+      "quoteSource": "LOCAL_EVM_SIMULATION",
+      "executionEnvironment": "LOCAL_EVM",
+      "quotedOutput": "996999005991991025",
+      "ownerMinimum": "990000000000000000",
+      "effectiveEncodedMinimum": "990000000000000000",
+      "intendedObservedOutput": "996999005991991025"
+    },
+    "violation": {
+      "file": "outcome-violation.json",
+      "sha256": "f6a8a981d7c798679c4baa8fb0c436d2cba63e5d9379696c703f973eec8ba5bd",
+      "quoteSource": "LOCAL_EVM_SIMULATION",
+      "executionEnvironment": "LOCAL_EVM",
+      "quotedOutput": "996997017979937173",
+      "ownerMinimum": "1000000000000000000",
+      "effectiveEncodedMinimum": "990000000000000000",
+      "intendedObservedOutput": "996997017979937173"
+    },
+    "mismatch": {
+      "file": "outcome-mismatch.json",
+      "sha256": "44b9de842b48f59588873fea04f777153fc09e3ad1e2cc196e029ab3781bcc4c",
+      "quoteSource": "LOCAL_EVM_SIMULATION",
+      "executionEnvironment": "LOCAL_EVM",
+      "quotedOutput": "996995029973829448",
+      "ownerMinimum": "990000000000000000",
+      "effectiveEncodedMinimum": "990000000000000000",
+      "intendedObservedOutput": null
+    },
+    "unknown": {
+      "file": "outcome-unknown.json",
+      "sha256": "0c1985860699d4c77aa066e436b54fb2a497651fdaa2f1107e529c3ab9a4361d",
+      "quoteSource": "LOCAL_EVM_SIMULATION",
+      "executionEnvironment": "LOCAL_EVM",
+      "quotedOutput": "996993041973667825",
+      "ownerMinimum": "990000000000000000",
+      "effectiveEncodedMinimum": "990000000000000000",
+      "intendedObservedOutput": "996993041973667825"
+    },
+    "protection-gap": {
+      "file": "outcome-protection-gap.json",
+      "sha256": "4aedebe8017c10fa931d8e397ac401a5acf23936bfd2375eead1830ca940661d",
+      "quoteSource": "LOCAL_EVM_SIMULATION",
+      "executionEnvironment": "LOCAL_EVM",
+      "quotedOutput": "996997017979937173",
+      "ownerMinimum": "996000000000000000",
+      "effectiveEncodedMinimum": "990000000000000000",
+      "intendedObservedOutput": "991059641994297716"
+    },
+    "protected-positive": {
+      "file": "outcome-protected-positive.json",
+      "sha256": "444e74ab3329b1e7c7a938475553117c385d74d67b90cf218455f34855d1c58b",
+      "quoteSource": "LOCAL_EVM_SIMULATION",
+      "executionEnvironment": "LOCAL_EVM",
+      "quotedOutput": "996999005991991025",
+      "ownerMinimum": "996000000000000000",
+      "effectiveEncodedMinimum": "996000000000000000",
+      "intendedObservedOutput": "996999005991991025"
+    }
+  },
+  "sourceRevision": "11b1ff91c321c26e446623629736c8db16620ebd",
+  "sourceTree": "602117eea408466cb7886ae1d3883cea4cb7af61",
+  "workingTreeHasChanges": true,
+  "harnessSha256": "fa83ca9cbb58e946d2bee450cf1996d0a02d1dc0577969371b91bd9031cb84ff",
+  "browserSourceDigest": "00dcba30df6d48fde535eaae88c9cdaadb926cba1f3f12beaaa6524633dc7775",
+  "retainedPublicPackage": {
+    "file": "outcome-package.json",
+    "sha256": "6bd90f4374f54dad2ac6bd3761b9056e0514700149b6b6733455a26c846a2df3",
+    "preflight": "DENY",
+    "preparedBytes": 602,
+    "profileRevision": "sepolia-usdc-weth-500-2026-12-03.v1",
+    "execution": "NOT_OBSERVED"
+  },
+  "url": "http://127.0.0.1:32927/outcomes.html",
+  "browserVersion": "152.0.7977.0",
+  "finishedAt": "2026-12-03T22:34:18.477100+00:00"
+}

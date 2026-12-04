@@ -1,0 +1,42 @@
+{
+  "actualPolicyVerdict": "UNKNOWN",
+  "agentIdentity": "SUPPLIED_LABEL",
+  "binding": "MATCH",
+  "bindingDifferences": [],
+  "checks": [],
+  "chronology": "LOCAL_CLAIM_NOT_EXTERNALLY_WITNESSED",
+  "coverage": "CONFLICTED",
+  "effects": null,
+  "evaluatorVersion": "aftercheck-outcomes/1.0.0",
+  "evidenceDigest": "0x6fc62552a02417066400392b353f11c3764da41219acdcc9247d3b95d2e8ed64",
+  "execution": "SUCCEEDED",
+  "intentDigest": "0xfb724137cf2d3c29af367b701867346ab151a86ddeaa7e11b5eb823edafc909f",
+  "intentProvenance": "RECORDED_PROSPECTIVELY_LOCAL",
+  "limitations": [
+    "RPC and local-EVM observations are not independently verified consensus, a state proof, or evidence-source authentication.",
+    "A matching digest establishes integrity, not historical consent. Local timestamps are not external witnesses.",
+    "Only chain, sender, target, native value and exact calldata bind the financial action. Nonce, fee fields, gas limit, transaction type and signature are not identity commitments; unsupported execution types are still rejected.",
+    "Receipt-emitted quantities are scoped to the pinned plain-token runtimes. Transaction-boundary reserves are not established.",
+    "Offline replay recomputes retained observations and does not refresh state or finality.",
+    "This operation ran only in an isolated local EVM with disposable test assets; it is not a public-testnet observation.",
+    "RPC values and retained local-EVM values are observations, not independent consensus or cryptographic state proofs. Integrity digests authenticate neither their source nor the original instructions.",
+    "Receipt-emitted amounts are evaluated only for the qualified plain-token runtime identities. They are not a general ERC-20 balance proof.",
+    "Hash-bound contract code and metadata are block-end observations. Transaction-boundary reserve and allowance state is not reconstructed.",
+    "Finality is a separate captured observation; offline replay cannot refresh canonicality, finality or quote freshness.",
+    "Pool prices and ticks are range-checked. This evaluator does not independently simulate the full AMM price and liquidity transition.",
+    "The supported transaction types are legacy, access-list and EIP-1559 (0, 1, 2). Blob and delegated-code transactions are excluded; their additional cost or execution semantics are not assessed.",
+    "The included block timestamp conflicts with the claimed pre-execution recording or evidence acquisition. No definite financial outcome is established."
+  ],
+  "observationFinality": "LOCAL_EVM_NO_CONSENSUS_FINALITY",
+  "operationId": "local-accepted",
+  "policyDigest": "0x0050b8a4efca42d7033e5774d33554fb7fe7c352554d8312216786071dd2681a",
+  "preparedDigest": "0x044d2c855ba146d8320597a90a5c3d80ffb0cf03674fe2a97ee9ceca007e031b",
+  "quoteDigest": "0x36230b51a5279f914c4f9dd7c6a8ae32273bca948b63105a333292920310f241",
+  "reasonCodes": [
+    "OUTCOME_EXECUTION_CHRONOLOGY_CONFLICT"
+  ],
+  "schemaVersion": "aftercheck.agent-outcome.v1",
+  "support": "SUPPORTED",
+  "transactionHash": "0x30aaebb350f4f045114ecb5d2d51be3d36b36ff2aaf97693d3583dc18444cd9d",
+  "verdict": "UNKNOWN"
+}

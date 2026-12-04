@@ -1,0 +1,42 @@
+{
+  "intent": {
+    "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "agentId": "aftercheck-deterministic-local-simulator",
+    "amountInRaw": "1000000000000000000",
+    "chainId": 31337,
+    "createdAt": 1796333885,
+    "decisionOrigin": "deterministic_simulator",
+    "expiresAt": 1796337485,
+    "operationId": "local-reserve-unknown",
+    "policyDigest": "0x4477bd77b1daa649b59bd65973f1f98285b6019a21cfcd5d461883e11499c25b",
+    "policyId": "local-reserve-unknown",
+    "purpose": "Deliberately continue after advisory UNKNOWN in isolated test assets; receipt evidence cannot establish the required transaction-boundary reserve.",
+    "recipient": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "revision": 1,
+    "schemaVersion": "aftercheck.agent-intent.v1",
+    "tokenIn": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "tokenOut": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512"
+  },
+  "intentDigest": "0x08f34573f80f1624d71e54b56c1137e43f3802e9327835a5c00efd57681ed324",
+  "policy": {
+    "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "chainId": 31337,
+    "createdAt": 1796333885,
+    "expiresAt": 1796337485,
+    "maxInputRaw": "1000000000000000000",
+    "minOutputRaw": "990000000000000000",
+    "policyId": "local-reserve-unknown",
+    "profileId": "uniswap-universal-router-2.1.2-v3-single-exact-in",
+    "provenance": "RECORDED_PROSPECTIVELY_LOCAL",
+    "quoteMaxAgeSeconds": 300,
+    "recipient": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "reserveFloorRaw": "1",
+    "revision": 1,
+    "router": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+    "schemaVersion": "aftercheck.outcome-policy.v1",
+    "tokenIn": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "tokenOut": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512"
+  },
+  "policyDigest": "0x4477bd77b1daa649b59bd65973f1f98285b6019a21cfcd5d461883e11499c25b",
+  "schemaVersion": "aftercheck.operation.v1"
+}

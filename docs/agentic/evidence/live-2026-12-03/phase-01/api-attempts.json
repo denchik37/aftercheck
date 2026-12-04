@@ -1,0 +1,1 @@
+{"attempts":[{"attempt":1,"endpoint":"/quote","finishedAt":1796330472,"httpStatus":200,"startedAt":1796330471,"status":"SUCCEEDED"},{"attempt":2,"endpoint":"/check_approval","finishedAt":1796330472,"httpStatus":200,"startedAt":1796330472,"status":"SUCCEEDED"}],"errors":[]}

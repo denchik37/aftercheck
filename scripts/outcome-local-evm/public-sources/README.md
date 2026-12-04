@@ -1,0 +1,93 @@
+# Public Permit2 compiler input
+
+`permit2-standard-input.json` contains the complete public verified standard
+Solidity input for Permit2 at
+`0x000000000022d473030f116ddee9f6b43ac78ba3` on Sepolia. It was retrieved on
+3 December 2026 from the [exact Sourcify record](https://sourcify.dev/server/v2/contract/11155111/0x000000000022D473030F116dDEE9F6B43aC78BA3?fields=all).
+Sourcify's service label is `match`; the offline compiler and runtime comparator
+independently check the full runtime, including each substituted immutable.
+
+The original response SHA-256 is
+`e91593fab27b2f7831e445d95e9904ff44f80344bfc08fd17fce06d02a04a1ee`.
+The retained standard-input file SHA-256, including its trailing newline, is
+`dba8fbfc3876cd5975b19328947e4624eb60f154539076c19e7bbe6f51e8e724`.
+Whitespace surrounding JSON fields was formatted for review. Every source-unit
+name and source content, including original line endings inside content strings,
+remains unchanged. The retained input includes all 30 source units, including
+duplicate package paths: source-unit layout affects this optimized build.
+
+The public sources remain owned and licensed by their original authors:
+
+- Uniswap Permit2 units retain their MIT SPDX notices and copyright. See
+  [MIT license](../licenses/PERMIT2_MIT.txt) and
+  [official corresponding source](https://github.com/Uniswap/permit2/tree/cc56ad0f3439c502c246fc5cfcc3db92bb8b7219).
+- Solmate ERC20 and SafeTransferLib units retain AGPL-3.0-only SPDX notices.
+  See [AGPL license](../licenses/SOLMATE_AGPL3.txt) and
+  [official corresponding source](https://github.com/transmissions11/solmate/tree/8d910d876f51c3b2585c9109409d601f600e68e1).
+
+These are verification materials for the optional isolated development harness.
+They are not imported by the Aftercheck verifier or browser. No upstream source
+is claimed as original Aftercheck work or relicensed under the verifier's license.
+
+The reachable public Permit2 source differs from the controlled-local submodule
+in one equivalent relative import path, interface pragma ranges (all compiled
+with the same Solidity 0.8.17), and one documentation spelling. The complete
+public input also includes additional compilation units and exact remappings.
+These inputs produce different executable bytecode from the separate local
+build. A failed runtime comparison was therefore resolved by reproducing the
+public build, never by masking those executable differences. The local build
+and its defaults remain independent.
+
+Run `node scripts/outcome-local-evm/compile-public-permit2.mjs` after the existing
+harness dependency installation. It validates the committed input digest and
+compiler version, does not fetch sources, and writes
+`output/compiled/public-permit2.json`. The expected compiled runtime SHA-256
+before constructor immutable substitution is
+`0138d7a3a8d11b824ac3a7bf309c4f44a42f4e1ef2484451f0c3f4db6a03a298`.
+The public comparison validates chain ID `11155111` and Permit2's EIP-712 domain
+independently; merely matching the non-immutable program is insufficient.
+
+## USDC linked SignatureChecker
+
+`usdc-implementation-standard-input.json` preserves the 23 source contents of
+the previously authenticated USDC implementation build. Its source-response
+identity is recorded in [the token-semantics manifest](../../../docs/evidence/sepolia-token-semantics.json):
+response SHA-256 `a53b83872e5dcc85d622247d33847a93961926ff8f32d7af623f99a383965f6c`
+from the [exact implementation record](https://sourcify.dev/server/v2/contract/11155111/0xda317c1d3e835dd5f1be459006471acaa1289068?fields=all).
+A direct verification-record lookup for the linked library itself returned HTTP
+404 during this research. The library comparison derives from recompilation of
+the source included in the authenticated implementation input.
+
+**Modification notice:** the original author's absolute build-directory prefix
+was removed from source-unit names. Every source content remains byte-for-byte
+unchanged and is checked against the earlier manifest. Relative Solidity imports
+remain valid. Original and normalized source-name builds produced the same
+executable bytecode; the IPFS metadata digest changed. The retained normalized
+input SHA-256 is
+`17fd29bb2b33dd9ba850dd67158eb6d6bb36c6187f3355af6d7c82d28470a9f1`.
+
+Circle's source retains its Apache-2.0 headers, copyright and upstream attribution;
+see the [full Apache license](../licenses/CIRCLE_APACHE2.txt). Included OpenZeppelin
+source retains MIT headers; see its [MIT license](../licenses/OPENZEPPELIN_MIT.txt).
+The source is derived from the exact published verification input, not asserted
+to be an exact revision of Circle's current repository. These files are isolated
+verification materials and do not change the verifier's own license.
+
+`compile-public-signature-checker.mjs` uses isolated Solidity
+`0.6.12+commit.27d51765`, optimizer 10,000,000 runs, Istanbul. The compiled library
+has 1,741 runtime bytes, comprising 1,688 executable/source-generated bytes and
+a 53-byte CBOR trailer. Its unpopulated compiled SHA-256 is
+`a74cb7c684535d363aa04458564980801df9f4cc01bc29ce4ad31a7ed1cdefb9`;
+the masked executable SHA-256 is
+`0810d8a4d21b3a79858f70fbcbb8bcd22bae9791ac9a2da67a5f6855f1a939f6`.
+
+`public-signature-proof.mjs` checks every executable byte and the explicit
+20-byte Solidity library address relocation against
+`0x36939d5a1ca73901058f3fa2ba0b7546e7144d7a`. It checks the complete CBOR layout and
+compiler marker and permits a difference only in the 32-byte IPFS digest. Source
+review establishes read-only signer inspection and ECDSA recovery. Supplementary
+opcode inspection, excluding PUSH payloads and the metadata trailer, finds no
+SSTORE, SELFDESTRUCT, DELEGATECALL, CALL, CALLCODE, CREATE or CREATE2. Both external
+call sites are STATICCALL. This closes a library-specific silent-storage-write
+possibility only when its deployed code matches. Proxy transaction-boundary
+continuity still requires its separate block and upgrade evidence.

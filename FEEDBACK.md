@@ -34,3 +34,229 @@ The [Mumbai Uniswap challenge](https://ethglobal.com/events/mumbai/prizes/uniswa
 <https://github.com/denchik37/aftercheck/blob/main/FEEDBACK.md>
 
 **Developer Feedback Form:** submitted and confirmed by the owner's success-screen screenshot on 7 November 2026 IST; screenshot retained privately. **Sponsor qualification:** not independently established.
+
+## Outcome Contracts controlled-lifecycle feedback — earlier checkpoint, 3 December 2026
+
+This is new product-development feedback, separate from the earlier submitted
+form. No new feedback form or external message was sent during this upgrade.
+We reviewed current official documentation/OAS and pinned public source, built
+the read-only Trading API integration, and executed official Universal Router
+2.1.2, Permit2, V3 pool and QuoterV2 contracts on a disposable local EVM. An API key
+and authorized public RPC were unavailable at that earlier checkpoint: **live
+Trading API requests 0; public RPC requests 0**. Contract-shaped unit fixtures and
+local QuoterV2 results are explicitly not represented as newly observed Trading
+API responses.
+
+### Version-specific decoding needs an explicit fail-closed option
+
+The reviewed 2.1.2 `V3_SWAP_EXACT_IN` input includes `minHopPriceX36` after the five
+earlier fields. The inspected current SDK release was 5.17.0; the relevant
+version-aware support arrived in 5.12.0. A decoder using its older default version
+can successfully decode an earlier tuple without preserving the new field. Our
+decoder pins 2.1.2, validates canonical complete encoding and tests the per-hop
+price arithmetic independently. A public version-to-command-layout matrix and
+an option that rejects a missing version or trailing unconsumed fields would
+make this failure easier for integrations to prevent.
+
+### A V3 route request is not a one-command execution profile
+
+The official contract allows embedded `swapTransaction` only in appropriate
+cases. Documented safety behavior can introduce additional commands, including
+output handling. `protocols: ["V3"]` cannot promise a single pool or exactly one
+swap command. We inspect the retained actual calldata and keep extra commands
+unsupported. A versioned fixture corpus containing complete quote, approval,
+prepared transaction, decoded command sequence and receipt would help evidence
+and agent integrations establish those semantics without guessing.
+
+### Distinguish gross quote output from recipient output
+
+The current OAS exposes `aggregatedOutputs`, `bps`, fee classifications and minimum
+amounts. Integrator fees, multiple recipients and transfer-tax semantics can make
+a gross route output different from the owner's received amount. Our initial
+normalizer rejects these cases. More explicit examples connecting each output
+field to the exact recipient and encoded protection would improve integration
+clarity. This is a documentation/schema observation, not a measured live API bug.
+
+### Approval and agent metadata need precise scope labels
+
+Token allowance to Permit2 and Permit2 allowance to Universal Router are distinct.
+An unsigned quote/preparation service does not establish that either remains
+sufficient at execution. The documented `x-permit2-disabled` proxy is a different
+execution profile, not a verifier shortcut. We expose prerequisites without
+generating permits or requesting keys. The agent metadata fields
+`decision_origin`, `integration_name` and `version` are useful attribution labels;
+they do not authenticate a principal or prove a financial instruction existed
+before execution.
+
+### What worked in actual local execution
+
+Pinned source and public artifacts made it possible to independently encode and
+execute the supported 2.1.2 path, compare compiled and observed runtimes, and check
+raw output against both QuoterV2 and a separate exact-in AMM calculation. The
+controlled negative experiment succeeded onchain while violating a wider owner
+minimum; it had already been denied in advisory preflight, and the isolated test
+harness explicitly continued. Uniswap's encoded minimum remained satisfied.
+
+The [dated primary-source register](docs/agentic/UNISWAP_SOURCE_REGISTER.md),
+[integration boundaries](docs/agentic/UNISWAP_INTEGRATION.md),
+[controlled execution](docs/agentic/LOCAL_EVM.md) and
+[acceptance evidence](docs/agentic/ACCEPTANCE.md) support these observations.
+At that checkpoint, public Sepolia liquidity, actual API route shape, rate-limit
+behavior under a real credential and live prepared-transaction compatibility were
+unobserved. The subsequent bounded live work is recorded below; it does not change
+the provenance of those earlier local results.
+
+## Genuine Trading API experience — phases 01–03, 3 December 2026
+
+This supplement records actual read-only acquisition using the repository's
+existing configured credential. It is separate from the November feedback-form
+submission; no new form or external feedback message was sent. The source-bound
+[live qualification report](docs/agentic/LIVE_QUALIFICATION.md) and
+[retained artifacts](docs/agentic/evidence/live-2026-12-03/README.md) identify exact
+request/response bytes, source revisions, attempted requests and publication checks.
+
+| Capture | Actual API / public RPC attempts | Concrete observation |
+|---|---:|---|
+| [Phase 01](docs/agentic/evidence/live-2026-12-03/phase-01/summary.json), source `c6dd1f64a9a1d94911638909d25663acea4e198a` | 2 / 28 | A genuine Sepolia USDC-to-WETH quote used one V3 pool at fee 500. Approval inspection and block-bound deployment observations were retained; permit prerequisites remained incomplete. |
+| [Phase 02](docs/agentic/evidence/live-2026-12-03/phase-02/summary.json), source `4e14a875f106f27a3fa5667684e4eab9725afeed` | 2 / 17 | Embedded transaction data exposed our native-value normalization defect. Its actual command stream was `0x0004`, outside the admitted single-command profile. |
+| [Phase 03](docs/agentic/evidence/live-2026-12-03/phase-03/summary.json), source `fab9755140b3eba3a2681aeda60df4d269537b23` | 3 / 5 | A genuine unsigned `/swap` response retained one `0x00` command and the complete 602-byte calldata, including its quote-ID trailer. This was inspection without simulation, not an executable-readiness result. |
+
+These three phases used seven API requests and fifty public RPC requests. Counting
+the earlier credential check, confirmed cumulative use through phase 03 was
+**8 API / 50 public RPC requests**. At that checkpoint, phase 04 was allocated at
+most 3 API / 25 RPC requests; its subsequent actual result is recorded below.
+An allocation alone is not consumption.
+
+### Native-value representation: an integration defect caught by a real response
+
+The embedded transaction used the byte-form string `"0x00"` for zero native value.
+Our normalizer applied an overly strict quantity spelling rule and reported the
+quote malformed. The fix accepts the observed hexadecimal form and normalizes its
+value without rewriting the retained response body. This was an Aftercheck parser
+defect, not evidence that the upstream transaction was invalid. Complete API
+examples covering both raw token amounts and transaction-value encodings would
+help integrations avoid conflating their formats.
+
+The original phase 02 failure and bytes remain retained. Its original
+malformed-quote report replays with its original acquisition source; the corrected
+evaluator rejects a supplied report that no longer matches recomputation. We do
+not replace the historical report with a newly favorable result.
+
+### Embedded quote calldata and explicit construction have different shapes
+
+After correcting normalization, the actual embedded transaction contained
+`0x00` followed by `0x04`: V3 exact input plus a native sweep. Requesting V3 did
+not make the complete command stream conform to our one-command profile. The
+extra command remains unsupported; the verifier does not strip it from returned
+bytes.
+
+Phase 03 supplied the exact retained quote to `/swap` without the optional SAFE
+setting. The API returned one V3 command, a six-field input with an empty
+`minHopPriceX36` array, and a 22-byte outer trailer: tag `756e69780000` plus the
+16-byte quote ID. The complete result was **602 bytes**, not just the canonical
+580-byte execute encoding. The public decoder extension explicitly recognizes
+that observed format, checks the quote-ID association and retains every original
+byte in prepared-action and transaction binding. Legacy/local decoding stays
+strict. See the [reviewed source and metadata experiment](docs/agentic/PUBLIC_PROFILE_SOURCES.md).
+
+A versioned example showing the complete embedded and `/swap` transaction bytes,
+their command streams, optional safety behavior and metadata suffix would make
+this integration boundary easier to test. These observations do not establish
+that every future API response must have the same shape.
+
+### Unsigned inspection is useful, but it does not establish readiness
+
+The phase 03 request explicitly used `simulateTransaction: false`. It allowed
+inspection of exact construction while retaining external approval/permit
+prerequisites. Aftercheck records a missing-simulation finding and cannot return
+`ALLOW_ADVISORY` from this inspection path. An actual direct public simulation
+also did not establish success; its sanitized `RPC_REMOTE_ERROR` remains in the
+retained observations. Neither an HTTP 200 response nor unsigned calldata proves
+the account can execute the swap.
+
+Clear response examples separating successful construction, successful simulation,
+required external approvals and observed execution would help agent integrations
+avoid treating these stages as equivalent. Aftercheck requested no spending
+signature and submitted no public approval or transaction.
+
+### Returned deadline differed by one second
+
+The retained phase 03 `/swap` request specified deadline `1796333257`; the returned
+calldata encoded `1796333258`. This is an observed one-second discrepancy, without
+a claim about its cause or general frequency. The adapter was changed to request
+five seconds of headroom inside the frozen expiry while still independently
+checking the actual encoded deadline. **The phase 04 observation below shows that
+this headroom did not resolve the problem.** The owner policy was not extended to
+fit the response. A documented contract for custom deadlines and exact
+request/response examples would help integrations verify the returned bound.
+
+The feasibility account and illustrative one-raw-unit policy minimum in these
+captures are not an owner-controlled wallet or owner-approved prospective policy.
+The next owner operation requires its own frozen instructions and fresh quote.
+No rate-limit guarantee, public execution, hosted release or sponsor endorsement
+is inferred from these bounded reads.
+
+## Phase 04 follow-up — actual public v2 preflight, 3 December 2026
+
+[Run 47206741362](https://github.com/denchik37/aftercheck/actions/runs/47206741362)
+completed acquisition and artifact review at source
+`6c9246c1e20b3dc45c61b72f04702fbcef003c50`, tree
+`e78c30de4b18515702417fede7b82429f4298708`. The
+[retained summary](docs/agentic/evidence/live-2026-12-03/phase-04/summary.json)
+records three actual API requests, each HTTP 200, and twenty-five successful
+public RPC reads. Confirmed cumulative use is now **11 API / 75 public RPC
+requests**, leaving **14 API / 75 public RPC requests** within the original
+ceilings. This is measured consumption, replacing the earlier phase allocation.
+
+The public profile admitted the complete 602-byte action without editing its
+bytes. The retained quote-ID association, pinned runtime observations, USDC proxy
+implementation and linked library passed their checks. Fresh hash-bound decimal
+reads established **6/18** for captured USDC/WETH display precision; USDC precision
+was not inferred from its implementation bytecode alone.
+
+**Preflight was DENY.** The actual deadline facts were:
+
+| Field | Unix seconds |
+|---|---:|
+| Requested `/swap` deadline | `1796335026` |
+| Original owner-policy/intent expiry in this feasibility record | `1796335031` |
+| Returned encoded deadline | `1796335032` |
+
+The response encoded six seconds beyond the submitted custom deadline and one
+second beyond the frozen instruction. Five seconds of requested headroom did
+not fix that observed behavior. Aftercheck retained the violation and did not
+rewrite calldata, extend the instruction or claim the API honors the requested
+deadline. A future owner's explicitly chosen validity window may therefore still
+block a newly acquired action; actual returned calldata must be checked each time.
+
+The same record retained `simulateTransaction: false`, zero observed allowance
+amounts in both permission layers and UNKNOWN transaction-boundary allowance
+provenance under its optional policy requirement. Supporting the action's command
+semantics and current runtimes did not establish simulation readiness, external
+permissions or execution. No public transaction was registered or observed; the
+financial outcome remained UNKNOWN. Full source/CI acceptance is tracked
+separately from this successful acquisition workflow.
+
+## F1 protection-gap demonstration — 4 December 2026
+
+A real isolated experiment now separates quote quality from encoded protection.
+A genuine local Quoter output satisfies the owner's original minimum while the
+prepared transaction permits less output. Aftercheck returns DENY. A documented
+isolated harness override executes those exact bytes after a separate actual swap
+moves pool state. The resulting successful transaction meets its encoded floor
+and misses the owner's original minimum; a separate positive control passes.
+This is controlled local evidence, not a new Trading API response or public swap.
+
+The comparison exposes all four exact quantities and stable agent feedback.
+Review of pinned Universal Router 2.1.2 source confirms that the hop-price array may
+impose a stronger floor than `amountOutMinimum` alone. The shared effective-protection
+helper accounts for both and checked arithmetic. A reference consumer actually reads the
+new prospective adverse record and chooses `WAIT_FOR_PROTECTED_PROPOSAL` without
+changing the owner policy or prepared calldata. See
+[F1_PROTECTION_GAP.md](docs/agentic/F1_PROTECTION_GAP.md).
+
+No new owner API response was acquired in this continuation. The earlier returned
+deadline mismatch remains unresolved by evidence; request headroom is not treated
+as a fix. Every future acquired action must independently satisfy its original
+frozen expiry. Readiness and privacy prerequisites are recorded separately from
+support for the action's command semantics.

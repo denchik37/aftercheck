@@ -1,0 +1,433 @@
+{
+  "total_count": 3,
+  "jobs": [
+    {
+      "id": 144658970773,
+      "run_id": 47219873476,
+      "workflow_name": "Verify",
+      "head_branch": "verification/f1-protection-gap",
+      "run_url": "https://api.github.com/repos/denchik37/aftercheck/actions/runs/47219873476",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVkJFec8AAAAhrli4lQ",
+      "head_sha": "605f66881a5943be3421cd05993d93fed57492e8",
+      "url": "https://api.github.com/repos/denchik37/aftercheck/actions/jobs/144658970773",
+      "html_url": "https://github.com/denchik37/aftercheck/actions/runs/47219873476/job/144658970773",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T22:40:45Z",
+      "started_at": "2026-12-03T22:40:48Z",
+      "completed_at": "2026-12-03T22:41:42Z",
+      "name": "test",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T22:40:49Z",
+          "completed_at": "2026-12-03T22:40:50Z"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T22:40:50Z",
+          "completed_at": "2026-12-03T22:40:55Z"
+        },
+        {
+          "name": "Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T22:40:55Z",
+          "completed_at": "2026-12-03T22:41:00Z"
+        },
+        {
+          "name": "Record revision",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T22:41:00Z",
+          "completed_at": "2026-12-03T22:41:00Z"
+        },
+        {
+          "name": "Install from lockfile",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T22:41:00Z",
+          "completed_at": "2026-12-03T22:41:01Z"
+        },
+        {
+          "name": "Validate DigitalOcean app-spec schema without credentials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T22:41:01Z",
+          "completed_at": "2026-12-03T22:41:02Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T22:41:02Z",
+          "completed_at": "2026-12-03T22:41:37Z"
+        },
+        {
+          "name": "Replay the retained Sepolia case without networking",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T22:41:37Z",
+          "completed_at": "2026-12-03T22:41:37Z"
+        },
+        {
+          "name": "Validate persisted public example output",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T22:41:37Z",
+          "completed_at": "2026-12-03T22:41:38Z"
+        },
+        {
+          "name": "Recompute controlled Outcome Contracts with networking disabled",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T22:41:38Z",
+          "completed_at": "2026-12-03T22:41:38Z"
+        },
+        {
+          "name": "Replay retained optional corroboration without networking or CRE packages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T22:41:38Z",
+          "completed_at": "2026-12-03T22:41:39Z"
+        },
+        {
+          "name": "Retain verification evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T22:41:39Z",
+          "completed_at": "2026-12-03T22:41:41Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T22:41:41Z",
+          "completed_at": "2026-12-03T22:41:41Z"
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-03T22:41:41Z",
+          "completed_at": "2026-12-03T22:41:41Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-03T22:41:41Z",
+          "completed_at": "2026-12-03T22:41:41Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/denchik37/aftercheck/check-runs/144658970773",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000005909,
+      "runner_name": "GitHub Actions 1000005909",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144659545882,
+      "run_id": 47219873476,
+      "workflow_name": "Verify",
+      "head_branch": "verification/f1-protection-gap",
+      "run_url": "https://api.github.com/repos/denchik37/aftercheck/actions/runs/47219873476",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVkJFec8AAAAhrmF_Gg",
+      "head_sha": "605f66881a5943be3421cd05993d93fed57492e8",
+      "url": "https://api.github.com/repos/denchik37/aftercheck/actions/jobs/144659545882",
+      "html_url": "https://github.com/denchik37/aftercheck/actions/runs/47219873476/job/144659545882",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-03T22:41:43Z",
+      "started_at": "2026-12-03T22:41:46Z",
+      "completed_at": "2026-12-03T22:54:02Z",
+      "name": "browser",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T22:41:47Z",
+          "completed_at": "2026-12-03T22:41:48Z"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T22:41:48Z",
+          "completed_at": "2026-12-03T22:41:52Z"
+        },
+        {
+          "name": "Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T22:41:52Z",
+          "completed_at": "2026-12-03T22:41:54Z"
+        },
+        {
+          "name": "Install isolated browser test runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T22:41:54Z",
+          "completed_at": "2026-12-03T22:52:46Z"
+        },
+        {
+          "name": "Verify reproducible native browser assets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T22:52:46Z",
+          "completed_at": "2026-12-03T22:52:48Z"
+        },
+        {
+          "name": "Prove complete browser and Node verifier parity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T22:52:48Z",
+          "completed_at": "2026-12-03T22:52:55Z"
+        },
+        {
+          "name": "Exercise transaction workspace and replay its actual exported packages offline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T22:52:55Z",
+          "completed_at": "2026-12-03T22:53:15Z"
+        },
+        {
+          "name": "Exercise Outcome Contracts and replay downloaded packages offline",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "number": 8,
+          "started_at": "2026-12-03T22:53:15Z",
+          "completed_at": "2026-12-03T22:53:57Z"
+        },
+        {
+          "name": "Inspect reports in an offline disposable browser",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-03T22:53:57Z",
+          "completed_at": "2026-12-03T22:53:57Z"
+        },
+        {
+          "name": "Verify HTTP delivery and local report privacy",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-03T22:53:57Z",
+          "completed_at": "2026-12-03T22:53:57Z"
+        },
+        {
+          "name": "Retain browser results and screenshots",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T22:53:57Z",
+          "completed_at": "2026-12-03T22:54:00Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 21,
+          "started_at": "2026-12-03T22:54:00Z",
+          "completed_at": "2026-12-03T22:54:00Z"
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-03T22:54:00Z",
+          "completed_at": "2026-12-03T22:54:00Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T22:54:00Z",
+          "completed_at": "2026-12-03T22:54:00Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/denchik37/aftercheck/check-runs/144659545882",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000005910,
+      "runner_name": "GitHub Actions 1000005910",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144659546376,
+      "run_id": 47219873476,
+      "workflow_name": "Verify",
+      "head_branch": "verification/f1-protection-gap",
+      "run_url": "https://api.github.com/repos/denchik37/aftercheck/actions/runs/47219873476",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVkJFec8AAAAhrmGBCA",
+      "head_sha": "605f66881a5943be3421cd05993d93fed57492e8",
+      "url": "https://api.github.com/repos/denchik37/aftercheck/actions/jobs/144659546376",
+      "html_url": "https://github.com/denchik37/aftercheck/actions/runs/47219873476/job/144659546376",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T22:41:43Z",
+      "started_at": "2026-12-03T22:41:45Z",
+      "completed_at": "2026-12-03T22:43:37Z",
+      "name": "outcome-evm",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T22:41:46Z",
+          "completed_at": "2026-12-03T22:41:47Z"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T22:41:47Z",
+          "completed_at": "2026-12-03T22:41:49Z"
+        },
+        {
+          "name": "Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T22:41:49Z",
+          "completed_at": "2026-12-03T22:41:51Z"
+        },
+        {
+          "name": "Install isolated pinned execution tooling",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T22:41:51Z",
+          "completed_at": "2026-12-03T22:41:55Z"
+        },
+        {
+          "name": "Compile pinned official contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T22:41:55Z",
+          "completed_at": "2026-12-03T22:42:59Z"
+        },
+        {
+          "name": "Verify public source comparisons without blockchain requests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T22:42:59Z",
+          "completed_at": "2026-12-03T22:42:59Z"
+        },
+        {
+          "name": "Reproduce local clock skew and verify explicit block scheduling",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T22:42:59Z",
+          "completed_at": "2026-12-03T22:43:05Z"
+        },
+        {
+          "name": "Execute four real disposable loopback-only operations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T22:43:05Z",
+          "completed_at": "2026-12-03T22:43:15Z"
+        },
+        {
+          "name": "Execute favorable-quote protection gap and replay both complete packages offline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T22:43:15Z",
+          "completed_at": "2026-12-03T22:43:25Z"
+        },
+        {
+          "name": "Execute complete API metadata format on the disposable local EVM",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T22:43:25Z",
+          "completed_at": "2026-12-03T22:43:32Z"
+        },
+        {
+          "name": "Retain controlled execution evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T22:43:32Z",
+          "completed_at": "2026-12-03T22:43:34Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-03T22:43:34Z",
+          "completed_at": "2026-12-03T22:43:34Z"
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-03T22:43:34Z",
+          "completed_at": "2026-12-03T22:43:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T22:43:34Z",
+          "completed_at": "2026-12-03T22:43:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/denchik37/aftercheck/check-runs/144659546376",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000005911,
+      "runner_name": "GitHub Actions 1000005911",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

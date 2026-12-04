@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "aftercheck.ci-file-inventory.v1",
+  "files": [
+    {
+      "path": "artifacts.json",
+      "bytes": 3342,
+      "sha256": "d49e9254f10ad2013ff38e1dcf145d36f33dd0fff68f7354c663416e7cc90ad9"
+    },
+    {
+      "path": "attempt-01-artifact-files.json",
+      "bytes": 112938,
+      "sha256": "0898b6debde30f719650eedab955d6cdcac34a803e36c559e65e9c36fa62e717"
+    },
+    {
+      "path": "attempt-01-historical-summary.json",
+      "bytes": 56172,
+      "sha256": "b7a55d7c6f8d898dadf509b1f46b1dc6aed424322a0cd0e392157638223c7980"
+    },
+    {
+      "path": "attempt-01-outcome-summary.json",
+      "bytes": 47347,
+      "sha256": "8193d2ec75d5dc273f44029980dd30ee02389681a9523904937e3de2d34d33d6"
+    },
+    {
+      "path": "attempt-01-source-revision.txt",
+      "bytes": 41,
+      "sha256": "cd7def8f9f95d979b76dd9f5b72d2f7a4f62cd50365ac49afd8fb6f92691ec81"
+    },
+    {
+      "path": "browser-attempt-01-cancelled.log",
+      "bytes": 48675,
+      "sha256": "d3edb39c89d922d3862ea71becdb0403a0b911cdcde3d257a08bf32f350d6f9e"
+    },
+    {
+      "path": "browser-attempt-02-success.log",
+      "bytes": 84091,
+      "sha256": "5cea7ce28483ea020549e3fbc69fd88a2752190a6ff03fdb7f3e053f79fdf7bf"
+    },
+    {
+      "path": "jobs-attempt-01.json",
+      "bytes": 15392,
+      "sha256": "0d123fa16fdf38c6b8ea79d8496da88b058f5759fb10dc912c80d75f7d68814c"
+    },
+    {
+      "path": "jobs-attempt-02.json",
+      "bytes": 15394,
+      "sha256": "73f8b8222cbb8676a93f66f698f595d738866e09d20f9a2a4aabf1a6af9be51b"
+    },
+    {
+      "path": "outcome-evm.log",
+      "bytes": 26823,
+      "sha256": "28e2db44f57198728096846ecb78aad884309860292656530eabb74651fc7f03"
+    },
+    {
+      "path": "run-attempt-01.json",
+      "bytes": 14164,
+      "sha256": "f32fd5c99d917dc1e32954506b778d0b747a047856bb61da171ca5230b5931a0"
+    },
+    {
+      "path": "run-final-attempt-02.json",
+      "bytes": 14245,
+      "sha256": "9436bd5696fc41266bc98db2898982062eafb2c2c690ecabe06bc721bd5f7de0"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 2373,
+      "sha256": "88dcdc3fe79f255dd3f0b450386bf9efdcfa4b1ce8525ce3592bb69f414f60b5"
+    },
+    {
+      "path": "test.log",
+      "bytes": 109902,
+      "sha256": "efdac59d495172be1b76a5c02da280b9061d78bee9444352f3ea6d7217fd4046"
+    }
+  ]
+}

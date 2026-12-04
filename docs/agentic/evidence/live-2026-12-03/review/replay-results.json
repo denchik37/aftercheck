@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "aftercheck.offline-review-replay.v1",
+  "replayedAt": "2026-12-03T21:42:48.911Z",
+  "source": {
+    "declaredFunctionalPin": "4f599c40955634999b84d8f7b6e813e9a443b607",
+    "checkedOutHead": "4f599c40955634999b84d8f7b6e813e9a443b607",
+    "functionalFilesMatchDeclaredPin": true,
+    "probeSha256": "90d591a954f613d79d4e6ab52826ab5e33d3262055c51d0fa589188315c86542",
+    "sourceFiles": {
+      "src/values.ts": "b45927d058520466b80879727cd119878ea3e4be7e7f3e9f60d59e696fb6fd0a",
+      "src/json-codec.ts": "c385f8024f444fe9af1a32463fe886c809d5aad63dc8c170b69608dc0f322638",
+      "src/evidence-core.ts": "e33548d04f8780afc0f6c4865adeb6773d19c4c2b93b6046040e9edf8959e7a1",
+      "src/outcome-api-json.ts": "1dd2ef0db290b47de9ce92a6d8ba14aa2849497fe71bf0235135ee8df563eeef",
+      "src/outcome-contracts.ts": "cd4bc21a2e5dfe66851398ff5eee412f6a82db4f534639875961f16849760bd2",
+      "src/outcome-router.ts": "13d48b1b799343d50eb493caec68ba2cf3046a4199d6aaac006503d66457953e",
+      "src/outcome-quote.ts": "dfeac822c6a679d164eeb2735337b88030c5236d3a524ee96a73aceff3ad00c1",
+      "src/outcome-engine.ts": "c2de6f20ebe3fcbe1292dc7a33b3c7283c9c6a4dbc85161476b96881944bb7bf",
+      "src/outcome-reconcile.ts": "80365f064ecb72625f56c2515ac287d5c81db6bb7839fab5c3cbc9f93b022faf",
+      "src/outcome-preflight-state.ts": "fe87a93210e4b6ecf473cd15d0cf10fc5cd8c7545fe02617bf635641d842deae",
+      "src/outcome-deployments.ts": "6c750b5f1fdfc71d4108ad85b8c2c801f4032489c6acf303810a8161de3ee0ee",
+      "src/outcome-token-boundary.ts": "7b2d70e0c3f5e31f17815cf0f245aac8c65a0071d8ec4f6aee8d9745a3262fe8",
+      "src/outcome-testnet.ts": "2b284985bafbb76eae17b86ccbf425bae3d91aa8334bdb9aa0e93e001441258c",
+      "test/helpers/outcome-evidence-fixture.mjs": "6ac22e7ed33d6246c7ea99d8f8bb25f70bed7e9283f8d51656ae757dd469c12b"
+    }
+  },
+  "originalClockFailure": {
+    "evidenceClass": "ORIGINAL_LOCAL_EVM_CI_CAPTURE",
+    "originalSource": "fab9755140b3eba3a2681aeda60df4d269537b23",
+    "originalReportReproducedExactly": true,
+    "replayAssociation": "DERIVED_FROM_CAPTURED_HASH_NOT_AN_ORIGINAL_ARTIFACT",
+    "coreFinancialCoverage": "COMPLETE",
+    "finalCoverage": "CONFLICTED",
+    "finalVerdict": "UNKNOWN",
+    "reasonCodes": [
+      "OUTCOME_EXECUTION_CHRONOLOGY_CONFLICT"
+    ],
+    "preparationFloor": 1796331552,
+    "includedTimestamp": 1796331551,
+    "originalEvidenceAcquiredAt": 1796331552
+  },
+  "extraApproval": {
+    "evidenceClass": "SYNTHETIC_OFFLINE_REVIEW_PROBE",
+    "controlCoverage": "COMPLETE",
+    "support": "UNSUPPORTED",
+    "coverage": "PARTIAL",
+    "effects": null,
+    "reasonCodes": [
+      "FINALITY_UNAVAILABLE",
+      "UNSUPPORTED_PUBLIC_TOKEN_EVENT"
+    ]
+  },
+  "missingPreparationSource": {
+    "evidenceClass": "SYNTHETIC_OFFLINE_REVIEW_PROBE",
+    "withAcquisitionDecision": "ALLOW_ADVISORY",
+    "withoutAcquisitionDecision": "AWAITING_REQUIRED_INPUT",
+    "embeddedTransaction": null,
+    "retainedSwapAcquisition": null,
+    "nonPassChecks": [
+      {
+        "id": "preparationSource",
+        "reason": "The public prepared action lacks both an exact retained API /swap acquisition and an embedded quote transaction. Local sealing and quote metadata cannot establish API preparation correspondence or simulation.",
+        "result": "UNKNOWN"
+      }
+    ],
+    "quoteMetadata": "PASS"
+  },
+  "publicApiRequests": 0,
+  "publicRpcRequests": 0,
+  "historicalBeforeResults": "See prepublication-observations.json; the uncommitted pre-fix tree was not retained and is not recreated here."
+}

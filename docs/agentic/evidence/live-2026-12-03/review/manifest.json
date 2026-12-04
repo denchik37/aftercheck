@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "aftercheck.public-review-directory.v1",
+  "recordedDate": "2026-12-03",
+  "declaredFunctionalSource": "4f599c40955634999b84d8f7b6e813e9a443b607",
+  "fileCountExcludingManifest": 16,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6856,
+      "sha256": "27a90529e63125be869c7355d55223bdfa694bd7e8233df678670eea3b6e4008"
+    },
+    {
+      "path": "ci-clock-failure.json",
+      "bytes": 6895,
+      "sha256": "9cb2a23d9e54a8ede476986b728a8de888fb212f8d1687d1ed07507ad266ec57"
+    },
+    {
+      "path": "ci-original/execution-evidence.json",
+      "bytes": 176638,
+      "sha256": "e3eb8016b84ac3985817b641c9b9bd927019364d4c83c956f92f5bf0193547f9"
+    },
+    {
+      "path": "ci-original/operation-before-quote.json",
+      "bytes": 1779,
+      "sha256": "b1e522730025f5045e57d0fdcdf44cc5eb1929914b66b52330cdf0202953cdf8"
+    },
+    {
+      "path": "ci-original/outcome.json",
+      "bytes": 3149,
+      "sha256": "ae5aa6def1b90aae1b9d38fa5f3812c3e482a25192eb7b72233207c1ba5cf0cf"
+    },
+    {
+      "path": "ci-original/prepared-before-send.json",
+      "bytes": 2122,
+      "sha256": "e31c278dec1f3a20718d9671bc83d880d329c3ca24dcdbb1be5c10699aef8386"
+    },
+    {
+      "path": "ci-original/qualification.json",
+      "bytes": 1019,
+      "sha256": "f0799c0a7e7a42ebc8a9150804af42d84cb9d94a793022a666dd15d9df9abbd0"
+    },
+    {
+      "path": "ci-original/quote-before-send.json",
+      "bytes": 3476,
+      "sha256": "e79f927dc8d52bb2e1f9ce70d7dcbfedd7b2e778ec2a522e46b251d91021dd58"
+    },
+    {
+      "path": "clock-regression-original/clock-aligned.json",
+      "bytes": 4015,
+      "sha256": "1097440cb5ba36ba5e9fa6f138dd0cfbed61a7a5a08d76252639881f28e4406c"
+    },
+    {
+      "path": "clock-regression-original/clock-before-corrected-send.json",
+      "bytes": 401,
+      "sha256": "baf5048cae167b9d45e55f5655009b762da4defdc344e7bba83b9551f6bb7913"
+    },
+    {
+      "path": "clock-regression-original/intentional-skew.json",
+      "bytes": 4019,
+      "sha256": "936dd9eeab3f2fd46695e1caff9c87f3d3167fda9a1cf534597a9b814124d30f"
+    },
+    {
+      "path": "clock-regression-original/recorded-before-transactions.json",
+      "bytes": 501,
+      "sha256": "df1ef96cdff4158833baf98a546be484255ac6f3c024b873893b418d6fbbd2b4"
+    },
+    {
+      "path": "clock-regression-original/result.json",
+      "bytes": 1154,
+      "sha256": "1d50afd52feb1219daef068cbeaa90191d8c160525d13ed5bbb13557d43ddf8a"
+    },
+    {
+      "path": "prepublication-observations.json",
+      "bytes": 4032,
+      "sha256": "2fcfc63b06c7d323fb7f5f86325ed1767f914c36661c019682825479cc8a9e88"
+    },
+    {
+      "path": "replay-results.json",
+      "bytes": 3545,
+      "sha256": "87d6a0ba374d9b11c22f83d6fb6f39b6ef07420447fb66e0c618b4142952566c"
+    },
+    {
+      "path": "replay-review.mjs",
+      "bytes": 14186,
+      "sha256": "90d591a954f613d79d4e6ab52826ab5e33d3262055c51d0fa589188315c86542"
+    }
+  ],
+  "limitations": [
+    "Manifest excludes itself.",
+    "Original-copy provenance and original archive paths are identified separately in ci-clock-failure.json.",
+    "Historical pre-fix review observations do not have a retained immutable source snapshot."
+  ]
+}

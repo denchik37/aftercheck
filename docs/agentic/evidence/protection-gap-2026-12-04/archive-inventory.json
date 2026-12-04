@@ -1,0 +1,57 @@
+{
+  "archives": [
+    {
+      "allMembersVerifiedAgainstOriginalBytes": true,
+      "bytes": 60512,
+      "compression": "XZ preset9; no filename or timestamp metadata",
+      "extractionRoot": "dev-attempt-01",
+      "file": "dev-attempt-01.tar.xz",
+      "fileCount": 26,
+      "memberFileMap": "dev-attempt-01.files.json",
+      "memberFileMapSha256": "97a5e0552ccda358b2a1f35a25ad527dcbb372cc2d6415c8a991a956fb3324bc",
+      "sha256": "4012dc5587613f5b50368bacb421f4c918f87e3b7d9ea0c74ede09982c995b20",
+      "tarMetadata": "sorted relative regular files; uid/gid0; mtime0; mode0644",
+      "uncompressedFileBytes": 692428
+    },
+    {
+      "allMembersVerifiedAgainstOriginalBytes": true,
+      "bytes": 74252,
+      "compression": "XZ preset9; no filename or timestamp metadata",
+      "extractionRoot": "dev-attempt-02",
+      "file": "dev-attempt-02.tar.xz",
+      "fileCount": 115,
+      "memberFileMap": "dev-attempt-02.files.json",
+      "memberFileMapSha256": "b17c41f1867506e96ffd491c7549f76c3c2a9b2c1c571f73e7ab52656ec4ef3e",
+      "sha256": "c851921d76a385b8c0e0129f0c2e66e3d8b09eb0e8e661dd4405cf89b13979fa",
+      "tarMetadata": "sorted relative regular files; uid/gid0; mtime0; mode0644",
+      "uncompressedFileBytes": 5530289
+    },
+    {
+      "allMembersVerifiedAgainstOriginalBytes": true,
+      "bytes": 75048,
+      "compression": "XZ preset9; no filename or timestamp metadata",
+      "extractionRoot": "dev-attempt-03",
+      "file": "dev-attempt-03.tar.xz",
+      "fileCount": 117,
+      "memberFileMap": "dev-attempt-03.files.json",
+      "memberFileMapSha256": "bdbe0d4effd33b5b071b534c9f3022f7b118c5871d4df4b44a16b080a2cc13e3",
+      "sha256": "73528a1127dbac38174101c41da6479f30ac33b11c4f75685105078d0043b708",
+      "tarMetadata": "sorted relative regular files; uid/gid0; mtime0; mode0644",
+      "uncompressedFileBytes": 5888666
+    },
+    {
+      "allMembersVerifiedAgainstOriginalBytes": true,
+      "bytes": 1294272,
+      "compression": "XZ preset9; no filename or timestamp metadata",
+      "extractionRoot": "development-browser",
+      "file": "development-browser.tar.xz",
+      "fileCount": 347,
+      "memberFileMap": "development-browser.files.json",
+      "memberFileMapSha256": "b19ccc955acbb09e5e58e0cdf90e1a4cd7001c33fbe61eb2a3f5f56e6cd7d0c4",
+      "sha256": "5a40ff9412888a14e63535d26456ba36d4abbf9bc3c6dbccb9295bf2a6543399",
+      "tarMetadata": "sorted relative regular files; uid/gid0; mtime0; mode0644",
+      "uncompressedFileBytes": 29281498
+    }
+  ],
+  "schemaVersion": "aftercheck.development-archive-inventory.v1"
+}

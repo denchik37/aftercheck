@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "aftercheck.request-accounting-update.v1",
+  "asOfLocalDate": "2026-12-04",
+  "priorPublicAccounting": "../live-2026-12-03/request-accounting.json",
+  "priorConfirmed": {
+    "TRADING_API": 11,
+    "PUBLIC_RPC": 75
+  },
+  "additionalConfirmed": {
+    "TRADING_API": 0,
+    "PUBLIC_RPC": 9
+  },
+  "additionalScope": "Authorized read-only prerequisite checks; associated policy, observations and detailed ledger retained privately per owner decision. This file is an aggregate update, not a redacted replacement for original evidence.",
+  "confirmedConsumed": {
+    "TRADING_API": 11,
+    "PUBLIC_RPC": 84
+  },
+  "authorizedCeiling": {
+    "TRADING_API": 25,
+    "PUBLIC_RPC": 150
+  },
+  "remaining": {
+    "TRADING_API": 14,
+    "PUBLIC_RPC": 66
+  },
+  "newOwnerTradingApiAcquisitionPerformed": false,
+  "publicApprovals": 0,
+  "publicSwapTransactions": 0,
+  "reviewedUnusedAcquisitionMaximum": {
+    "TRADING_API": 3,
+    "PUBLIC_RPC": 25
+  },
+  "separateCompleteOutcomeCollectionRpc": 31,
+  "remainingAfterBothMaximumPhases": {
+    "TRADING_API": 11,
+    "PUBLIC_RPC": 10
+  },
+  "spentPhase04Rerun": false,
+  "newCredentialRequested": false
+}

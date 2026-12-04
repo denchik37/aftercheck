@@ -1,5 +1,12 @@
 # Browser financial verification
 
+**3 December 2026 addition:** the separate prospective operation workspace is
+documented in [Outcome Contracts](agentic/OUTCOME_CONTRACTS.md). It shares the
+browser/Node evaluation approach and visual identity while preserving this
+historical transaction inspector. Its local acceptance and undeployed status are
+tracked in [feature readiness](agentic/READINESS.md). The release notes below
+describe the earlier historical workflow at their recorded dates.
+
 **Release status, 6 November 2026:** the browser verifier is implemented and has
 passed both jobs in
 [Verify run 42260012899](https://github.com/denchik37/aftercheck/actions/runs/42260012899)

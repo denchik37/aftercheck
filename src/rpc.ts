@@ -6,7 +6,7 @@ export class RpcError extends Error {
   constructor(code: string) { super(code); this.name = 'RpcError'; this.code = code; }
 }
 const METHODS = new Set(['eth_chainId', 'eth_getTransactionByHash', 'eth_getTransactionReceipt',
-  'eth_getBlockByHash', 'eth_getBlockByNumber', 'eth_call', 'eth_getCode']);
+  'eth_getBlockByHash', 'eth_getBlockByNumber', 'eth_call', 'eth_getCode', 'eth_getStorageAt', 'eth_getBalance', 'eth_getLogs']);
 
 /** Bounded read-only transport. Provider bodies, endpoints and credentials never enter errors. */
 export class RpcClient {

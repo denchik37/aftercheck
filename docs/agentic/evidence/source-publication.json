@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "aftercheck.source-publication.v1",
+  "repository": "denchik37/aftercheck",
+  "baseline": "0f837b3188ac9c888cb38f50939cf351653753dc",
+  "publicationMethod": "Authenticated GitHub Git Data API; commits recreated from exact source trees",
+  "commitMetadataPreserved": false,
+  "sourceTreesIndependentlyVerified": true,
+  "limitations": [
+    "Local commit identifiers remain in the original execution and browser records.",
+    "GitHub publication changed commit metadata and parent identifiers; the source trees and file modes are identical.",
+    "This mapping records publication commits known at its creation, including the actual tested source checkpoints. Later recording commits are not included."
+  ],
+  "commits": [
+    {
+      "localSha": "1af374ccd13fd09a11dd5a73fb288758dbc59670",
+      "remoteSha": "6f554b9f7f3f71600ac260c18e136352ce48abd4",
+      "treeSha": "ab23703cf10c7712f7ccf42d033b59123003175a",
+      "parentSha": "0f837b3188ac9c888cb38f50939cf351653753dc"
+    },
+    {
+      "localSha": "3497c3ca097faefc3575da08ce226f09564dc293",
+      "remoteSha": "64e5c72be15c735d646ef50abf21a38643fd048e",
+      "treeSha": "86b2898f4cc58fe0f1299fd3f47da90cc67ccbe6",
+      "parentSha": "6f554b9f7f3f71600ac260c18e136352ce48abd4"
+    },
+    {
+      "localSha": "979eed1c19853ce3e2a0d1340a557b7ca20fb873",
+      "remoteSha": "62f646529985eca686e1b0545adc5e213667b48c",
+      "treeSha": "675b4d312a24b9f6f0986248ea010c71fdb41637",
+      "parentSha": "64e5c72be15c735d646ef50abf21a38643fd048e"
+    },
+    {
+      "localSha": "251d7bc2eb2eaaa9b785b655ac9c4d8ad45a95bb",
+      "remoteSha": "6d5ffb9eb1c3b96b4e0c2d74f6e7be4527c4e79f",
+      "treeSha": "664629f12f8907084b1d7965de12c4a4424cd9a4",
+      "parentSha": "62f646529985eca686e1b0545adc5e213667b48c"
+    },
+    {
+      "localSha": "5dd4270b6a8a76b3bde8522b05cc8b91ceaeecae",
+      "remoteSha": "753d3073ff896ad85013869144f449c9a0752ab8",
+      "treeSha": "4b10645c029cec6529701492e448f86024e5b40a",
+      "parentSha": "6d5ffb9eb1c3b96b4e0c2d74f6e7be4527c4e79f"
+    },
+    {
+      "localSha": "03bff27afe8fb46567f66fdb47a112018bef0e00",
+      "remoteSha": "5083a69aadc5dd7974b396e991501f0f61dd3a8a",
+      "treeSha": "a580b2c9de622d9c64404fe091e0d15bcb661a6e",
+      "parentSha": "753d3073ff896ad85013869144f449c9a0752ab8"
+    },
+    {
+      "localSha": "7ccf4bbe3c8037772bb7e60170cd86fb6cc01f13",
+      "remoteSha": "778030f119ccf9ee3c26fbbb5d1ca279387e0498",
+      "treeSha": "c4657dafa55d456ecfc241d3b5e9f0bc32252bdf",
+      "parentSha": "5083a69aadc5dd7974b396e991501f0f61dd3a8a"
+    },
+    {
+      "localSha": "f7f91857ae4e0c912d29f6959262f04ee04c7164",
+      "remoteSha": "18454aa26505678242fe191dfab820796db95987",
+      "treeSha": "1241753a9d19079a90d7fc5c50a8773497157bdf",
+      "parentSha": "778030f119ccf9ee3c26fbbb5d1ca279387e0498"
+    },
+    {
+      "localSha": "ded5bf1c0a2084da25f54aed074c2fa135a43ce4",
+      "remoteSha": "72ada6637cade4b285721ab21eca91a15ca7f427",
+      "treeSha": "ea19bc62114251862d00fef6cf8927f5b7610e1d",
+      "parentSha": "18454aa26505678242fe191dfab820796db95987"
+    },
+    {
+      "localSha": "f972b5d1e9dc4692021d862f118e50ae72e0dc95",
+      "remoteSha": "9bd1d5c8394fb3d71829afe7af7e2685aae53279",
+      "treeSha": "0d41e5838b802770d0a7d3e7cdd61e0e7baed17e",
+      "parentSha": "72ada6637cade4b285721ab21eca91a15ca7f427"
+    }
+  ]
+}

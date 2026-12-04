@@ -1,0 +1,105 @@
+{
+  "archiveCount": 8,
+  "cleanSourceStillUnmodified": true,
+  "constructedSourceProofTestsRemainSeparatelyLabeled": 14,
+  "credentialAndPrivateContextFindings": 0,
+  "developmentFileMapSha256": "bac46780002048ffe070e0430df5cb4845883e167e6b61cc8471ee237cb28186",
+  "developmentFilesPreserved": 24,
+  "freshGapManifestMatches": 77,
+  "freshGapSourceHashesMatched": 52,
+  "limitations": [
+    "Pattern scans are not proof that every possible secret or confidential fact is absent; selected provenance and scoped file origins were also reviewed.",
+    "The retained logs preserve their original transient Aftercheck execution paths. Archive entries themselves are safe relative paths.",
+    "Dependency directories and cloned upstream source trees are excluded. Pinned source identities, build artifacts, compilation logs and source hashes remain included.",
+    "The two new browser samples retain their earlier development capture identities; the newly executed clean605 captures are separately archived.",
+    "The offline guard disables common Node networking entry points; it is not an operating-system isolation boundary."
+  ],
+  "originalArchiveMembers": 1069,
+  "prospectiveReferenceRecordByteIdentical": true,
+  "publicLibraryComparison": "MATCHED_REVIEWED_READ_ONLY_LIBRARY against original retained phase02 bytes",
+  "publicRuntimeComparison": "MATCHED_REVIEWED_RUNTIME_SOURCES: 24/24 checks against original retained phase01 bytes",
+  "readableCopiesVerified": 35,
+  "safeArchiveClosure": [
+    {
+      "archive": "node-verification.tar.xz",
+      "completeFileMapClosure": true,
+      "exactOriginalMemberBytes": true,
+      "members": 104,
+      "safeRegularRelativeEntries": true
+    },
+    {
+      "archive": "outcome-browser.tar.xz",
+      "completeFileMapClosure": true,
+      "exactOriginalMemberBytes": true,
+      "members": 349,
+      "safeRegularRelativeEntries": true
+    },
+    {
+      "archive": "historical-browser.tar.xz",
+      "completeFileMapClosure": true,
+      "exactOriginalMemberBytes": true,
+      "members": 219,
+      "safeRegularRelativeEntries": true
+    },
+    {
+      "archive": "historical-browser-images-01.tar.xz",
+      "completeFileMapClosure": true,
+      "exactOriginalMemberBytes": true,
+      "members": 7,
+      "safeRegularRelativeEntries": true
+    },
+    {
+      "archive": "historical-browser-images-02.tar.xz",
+      "completeFileMapClosure": true,
+      "exactOriginalMemberBytes": true,
+      "members": 7,
+      "safeRegularRelativeEntries": true
+    },
+    {
+      "archive": "historical-browser-images-03.tar.xz",
+      "completeFileMapClosure": true,
+      "exactOriginalMemberBytes": true,
+      "members": 7,
+      "safeRegularRelativeEntries": true
+    },
+    {
+      "archive": "historical-browser-images-04.tar.xz",
+      "completeFileMapClosure": true,
+      "exactOriginalMemberBytes": true,
+      "members": 6,
+      "safeRegularRelativeEntries": true
+    },
+    {
+      "archive": "evm-verification.tar.xz",
+      "completeFileMapClosure": true,
+      "exactOriginalMemberBytes": true,
+      "members": 370,
+      "safeRegularRelativeEntries": true
+    }
+  ],
+  "scan": {
+    "instances": 1222,
+    "png": 44,
+    "text": 1160,
+    "zipArchives": 18,
+    "zipMembers": 108
+  },
+  "scanCategories": [
+    "access_token",
+    "credential_literal",
+    "development_seed_phrase",
+    "pem_key",
+    "private_context_path",
+    "private_key_cli",
+    "private_key_constructor",
+    "private_owner_marker",
+    "secret_query",
+    "unredacted_key_heading",
+    "url_credentials"
+  ],
+  "schemaVersion": "aftercheck.clean-verification-packaging-audit.v1",
+  "scope": "Preservation, source identity and publication review of the selected clean local QA evidence. CI metadata and final publication status are separate.",
+  "sourceCommit": "605f66881a5943be3421cd05993d93fed57492e8",
+  "sourceTree": "3689d4488bbc1c982b169e5bdf13bd4514b838b1",
+  "status": "CHECKED_SELECTED_ARTIFACTS"
+}

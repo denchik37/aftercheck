@@ -1,0 +1,64 @@
+{
+  "archive": "historical-browser-images-01.tar.xz",
+  "archiveSha256": "2df1f5c725bf7424471bbb2060a0d3e4e81989647bcebabda3c3edc5217c42d5",
+  "fileCount": 7,
+  "files": {
+    "verification-605f668/historical/browser/desktop-custom-precision.png": {
+      "bytes": 253990,
+      "original": {
+        "relativePath": "browser/desktop-custom-precision.png",
+        "source": "external/historical"
+      },
+      "sha256": "953c5631b3124003511d3305f3668967aa49d1e04d70e8af34eb3462c261a442"
+    },
+    "verification-605f668/historical/browser/desktop-evidence.png": {
+      "bytes": 291869,
+      "original": {
+        "relativePath": "browser/desktop-evidence.png",
+        "source": "external/historical"
+      },
+      "sha256": "d3b1d83ca752f66f8abd39a1d3c44c7d2c763909178374277a6ff7e48f56f2de"
+    },
+    "verification-605f668/historical/browser/desktop-export.png": {
+      "bytes": 198767,
+      "original": {
+        "relativePath": "browser/desktop-export.png",
+        "source": "external/historical"
+      },
+      "sha256": "efa90e57c6f69017fcdbf0d040583cd1e477be6b6cc80b4c512c38d4d0d4543e"
+    },
+    "verification-605f668/historical/browser/desktop-import-recovered.png": {
+      "bytes": 250566,
+      "original": {
+        "relativePath": "browser/desktop-import-recovered.png",
+        "source": "external/historical"
+      },
+      "sha256": "44c064d33423d7dc2bcc829b5eb29392750ddd6b141b21d99ec8e13db9e66c19"
+    },
+    "verification-605f668/historical/browser/desktop-landing.png": {
+      "bytes": 198507,
+      "original": {
+        "relativePath": "browser/desktop-landing.png",
+        "source": "external/historical"
+      },
+      "sha256": "24907228c40931c10847e8ac2f423734130316cf9911e09adad3fd926a2266d1"
+    },
+    "verification-605f668/historical/browser/desktop-mixed-checks.png": {
+      "bytes": 245933,
+      "original": {
+        "relativePath": "browser/desktop-mixed-checks.png",
+        "source": "external/historical"
+      },
+      "sha256": "e97ba96988339f2dfde5ea401f04c293ebed3528585e8f58a7120e616d7f2617"
+    },
+    "verification-605f668/historical/browser/desktop-output-violation.png": {
+      "bytes": 251792,
+      "original": {
+        "relativePath": "browser/desktop-output-violation.png",
+        "source": "external/historical"
+      },
+      "sha256": "dc79997e75575b143f1cd76fcb1440f942a22158490755b045984eca67fd8c4b"
+    }
+  },
+  "schemaVersion": "aftercheck.archive-file-map.v1"
+}

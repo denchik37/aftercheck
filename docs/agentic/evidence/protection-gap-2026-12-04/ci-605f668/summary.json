@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "aftercheck.functional-ci-record.v1",
+  "sourceCommit": "605f66881a5943be3421cd05993d93fed57492e8",
+  "sourceTree": "3689d4488bbc1c982b169e5bdf13bd4514b838b1",
+  "runId": 47219873476,
+  "url": "https://github.com/denchik37/aftercheck/actions/runs/47219873476",
+  "event": "push",
+  "conclusion": "success",
+  "finalAttempt": 2,
+  "originalAttempt": {
+    "test": "success",
+    "outcome-evm": "success",
+    "browser": "cancelled",
+    "browserJobId": 144659545882,
+    "browserJobStartedAt": "2026-12-03T22:41:46Z",
+    "browserJobCompletedAt": "2026-12-03T22:54:02Z",
+    "observedDependencyDownload": "35.1 MB in 10min 0s (58.5 kB/s)",
+    "configuredTimeoutMinutes": 12,
+    "observedPartialOutcomeChecks": 103,
+    "observedPartialPackageComparisons": 14,
+    "observedPartialFeedbackComparisons": 14,
+    "reportAndHttpPrivacySteps": "skipped after cancellation",
+    "conclusionLimit": "The run was cancelled, not passed. Timing and the configured limit support the timeout interpretation; no check-run annotation was available through the connector."
+  },
+  "retry": {
+    "onlyBrowserRequested": true,
+    "browserJobId": 144668644296,
+    "browser": "success",
+    "retainedOriginalSuccesses": [
+      "test",
+      "outcome-evm"
+    ],
+    "allRequiredJobsSuccessful": true,
+    "functionalSourceUnchanged": true
+  },
+  "checkedLogResults": {
+    "nodeTests": 643,
+    "browserNodeParityCases": 40,
+    "historicalChecks": 46,
+    "historicalPackageReplays": 18,
+    "outcomeChecks": 103,
+    "outcomePackageReplays": 14,
+    "outcomeFeedbackComparisons": 14,
+    "httpPrivacyChecks": 44,
+    "httpPrivacyBrowserChecks": 36,
+    "offlineInspector": "PASS",
+    "originalActualLocalCases": 4,
+    "protectionGapTests": 3
+  },
+  "deliveryCiAdjustment": {
+    "file": ".github/workflows/ci.yml",
+    "change": "browser timeout-minutes 12 to 20",
+    "reason": "Leave bounded time for all unchanged acceptance steps after the observed slow dependency installation.",
+    "applicationCodeChanged": false,
+    "checksRemoved": false,
+    "notUsedByThisFunctionalRun": true
+  },
+  "qualificationRerun": false,
+  "publicTradingApiRequests": 0,
+  "publicRpcRequests": 0,
+  "logsAreOriginal": true,
+  "artifactRetention": "GitHub artifact expiration dates are recorded in artifacts.json; local clean verification archives are preserved separately."
+}

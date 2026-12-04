@@ -1,0 +1,9 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> aftercheck-outcome-local-evm@0.1.0 compile
+> node compile.mjs
+
+Compiling official Universal Router 2.1.2 with solc 0.8.26, Cancun, IR, 3000 optimizer runs.
+Compiling pinned official Permit2 with solc 0.8.17.
+Compiling original plain local test assets.
+Compilation complete. Artifacts remain in ignored output/; verifier has no EVM/compiler dependency.
