@@ -1,0 +1,555 @@
+{
+  "schemaVersion": "aftercheck.release-f4-main-ci.v1",
+  "pr": 50,
+  "mainRevision": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+  "tree": "ab5a4d48b45b561188a518fa4954ee5739df2084",
+  "parents": [
+    "6fb00bdc416db112c4b72c0b950c69dda1f91bcc",
+    "bf8396ba938bd5c0c8ea7bfc6421ece0d7d69a1b"
+  ],
+  "expectedFeatureHead": "bf8396ba938bd5c0c8ea7bfc6421ece0d7d69a1b",
+  "rootTests": {
+    "tests": 796,
+    "pass": 796,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "coreParityCases": 40,
+    "inspectorChecks": 75,
+    "workspaceChecks": 46,
+    "workspaceExportReplays": 18,
+    "outcomeChecks": 103,
+    "outcomeFullCliReplayComparisons": 14,
+    "outcomeCanonicalFeedbackComparisons": 14,
+    "conformanceCasesAndDownloadReplays": 5,
+    "httpChecks": 44,
+    "httpBrowserChecks": 36,
+    "allSuitesPassed": true
+  },
+  "evm": {
+    "sourceProofTests": 14,
+    "localClockTests": 1,
+    "capitalSetupGasTests": 1,
+    "protectionGapTests": 3,
+    "actualOriginalOutcomeCases": 4,
+    "metadataSuffixExecution": true,
+    "capitalScenarios": 2,
+    "towerRuntimeTests": 6,
+    "towerBrowserChecks": 279,
+    "towerActualDownloadsAndFullReplays": 11,
+    "towerScreenshots": 22,
+    "allStepsPassed": true
+  },
+  "runs": [
+    {
+      "id": 47416112069,
+      "name": "Verify",
+      "head_sha": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T20:11:56Z",
+      "updated_at": "2026-12-04T20:20:58Z",
+      "html_url": "https://github.com/denchik37/aftercheck/actions/runs/47416112069",
+      "jobs": [
+        {
+          "id": 145332139178,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47416112069,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record revision",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Install from lockfile",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Validate DigitalOcean app-spec schema without credentials",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Test",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Replay the retained Sepolia case without networking",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Validate persisted public example output",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Recompute controlled Outcome Contracts with networking disabled",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Replay retained optional corroboration without networking or CRE packages",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Recompute retained and synthetic compatibility observations offline",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Retain verification evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25
+            },
+            {
+              "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27
+            }
+          ]
+        },
+        {
+          "id": 145333673504,
+          "name": "browser",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47416112069,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Install isolated browser test runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Verify reproducible native browser assets",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Prove complete browser and Node verifier parity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Exercise transaction workspace and replay its actual exported packages offline",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Exercise Outcome Contracts and replay downloaded packages offline",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Inspect reports in an offline disposable browser",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Exercise local compatibility reports and replay actual downloads offline",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Verify HTTP delivery and local report privacy",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Retain browser results and screenshots",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            },
+            {
+              "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25
+            }
+          ]
+        },
+        {
+          "id": 145333673592,
+          "name": "outcome-evm",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47416112069,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Install isolated pinned execution tooling",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Compile pinned official contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Verify public source comparisons without blockchain requests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Reproduce local clock skew and verify explicit block scheduling",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Reproduce timestamp-dependent liquidity setup gas and bounded control",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Execute four real disposable loopback-only operations",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Execute favorable-quote protection gap and replay both complete packages offline",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Execute complete API metadata format on the disposable local EVM",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Coordinate independent local agents, execute and reconcile actual capital",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Verify the actual Control Tower runtime and operator authority",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Install isolated Control Tower browser test runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Operate the complete Control Tower and replay its actual downloads offline",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Retain controlled execution evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Post Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 31
+            },
+            {
+              "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 32
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 33
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 47416111854,
+      "name": "Optional CRE",
+      "head_sha": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T20:11:56Z",
+      "updated_at": "2026-12-04T20:12:27Z",
+      "html_url": "https://github.com/denchik37/aftercheck/actions/runs/47416111854",
+      "jobs": [
+        {
+          "id": 145332137841,
+          "name": "CRE WASM build",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47416111854,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Record source and install checked Bun binary",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Install optional locked dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Validate public manifests from the retained evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile actual SDK workflow to WASM",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Retain actual build evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        },
+        {
+          "id": 145332455959,
+          "name": "CRE simulation availability and execution",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 47416111854,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15885288457,
+      "name": "outcome-evm-47416112069-1",
+      "size_in_bytes": 12711801,
+      "url": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15885288457",
+      "archive_download_url": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15885288457/zip",
+      "expired": false,
+      "created_at": "2026-12-04T20:20:54Z",
+      "expires_at": "2027-01-03T20:20:52Z",
+      "updated_at": "2026-12-04T20:20:54Z",
+      "digest": "sha256:26fd78709282e4dbdcfa7aea6b2cbe580eb530269421a02518233b7bd3014376",
+      "workflow_run": {
+        "id": 47416112069,
+        "repository_id": 1447183737,
+        "head_repository_id": 1447183737,
+        "head_branch": "main",
+        "head_sha": "023e68985a858d48f6c71bc05d467d50fb2fbbaf"
+      }
+    },
+    {
+      "id": 15884756538,
+      "name": "browser-47416112069-1",
+      "size_in_bytes": 32422911,
+      "url": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15884756538",
+      "archive_download_url": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15884756538/zip",
+      "expired": false,
+      "created_at": "2026-12-04T20:16:08Z",
+      "expires_at": "2027-01-03T20:16:04Z",
+      "updated_at": "2026-12-04T20:16:08Z",
+      "digest": "sha256:3e0433a070c0aead4cda0ddc71fa0ffccd8a2ae03b487f4a320759e674df84d2",
+      "workflow_run": {
+        "id": 47416112069,
+        "repository_id": 1447183737,
+        "head_repository_id": 1447183737,
+        "head_branch": "main",
+        "head_sha": "023e68985a858d48f6c71bc05d467d50fb2fbbaf"
+      }
+    },
+    {
+      "id": 15884596393,
+      "name": "verification-47416112069-1",
+      "size_in_bytes": 1689247,
+      "url": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15884596393",
+      "archive_download_url": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15884596393/zip",
+      "expired": false,
+      "created_at": "2026-12-04T20:14:25Z",
+      "expires_at": "2027-01-03T20:14:23Z",
+      "updated_at": "2026-12-04T20:14:25Z",
+      "digest": "sha256:af2e6abd7b5f4502f4ae9b6ecb9dd5d40b3e44d851bbf3db94429d7361d14e86",
+      "workflow_run": {
+        "id": 47416112069,
+        "repository_id": 1447183737,
+        "head_repository_id": 1447183737,
+        "head_branch": "main",
+        "head_sha": "023e68985a858d48f6c71bc05d467d50fb2fbbaf"
+      }
+    }
+  ],
+  "limitations": [
+    "Actual product-merge CI; the later evidence-publication commit requires separate final-head CI.",
+    "Public CRE simulation was explicitly skipped; compilation success is not a simulation pass.",
+    "Main artifact identities are recorded here. Newly generated candidate artifact contents and independent fresh local evidence were inspected separately; no duplicate main bulk archive inspection is asserted.",
+    "Controlled local execution and retained/synthetic replay do not establish public prospective execution, deployment or full G6."
+  ]
+}

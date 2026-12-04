@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "aftercheck.integrated-release-visual-review.v1",
+  "sourceRevision": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+  "status": "PASS",
+  "reviewedImages": [
+    {
+      "path": "desktop-current-protection-gap.png",
+      "bytes": 224121,
+      "sha256": "8d510871c580557e3e79b8299fabef82a2729fb8ea0909da6d83bded8e06fd43",
+      "reviewer": "Root release review",
+      "review": "Manually viewed the actual screenshot; financial values, local-evidence labeling, action/status distinctions and readable layout agree with the recorded scenario."
+    },
+    {
+      "path": "desktop-final-overview.png",
+      "bytes": 185740,
+      "sha256": "a0b00135b8512edd9b47ad263030e63a68483e0b5669a28db5824d16a9fba6b4",
+      "reviewer": "Root release review",
+      "review": "Manually viewed the actual screenshot; financial values, local-evidence labeling, action/status distinctions and readable layout agree with the recorded scenario."
+    },
+    {
+      "path": "mobile-final-overview.png",
+      "bytes": 166021,
+      "sha256": "bb72483fac403b09f182d5411d2a60e77f9ca3fcea21b1dd4bd0ebab33416279",
+      "reviewer": "Root release review",
+      "review": "Manually viewed the actual screenshot; financial values, local-evidence labeling, action/status distinctions and readable layout agree with the recorded scenario."
+    }
+  ],
+  "scope": "Three actual fresh-main screenshots manually viewed by root; the separate QA review covers all fifteen final views across desktop, mobile and narrow widths. No generated mockups."
+}

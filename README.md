@@ -2,6 +2,8 @@
 
 **Experimental, read-only financial verification for supported Uniswap swaps.** Aftercheck connects financial instructions with observed execution and produces exact, reproducible PASS / VIOLATION / UNKNOWN findings. The shared browser/Node engine supports a historical transaction inspector and a separately versioned prospective operation workflow. It is not audited and does not establish safety for real funds.
 
+**Integrated local release — 4 December 2026:** [source, CI, financial acceptance and running instructions](docs/releases/INTEGRATED_RELEASE_2026-12-04.md). All four feature PRs are merged; Control Tower runs locally on the integrated main.
+
 ## Product entry points
 
 | Component | Use it for | Start here |
@@ -32,7 +34,7 @@ the explicitly invoked local executor run as separate processes.
 
 [Click-through](docs/control-tower/DEMO.md) · [Acceptance](docs/control-tower/ACCEPTANCE.md) ·
 [Source/evidence](docs/control-tower/EVIDENCE.md) · [Security](docs/control-tower/SECURITY.md) ·
-[Integration review PR #50](https://github.com/denchik37/aftercheck/pull/50).
+[Integrated release PR #50](https://github.com/denchik37/aftercheck/pull/50).
 The supported application runs locally on Linux. Hosted deployment and public
 prospective execution remain separate release decisions.
 

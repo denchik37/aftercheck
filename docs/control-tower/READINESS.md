@@ -1,5 +1,15 @@
 # Control Tower readiness and gate scope
 
+## Integrated release amendment — 4 December 2026
+
+All four authorized PRs have merged. Use the
+[current integrated release](../releases/INTEGRATED_RELEASE_2026-12-04.md) for the
+actual main identity, CI, fresh reproduction and complete remaining-gate matrix.
+The original feature-delivery scope and proposed later merge decision below are
+historical; their evidence and limits are preserved. Full G6 remains unclaimed.
+
+## Original F4 feature-delivery readiness
+
 This is the local application release record. Exact source, executed results,
 CI references and artifact identities are in [EVIDENCE.md](EVIDENCE.md). The
 [acceptance contract](ACCEPTANCE.md) specifies independent expectations; it is

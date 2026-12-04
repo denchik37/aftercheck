@@ -1,5 +1,16 @@
 # Control Tower delivery handoff
 
+## Integrated release amendment — 4 December 2026
+
+The F1 → F2 → F3 → F4 merge sequence is complete. The
+[integrated release record](../releases/INTEGRATED_RELEASE_2026-12-04.md) now provides
+the actual main source, final-source verification, portable evidence and practical
+running instructions. The original delivery handoff below remains source-bound
+history; its then-future merge proposal is superseded by this consolidation.
+No deployment or public-chain execution is established by the merge.
+
+## Original F4 delivery handoff
+
 ## Accepted source and outcome
 
 Implementation: **`2ae2ef4031c45c04772c6a4b12a421c44fdf5b3c`**.

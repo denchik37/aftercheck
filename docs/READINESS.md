@@ -1,5 +1,16 @@
 # Readiness checkpoint
 
+## Integrated local release — 4 December 2026
+
+F1 #47, F2 #49, F3 #48 and F4 #50 are merged in dependency order. The
+[integrated release record](releases/INTEGRATED_RELEASE_2026-12-04.md) binds the
+current product merge, actual CI, independent clean-checkout acceptance, financial
+expectations, retained evidence and practical Control Tower instructions.
+It supersedes earlier merge-sequencing proposals without changing their history.
+Full G6, public prospective execution and hosted operation remain separately scoped.
+
+## Earlier source-bound checkpoints
+
 **4 December 2026 F3 continuation:** the local Capital Coordinator has a separate
 [source-bound acceptance record](capital/ACCEPTANCE_2026-12-04.md),
 [security boundary](capital/SECURITY.md) and [F4 handoff](capital/F4_HANDOFF.md).

@@ -1,0 +1,295 @@
+{
+  "schemaVersion": "aftercheck.final-main-qa-summary.v1",
+  "repository": "https://github.com/denchik37/aftercheck.git",
+  "sourceRevision": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+  "sourceTree": "ab5a4d48b45b561188a518fa4954ee5739df2084",
+  "result": "PASS",
+  "startedAt": "2026-12-04T20:12:29.520992+00:00",
+  "finishedAt": "2026-12-04T20:22:17.423594+00:00",
+  "sourceBefore": {
+    "sha": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+    "tree": "ab5a4d48b45b561188a518fa4954ee5739df2084",
+    "parents": [
+      "6fb00bdc416db112c4b72c0b950c69dda1f91bcc",
+      "bf8396ba938bd5c0c8ea7bfc6421ece0d7d69a1b"
+    ],
+    "branch": "main",
+    "statusPorcelain": ""
+  },
+  "sourceAfter": {
+    "sha": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+    "tree": "ab5a4d48b45b561188a518fa4954ee5739df2084",
+    "parents": [
+      "6fb00bdc416db112c4b72c0b950c69dda1f91bcc",
+      "bf8396ba938bd5c0c8ea7bfc6421ece0d7d69a1b"
+    ],
+    "branch": "main",
+    "statusPorcelain": ""
+  },
+  "remoteMainAfter": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+  "freshCheckout": true,
+  "copiedDependencyOrOutputDirectories": false,
+  "commandsExecuted": 23,
+  "commandFailures": 0,
+  "commandRetries": 0,
+  "rootVerifyBeforeIsolatedInstall": true,
+  "rootVerification": [
+    {
+      "command": "root-verify-before-isolated-install",
+      "tests": 796,
+      "pass": 796,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "log": "logs/03-root-verify-before-isolated-install.log.gz"
+    },
+    {
+      "command": "documented-post-setup-verify",
+      "tests": 796,
+      "pass": 796,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "log": "logs/18-documented-post-setup-verify.log.gz"
+    }
+  ],
+  "rootCountExplanation": "796 substantive tests, preserved historical F4 baseline 795 plus one automatic CRE public-simulation authority regression. Two verification runs do not mean 1592 unique tests.",
+  "legacyBrowserSuites": [
+    {
+      "name": "browser-core",
+      "result": "PASS",
+      "sourceRevision": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "caseOrCheckCount": 40,
+      "countField": "cases",
+      "record": "legacy-browser/browser-core.json"
+    },
+    {
+      "name": "browser-workspace",
+      "result": "PASS",
+      "sourceRevision": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "caseOrCheckCount": 46,
+      "countField": "checks",
+      "record": "legacy-browser/browser-workspace.json",
+      "replaysCount": 18,
+      "screenshotsCount": 27,
+      "checkCount": 46,
+      "mode": "LOCAL_HTTP"
+    },
+    {
+      "name": "outcome-browser",
+      "result": "PASS",
+      "sourceRevision": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "caseOrCheckCount": 103,
+      "countField": "checks",
+      "record": "legacy-browser/outcome-browser.json",
+      "replaysCount": 14,
+      "feedbackReplaysCount": 14,
+      "screenshotsCount": 14,
+      "mode": "LOCAL_HTTP"
+    },
+    {
+      "name": "retrospective-inspector",
+      "result": "PASS",
+      "sourceRevision": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "caseOrCheckCount": 75,
+      "countField": "cases",
+      "record": "legacy-browser/retrospective-inspector.json",
+      "screenshotsCount": 30
+    },
+    {
+      "name": "conformance-browser",
+      "result": "PASS",
+      "sourceRevision": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "caseOrCheckCount": 5,
+      "countField": "cases",
+      "record": "legacy-browser/conformance-browser.json",
+      "downloadsReplayed": 5
+    },
+    {
+      "name": "local-http-inspector",
+      "result": "PASS",
+      "sourceRevision": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "caseOrCheckCount": 44,
+      "countField": "checks",
+      "record": "legacy-browser/local-http-inspector.json",
+      "screenshotsCount": 18,
+      "checkCount": 44,
+      "browserCheckCount": 36,
+      "mode": "LOCAL_HTTP",
+      "publicViewerSmokePassed": false,
+      "deploymentIdentityVerified": false
+    }
+  ],
+  "controlTower": {
+    "checks": 279,
+    "actualDownloads": 11,
+    "downloadedPackageReplays": 11,
+    "screenshots": 22,
+    "blockedRequests": [],
+    "pageErrors": [],
+    "publicRpcRequests": 0,
+    "publicTradingApiRequests": 0,
+    "executionSource": "SEPARATE_EXPLICIT_LOCAL_EXECUTOR",
+    "replayMode": "SEPARATE_READ_ONLY_NETWORK_GUARDED_PROCESS",
+    "financialCheckpoints": [
+      {
+        "name": "mandate_active",
+        "laneRevision": 2,
+        "authoringRevision": 5,
+        "laneStatus": "ACTIVE",
+        "capacity": {
+          "advisoryAvailableRaw": "600000000000000000000000",
+          "balanceRaw": "1000000000000000000000000",
+          "conservativeDoubleCountingPossible": false,
+          "deficitRaw": "0",
+          "outstandingRaw": "0",
+          "reserveFloorRaw": "400000000000000000000000",
+          "signedCapacityRaw": "600000000000000000000000"
+        },
+        "commitments": []
+      },
+      {
+        "name": "competing_agents_evaluated",
+        "laneRevision": 13,
+        "authoringRevision": 17,
+        "laneStatus": "ACTIVE",
+        "capacity": {
+          "advisoryAvailableRaw": "0",
+          "balanceRaw": "1000000000000000000000000",
+          "conservativeDoubleCountingPossible": false,
+          "deficitRaw": "0",
+          "outstandingRaw": "600000000000000000000000",
+          "reserveFloorRaw": "400000000000000000000000",
+          "signedCapacityRaw": "0"
+        },
+        "commitments": [
+          {
+            "actorId": "clock",
+            "state": "HELD_UNHANDED"
+          },
+          {
+            "actorId": "echo",
+            "state": null
+          },
+          {
+            "actorId": "tide",
+            "state": "HELD_UNHANDED"
+          }
+        ]
+      },
+      {
+        "name": "handoff_survived_restart",
+        "laneRevision": 19,
+        "authoringRevision": 23,
+        "laneStatus": "ACTIVE",
+        "capacity": {
+          "advisoryAvailableRaw": "0",
+          "balanceRaw": "1000000000000000000000000",
+          "conservativeDoubleCountingPossible": true,
+          "deficitRaw": "0",
+          "outstandingRaw": "600000000000000000000000",
+          "reserveFloorRaw": "400000000000000000000000",
+          "signedCapacityRaw": "0"
+        },
+        "commitments": [
+          {
+            "actorId": "clock",
+            "state": "HANDOFF_STARTED"
+          },
+          {
+            "actorId": "echo",
+            "state": null
+          },
+          {
+            "actorId": "tide",
+            "state": "HELD_UNHANDED"
+          }
+        ]
+      },
+      {
+        "name": "qualified_settlement_complete",
+        "laneRevision": 21,
+        "authoringRevision": 23,
+        "laneStatus": "ACTIVE",
+        "capacity": {
+          "advisoryAvailableRaw": "0",
+          "balanceRaw": "600000000000000000000000",
+          "conservativeDoubleCountingPossible": false,
+          "deficitRaw": "0",
+          "outstandingRaw": "200000000000000000000000",
+          "reserveFloorRaw": "400000000000000000000000",
+          "signedCapacityRaw": "0"
+        },
+        "commitments": [
+          {
+            "actorId": "clock",
+            "state": "CLOSED_SETTLED"
+          },
+          {
+            "actorId": "echo",
+            "state": null
+          },
+          {
+            "actorId": "tide",
+            "state": "HELD_UNHANDED"
+          }
+        ]
+      }
+    ],
+    "finalFinancialExpectation": {
+      "balanceRaw": "600000000000000000000000",
+      "reserveFloorRaw": "400000000000000000000000",
+      "outstandingRaw": "200000000000000000000000",
+      "advisoryAvailableRaw": "0"
+    }
+  },
+  "documentedReplayAliases": {
+    "operation": "PASS",
+    "capital": "PASS",
+    "conformance": "PASS",
+    "countingScope": "Repeats three of the eleven actual downloads; not three new packages."
+  },
+  "documentedReset": {
+    "result": "PASS",
+    "separateFrom279BrowserChecks": true,
+    "occupiedDirectoryRejected": true,
+    "oldFileCountUnchanged": 15,
+    "freshSecondSession": true,
+    "initialPreviewTestIn": "1000000"
+  },
+  "independentBrowserPayday": {
+    "result": "PASS",
+    "rawCapacityComparisons": 39,
+    "inputSha256": "89efecf01ef02841d73ebd5bfe5b1992cf393aab23efb2e0b9248ad389d1fb50",
+    "record": "independent-financial/browser-payday.json"
+  },
+  "versions": {
+    "git": "git version 2.56.1",
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "python": "Python 3.12.16",
+    "chromium": "Chromium 152.0.7977.0"
+  },
+  "playwrightVersion": "1.62.0",
+  "sourceFileSha256": {
+    "package-lock.json": "9112ae7767a31e6b412eba542d8f6808493292e74b9fb8ed3275efa80e6870c8",
+    "scripts/outcome-local-evm/package-lock.json": "39bee4d087a8fc76acf06cbe0a534d6980af6eecb3aa042462ea73aced7de6a3",
+    "test/browser-requirements.txt": "df4e1373e90ed2fc396a125afeb33e7c676555d725c9ceec56c79e3929417222",
+    ".github/workflows/ci.yml": "5ea63e8a44effd298b04b9f3c0c87df9a5e0a8b038da48f5deb0fb1a1d72d40d",
+    "docs/control-tower/README.md": "0fcb6c307d5fb719595d0eaa8e85b0ba2f5064ca70f7a56bd47aa9fd7dd09c55",
+    "docs/control-tower/DEMO.md": "b9c45d872db36a25a50546384054a4e0018a3cd59d9d65737d6d72bcd33f2b31"
+  },
+  "browserInstallationQualification": "Official Playwright download was unavailable with HTTP403 during prerequisite preparation; the retained provenance identifies the actual Chromium152 supplier and binary. Every fresh browser suite passed with that binary. The original failed prerequisite was not converted into a pass.",
+  "scopeLimits": [
+    "Disposable local EVM execution, retained public-chain evidence, and synthetic cases retain distinct classifications.",
+    "This QA run acquired no new public RPC or Trading API evidence.",
+    "Local HTTP inspector checks are not deployed-site checks; publicViewerSmokePassed and deploymentIdentityVerified remain false.",
+    "The retrospective about:blank browser harness does not qualify direct file-URL navigation.",
+    "The independent financial oracle checks retained raw inputs; it is separate from the complete strict replay gate.",
+    "This local QA record does not claim production deployment, public prospective execution, full G6, independent security audit or sponsor acceptance."
+  ],
+  "privateFilesExcluded": true,
+  "publication": "Exact screenshots/downloads/replay bytes; explicit path-only substitutions in command records and logs are recorded in publication-manifest.json."
+}

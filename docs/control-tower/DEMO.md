@@ -25,7 +25,7 @@ spending restriction. Editing a new draft leaves the active mandate unchanged.
 
 ## 2. Register the frozen owner policies and reveal Clock's gap
 
-In Agents, **Register owner operations**. Setup already froze these fixed-size
+In Agents, **Register owner policies**. Setup already froze these fixed-size
 policies before any quote; registration makes their F1/F3 lineage authoritative:
 
 | Client | Reference strategy | Input TEST-IN | Absolute owner minimum TEST-OUT |

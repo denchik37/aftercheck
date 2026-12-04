@@ -1,5 +1,19 @@
 # Next features: the Control Tower direction
 
+## Integrated implementation — 4 December 2026
+
+F1, F2, F3 and F4 are integrated on main. Control Tower is the working local
+operator application over the existing Aftercheck interfaces. Use the
+[integrated release record](../releases/INTEGRATED_RELEASE_2026-12-04.md) and
+[Control Tower guide](../control-tower/README.md) for current acceptance, source
+identity, remaining gates and demonstration instructions.
+
+The roadmap below records the earlier feature-planning and F3 handoff context.
+Its statements that F4 is planned are historical, not the current delivery state.
+No hosting, public prospective execution or broader support is implied.
+
+## Historical roadmap before integrated release
+
 Feature 1 supplies operation-specific checks, portable records and a bounded local
 lifecycle journal. The approved next implementation order is **F1 → F3 → F4**:
 

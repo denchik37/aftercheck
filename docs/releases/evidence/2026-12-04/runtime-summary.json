@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "aftercheck.integrated-runtime-acceptance.v1",
+  "status": "PASS",
+  "completedAt": "2026-12-04T20:23:24.226780+00:00",
+  "testedSourceRevision": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+  "testedTree": "ab5a4d48b45b561188a518fa4954ee5739df2084",
+  "freshRemoteClone": true,
+  "dependenciesInstalledFresh": true,
+  "sourceCleanBefore": true,
+  "sourceCleanAfter": true,
+  "versions": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "python": "Python 3.12.16"
+  },
+  "runtimeCommands": {
+    "executed": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 361.141
+  },
+  "testCounts": {
+    "runtime-source-proofs": {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "local-clock": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "capital-setup-gas": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "protection-gap": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "control-tower": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "actualLocalExecution": {
+    "originalOutcomeCases": 4,
+    "adverseProtectionGap": "MATCH/SUCCEEDED/VIOLATION",
+    "positiveControl": "MATCH/SUCCEEDED/PASS",
+    "metadataSuffix": "PASS",
+    "capitalScenarios": 2,
+    "towerRuntime": "PASS",
+    "genuinePendingRecovery": "PASS"
+  },
+  "independentFinancial": {
+    "capitalPayday": {
+      "status": "PASS",
+      "comparisons": 25,
+      "finalRaw": {
+        "balanceRaw": "600000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "outstandingRaw": "200000000000000000000000",
+        "signedCapacityRaw": "0",
+        "advisoryAvailableRaw": "0",
+        "deficitRaw": "0"
+      }
+    },
+    "towerPayday": {
+      "status": "PASS",
+      "comparisons": 35,
+      "clockPreparations": {
+        "1": {
+          "quotedOutputRaw": "398784096490231969549054",
+          "ownerMinimumRaw": "396000000000000000000000",
+          "encodedMinimumRaw": "388000000000000000000000",
+          "policyDigest": "0xa0067d44ff0172b5c9c3b8617ea8841af2a24e9babb938f0ed808997066497bc"
+        },
+        "2": {
+          "quotedOutputRaw": "398784096490231969549054",
+          "ownerMinimumRaw": "396000000000000000000000",
+          "encodedMinimumRaw": "396000000000000000000000",
+          "policyDigest": "0xa0067d44ff0172b5c9c3b8617ea8841af2a24e9babb938f0ed808997066497bc"
+        }
+      },
+      "decisions": [
+        {
+          "actor": "clock",
+          "decision": "ACCEPTED",
+          "requestedRaw": "400000000000000000000000"
+        },
+        {
+          "actor": "echo",
+          "decision": "DENIED",
+          "requestedRaw": "350000000000000000000000"
+        },
+        {
+          "actor": "tide",
+          "decision": "ACCEPTED",
+          "requestedRaw": "200000000000000000000000"
+        }
+      ],
+      "finalRaw": {
+        "balanceRaw": "600000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "outstandingRaw": "200000000000000000000000",
+        "signedCapacityRaw": "0",
+        "advisoryAvailableRaw": "0",
+        "deficitRaw": "0"
+      }
+    },
+    "pendingRecovery": {
+      "status": "PASS",
+      "comparisons": 15,
+      "pendingObservationSeen": true,
+      "finalRaw": {
+        "balanceRaw": "600000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "outstandingRaw": "0",
+        "signedCapacityRaw": "200000000000000000000000",
+        "advisoryAvailableRaw": "200000000000000000000000",
+        "deficitRaw": "0"
+      }
+    },
+    "race100": {
+      "status": "PASS",
+      "decisions": [
+        {
+          "actor": "echo",
+          "decision": "ACCEPTED",
+          "amountRaw": "35000000000000000000"
+        },
+        {
+          "actor": "clock",
+          "decision": "DENIED",
+          "amountRaw": "40000000000000000000"
+        },
+        {
+          "actor": "clock",
+          "decision": "ACCEPTED",
+          "amountRaw": "40000000000000000000"
+        }
+      ],
+      "independentCapacityComparisons": 27,
+      "finalRaw": {
+        "balanceRaw": "60000000000000000000",
+        "reserveFloorRaw": "40000000000000000000",
+        "outstandingRaw": "0",
+        "signedCapacityRaw": "20000000000000000000",
+        "advisoryAvailableRaw": "20000000000000000000",
+        "deficitRaw": "0"
+      },
+      "independentProcesses": 2
+    },
+    "protectionGap": {
+      "status": "PASS",
+      "sourceFilesVerified": 65,
+      "cases": [
+        {
+          "case": "positive-control",
+          "quoteRaw": "996999005991991025",
+          "ownerMinimumRaw": "996000000000000000",
+          "encodedMinimumRaw": "996000000000000000",
+          "receiptOutputRaw": "996999005991991025",
+          "independentV3OutputRaw": "996999005991991025",
+          "verdict": "PASS",
+          "transactionHash": "0x3726c37db8598b14d4b1e73c04dff2e5104f817ccfcf252e2b9e82fded001595",
+          "blockHash": "0x54c95dcebdc61f76af3e278c99e26fba384be3429af272ce968cee44a86c05f5",
+          "inputDebitRaw": "1000000000000000000",
+          "outputCreditRaw": "996999005991991025"
+        },
+        {
+          "case": "adverse-protection-gap",
+          "quoteRaw": "996997017979937173",
+          "ownerMinimumRaw": "996000000000000000",
+          "encodedMinimumRaw": "990000000000000000",
+          "receiptOutputRaw": "991059641994297716",
+          "independentV3OutputRaw": "991059641994297716",
+          "verdict": "VIOLATION",
+          "transactionHash": "0x9b424a93232df8af8607d71f0053b5dc293cfa30191db3e656ca331a360a2908",
+          "blockHash": "0xaec147ecb306dcb21a4ca1468c5c6f7f687149ae4931564980d5130fcbc0e221",
+          "inputDebitRaw": "1000000000000000000",
+          "outputCreditRaw": "991059641994297716"
+        }
+      ],
+      "scope": "Exact-integer checks of the retained constant-liquidity local experiment, not public prospective execution."
+    },
+    "actualBrowserDownload": {
+      "status": "PASS",
+      "comparisons": 39,
+      "inputSha256": "89efecf01ef02841d73ebd5bfe5b1992cf393aab23efb2e0b9248ad389d1fb50",
+      "finalRaw": {
+        "balanceRaw": "600000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "outstandingRaw": "200000000000000000000000",
+        "signedCapacityRaw": "0",
+        "advisoryAvailableRaw": "0",
+        "deficitRaw": "0"
+      }
+    }
+  },
+  "historicalReplays": {
+    "status": "PASS",
+    "packages": 8,
+    "sourceRevision": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+    "networkGuardedSeparateProcesses": true
+  },
+  "pendingOperationAdditionalReplay": {
+    "scope": "Additional independent replay of the actual pending-recovery operation export; runtime test already replays its complete capital package.",
+    "sourceRevision": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+    "command": [
+      "node",
+      "--disable-warning=ExperimentalWarning",
+      "--experimental-strip-types",
+      "--permission",
+      "--allow-fs-read=${SOURCE}",
+      "${SOURCE}/scripts/capital-replay.mjs",
+      "--outcome",
+      "${SOURCE}/output/tower-pending-uZKy9x/evidence/outcome-package.json"
+    ],
+    "inputPath": "output/tower-pending-uZKy9x/evidence/outcome-package.json",
+    "inputSha256": "301c0ae1d10b0b91e47b90a0666bb6b7359de331c2d52517fbfe0b3bb5c791dc",
+    "exitCode": 0,
+    "result": {
+      "schemaVersion": "aftercheck.capital-operation-replay.v1",
+      "status": "REPRODUCED",
+      "verdict": "PASS",
+      "binding": "MATCH",
+      "execution": "SUCCEEDED",
+      "amountInRaw": "400000000000000000000000",
+      "amountOutRaw": "398784096490231969549054",
+      "historicalOnly": true,
+      "executionAuthorized": false,
+      "networkGuard": "fetch, TCP, TLS, HTTP and UDP acquisition disabled; read-only filesystem permission invoked by demo"
+    },
+    "stderr": "",
+    "status": "PASS"
+  },
+  "authority": {
+    "publicRpcAcquisitionRequests": 0,
+    "publicTradingApiAcquisitionRequests": 0,
+    "executionScope": "DISPOSABLE_LOCAL_EVM_ONLY",
+    "productionDeployment": false
+  },
+  "productFailures": [],
+  "helperDevelopmentRecords": {
+    "initialRpcChainQuantityAssumption": "Preserved failed helper-only qualification; decoded the retained hexadecimal RPC chain quantity correctly.",
+    "initialStaleRevisionAssumption": "Preserved failed helper-only qualification; accepted legitimate UNAVAILABLE only after confirming the old expected revision and unchanged capacity.",
+    "negativeControls": "Eight original and four supplemental explicitly synthetic corruption controls; not application tests or new chain execution evidence."
+  },
+  "limitations": [
+    "Advisory cooperative accounting, not custody or spending enforcement.",
+    "Local token units are not fiat-denominated balances or public-chain funds.",
+    "Receipt and local balance checks do not establish production-grade complete state proofs.",
+    "New public acquisition and production deployment remain unexecuted.",
+    "Full browser suite and final GitHub CI are recorded by their separate release checks."
+  ]
+}

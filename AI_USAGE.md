@@ -298,3 +298,22 @@ associated private probe capture or private project instruction document is
 published. New UI assets use CSS and system fonts; no external visual asset or
 new root runtime dependency was introduced. This is an extension of existing
 work with preserved history, not a claim of independent unaided authorship.
+
+## Integrated release consolidation — 4 December 2026
+
+ChatGPT assisted with dependency-aware release review, promotion of the existing
+F1/F3 pending corrections, history-preserving merges, CI acquisition safeguards,
+source/license inspection, fresh-checkout QA and the integrated acceptance record.
+Parallel AI tasks reviewed source, generated evidence and financial expectations;
+these are AI-assisted engineering checks, not an external human security audit.
+The independent acceptance checker reads fixed local-scenario calldata, raw
+balances, transfer logs and committed commands without importing the product's
+financial engine. It complements complete product replay and is not a new runtime
+financial engine or consensus proof.
+
+All original implementation history and dated evidence remain intact. Git Data
+and merge API metadata are account-attributed; they do not imply unaided human
+authorship. The release uses authorized public Aftercheck source and inspected
+sanitized outputs. Private instructions, captures, credentials and session stores
+are excluded. No new deployment, public acquisition/execution or event submission
+is claimed. See the [integrated release record](docs/releases/INTEGRATED_RELEASE_2026-12-04.md).

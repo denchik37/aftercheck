@@ -1,5 +1,16 @@
 # Control Tower source and evidence index
 
+## Integrated main acceptance — 4 December 2026
+
+The [integrated release record](../releases/INTEGRATED_RELEASE_2026-12-04.md) and
+[release evidence index](../releases/evidence/2026-12-04/README.md) identify the
+actual merged product source, new clean-checkout results and final-source CI.
+The original 795-test implementation result, source pins, archives and failures
+below are unchanged historical records. The consolidated root suite has 796 tests
+because it adds the explicit public-simulation authorization regression.
+
+## Original F4 source-bound evidence
+
 ## Accepted local implementation
 
 The completed local application is qualified at implementation commit
