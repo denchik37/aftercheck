@@ -2,6 +2,21 @@
 
 **Experimental, read-only financial verification for supported Uniswap swaps.** Aftercheck connects financial instructions with observed execution and produces exact, reproducible PASS / VIOLATION / UNKNOWN findings. The shared browser/Node engine supports a historical transaction inspector and a separately versioned prospective operation workflow. It is not audited and does not establish safety for real funds.
 
+## Product entry points
+
+| Component | Use it for | Start here |
+| --- | --- | --- |
+| Control Tower | Author a treasury mandate, coordinate three local strategies, observe external execution and replay downloads | [Install and run](docs/control-tower/README.md) · [Tomorrow Is Payday](docs/control-tower/DEMO.md) |
+| Outcome Contracts | Follow frozen intent, quote, exact preparation, binding and supported financial outcome | [Guide and CLI](docs/agentic/OUTCOME_CONTRACTS.md) · `/outcomes.html` in the local app |
+| Integration Conformance | Inspect profile compatibility, diagnostic changes and retained evidence | [Guide](docs/conformance/README.md) · `npm run demo:conformance` |
+| Capital Coordinator | Inspect persistent atomic holds, qualified snapshot settlement and historical accounting | [Guide](docs/capital/README.md) · `npm run demo:capital` after isolated setup |
+| Retrospective inspector | Evaluate retained transaction evidence against a supplied policy | [Local instructions](#run-locally) · `/inspector.html` in the local app |
+
+The operator application uses one local authoritative coordinator. Signing and
+broadcast remain in the separately invoked disposable executor. Historical
+public-chain captures, local execution and labeled synthetic cases keep their
+separate provenance; replay does not acquire current public data.
+
 ## Control Tower — local operator application
 
 **Many agents. One treasury. One mandate.** The [Control Tower first-run guide](docs/control-tower/README.md)
@@ -17,10 +32,11 @@ the explicitly invoked local executor run as separate processes.
 
 [Click-through](docs/control-tower/DEMO.md) · [Acceptance](docs/control-tower/ACCEPTANCE.md) ·
 [Source/evidence](docs/control-tower/EVIDENCE.md) · [Security](docs/control-tower/SECURITY.md) ·
-[Review PR #50](https://github.com/denchik37/aftercheck/pull/50).
-This feature branch is a local delivery; no main merge or deployment is claimed.
+[Integration review PR #50](https://github.com/denchik37/aftercheck/pull/50).
+The supported application runs locally on Linux. Hosted deployment and public
+prospective execution remain separate release decisions.
 
-## Capital Coordinator — local feature candidate, 4 December 2026
+## Capital Coordinator
 
 The [Capital Coordinator guide](docs/capital/README.md) adds persistent SQLite
 commitments for independent cooperating agents on one shared capital lane.

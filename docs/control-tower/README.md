@@ -28,7 +28,7 @@ Ordinary dependency/source downloads are needed for the initial installation.
 Setup uses a fresh loopback Anvil and makes no public-chain or Trading API call.
 
 ```sh
-git clone --branch feat/control-tower https://github.com/denchik37/aftercheck.git
+git clone --branch main https://github.com/denchik37/aftercheck.git
 cd aftercheck
 npm ci --ignore-scripts --no-audit --no-fund
 npm ci --prefix scripts/outcome-local-evm --ignore-scripts --no-audit --no-fund
@@ -231,5 +231,5 @@ The next deployment decision is a persistent Node 24 service with one
 authoritative SQLite volume, controlled service identity, TLS/authentication,
 backups and independently qualified observation/executor boundaries. A static
 site can serve historical replay but cannot host the authoritative coordinator
-alone. No deployment, public tunnel, public execution, paid resource, main merge
-or event submission is part of this delivery.
+alone. Deployment, public tunnels, public execution, paid resources and event
+submissions remain separately authorized work.

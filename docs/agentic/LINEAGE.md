@@ -242,3 +242,20 @@ denied handoffs, failed refresh history, immutable attempts, duplicate associati
 replacement ambiguity, reorg invalidation, forged references/events, original
 v1 replay, process restart, exclusive locks and independent writer contention.
 These are engineering checks, not an external audit or public-chain execution.
+
+## Release correction — 4 December 2026
+
+Integration review promoted the narrow pending-to-first-inclusion correction
+from the qualified Control Tower preview (`05bfd19b9fd94e0f3814cbe4396c7c6e6269de80`)
+before merging Outcome Contracts. A prior actual transaction with null block
+hash, block number and transaction index, together with a null receipt, block
+and canonical block hash, can acquire its first inclusion without a fictitious
+invalidation. The original pending snapshot and transaction association remain
+in the journal. Missing, partial or contradictory prior inclusion does not qualify;
+changing an already observed block still requires explicit invalidation.
+
+The focused regressions retain the pending snapshot, verify the same attempt
+after inclusion and reject seven partial/conflicting prior identities. No
+prepared action, owner policy, observation finality or package format changes.
+Earlier source-bound acceptance records remain historical; this correction is
+verified again on the integration candidate and resulting main.

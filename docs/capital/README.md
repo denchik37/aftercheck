@@ -106,3 +106,31 @@ The first development demonstration exposed a real defect: checking for an uncha
 Actual child processes exercise oversubscription, stale concurrent snapshot/admission requests, busy timeout, lost response after a successful commit, restart after handoff, and exit during an uncommitted SQL write. Financial input/settlement adversarial tests use separately labeled synthetic observations and the existing F1 parser; no fabricated completed transaction is represented as actual execution. Historical replay runs in a separate process with network entry points disabled and no active database access. Fully rehashed inconsistent decisions, references, event order and settlement closures are rejected by recomputation.
 
 The fixed schema and APIs remain bounded: one lane per authoritative store, at most 64 outstanding holds, at most 512 retained events, and the existing strict 8 MB JSON envelope. Hitting a limit fails closed; this MVP does not silently prune unresolved exposure. `getCapitalView()` supplies exact amounts, snapshot provenance, commitments and attention items. `CapitalStore.events()` exposes authenticated, ordered, paginated actual events for an operator interface.
+
+## Integration correction — captured pending observation (4 December 2026)
+
+Release consolidation promotes the narrow pending-observation correction already
+exercised on Control Tower source
+`05bfd19b9fd94e0f3814cbe4396c7c6e6269de80` into F3 before integration. It consumes
+F1's accompanying correction permitting a genuinely pending transaction to gain
+its first inclusion without fabricating an invalidation. The earlier dated
+checkpoints and their acceptance records remain unchanged.
+
+A captured transaction that is `PENDING`, exactly `MATCH` bound, nonconflicting
+and has no receipt retains its entire commitment in `PENDING`. Missing terminal
+runtime evidence alone no longer turns that observation into a proved dispute.
+Its financial verdict stays `UNKNOWN`, its observed debit remains unavailable,
+and cancellation or timeout cannot release the hold. Matching terminal execution
+still waits for qualified canonical snapshot incorporation before closure.
+Mismatches, conflicts, unknown observations, reverted or unsupported terminal
+outcomes, invalidation and replacement ambiguity retain dispute/freeze behavior.
+The focused regressions are in `test/capital-adversarial.test.mjs` and the shared
+`test/outcome-lineage.test.mjs`.
+
+The package formats and preview evaluator label `aftercheck-capital/1.0.0` remain
+unchanged. Retained accepted F3 demonstration histories remain regression inputs;
+their original bytes and source identities are preserved. An earlier package
+that recorded the incorrect pending-dispute transition must be reproduced with
+its original pinned source. The corrected engine must not relabel that result or
+silently migrate a frozen live store. Exact source SHA/tree and evidence identity
+remain necessary; stable mixed-version store migration is not established.
