@@ -62,7 +62,7 @@ jobs:
           const safe={schemaVersion:'aftercheck.failed-qualification-budget.v1',source:process.env.GITHUB_SHA,phase:p.phase,allocated:p.grant.allocated,previouslyConsumed:p.grant.previouslyConsumed,counts:null,uncertainty:'Full allocation remains consumed unless a valid retained ledger establishes fewer dispatches.'};
           try{const x=JSON.parse(readFileSync('output/live-qualification/request-ledger.json','utf8'));
             const same=x.grant?.assignment===p.grant.assignment&&x.grant?.grant===p.grant.grant&&['ceiling','previouslyConsumed','allocated'].every(k=>['TRADING_API','PUBLIC_RPC'].every(r=>x.grant[k]?.[r]===p.grant[k][r]));
-            if(x.schemaVersion==='aftercheck.request-budget.v1'&&same&&Array.isArray(x.attempts)&&x.attempts.length<=225&&x.attempts.every(a=>['TRADING_API','PUBLIC_RPC'].includes(a.resource)))safe.counts={TRADING_API:x.attempts.filter(a=>a.resource==='TRADING_API').length,PUBLIC_RPC:x.attempts.filter(a=>a.resource==='PUBLIC_RPC').length};
+            if(x.schemaVersion==='aftercheck.request-budget.v1'&&same&&Array.isArray(x.attempts)&&x.attempts.length<=275&&x.attempts.every(a=>['TRADING_API','PUBLIC_RPC'].includes(a.resource)))safe.counts={TRADING_API:x.attempts.filter(a=>a.resource==='TRADING_API').length,PUBLIC_RPC:x.attempts.filter(a=>a.resource==='PUBLIC_RPC').length};
           }catch{}
           mkdirSync('output/live-budget-failure',{recursive:true});writeFileSync('output/live-budget-failure/accounting.json',JSON.stringify(safe)+'\n');
           console.log('Acquisition publication failed; conservative request accounting retained. No raw response published by this step.');

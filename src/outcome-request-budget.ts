@@ -21,7 +21,7 @@ function checkGrant(value: RequestGrant): void {
   if(!/^[a-zA-Z0-9._-]{1,96}$/.test(value.assignment)||!/^[a-zA-Z0-9._-]{1,96}$/.test(value.grant))throw new Error('BUDGET_INVALID_GRANT');
   for(const key of ['TRADING_API','PUBLIC_RPC'] as const){
     for(const group of ['ceiling','previouslyConsumed','allocated'] as const){const n=value[group][key];if(!Number.isSafeInteger(n)||n<0)throw new Error('BUDGET_INVALID_GRANT');}
-    if(value.ceiling[key]>(key==='TRADING_API'?25:200)||value.previouslyConsumed[key]+value.allocated[key]>value.ceiling[key])throw new Error('BUDGET_INVALID_GRANT');
+    if(value.ceiling[key]>(key==='TRADING_API'?25:250)||value.previouslyConsumed[key]+value.allocated[key]>value.ceiling[key])throw new Error('BUDGET_INVALID_GRANT');
   }
 }
 /** One local ledger per grant. A held lock fails closed; it is never timed out or removed automatically. */
@@ -41,7 +41,7 @@ export class RequestBudget {
       try{
         const info=await lstat(this.path);if(!info.isFile()||info.isSymbolicLink()||info.size>1_000_000)throw new Error('BUDGET_INVALID_LEDGER');
         const parsed=requireRecord(parseJson(await readFile(this.path,'utf8')),'request ledger');
-        if(parsed.schemaVersion!=='aftercheck.request-budget.v1'||canonicalJson(parsed.grant)!==canonicalJson(this.grant)||!Array.isArray(parsed.attempts)||parsed.attempts.length>225)throw new Error('BUDGET_GRANT_CONFLICT');
+        if(parsed.schemaVersion!=='aftercheck.request-budget.v1'||canonicalJson(parsed.grant)!==canonicalJson(this.grant)||!Array.isArray(parsed.attempts)||parsed.attempts.length>275)throw new Error('BUDGET_GRANT_CONFLICT');
         ledger=parsed as unknown as Ledger;
         for(let i=0;i<ledger.attempts.length;i++){const a=ledger.attempts[i];if(a.sequence!==i+1||!['TRADING_API','PUBLIC_RPC'].includes(a.resource)||!['RESERVED','RESPONDED','TRANSPORT_FAILED'].includes(a.status))throw new Error('BUDGET_INVALID_LEDGER');}
       }catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;ledger={schemaVersion:'aftercheck.request-budget.v1',grant:this.grant,attempts:[]};}
