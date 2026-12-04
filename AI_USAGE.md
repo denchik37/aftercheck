@@ -265,3 +265,24 @@ publication recreates account-attributed commit metadata; it does not imply the
 owner manually authored every line. Matched local/public trees preserve actual
 source provenance. Private acceptance records remain separate. No fresh F2 API/RPC
 dispatch, public transaction, new deployment or event submission is claimed.
+
+## F4 Control Tower — 4 December 2026
+
+ChatGPT assisted with combining the current F1/F2/F3 source, local operator
+application design, obligation and review records, authenticated transport,
+reference-client integration, responsive UI, separate disposable execution,
+adversarial tests, browser downloads/replay, and source-bound delivery review.
+Parallel AI tasks worked on the runtime, interface and independent expectation
+checks. These are engineering checks, not an external human security audit.
+
+Implementation continues the authorized public Aftercheck history. The delivery
+uses existing pinned dependencies and reviewed local protocol tooling. Private
+project instructions and account-associated captures are not public application
+inputs. Local sample obligations and policies are fictional demonstration choices;
+actual quote/execution evidence keeps its own environment and chronology.
+
+Git Data publication may assign account-attributed metadata to a tree tested at
+a local commit with different metadata. Matched tree identities and separate
+CI runs preserve that distinction; account attribution does not claim that the
+owner manually authored the code. See [Control Tower checkpoints](docs/control-tower/PLAN.md)
+and the later source-bound acceptance record for achieved versus outstanding work.
