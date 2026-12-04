@@ -149,6 +149,10 @@ jobs:
           node --test scripts/outcome-local-evm/runtime-proof.test.mjs scripts/outcome-local-evm/public-runtime-proof.test.mjs scripts/outcome-local-evm/public-signature-proof.test.mjs
       - name: Reproduce local clock skew and verify explicit block scheduling
         run: node --experimental-strip-types --test scripts/outcome-local-evm/local-clock.test.mjs
+      - name: Reproduce timestamp-dependent liquidity setup gas and bounded control
+        run: |
+          set -o pipefail
+          node --experimental-strip-types --test scripts/outcome-local-evm/capital-setup-gas.test.mjs 2>&1 | tee scripts/outcome-local-evm/output/capital-setup-gas-tests.log
       - name: Execute four real disposable loopback-only operations
         run: |
           set -o pipefail
@@ -161,6 +165,11 @@ jobs:
         run: |
           set -o pipefail
           node --experimental-strip-types scripts/outcome-local-evm/run-metadata-suffix.mjs 2>&1 | tee scripts/outcome-local-evm/output/metadata-execution.log
+      - name: Coordinate independent local agents, execute and reconcile actual capital
+        run: |
+          set -o pipefail
+          mkdir -p output
+          npm run demo:capital -- --output output/capital-demo 2>&1 | tee output/capital-demo.log
       - name: Retain controlled execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -176,8 +185,16 @@ jobs:
             scripts/outcome-local-evm/output/metadata-suffix-*/
             scripts/outcome-local-evm/output/metadata-execution.log
             scripts/outcome-local-evm/output/clock-regression-*/
+            scripts/outcome-local-evm/output/capital-setup-gas-*/
+            scripts/outcome-local-evm/output/capital-setup-gas-tests.log
             scripts/outcome-local-evm/output/protection-gap-*/
             scripts/outcome-local-evm/output/protection-gap-tests.log
             scripts/outcome-local-evm/output/compiled/public-*.json
+            output/capital-demo.log
+            output/capital-demo/source-before.json
+            output/capital-demo/source-manifest.json
+            output/capital-demo/demonstration-summary.json
+            output/capital-demo/tomorrow-is-payday/evidence/
+            output/capital-demo/independent-race-100/evidence/
           if-no-files-found: error
           retention-days: 30

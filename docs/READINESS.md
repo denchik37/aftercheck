@@ -1,5 +1,11 @@
 # Readiness checkpoint
 
+**4 December 2026 F3 continuation:** the local Capital Coordinator has a separate
+[source-bound acceptance record](capital/ACCEPTANCE_2026-12-04.md),
+[security boundary](capital/SECURITY.md) and [F4 handoff](capital/F4_HANDOFF.md).
+Its actual local execution, persistent coordination and offline replay do not
+change earlier event history or establish a hosted deployment or integrated F4.
+
 **3 December 2026 product upgrade:** current Outcome Contracts implementation,
 controlled execution, testing and unqualified live/deployment gates are recorded
 separately in [agentic/READINESS.md](agentic/READINESS.md). The event/submission

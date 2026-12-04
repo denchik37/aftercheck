@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "aftercheck.artifact-audit.v1",
+  "recordedAt": "2026-12-04T12:32:58.206392+00:00",
+  "status": "PASS",
+  "scope": "Decompressed archive safety, credential exclusion, exact source and evidence-byte consistency, package/event hashes, and independent raw financial reconciliation. Retained dual replay results inspected; replay evaluators not rerun.",
+  "sourceRevision": "58c1e8942f89988621b42f688d215b5116d6b56b",
+  "sourceTree": "d5440259adee040e6699e725aa4afbadbed0427a",
+  "archive": {
+    "name": "final-capital-evidence.tar.xz",
+    "sha256": "f92eb1c5787f9fd2cec4713fa4777e9fe96437d1d4cb09d452721a8fd5ac528f",
+    "compressedBytes": 110028,
+    "regularFileCount": 73,
+    "uncompressedBytes": 6391990,
+    "unsafePathsLinksSpecialFilesOrDuplicates": 0,
+    "privateStoreRequestCredentialOrDatabaseEntries": 0,
+    "embeddedManifestEntriesVerified": 72
+  },
+  "confidentiality": {
+    "actualDistinctCredentialsChecked": 7,
+    "rawOrEncodedCredentialMatches": 0,
+    "storedCredentialHashMatches": 0,
+    "sensitiveJsonKeyFindings": 0,
+    "secretPatternFindings": 0,
+    "publicNamingAndSourceScopeReview": "PASS"
+  },
+  "sourceIntegrity": {
+    "cleanBeforeAndAfter": true,
+    "currentRuntimeCheckoutClean": true,
+    "trackedFilesUnchangedAndMatchedToExactGitBlobs": 808,
+    "capitalSourceHashesMatched": 9,
+    "capitalEvidenceFilesMatchedToRuntime": 54,
+    "allArchivedRuntimeEvidenceFilesMatched": 62
+  },
+  "scenarios": [
+    {
+      "scenario": "tomorrow-is-payday",
+      "packageDigest": "0xac0c96ae0c322d4d1be18c04dfece58adb9f24dddb3743d17a28847c2dd813b8",
+      "eventCount": 14,
+      "transactionHash": "0x00135fb0097e57ebc1e6ed9abe748f561d6dc49debb2cecaf44dd663bbdc4e9b",
+      "initialBalanceRaw": "1000000000000000000000000",
+      "inputDebitRaw": "400000000000000000000000",
+      "outputCreditRaw": "398784096490231969549054",
+      "finalBalanceRaw": "600000000000000000000000",
+      "reserveFloorRaw": "400000000000000000000000",
+      "outstandingRaw": "200000000000000000000000",
+      "availableRaw": "0",
+      "independentProcessCount": 3,
+      "receiptTransfersBalancesGasAndAllCapacityStages": "PASS",
+      "terminalEffectHeldUntilExplicitSnapshotIncorporation": "PASS",
+      "packageAndEventDigests": "RECOMPUTED_MATCH",
+      "retainedCoordinatorReplay": "REPRODUCED",
+      "retainedF1Replay": "REPRODUCED",
+      "replayEvaluatorsRerunForThisAudit": false
+    },
+    {
+      "scenario": "independent-race-100",
+      "packageDigest": "0x5e6c14bb688611114dee26d9493dd8973146a0d3c3399cbebd40185efd8d1643",
+      "eventCount": 13,
+      "transactionHash": "0x0d0c84e90c608963634cf7d4309cccf46cb968fe963570ea297d69acfae1c33d",
+      "initialBalanceRaw": "100000000000000000000",
+      "inputDebitRaw": "40000000000000000000",
+      "outputCreditRaw": "39879999840958560634",
+      "finalBalanceRaw": "60000000000000000000",
+      "reserveFloorRaw": "40000000000000000000",
+      "outstandingRaw": "0",
+      "availableRaw": "20000000000000000000",
+      "independentProcessCount": 2,
+      "receiptTransfersBalancesGasAndAllCapacityStages": "PASS",
+      "terminalEffectHeldUntilExplicitSnapshotIncorporation": "PASS",
+      "packageAndEventDigests": "RECOMPUTED_MATCH",
+      "retainedCoordinatorReplay": "REPRODUCED",
+      "retainedF1Replay": "REPRODUCED",
+      "replayEvaluatorsRerunForThisAudit": false
+    }
+  ],
+  "limitations": [
+    "Financial executions use disposable local test tokens with 18 decimals and no financial value.",
+    "Canonical local observations do not establish public consensus finality, current capacity, execution permission, custody protection or global exclusivity.",
+    "This audit does not repeat the complete test suite or externally authenticate provider observations and historical actor claims."
+  ],
+  "blockers": []
+}

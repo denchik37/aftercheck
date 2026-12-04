@@ -22,6 +22,9 @@
     "outcome": "node --disable-warning=ExperimentalWarning --experimental-strip-types bin/outcome.mjs",
     "outcome:journal": "node --disable-warning=ExperimentalWarning --experimental-strip-types bin/outcome-journal.mjs",
     "demo:outcomes": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/outcome-demo.mjs",
+    "capital": "node --disable-warning=ExperimentalWarning --experimental-strip-types bin/capital.mjs",
+    "demo:capital": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/capital-demo.mjs",
+    "replay:capital": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/capital-replay.mjs",
     "conformance": "node --disable-warning=ExperimentalWarning --experimental-strip-types bin/conformance.mjs",
     "demo:conformance": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/conformance-demo.mjs"
   },

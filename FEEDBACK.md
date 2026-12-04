@@ -261,6 +261,39 @@ as a fix. Every future acquired action must independently satisfy its original
 frozen expiry. Readiness and privacy prerequisites are recorded separately from
 support for the action's command semantics.
 
+## F3 persistent coordination experience — 4 December 2026
+
+The controlled local treasury demonstration reused F1's complete-action debit,
+current assessment, operation journal and settlement projection without adding
+another decoder or financial evaluator. Independent Clock, Echo and Tide
+processes exercised actual local quotes and one shared SQLite ledger. In the
+development run, 400,000 and 200,000 commitments fit a 600,000 strategy budget;
+the intervening 350,000 request was refused. Actual Clock execution was still
+counted until canonical snapshot incorporation closed its commitment.
+
+The first run exposed a persistence timing defect after actual execution:
+re-evaluating a large cryptographic journal until it completed within one wall
+second prevented observation recording. The fix consumes F1's existing exact
+valid-through bound and checks it before committing. A second-boundary crossing
+is allowed; expiration rolls back atomically. The failed run is explicitly
+retained, with no fabricated settlement, in the capital development evidence.
+
+Reference clients consume the real refusal and wait without lowering the frozen
+owner minimum. A separate simultaneous 100-unit race allows either process to
+win. Final source-bound execution, regression and replay results are recorded in
+the Capital Coordinator acceptance documentation; this feedback is a development
+observation, not a production or deployment claim.
+
+Final CI also exposed timestamp-sensitive gas work during the disposable pool's
+first liquidity mint. Replaying the same signed setup transaction from the same
+pre-mint state succeeded at the estimate timestamp and exhausted gas one second
+later. A traced control established the extra oracle work, and a bounded setup
+gas allowance resolved the reproducible failure. The
+[actual three-branch regression](scripts/outcome-local-evm/capital-setup-gas.test.mjs)
+and [source-bound acceptance](docs/capital/ACCEPTANCE_2026-12-04.md) retain the
+failed receipt and correction. This finding concerns local liquidity setup;
+F1 financial semantics and coordinator admission were unchanged.
+
 ## Integration Conformance — 4 December 2026
 
 F2 now turns retained response and prepared-action evidence into separately
