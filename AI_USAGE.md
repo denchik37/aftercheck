@@ -241,3 +241,27 @@ public artifacts. Public Actions owner plans now require explicit disclosure
 approval; a private choice does not silently become public. No new key, public
 approval/swap, merge, deployment, sponsor submission or eligibility claim is made.
 Control Tower is the approved subsequent product direction; F3/F4 remain unbuilt.
+
+## F2 Integration Conformance — 4 December 2026
+
+ChatGPT assisted with this additive continuation from the verified F1 candidate
+`d59a3534a26c7711f9750ccdf9f4084af2316f10`: official source/documentation review,
+conformance contracts and comparison, bounded acquisition and file handling,
+operator CLI and isolated presentation, adversarial tests, browser acceptance,
+documentation, CI inspection and publication review. Separate agent tasks reviewed
+external semantics, acquisition/resource boundaries and retained-evidence replay.
+Those are AI-assisted engineering reviews, not independent human security audits.
+
+The F1 registry, financial decoder, canonical identities, lifecycle and browser
+assets remain unchanged. New tests include independently specified hashes, exact
+raw input expectations, hostile transport/file behavior and original-report parity.
+Existing actual controlled-EVM checks remain required in exact-source CI. Actual
+source pins, failures, executed checks and remaining gates are recorded in
+[F2 readiness](docs/conformance/READINESS.md) and [PR #49](https://github.com/denchik37/aftercheck/pull/49).
+
+The work uses authorized Aftercheck source and attributed public references, with
+no new core dependencies or copied contract sources. Authenticated Git Data
+publication recreates account-attributed commit metadata; it does not imply the
+owner manually authored every line. Matched local/public trees preserve actual
+source provenance. Private acceptance records remain separate. No fresh F2 API/RPC
+dispatch, public transaction, new deployment or event submission is claimed.
