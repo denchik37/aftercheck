@@ -1,5 +1,10 @@
 # Integration Conformance
 
+**Acceptance update:** the opening live-probe blocker below describes the
+original pre-probe checkpoint. The [4 December acceptance amendment](ACCEPTANCE_AMENDMENT_2026-12-04.md)
+records the subsequent genuine quote-only probe and replay at the unchanged F2
+head. Current prepared-action/runtime compatibility remains unestablished.
+
 Aftercheck F2 evaluates a specific retained Uniswap observation against a
 versioned baseline derived from the release's F1 registry. It explains transport,
 acquisition, semantic compatibility, baseline changes, freshness and evidence

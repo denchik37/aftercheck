@@ -126,7 +126,9 @@ jobs:
   outcome-evm:
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    env:
+      AFTERCHECK_TOWER_VENV: /tmp/aftercheck-tower-venv
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -170,6 +172,19 @@ jobs:
           set -o pipefail
           mkdir -p output
           npm run demo:capital -- --output output/capital-demo 2>&1 | tee output/capital-demo.log
+      - name: Verify the actual Control Tower runtime and operator authority
+        run: |
+          set -o pipefail
+          npm run test:tower 2>&1 | tee output/control-tower-runtime.log
+      - name: Install isolated Control Tower browser test runtime
+        run: |
+          python3 -m venv "$AFTERCHECK_TOWER_VENV"
+          "$AFTERCHECK_TOWER_VENV/bin/pip" install --disable-pip-version-check -r test/browser-requirements.txt
+          "$AFTERCHECK_TOWER_VENV/bin/python" -m playwright install --with-deps chromium
+      - name: Operate the complete Control Tower and replay its actual downloads offline
+        run: |
+          set -o pipefail
+          "$AFTERCHECK_TOWER_VENV/bin/python" scripts/test-control-tower.py --out output/control-tower-browser 2>&1 | tee output/control-tower-browser.log
       - name: Retain controlled execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -196,5 +211,12 @@ jobs:
             output/capital-demo/demonstration-summary.json
             output/capital-demo/tomorrow-is-payday/evidence/
             output/capital-demo/independent-race-100/evidence/
+            output/control-tower-runtime.log
+            output/control-tower-browser.log
+            output/control-tower-browser/
+            output/tower-runtime-*/evidence/
+            output/tower-pending-*/evidence/
+            output/tower-app-*/app-acceptance.json
+            output/tower-block-production-*/block-production.json
           if-no-files-found: error
           retention-days: 30

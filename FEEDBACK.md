@@ -331,3 +331,46 @@ The useful next external check is a newly authorized two-request quote/preparati
 probe with zero RPC. It would establish fresh API provenance while keeping current
 runtime continuity UNKNOWN. Retained genuine evidence and injected transport tests
 do not close that gate. [Source-bound readiness and remaining authorization](docs/conformance/READINESS.md).
+
+## Control Tower — integrated local application
+
+The operator interface now uses the actual F1/F2/F3 interfaces. Real browser
+acceptance caught an authoring commit that succeeded but reported an error while
+detaching an undefined return value; result validation now precedes commit.
+Early WAITING client responses are persisted explicitly, and current reservation
+state takes precedence over a captured client message. Editing a draft no longer
+changes the obligation basis displayed for an active immutable mandate.
+
+The same review separated old preflight time from later F2 comparison time,
+preserved dirty drafts across stale polling responses, bound retries to identical
+requests and made unused-hold cancellation an explicit action before new
+preparation. Raw imported text reaches a strict parser without losing duplicate
+JSON keys. Independent replay uses bounded fatal UTF-8 input/output and waits for
+subprocess streams to finish before parsing complete results.
+
+A real pending-then-included transaction exposed inherited F1/F3 lifecycle
+defects hidden by completed-receipt demonstrations. The narrow corrections keep
+the original handoff binding and preserve the full hold until qualified snapshot
+settlement. Conflicting, reverted, replaced or invalidated exposure retains the
+conservative dispute behavior. [Behavior amendment and source/version limits](docs/control-tower/PENDING_OBSERVATION_AMENDMENT.md).
+
+Transport review also found that recursive JSON asset discovery could expose
+runtime files if a local session was accidentally created inside the web tree.
+Before publishing the new service, it was replaced with an exact reviewed public
+asset allowlist; setup/load reject public-tree session locations independently.
+Regression tests use inert markers and contain no credentials.
+
+These are source-bound development findings, not an audit or deployment claim.
+The [Control Tower acceptance record](docs/control-tower/EVIDENCE.md) distinguishes
+development runs, clean-source verification, actual local execution, retained
+historical samples and synthetic display-fault tests.
+
+Clean-checkout qualification caught a redundant transport test importing the
+application's isolated EVM dependency into the root-only verifier test job. That
+import/test was removed; the same real command grammar remains exercised in the
+isolated application suite. A separate deterministic read-race test confirms that
+a state read begun before a command cannot satisfy the post-commit refresh, and
+that late completion of an old read cannot clear a newer in-flight read. The
+service now invalidates its coalesced read slot after every completed command,
+including an error after partial commit. This does not retroactively diagnose an
+earlier development browser failure that lacked enough error detail.

@@ -2,7 +2,41 @@
 
 **Experimental, read-only financial verification for supported Uniswap swaps.** Aftercheck connects financial instructions with observed execution and produces exact, reproducible PASS / VIOLATION / UNKNOWN findings. The shared browser/Node engine supports a historical transaction inspector and a separately versioned prospective operation workflow. It is not audited and does not establish safety for real funds.
 
-## Capital Coordinator — local feature candidate, 4 December 2026
+## Product entry points
+
+| Component | Use it for | Start here |
+| --- | --- | --- |
+| Control Tower | Author a treasury mandate, coordinate three local strategies, observe external execution and replay downloads | [Install and run](docs/control-tower/README.md) · [Tomorrow Is Payday](docs/control-tower/DEMO.md) |
+| Outcome Contracts | Follow frozen intent, quote, exact preparation, binding and supported financial outcome | [Guide and CLI](docs/agentic/OUTCOME_CONTRACTS.md) · `/outcomes.html` in the local app |
+| Integration Conformance | Inspect profile compatibility, diagnostic changes and retained evidence | [Guide](docs/conformance/README.md) · `npm run demo:conformance` |
+| Capital Coordinator | Inspect persistent atomic holds, qualified snapshot settlement and historical accounting | [Guide](docs/capital/README.md) · `npm run demo:capital` after isolated setup |
+| Retrospective inspector | Evaluate retained transaction evidence against a supplied policy | [Local instructions](#run-locally) · `/inspector.html` in the local app |
+
+The operator application uses one local authoritative coordinator. Signing and
+broadcast remain in the separately invoked disposable executor. Historical
+public-chain captures, local execution and labeled synthetic cases keep their
+separate provenance; replay does not acquire current public data.
+
+## Control Tower — local operator application
+
+**Many agents. One treasury. One mandate.** The [Control Tower first-run guide](docs/control-tower/README.md)
+opens a real local treasury workspace over the existing F1, F2 and F3 interfaces.
+Author and activate obligations, run independent Clock/Echo/Tide clients, inspect
+their real proposals and holds, follow separately invoked disposable execution,
+reconcile its snapshot and replay the actual downloaded packages offline.
+
+The **Tomorrow Is Payday** demonstration uses qualified local TEST-IN / TEST-OUT
+assets, fictional obligations and genuine local Uniswap quotes/execution.
+The UI service has no signing or broadcast command. Initial setup, the app and
+the explicitly invoked local executor run as separate processes.
+
+[Click-through](docs/control-tower/DEMO.md) · [Acceptance](docs/control-tower/ACCEPTANCE.md) ·
+[Source/evidence](docs/control-tower/EVIDENCE.md) · [Security](docs/control-tower/SECURITY.md) ·
+[Integration review PR #50](https://github.com/denchik37/aftercheck/pull/50).
+The supported application runs locally on Linux. Hosted deployment and public
+prospective execution remain separate release decisions.
+
+## Capital Coordinator
 
 The [Capital Coordinator guide](docs/capital/README.md) adds persistent SQLite
 commitments for independent cooperating agents on one shared capital lane.
@@ -13,7 +47,8 @@ hold only when a qualified balance snapshot incorporates its effect.
 actual two-process oversubscription race after the documented isolated-tool setup.
 It exports both F1 and coordinator evidence for independent offline replay.
 This is cooperative advisory accounting, not custody or onchain spending
-enforcement. The Control Tower dashboard and public deployment remain separate.
+enforcement. The dated F3 record remains separate from the newer Control Tower
+application acceptance linked above; public deployment remains unclaimed.
 
 [Source-bound acceptance and evidence](docs/capital/ACCEPTANCE_2026-12-04.md) ·
 [F4 API and event handoff](docs/capital/F4_HANDOFF.md) ·
@@ -35,8 +70,13 @@ npm run conformance -- inspect path/to/outcome-package.json output/compatibility
 Open the generated `compatibility.html` locally or replay its portable
 `conformance-package.json` independently. No network request is made by inspection,
 demo or replay. The isolated view leaves the existing browser workspace unchanged.
-The separately gated acquisition command requires a new bounded grant. A fresh
-genuine F2 probe and full G4 acceptance remain blocked; no F2 deployment is claimed.
+The separately gated acquisition command requires a new bounded grant. The
+[later scoped amendment](docs/conformance/ACCEPTANCE_AMENDMENT_2026-12-04.md)
+records an earlier authorized genuine quote-only probe and portable replay:
+approval remained required, semantics UNKNOWN, comparison NOT_COMPARABLE and
+evidence PARTIAL. Its private capture is not shipped here. A compatible current
+prepared action and full G4 acceptance remain unestablished; no new acquisition
+grant or F2 deployment is implied.
 See [current F2 readiness](docs/conformance/READINESS.md),
 [acceptance](docs/conformance/ACCEPTANCE.md), and
 [F1/F3/F4 interfaces](docs/conformance/CONTRACT.md). Earlier dated checkpoints below

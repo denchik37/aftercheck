@@ -1,5 +1,11 @@
 # F2 readiness — 4 December 2026
 
+**Historical pre-probe checkpoint.** The [subsequent acceptance amendment](ACCEPTANCE_AMENDMENT_2026-12-04.md)
+supersedes only the fresh-probe blocker and request accounting below. It records
+CF-02 `VERIFIED_LIVE_SCOPED` with `APPROVAL_REQUIRED`, semantic `UNKNOWN`,
+comparison `NOT_COMPARABLE` and `PARTIAL` evidence. Earlier verification remains
+bound to its actual source; no private capture is published or rerun here.
+
 **F2 engineering is a local, additive conformance capability. Full G4 acceptance
 is blocked on a newly authorized genuine on-demand probe. No F2 deployment is
 claimed.** The current owner request authorizes implementation, local tests and

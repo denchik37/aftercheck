@@ -1,5 +1,10 @@
 # F2 acceptance and integration mapping
 
+**Historical pre-probe checkpoint.** The [subsequent acceptance amendment](ACCEPTANCE_AMENDMENT_2026-12-04.md)
+supersedes the CF-02 acquisition blocker below in the genuine quote-only scope.
+Its result remains `APPROVAL_REQUIRED` / `UNKNOWN` / `NOT_COMPARABLE` / `PARTIAL`;
+it is not a current prepared-action/runtime compatibility or admission claim.
+
 This matrix describes the implemented scope and its actual verification boundary.
 The final exact-source runs and retained failures are recorded in
 [READINESS.md](READINESS.md). Test names carry the stable acceptance IDs. Original
