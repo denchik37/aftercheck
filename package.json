@@ -35,7 +35,14 @@
     "test:tower": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-concurrency=1 scripts/control-tower/runtime.test.mjs scripts/control-tower/app.test.mjs",
     "build:public": "node scripts/build-public-release.mjs",
     "check:public": "node scripts/build-public-replay.mjs --check && node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/build-public-evidence.mjs --check",
-    "test:public": "python3 scripts/test-public-control-tower.py"
+    "test:public": "python3 scripts/test-public-control-tower.py",
+    "skill:install": "node scripts/agent-skill/install.mjs",
+    "tower:bind-agent": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/agent-skill/bind.mjs",
+    "tower:agent": "node --disable-warning=ExperimentalWarning --experimental-strip-types bin/control-tower-agent.mjs",
+    "agent:consume": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/agent-skill/consumer.mjs",
+    "demo:agent-skill": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/agent-skill/demo.mjs",
+    "test:agent-skill": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-concurrency=1 scripts/agent-skill/adapter.test.mjs scripts/agent-skill/demo.test.mjs",
+    "test:agent-skill:browser": "python3 scripts/agent-skill/browser.py"
   },
   "devDependencies": {
     "@types/node": "24.19.2",

@@ -19,6 +19,7 @@ identify an actual release. The local operator application remains available.
 | --- | --- | --- |
 | Control Tower | Author a treasury mandate, coordinate three local strategies, observe external execution and replay downloads | [Install and run](docs/control-tower/README.md) · [Tomorrow Is Payday](docs/control-tower/DEMO.md) |
 | Public Control Tower | Explore retained original decisions and independently recompute complete F1/F2/F3 evidence in a browser | [Judge quickstart](docs/control-tower/PUBLIC_DEMO.md) · `npm run build:public` |
+| Agent Skill | Let an independent consumer use the same mandate, financial feedback and capital lane | [Install and run](docs/agent-skill/README.md) · [Skill](.agents/skills/control-tower/SKILL.md) · `npm run demo:agent-skill` |
 | Outcome Contracts | Follow frozen intent, quote, exact preparation, binding and supported financial outcome | [Guide and CLI](docs/agentic/OUTCOME_CONTRACTS.md) · `/outcomes.html` in the local app |
 | Integration Conformance | Inspect profile compatibility, diagnostic changes and retained evidence | [Guide](docs/conformance/README.md) · `npm run demo:conformance` |
 | Capital Coordinator | Inspect persistent atomic holds, qualified snapshot settlement and historical accounting | [Guide](docs/capital/README.md) · `npm run demo:capital` after isolated setup |
