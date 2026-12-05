@@ -7,7 +7,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -63,6 +63,64 @@ jobs:
           path: output/
           if-no-files-found: error
           retention-days: 30
+
+  # Initial deployment and public acceptance must establish release/accepted.
+  # Changing the reviewed policy to enabled:true then activates routine delivery.
+  # The optional repository variable is an emergency pause, not a credential.
+  release:
+    name: Verified public delivery
+    needs: [test, browser, outcome-evm]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'denchik37/aftercheck' && vars.AFTERCHECK_AUTO_DEPLOY_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: aftercheck-public-release
+      cancel-in-progress: false
+    env:
+      AFTERCHECK_PUBLIC_BROWSER_PYTHON: /tmp/aftercheck-public-browser-venv/bin/python
+      PUBLIC_RELEASE_SOURCE_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - name: Read the reviewed delivery switch
+        id: policy
+        run: node scripts/release/deliver.mjs --check-policy >> "$GITHUB_OUTPUT"
+      - name: Build the independently expected public distribution
+        if: steps.policy.outputs.enabled == 'true'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/build-public-release.mjs
+      - name: Install the pinned external-browser verification runtime
+        if: steps.policy.outputs.enabled == 'true'
+        run: |
+          python3 -m venv /tmp/aftercheck-public-browser-venv
+          /tmp/aftercheck-public-browser-venv/bin/pip install --disable-pip-version-check -r test/browser-requirements.txt
+          /tmp/aftercheck-public-browser-venv/bin/python -m playwright install --with-deps chromium
+      - name: Promote verified source, inspect public bytes and browser, or restore accepted source
+        if: steps.policy.outputs.enabled == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/release/deliver.mjs
+      - name: Record a deliberately disabled delivery switch
+        if: steps.policy.outputs.enabled != 'true'
+        run: node scripts/release/deliver.mjs
+      - name: Retain automatic delivery and rollback evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: public-delivery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/release/
+          if-no-files-found: warn
+          retention-days: 30
   browser:
     needs: test
     runs-on: ubuntu-latest
@@ -109,6 +167,11 @@ jobs:
         run: |
           "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-hosted-inspector.py \
             --local --out output/hosted-local
+      - name: Qualify the exact public Control Tower distribution before promotion
+        run: |
+          node scripts/build-public-release.mjs
+          "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-public-control-tower.py \
+            --expected-revision "$(git rev-parse HEAD)" --out output/public-control-tower
       - name: Retain browser results and screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -121,6 +184,7 @@ jobs:
             output/hosted-local/
             output/outcome-browser/
             output/conformance-browser/
+            output/public-control-tower/
           if-no-files-found: error
           retention-days: 30
   outcome-evm:

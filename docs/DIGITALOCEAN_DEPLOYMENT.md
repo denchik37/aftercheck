@@ -1,5 +1,26 @@
 # DigitalOcean static application deployment
 
+## Control Tower public release implementation — 5 December 2026
+
+The current deployment specification builds the retained-evidence Control Tower
+browser application into an explicit `build/public` allowlist, with the original
+inspector, Outcome Contracts and saved-report entry points preserved. It consumes
+`release/digitalocean`, a branch advanced only by the exact-source release protocol,
+and exposes a full source/asset manifest. It remains a Static Site; no hosted
+coordinator, database, financial gateway or signer is added.
+
+See [verified delivery and recovery](releases/PUBLIC_DELIVERY.md) for initial
+bootstrap, the reviewed activation switch, automatic CI/public acceptance,
+recovery references, resource limits and operational instructions. The switch is
+initially disabled until the first release has actually been deployed and accepted.
+Implementation alone does not establish a new provider deployment, current cost,
+public acceptance or a successful automatic second release. Record those observed
+identities and results separately in the dated release evidence.
+
+The sections below preserve the earlier deployment history and its original
+manual-release instructions. They are historical records, not the current release
+configuration.
+
 ## Outcome Contracts deployment boundary — 3 December 2026
 
 The new `/outcomes.html` workspace is implemented and tested locally. **It has not

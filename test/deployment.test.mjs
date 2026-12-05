@@ -173,22 +173,25 @@ test('the public sample generator checks committed artifacts with networking dis
   assert.match(read('scripts/public-samples.mjs'), /import '\.\/offline-guard\.mjs'/);
 });
 
-test('DigitalOcean launch files describe the same static-only manual release', () => {
+test('DigitalOcean launch files build the same bounded static release from the verified branch', () => {
   for (const spec of [appSpec, deployTemplate]) {
     assert.match(spec, /name: aftercheck/);
     assert.match(spec, /static_sites:/);
     assert.match(spec, /name: inspector/);
-    assert.match(spec, /branch: main/);
-    assert.match(spec, /source_dir: web/);
-    assert.match(spec, /output_dir: \./);
-    assert.match(spec, /index_document: inspector\.html/);
+    assert.match(spec, /branch: release\/digitalocean/);
+    assert.match(spec, /source_dir: \//);
+    assert.match(spec, /build_command: node scripts\/build-public-release\.mjs/);
+    assert.match(spec, /output_dir: build\/public/);
+    assert.match(spec, /index_document: index\.html/);
+    assert.match(spec, /key: PUBLIC_RELEASE_SOURCE_SHA\s+scope: BUILD_TIME\s+value: \$\{_self.COMMIT_HASH\}/);
     assert.doesNotMatch(spec, /^\s*(services|workers|jobs|functions|databases):/m);
   }
-  assert.match(appSpec, /deploy_on_push: false/);
+  assert.match(appSpec, /deploy_on_push: true/);
   assert.match(appSpec, /repo: denchik37\/aftercheck/);
   assert.match(deployTemplate, /^spec:/);
   assert.doesNotMatch(deployTemplate, /deploy_on_push:/);
   assert.match(deployTemplate, /repo_clone_url: https:\/\/github\.com\/denchik37\/aftercheck\.git/);
+  assert.equal(read('.nvmrc').trim(), '24');
 });
 
 test('ordinary CI cannot dispatch authenticated public-RPC CRE simulation', () => {
