@@ -27,7 +27,7 @@ export function createCircuitHostedShell({indexBytes,releaseBytes}){
   const bytes=Buffer.from(source.replace(marker,replacement),'utf8');
   const definition={schemaVersion:schema,sourceSha:release.sourceSha,sourceReleaseSha256:digest(releaseBytes),
     sourceIndex:{path:'index.html',bytes:indexBytes.byteLength,sha256:digest(indexBytes)},
-    route:'/circuit',callbackReturnPath:'/circuit#integrations',
+    route:'/circuit/',callbackReturnPath:'/circuit/#integrations',
     mode:'AUTHENTICATED_CIRCUIT_WITH_RETAINED_TREASURY',financialAuthority:'NONE',
     bytes:bytes.byteLength,sha256:digest(bytes)};
   const manifest=Object.freeze({...definition,artifactDigest:digest(schema+'\n'+canonicalJson(definition))});

@@ -11,7 +11,7 @@ function cookie(req){
 function fields(input,expected){if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).sort().join(',')!==[...expected].sort().join(','))throw new Error('CIRCUIT_REQUEST_FIELDS');}
 
 export function createCircuitRoutes({service,secure=false,returnPath='/control-tower.html#integrations'}={}) {
-  if(!['/control-tower.html#integrations','/circuit','/circuit#integrations'].includes(returnPath))throw new Error('CIRCUIT_RETURN_PATH');
+  if(!['/control-tower.html#integrations','/circuit','/circuit/#integrations'].includes(returnPath))throw new Error('CIRCUIT_RETURN_PATH');
   return {
     async callback(req,res,url) {
       // The callback is the sole cross-site navigation exception. It is bound

@@ -16,7 +16,7 @@ export function prepareDigitalOceanCandidate({root,containerDirectory}){
   if(!stat.isFile()||stat.isSymbolicLink()||stat.nlink!==1||stat.size>32_000||realpathSync(path)!==path)
     fail('CIRCUIT_CANDIDATE_STATIC_SPEC');
   const staticSpec=readFileSync(path);
-  const exact=['/circuit','/circuit/linked','/circuit-shell.json','/api/login','/api/session','/api/logout'];
+  const exact=['/circuit','/circuit/linked','/api/login','/api/session','/api/logout'];
   return {schemaVersion:'aftercheck.circuit-do-candidate.v1',deployable:false,status:'HELD_INCOMPLETE_PROVIDER_CANDIDATE',
     target:{applicationId:'39307ee1-94c3-4507-b085-f0919302bcbc',applicationName:'aftercheck-control-tower',
       publicOrigin:container.publicOrigin,productionAppId:container.appId},
@@ -32,6 +32,7 @@ export function prepareDigitalOceanCandidate({root,containerDirectory}){
         {key:'CIRCUIT_SOURCE_SHA',scope:'RUN_TIME',type:'GENERAL',value:container.sourceSha},
         {key:'CIRCUIT_APP_ID',scope:'RUN_TIME',type:'GENERAL',value:container.appId}]},
       prependIngressRules:[...exact.map(path=>({match:{path:{exact:path}},component:{name:'circuit',preserve_path_prefix:true}})),
+        {match:{path:{prefix:'/circuit/'}},component:{name:'circuit',preserve_path_prefix:true}},
         {match:{path:{prefix:'/api/circuit'}},component:{name:'circuit',preserve_path_prefix:true}}],
       retainedCatchall:{match:{path:{prefix:'/'}},component:{name:'control-tower'}}},
     unresolved:{ownerCostApproval:null,currentApplicationSpecAndRevision:null,
@@ -40,7 +41,7 @@ export function prepareDigitalOceanCandidate({root,containerDirectory}){
       runtimeSecretBindings:['CIRCUIT_OPERATOR_ACCESS_CODE','CIRCUIT_DATABASE_URL','CIRCUIT_DATABASE_CA'],
       trustedProxyAddresses:null,forwardedHeaderOverwriteAndDirectIngressIsolation:null,
       callbackQueryBodyAndAuthorizationLogExclusion:null,internalProbeIsolation:null,
-      staticAndHostedSharedAssetReleaseAcceptance:null,sourceBoundHostedRuntimeAndRollbackAcceptance:null},
+      pinnedOperationalNamespaceAndEmbeddedAssetAcceptance:null,sourceBoundHostedRuntimeAndRollbackAcceptance:null},
     enablement:{default:'HELD',runtimeFlag:'CIRCUIT_HOSTED_LINKING_ENABLED',
       allowedOnlyAfter:'Reviewed actual ingress, callback privacy, database authority, release/rollback and operator acceptance evidence; then explicitly set the existing flag to true.',
       registrationAcceptanceAloneEnablesLinking:false},

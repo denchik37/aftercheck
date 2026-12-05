@@ -150,7 +150,7 @@ def main():
                     request_route.abort()
             context.route("**/*", route)
             stage = "private_access"
-            integration_url = origin + "/circuit" + ("#integrations" if args.public_directory else "")
+            integration_url = origin + ("/circuit/#integrations" if args.public_directory else "/circuit")
             page.goto(integration_url)
             if args.public_directory:
                 expect(page.locator("#verification-label")).to_have_text("Recomputed in this browser", timeout=50000)

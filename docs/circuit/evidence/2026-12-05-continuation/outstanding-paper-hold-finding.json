@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "aftercheck.circuit-development-finding.v1",
+  "recordedDate": "2026-12-05",
+  "findingId": "F5-OUTSTANDING-PAPER-SESSION-ADMISSION",
+  "scope": "Controlled SQLite, service and native PostgreSQL qualification; no live provider or hosted release claim.",
+  "independentExpectedResult": "No additional Paper start may be admitted while a prior durable started session lacks confirmed terminal cleanup. Fresh operator sessions see only the aggregate hold and do not inherit stop authority. Restart, list absence and nonterminal or erroneous stop responses cannot release the hold.",
+  "red": {
+    "sourceSha": "d8d378aed7cdaf56e9491a2acc24e7fd7594aba0",
+    "treeSha": "17b5f33f3a4ab1cbb0e7d25d85d88404a618c396",
+    "productionBaseline": "db197ecf155aa2c3d7cd768e0a212ecd3d49a133",
+    "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/circuit-outstanding-paper.test.mjs",
+    "exitCode": 1,
+    "counts": {
+      "tests": 5,
+      "pass": 0,
+      "fail": 5,
+      "skipped": 0
+    },
+    "actualExecutionResult": "All five newly added regression tests failed against unchanged production code. One of three independent SQLite processes admitted a second start; the other two reached the existing start cap. A second operator received paperStart=true while the prior session was outstanding. Restart also allowed another start.",
+    "evidence": {
+      "retention": "LOCAL_PRIVATE_ONLY_NOT_A_PUBLIC_REPOSITORY_FILE",
+      "sha256": "4c7b5a26b18c8a39b3fba919b0b5aa5776102639cbb54539b4182d01c4e94a47",
+      "bytes": 4942
+    }
+  },
+  "fix": {
+    "sourceSha": "8e202f8d409290fbb0e6b6dece9325e49d1aac05",
+    "treeSha": "b1aa9c2b3238ce5caba8b7935c19820298575988",
+    "trackedWorktreeClean": true,
+    "behavior": "SQLite BEGIN IMMEDIATE and the existing PostgreSQL authority-row lock now enclose the outstanding-session check and admission. The public budget exposes outstandingPaperSessions as a count. An early service check prevents unnecessary upstream reads when the hold is already known; final transport admission remains authoritative under concurrency.",
+    "local": {
+      "command": "npm run test:circuit",
+      "sourceSha": "8e202f8d409290fbb0e6b6dece9325e49d1aac05",
+      "exitCode": 0,
+      "counts": {
+        "tests": 122,
+        "pass": 122,
+        "fail": 0,
+        "skipped": 0
+      },
+      "evidence": {
+        "retention": "LOCAL_PRIVATE_ONLY_NOT_A_PUBLIC_REPOSITORY_FILE",
+        "sha256": "157f0298655fe1e74fa734fc2061f49f27efd56dc9b686430c55809fdc0b016d",
+        "bytes": 14492
+      }
+    },
+    "postgres": {
+      "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-concurrency=1 scripts/circuit/postgres.test.mjs",
+      "environment": "Disposable native PostgreSQL 17.12 on loopback; explicit existing private test inputs and CA supplied. Test databases removed and local server stopped afterward.",
+      "exitCode": 0,
+      "counts": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0
+      },
+      "tlsResult": "Verified supplied test CA accepted; untrusted certificate refused.",
+      "evidence": {
+        "retention": "LOCAL_PRIVATE_ONLY_NOT_A_PUBLIC_REPOSITORY_FILE",
+        "sha256": "62d2e6bc8cf63d6c01805e1c6b0b7a9bfc135bfa6e3ba13e418db0a13ffc6b7b",
+        "bytes": 1592
+      },
+      "dockerCiStatus": "Not executed for this fix by this reviewer; parent CI must qualify the final combined source.",
+      "sourceSha": "a5daef5f765d3c0e76d82f11d8b2df6ee230e38d",
+      "ledgerAndPostgresTestFilesUnchangedAtFinalFix": true
+    },
+    "typecheck": {
+      "command": "npm run typecheck",
+      "sourceSha": "8e202f8d409290fbb0e6b6dece9325e49d1aac05",
+      "exitCode": 0,
+      "result": "Passed on the exact final fix source.",
+      "evidence": {
+        "retention": "LOCAL_PRIVATE_ONLY_NOT_A_PUBLIC_REPOSITORY_FILE",
+        "sha256": "0fa1319c6d7c796cb02a2dd7a63312e27f1f69acc79d2f859279d61bd81a682c",
+        "bytes": 196
+      }
+    },
+    "earlierTargetedResult": {
+      "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/circuit-outstanding-paper.test.mjs test/circuit-transport.test.mjs test/circuit-service.test.mjs test/circuit-ledger-transfer.test.mjs test/circuit-runtime-continuation.test.mjs",
+      "exitCode": 0,
+      "counts": {
+        "tests": 45,
+        "pass": 45,
+        "fail": 0,
+        "skipped": 0
+      },
+      "evidence": {
+        "retention": "LOCAL_PRIVATE_ONLY_NOT_A_PUBLIC_REPOSITORY_FILE",
+        "sha256": "03fc5bca82427392ae27b3fa49c7681dbdb8b98282889a9dca6f33a3127a3baa",
+        "bytes": 5072
+      },
+      "sourceSha": "a5daef5f765d3c0e76d82f11d8b2df6ee230e38d"
+    },
+    "ownerCleanup": "Public state cleanupSessionIds contains only IDs already owned by this operator record in its current connection generation. A GET reporting stopped does not suppress the original owner's explicit stop while durable cleanup remains outstanding. This operational field is excluded from provider observations and portable package formats."
+  },
+  "preparationFailure": {
+    "phase": "Initial targeted verification before dependency installation, with pending fix changes in the working tree",
+    "error": "ERR_MODULE_NOT_FOUND for pg in a newly created worktree",
+    "remediation": "Installed the existing locked dependency graph offline with lifecycle scripts disabled, then reran all affected targeted checks successfully.",
+    "evidence": {
+      "retention": "LOCAL_PRIVATE_ONLY_NOT_A_PUBLIC_REPOSITORY_FILE",
+      "sha256": "c968131f4d32558be87a13a78f923410c083fe4d4ad562ad9404593588b39470",
+      "bytes": 6392
+    }
+  },
+  "preservedBoundaries": [
+    "Original 60-request and two-start grant unchanged; reserved cleanup requests unchanged.",
+    "No automatic provider requests, terminal-stop inference, ownership reassociation, grant reset or account recovery.",
+    "Unknown starts remain held through the existing uncertainty protocol.",
+    "Legacy transfers with two outstanding sessions remain importable for cleanup; the PostgreSQL migration regression explicitly constructs that legacy fixture."
+  ],
+  "remainingLimitation": "After operator-session loss, the durable hold can remain indefinite because a new session cannot inherit stop authority. Provider-side cleanup plus a separately qualified ledger-recovery procedure is required; list absence, deleting the grant or restoring an older ledger is not recovery.",
+  "authenticatedCircuitRequests": 0,
+  "genuinePaperSessions": 0,
+  "deploymentStatus": "NOT_DEPLOYED_BY_THIS_CHANGE",
+  "finalDemo": "DEFERRED",
+  "publication": "This sanitized summary is prepared for parent review. Full local logs, fixture credentials, database inputs and keys are not public evidence files.",
+  "ownerStopRedRegression": {
+    "productionSourceSha": "a5daef5f765d3c0e76d82f11d8b2df6ee230e38d",
+    "testOverlay": {
+      "path": "test/circuit-outstanding-paper.test.mjs",
+      "blobFromCommit": "7aeb177e066d78249838ec4fc7d0ac9aff3107cf",
+      "sha256": "69f0a4579e788b9100967fec418d7ba0f0a01b70728d51626abba6e120e7e4cb",
+      "scope": "Only this test file was overlaid; production remained at the stated source during the red execution."
+    },
+    "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-name-pattern='terminal GET observation' test/circuit-outstanding-paper.test.mjs",
+    "exitCode": 1,
+    "counts": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "skipped": 0
+    },
+    "independentExpectedResult": "The original operator can explicitly stop its own Paper session until a clean stop response is durable, even if a GET already reports stopped.",
+    "actualExecutionResult": "paperStop was false after the GET; the independent regression failed before the owner-only cleanup fix.",
+    "evidence": {
+      "retention": "LOCAL_PRIVATE_ONLY_NOT_A_PUBLIC_REPOSITORY_FILE",
+      "sha256": "3410f8dd0e6b6bcdde1c024317121aadb5449a9ba4615678ff78a8b0ebacac3f",
+      "bytes": 1024
+    }
+  },
+  "implementationCommits": [
+    "d8d378aed7cdaf56e9491a2acc24e7fd7594aba0",
+    "a5daef5f765d3c0e76d82f11d8b2df6ee230e38d",
+    "7aeb177e066d78249838ec4fc7d0ac9aff3107cf",
+    "8e202f8d409290fbb0e6b6dece9325e49d1aac05"
+  ]
+}

@@ -111,6 +111,11 @@ test('CI-17 additive DigitalOcean candidate is held and incomplete, preserves th
   assert.equal(result.unresolved.existingOrApprovedPostgresResourceAndInitializedGrant,null);
   assert(!('image'in result.proposedAddition.service));assert(!('github'in result.proposedAddition.service));
   assert(result.proposedAddition.prependIngressRules.every(rule=>rule.component.preserve_path_prefix===true));
+  const rules=result.proposedAddition.prependIngressRules;
+  assert(rules.some(rule=>rule.match.path.exact==='/circuit'));
+  assert(rules.some(rule=>rule.match.path.exact==='/circuit/linked'));
+  assert(rules.some(rule=>rule.match.path.prefix==='/circuit/'));
+  assert(!rules.some(rule=>rule.match.path.exact==='/circuit-shell.json'));
   assert.deepEqual(result.proposedAddition.service.internal_ports,[8081]);
   assert(!result.proposedAddition.prependIngressRules.some(rule=>Object.values(rule.match.path).some(path=>['/readyz','/livez','/'].includes(path))));
   assert.equal(result.proposedAddition.retainedCatchall.component.name,'control-tower');

@@ -264,7 +264,7 @@ async function logout() {
 function compute(task,input) {
   function reset(code){state.worker?.terminate();state.worker=null;for(const entry of state.workerPending.values()){clearTimeout(entry.timer);entry.reject(new Error(code));}state.workerPending.clear();}
   if(!state.worker){
-    state.worker=new Worker('/circuit-replay-worker.js',{type:'module'});
+    state.worker=new Worker('./circuit-replay-worker.js',{type:'module'});
     state.worker.onmessage=event=>{
       const entry=state.workerPending.get(event.data?.id);if(!entry)return;
       clearTimeout(entry.timer);state.workerPending.delete(event.data.id);

@@ -68,8 +68,11 @@ def main():
     try:
         fixture = module.Fixture(revision, args.public_directory.resolve())
         origin = fixture.ready["url"]
-        integration_url = origin + "/circuit#integrations"
+        integration_url = origin + "/circuit/#integrations"
         authorization = {}
+        root_assets = {"/" + entry["path"] for entry in release["files"]} | {"/release.json"}
+        root_mismatch = {"enabled": True, "paths": []}
+        incompatible_asset = 'throw new Error("CONTROLLED_ROOT_RELEASE_MISMATCH");\n'
         with sync_playwright() as pw:
             browser = pw.chromium.launch(headless=True, **({"executable_path": args.chromium} if args.chromium else {}))
             context = browser.new_context(viewport={"width": 1440, "height": 1100})
@@ -80,7 +83,11 @@ def main():
                 parsed = urlsplit(request_route.request.url)
                 if parsed.scheme + "://" + parsed.netloc == origin:
                     result["requests"].append({"path": parsed.path, "method": request_route.request.method})
-                    request_route.continue_()
+                    if root_mismatch["enabled"] and parsed.path in root_assets:
+                        root_mismatch["paths"].append(parsed.path)
+                        request_route.fulfill(status=200, content_type="text/javascript", body=incompatible_asset)
+                    else:
+                        request_route.continue_()
                 elif parsed.netloc == "api.circuit.org" and parsed.path == "/oauth/authorize":
                     authorization.clear()
                     authorization.update({k: v[0] for k, v in parse_qs(parsed.query, keep_blank_values=True).items()})
@@ -111,15 +118,18 @@ def main():
                 expect(page.get_by_role("heading", name="Circuit connected", exact=True)).to_be_visible(timeout=50000)
 
             stage = "native_shell"
-            page.goto(integration_url)
+            page.goto(origin + "/circuit#integrations")
+            page.wait_for_url(integration_url)
             expect(page.locator("#verification-label")).to_have_text("Recomputed in this browser", timeout=50000)
             expect(page.locator("#circuit-access-code")).to_be_visible()
-            binding = page.request.get(origin + "/circuit-shell.json").json()
-            shell = page.request.get(origin + "/circuit").body()
+            binding = page.request.get(origin + "/circuit/circuit-shell.json").json()
+            shell = page.request.get(origin + "/circuit/").body()
             check("separately_bound_hosted_shell", hashlib.sha256(shell).hexdigest() == binding["sha256"] and
                   binding["sourceReleaseSha256"] == result["publicReleaseSha256"] and
-                  binding["callbackReturnPath"] == "/circuit#integrations")
+                  binding["route"] == "/circuit/" and binding["callbackReturnPath"] == "/circuit/#integrations")
             result["hostedShell"] = binding
+            probe = page.evaluate("async () => (await fetch('/public-demo.js', {credentials:'omit',cache:'no-store'})).text()")
+            check("incompatible_root_asset_control_is_active", probe == incompatible_asset)
             check("no_provider_requests_before_login", fixture.command("stats")["calls"] == 0)
             login()
             link()
@@ -190,7 +200,13 @@ def main():
             check("no_browser_credential_storage", page.evaluate("() => localStorage.length === 0 && sessionStorage.length === 0 && document.cookie === ''"))
             screenshot(page, "native-session-recovered")
 
+            check("hosted_graph_ignores_different_root_assets", root_mismatch["paths"] == ["/public-demo.js"])
+            result["rootAssetIsolation"] = {"environment": "CONTROLLED_DIFFERENT_ROOT_ASSETS",
+                "probePath": "/public-demo.js", "probeSha256": hashlib.sha256(probe.encode()).hexdigest(),
+                "unexpectedRootAssetRequests": 0}
+
             stage = "public_root_unchanged"
+            root_mismatch["enabled"] = False
             public = context.new_page()
             public.goto(origin + "/#agents")
             expect(public.locator("#verification-label")).to_have_text("Recomputed in this browser", timeout=50000)

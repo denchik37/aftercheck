@@ -106,6 +106,35 @@ These privileges reduce the consequences of accidental or unintended SQL. They d
 
 An application restart reuses the same PostgreSQL authority and preserves charged attempts, cooldown, Paper ownership records, and submission uncertainty. Runtime sessions and Circuit permits remain memory-only; a restart clears them and requires supported relinking. Durable session identifiers do not grant a newly authenticated browser authority to control someone else's Paper activity. Confirm outstanding sessions through the appropriate owner/provider flow before resuming qualification.
 
+### Outstanding Paper activity holds further starts
+
+SQLite and PostgreSQL now reject another Paper start atomically whenever a known
+started session lacks confirmed durable cleanup. The check shares the admission
+transaction with the new request, so another process, registration context,
+browser login or restart cannot bypass it. The original 60-request/two-start
+grant and reserved cleanup capacity remain unchanged. Unknown start submissions
+retain the existing uncertainty hold as well.
+
+Authenticated state exposes `budget.outstandingPaperSessions` as a count. It
+does not reveal another operator's session IDs. `cleanupSessionIds` includes only
+IDs already owned by the current operator record and connection generation;
+it grants no new ownership. If a GET reports one of those sessions as stopped
+before cleanup is durable, the original owner can still confirm an explicit
+stop request. The transport must retain the matching, error-free terminal stop
+response. An empty list, nonterminal status or provider error cannot clear the
+hold. The [runtime hardening record](RUNTIME_HARDENING_2026-12-05.md) contains the
+executed regression results and exact sources.
+
+If the owning operator session is lost, the durable hold can remain indefinite.
+Use the provider's authorized interface to inspect and stop outstanding activity
+and retain its actual evidence privately. That provider-side action does not
+automatically reconcile this ledger. A separately qualified recovery procedure
+must establish the actual session/agent identity and terminal outcome while
+preserving consumed allowance; no such account-recovery or reassociation path is
+implemented here. Keep new starts held until that work is qualified. Do not mark
+an arbitrary ID stopped, infer cleanup from list absence, delete the grant,
+restore an older copy or initialize a replacement allowance.
+
 Roll back application code only to a compatible reviewed runtime using the **same current database**. Do not roll the ledger back with the application, repopulate it from the original transfer, start a second local copy, or weaken schema checks to accommodate an older release. If no compatible release exists, keep linking held and operational dispatch stopped while restoring compatibility. Public retained-evidence replay can remain available independently.
 
 A database backup can be internally consistent yet older than a request already sent to Circuit. The adapter can detect missing rows that conflict with retained counters; it cannot detect restoration of an entirely consistent older database without an independent later record. Restoring such a backup can repeat an already used allowance. Therefore a restore, failover with possible data loss, missing authority, or uncertain commit requires an operational hold and reconciliation against the latest private ledger record and actual provider activity. Do not resume on the basis of readiness alone. If the current grant cannot be established, obtain an explicit owner decision on further qualification instead of resetting the 60/2 limits.

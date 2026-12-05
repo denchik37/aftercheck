@@ -83,6 +83,14 @@ Without `--public-directory`, `/circuit` and its authenticated integration still
 work, but the other application screens are not served. The existing local
 Control Tower already serves those screens and needs no separate public build.
 
+With a complete public release supplied, `/circuit` redirects to the canonical
+`/circuit/` operational page. Its scripts, workers, styles and retained evidence
+load exclusively from that backend's verified `/circuit/` namespace. The exact
+registered callback remains `/circuit/linked`; after processing it, the service
+returns to `/circuit/#integrations`. The public root can advance independently
+without replacing the operational browser graph. The eventual hosted ingress
+must preserve this namespace, the exact callback and the fixed `/api/` routes.
+
 Run only one service on that port. Use the same qualification ledger across
 restarts; do not create fresh files to evade consumed limits. The registered
 numeric-loopback callback passed the public authorization-entry check described

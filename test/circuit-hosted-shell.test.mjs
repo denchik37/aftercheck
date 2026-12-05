@@ -29,7 +29,8 @@ test('Hosted native shell has a distinct reproducible digest and preserves every
   assert.equal(artifactDigest,hash('aftercheck.circuit-hosted-shell.v1\n'+JSON.stringify(sorted(definition))));
   assert.equal(first.manifest.sourceReleaseSha256,hash(input.releaseBytes));
   assert.equal(first.manifest.sha256,hash(first.bytes));assert.notEqual(first.manifest.sha256,input.release.files[0].sha256);
-  assert.equal(first.manifest.callbackReturnPath,'/circuit#integrations');assert.equal(first.manifest.financialAuthority,'NONE');
+  assert.equal(first.manifest.route,'/circuit/');
+  assert.equal(first.manifest.callbackReturnPath,'/circuit/#integrations');assert.equal(first.manifest.financialAuthority,'NONE');
 });
 
 test('Hosted shell rejects altered or ambiguous source and cannot enable mutable treasury or an uncommitted release',async()=>{
@@ -47,25 +48,54 @@ test('Hosted shell rejects altered or ambiguous source and cannot enable mutable
   }
 });
 
-test('Hosted route serves the bound native shell and clean callback while root and release remain unchanged',async t=>{
+test('Hosted namespace serves only its pinned artifact, independent of root assets, and preserves the exact callback',async t=>{
   const input=await source(),directory=await mkdtemp(join(tmpdir(),'aftercheck-native-shell-'));
   t.after(()=>rm(directory,{recursive:true,force:true}));
+  const pinnedAsset=Buffer.from('// Controlled distinct pinned asset.\n');
+  input.release.files.push({path:'circuit-panel.js',bytes:pinnedAsset.length,sha256:hash(pinnedAsset)});
+  input.releaseBytes=Buffer.from(JSON.stringify(input.release)+'\n');
   await writeFile(join(directory,'index.html'),input.indexBytes);await writeFile(join(directory,'release.json'),input.releaseBytes);
+  await writeFile(join(directory,'circuit-panel.js'),pinnedAsset);
   const provider=await syntheticCircuit(t),running=await createCircuitServer({port:0,transport:provider.transport,sourceSha,
     provenance:'SYNTHETIC_FIXTURE',publicDirectory:directory});t.after(()=>running.close());
   const fetchPath=(path,options={})=>fetch(running.url+path,{redirect:'manual',...options});
-  const hosted=await fetchPath('/circuit'),bytes=Buffer.from(await hosted.arrayBuffer());
+  const canonical=await fetchPath('/circuit');assert.equal(canonical.status,308);assert.equal(canonical.headers.get('location'),'/circuit/');
+  assert.equal(canonical.headers.get('referrer-policy'),'no-referrer');
+  const hosted=await fetchPath('/circuit/'),bytes=Buffer.from(await hosted.arrayBuffer());
   assert.equal(hosted.status,200);assert.equal(hosted.headers.get('cache-control'),'no-store');
-  const manifest=await(await fetchPath('/circuit-shell.json')).json();assert.equal(hash(bytes),manifest.sha256);
+  const manifest=await(await fetchPath('/circuit/circuit-shell.json')).json();assert.equal(hash(bytes),manifest.sha256);
   assert.equal(bytes.toString(),createCircuitHostedShell(input).bytes.toString());
+  assert.deepEqual(Buffer.from(await(await fetchPath('/circuit/circuit-panel.js')).arrayBuffer()),pinnedAsset);
+  assert.notDeepEqual(Buffer.from(await(await fetchPath('/circuit-panel.js')).arrayBuffer()),pinnedAsset);
+  assert.deepEqual(Buffer.from(await(await fetchPath('/circuit/index.html')).arrayBuffer()),input.indexBytes);
+  assert.deepEqual(Buffer.from(await(await fetchPath('/circuit/release.json')).arrayBuffer()),input.releaseBytes);
   assert.deepEqual(Buffer.from(await(await fetchPath('/')).arrayBuffer()),input.indexBytes);
   assert.deepEqual(Buffer.from(await(await fetchPath('/release.json')).arrayBuffer()),input.releaseBytes);
   const callback=await fetchPath('/circuit/linked?code=private-code&state=unmatched');
-  assert.equal(callback.status,303);assert.equal(callback.headers.get('location'),'/circuit#integrations');
+  assert.equal(callback.status,303);assert.equal(callback.headers.get('location'),'/circuit/#integrations');
   assert(!JSON.stringify([...callback.headers]).includes('private-code'));
+  for(const path of ['/circuit?next=https://attacker.invalid','/circuit-shell.json','/circuit/circuit-shell.json?private=excluded',
+    '/circuit/linked/circuit-panel.js','/circuit/%6cinked','/circuit/api/circuit/status','/circuit/.env',
+    '/circuit/src/circuit/server.mjs','/circuit/circuit-panel.js.map','/circuit/%2e%2e/.env','/circuit//circuit-panel.js'])
+    assert.equal((await fetchPath(path)).status,404,path);
+  assert.equal((await fetchPath('/circuit/',{method:'HEAD'})).status,200);
+  assert.equal(await(await fetchPath('/circuit/',{method:'HEAD'})).text(),'');
   const ready=await(await fetchPath('/readyz')).json();assert.deepEqual(ready.hostedShell,manifest);
   for(const path of ['/api/command','/api/state','/api/execute'])assert((await fetchPath(path)).status>=400);
   assert.equal(provider.calls.length,0,'Shell, callbacks without a binding, cached status and readiness acquire no provider observations');
+});
+
+test('Hosted artifact rejects collisions with its callback, metadata and release routes and duplicate manifest paths',async t=>{
+  const directory=await mkdtemp(join(tmpdir(),'aftercheck-native-collision-'));t.after(()=>rm(directory,{recursive:true,force:true}));
+  const provider=await syntheticCircuit(t);
+  for(const path of ['linked','circuit-shell.json','release.json','index.html']){
+    const input=await source();input.release.files.push({path,bytes:0,sha256:hash('')});
+    await writeFile(join(directory,'index.html'),input.indexBytes);
+    await writeFile(join(directory,'release.json'),JSON.stringify(input.release));
+    await assert.rejects(createCircuitServer({port:0,transport:provider.transport,sourceSha,
+      provenance:'SYNTHETIC_FIXTURE',publicDirectory:directory}),/CIRCUIT_PUBLIC_RELEASE/);
+  }
+  assert.equal(provider.calls.length,0);
 });
 
 async function client(){

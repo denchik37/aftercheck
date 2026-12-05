@@ -530,3 +530,40 @@ establish a provider account or Paper process. The SDK experiment also exposed
 an unresolved ordering dependency between a running process identity and
 delivery of its scoped credential. The controller remains unmounted until a
 supported bootstrap and the private admission adapters are qualified.
+
+## Circuit operational hardening — 5 December 2026
+
+An actual integrated-browser review found that the hosted Circuit page initially
+kept observations in a separate service shell while the native public views
+required file import. The hosted page now derives the native Control Tower
+layout from its verified release, with a separately bound manifest. Controlled
+browser execution proved that Agents, Operations and Activity consume the
+authenticated service cache directly, without provider polling or an export/import
+bridge. Session expiry clears those private slots, and a fresh login can accept
+revision zero without retaining the previous operator's observations. The
+combined local source passed 979 root tests and 23 native hosted-browser checks;
+these remain controlled results, not genuine Circuit activity.
+
+Independent process tests exposed a second lifecycle issue: a successful Paper
+start could remain active after operator-session loss while another start was
+admitted. Both durable ledgers now hold new starts until confirmed cleanup, under
+the same atomic admission transaction. The original owner can still issue an
+explicit stop after a GET reports stopped if the durable cleanup response is
+missing. A new login receives an outstanding count and does not inherit another
+session's authority. Session-loss recovery remains held until separately qualified;
+deleting or restoring an allowance is not recovery. The executed failures and
+fixes are preserved in [the runtime hardening record](docs/circuit/RUNTIME_HARDENING_2026-12-05.md).
+
+Deployment inspection established that the dedicated DigitalOcean app currently
+contains only its free static component, with no reusable managed database shown.
+The proposed fixed service and observed PostgreSQL quote add $20.15/month before
+tax or usage; no paid resource was created. Restricted container preparation and
+CI image execution keep the operational service separate from the local treasury
+executor. A further review identified that root-level browser assets could drift
+when the independent static release advances. The hosted page now keeps its
+entire browser/evidence graph under a pinned `/circuit/` namespace. A subsequent
+25-check browser run substituted incompatible root assets and still completed
+the authenticated flow, while leaving the exact callback unchanged. Registration entry is confirmed for
+both exact app-ID/callback pairs, while genuine linking and Paper qualification
+still require the operational environment and owner approval. Final demo work is
+deferred.
