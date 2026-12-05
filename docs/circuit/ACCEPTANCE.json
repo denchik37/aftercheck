@@ -1,0 +1,491 @@
+{
+  "schemaVersion": "aftercheck.circuit-acceptance.v1",
+  "recordedAt": "2026-12-05T09:55:26Z",
+  "implementationSourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+  "profile": "CIRCUIT_PARTNER_0_1_PAPER_OBSERVATION",
+  "apiVersion": "0.1",
+  "contractSha256": "16f238551bb96d0fc807f589f7103c7f28cce4058199346dcd3478e74b3c1746",
+  "providerBudget": {
+    "authenticatedRequestsUsed": 0,
+    "maximumRequests": 60,
+    "genuinePaperSessionsStarted": 0,
+    "maximumPaperSessions": 2
+  },
+  "localRuntime": {
+    "node": "24.22.3",
+    "chromium": "158.0.8127.0",
+    "browserPackage": "@sparticuz/chromium@158.0.0",
+    "browserDependencyLocation": "ISOLATED_TEST_RUNTIME_NOT_PROJECT_DEPENDENCY"
+  },
+  "ci": {
+    "implementationPushRun": "https://github.com/denchik37/aftercheck/actions/runs/47505511942",
+    "implementationPrRun": "https://github.com/denchik37/aftercheck/actions/runs/47505609428",
+    "status": "SUCCESS",
+    "publicDelivery": "SKIPPED_NOT_DEPLOYED",
+    "evidence": {
+      "path": "evidence/2026-12-05/ci-verification.json",
+      "sha256": "d0856cc955f5275d94cf31e16bba8455147ee60e10956a90814fd185bc01ff17"
+    },
+    "implementationPrCheckoutSha": "67dbcdc349c854f2c14e727c516280ca535293f8",
+    "implementationPrTreeEqualsImplementationTree": true
+  },
+  "deployedCircuitUrl": null,
+  "provisionalOrigin": "https://aftercheck-g4nsb.ondigitalocean.app",
+  "localReturnUrl": "http://127.0.0.1:4173/circuit/linked",
+  "provisionalProductionReturnUrl": "https://aftercheck-g4nsb.ondigitalocean.app/circuit/linked",
+  "gates": [
+    {
+      "id": "CI-01",
+      "title": "Registered application and exact return URLs",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Blocked",
+      "testCommands": [],
+      "actualExecutionResult": "No registration confirmation was available; no genuine authorization exchange was attempted.",
+      "independentExpectedResult": "Circuit confirms control-tower and the exact local and final HTTPS callback.",
+      "evidence": [],
+      "environment": "PROVIDER_REGISTRATION",
+      "relevantCiRuns": [],
+      "limitations": "No registration confirmation was available; no genuine authorization exchange was attempted.",
+      "acceptanceStatus": "Blocked",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-02",
+      "title": "Genuine local linking",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Blocked",
+      "testCommands": [],
+      "actualExecutionResult": "The actual HTTP/UI roundtrip passed against a synthetic upstream only.",
+      "independentExpectedResult": "A real account returns through the registered callback; issuer/state/PKCE and the empty wallet list validate.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-05/browser/acceptance.json",
+          "sha256": "5f21249f54e40a8ebe7c4473679f664278004aa6e006d207cdcd90357d0711d7"
+        }
+      ],
+      "environment": "LIVE_CIRCUIT",
+      "relevantCiRuns": [],
+      "limitations": "The actual HTTP/UI roundtrip passed against a synthetic upstream only.",
+      "acceptanceStatus": "Blocked",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-03",
+      "title": "Callback, session isolation, authorization storage and disconnect",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Verified controlled",
+      "testCommands": [
+        "npm run test:circuit",
+        "python scripts/test-circuit-browser.py --out output/circuit-browser"
+      ],
+      "actualExecutionResult": "Controlled OAuth, actual HTTP and browser checks passed; no real hosted proxy/logging or passkey qualification.",
+      "independentExpectedResult": "Unsolicited/replayed/expired callbacks and cross-session/CSRF requests fail; reusable credentials never leave server memory.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-05/circuit-tests.txt",
+          "sha256": "97ae52621801382331d0f1c9c1ba110c718a159b34d59b35b47ea8c1a906f451"
+        },
+        {
+          "path": "evidence/2026-12-05/browser/acceptance.json",
+          "sha256": "5f21249f54e40a8ebe7c4473679f664278004aa6e006d207cdcd90357d0711d7"
+        }
+      ],
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM",
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47505511942",
+        "https://github.com/denchik37/aftercheck/actions/runs/47505609428"
+      ],
+      "limitations": "Controlled OAuth, actual HTTP and browser checks passed; no real hosted proxy/logging or passkey qualification.",
+      "acceptanceStatus": "Verified controlled",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-04",
+      "title": "Actual provider observations and normalized identities",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Blocked",
+      "testCommands": [],
+      "actualExecutionResult": "Strict normalization and observations work with fixtures; actual provider responses remain unavailable.",
+      "independentExpectedResult": "Genuine partner API responses normalize without identity conflation or invented data.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-05/circuit-tests.txt",
+          "sha256": "97ae52621801382331d0f1c9c1ba110c718a159b34d59b35b47ea8c1a906f451"
+        }
+      ],
+      "environment": "LIVE_CIRCUIT",
+      "relevantCiRuns": [],
+      "limitations": "Strict normalization and observations work with fixtures; actual provider responses remain unavailable.",
+      "acceptanceStatus": "Blocked",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-05",
+      "title": "Genuine bounded Paper session and safe termination",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Blocked",
+      "testCommands": [],
+      "actualExecutionResult": "Zero genuine sessions; one controlled synthetic session started and explicitly stopped.",
+      "independentExpectedResult": "One genuine wallet-free Paper session produces activity, then returns an error-free stopped observation.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-05/browser/circuit-browser-package.json",
+          "sha256": "e2020aedf86f4b68b3807eaf61c8be3290d1a1ba855b006c684b257aa3154994"
+        },
+        {
+          "path": "evidence/2026-12-05/browser/acceptance.json",
+          "sha256": "5f21249f54e40a8ebe7c4473679f664278004aa6e006d207cdcd90357d0711d7"
+        }
+      ],
+      "environment": "LIVE_CIRCUIT",
+      "relevantCiRuns": [],
+      "limitations": "Zero genuine sessions; one controlled synthetic session started and explicitly stopped.",
+      "acceptanceStatus": "Blocked",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-06",
+      "title": "Environment, wallet, asset and session separation",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Verified controlled",
+      "testCommands": [
+        "npm run test:circuit"
+      ],
+      "actualExecutionResult": "Adversarial identity/environment tests passed; decimals retain their original strings; session/agent conflicts fail closed.",
+      "independentExpectedResult": "Explicit walletId:null establishes Paper; missing identity stays unavailable; numeric wallet identity is unsupported; Paper never contributes to F3 capital.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-05/circuit-tests.txt",
+          "sha256": "97ae52621801382331d0f1c9c1ba110c718a159b34d59b35b47ea8c1a906f451"
+        },
+        {
+          "path": "evidence/2026-12-05/browser/circuit-browser-package.json",
+          "sha256": "e2020aedf86f4b68b3807eaf61c8be3290d1a1ba855b006c684b257aa3154994"
+        }
+      ],
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM",
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47505511942",
+        "https://github.com/denchik37/aftercheck/actions/runs/47505609428"
+      ],
+      "limitations": "Adversarial identity/environment tests passed; decimals retain their original strings; session/agent conflicts fail closed.",
+      "acceptanceStatus": "Verified controlled",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-07",
+      "title": "Qualified F1 proposal mapping",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Not applicable to the qualified integration scope",
+      "testCommands": [],
+      "actualExecutionResult": "The selected partner profile omits required action and policy-binding inputs. No F1 operation is fabricated.",
+      "independentExpectedResult": "Only qualified exact-action inputs may enter F1; insufficient partner summaries must remain unsupported.",
+      "evidence": [],
+      "environment": "DOCUMENTED_PARTNER_PROFILE",
+      "relevantCiRuns": [],
+      "limitations": "The selected partner profile omits required action and policy-binding inputs. No F1 operation is fabricated.",
+      "acceptanceStatus": "Not applicable to the qualified integration scope",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-08",
+      "title": "Financial-policy assessment and UNKNOWN/UNSUPPORTED",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Verified controlled",
+      "testCommands": [
+        "npm run test:circuit",
+        "npm run circuit:replay -- docs/circuit/evidence/2026-12-05/browser/circuit-browser-package.json"
+      ],
+      "actualExecutionResult": "Coverage report remains policy UNKNOWN and financial support UNSUPPORTED; forged favorable reports fail recomputation.",
+      "independentExpectedResult": "A provider success status never becomes an Aftercheck PASS; unavailable four-value quantities stay absent.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-05/circuit-tests.txt",
+          "sha256": "97ae52621801382331d0f1c9c1ba110c718a159b34d59b35b47ea8c1a906f451"
+        },
+        {
+          "path": "evidence/2026-12-05/browser/circuit-browser-package.replay.json",
+          "sha256": "31aff986943a23fdb85c5930726e8b8d9f1165ac49a109bc94ff1dcb0cb9178f"
+        },
+        {
+          "path": "evidence/2026-12-05/browser/tampered-circuit-package.replay.stderr.txt",
+          "sha256": "4ecc1f73eb25c5821fedc63a7a588fcf6922306a07545d30adad4b19a7ff0d36"
+        }
+      ],
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM",
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47505511942",
+        "https://github.com/denchik37/aftercheck/actions/runs/47505609428"
+      ],
+      "limitations": "Coverage report remains policy UNKNOWN and financial support UNSUPPORTED; forged favorable reports fail recomputation.",
+      "acceptanceStatus": "Verified controlled",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-09",
+      "title": "Genuine consumed cooperative feedback",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Not applicable to the qualified integration scope",
+      "testCommands": [],
+      "actualExecutionResult": "No native hook was established and no cooperating SDK agent was qualified. A proposal-approval API is not treated as an interception hook.",
+      "independentExpectedResult": "A real Circuit agent must consume an actual advisory result and demonstrably wait, decline or reprepare.",
+      "evidence": [],
+      "environment": "UNQUALIFIED_PROVIDER_EXTENSION",
+      "relevantCiRuns": [],
+      "limitations": "No native hook was established and no cooperating SDK agent was qualified. A proposal-approval API is not treated as an interception hook.",
+      "acceptanceStatus": "Not applicable to the qualified integration scope",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-10",
+      "title": "F3 admission on a genuinely common capital lane",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Not applicable to the qualified integration scope",
+      "testCommands": [],
+      "actualExecutionResult": "Paper accounts are isolated. No F3 lane, reservation or settlement is created from this provider profile.",
+      "independentExpectedResult": "Only the same spendable account/asset/environment pool may share a lane; no session-based duplicate budget.",
+      "evidence": [],
+      "environment": "DOCUMENTED_PAPER_ISOLATION",
+      "relevantCiRuns": [],
+      "limitations": "Paper accounts are isolated. No F3 lane, reservation or settlement is created from this provider profile.",
+      "acceptanceStatus": "Not applicable to the qualified integration scope",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-11",
+      "title": "Execution binding, outcome verification and settlement",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Not applicable to the qualified integration scope",
+      "testCommands": [],
+      "actualExecutionResult": "Paper events remain provider-reported simulations. Public-chain transactions and real-money qualification were not authorized or performed.",
+      "independentExpectedResult": "Qualified actual execution evidence is required before outcome or settlement claims.",
+      "evidence": [],
+      "environment": "NOT_AUTHORIZED_REAL_EXECUTION",
+      "relevantCiRuns": [],
+      "limitations": "Paper events remain provider-reported simulations. Public-chain transactions and real-money qualification were not authorized or performed.",
+      "acceptanceStatus": "Not applicable to the qualified integration scope",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-12",
+      "title": "Portable evidence and network-disabled deterministic replay",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Verified controlled",
+      "testCommands": [
+        "python scripts/test-circuit-browser.py --out output/circuit-browser",
+        "npm run circuit:replay -- docs/circuit/evidence/2026-12-05/browser/circuit-browser-package.json"
+      ],
+      "actualExecutionResult": "Browser download, separate-process Linux seccomp/read-only Node replay and offline browser import passed; both GET and POST provenance are retained.",
+      "independentExpectedResult": "Actual browser download recomputes identically in an independent network-denied process; tampering is rejected.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-05/browser/acceptance.json",
+          "sha256": "5f21249f54e40a8ebe7c4473679f664278004aa6e006d207cdcd90357d0711d7"
+        },
+        {
+          "path": "evidence/2026-12-05/browser/circuit-browser-package.json",
+          "sha256": "e2020aedf86f4b68b3807eaf61c8be3290d1a1ba855b006c684b257aa3154994"
+        },
+        {
+          "path": "evidence/2026-12-05/browser/circuit-browser-package.replay.json",
+          "sha256": "31aff986943a23fdb85c5930726e8b8d9f1165ac49a109bc94ff1dcb0cb9178f"
+        },
+        {
+          "path": "evidence/2026-12-05/browser/tampered-circuit-package.replay.stderr.txt",
+          "sha256": "4ecc1f73eb25c5821fedc63a7a588fcf6922306a07545d30adad4b19a7ff0d36"
+        }
+      ],
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM",
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47505511942",
+        "https://github.com/denchik37/aftercheck/actions/runs/47505609428"
+      ],
+      "limitations": "Browser download, separate-process Linux seccomp/read-only Node replay and offline browser import passed; both GET and POST provenance are retained.",
+      "acceptanceStatus": "Verified controlled",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-13",
+      "title": "Integrated browser functionality and desktop/mobile UX",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Verified controlled",
+      "testCommands": [
+        "python scripts/test-circuit-browser.py --out output/circuit-browser",
+        "python scripts/test-public-control-tower.py --expected-revision b096d05b4b896d60db3c8d12096a12ec7c9de21f --out output/public-control-tower"
+      ],
+      "actualExecutionResult": "33 Circuit browser checks and 365 public Control Tower browser checks passed at clean source; screenshots preserve synthetic provenance.",
+      "independentExpectedResult": "Operator can connect, inspect, confirm controls, download and replay; mobile has no horizontal overflow; native treasury remains distinct.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-05/browser/acceptance.json",
+          "sha256": "5f21249f54e40a8ebe7c4473679f664278004aa6e006d207cdcd90357d0711d7"
+        },
+        {
+          "path": "evidence/2026-12-05/public-control-tower-summary.json",
+          "sha256": "0f966527ed1d48b02f8d32b24568d8b03b9e7d810038f9aeba0dec3a4d17d4c1"
+        },
+        {
+          "path": "evidence/2026-12-05/browser/desktop-activity.png",
+          "sha256": "3eb6c64e8651bd0c84a46f41a26d68bdfdd3e284c2b25a1c01fb871b9f41fe86"
+        },
+        {
+          "path": "evidence/2026-12-05/browser/mobile-activity.png",
+          "sha256": "5ac2799c65bb67e4c0e5d151217ed20db7c844a64148ffcfe300d3504c149571"
+        }
+      ],
+      "environment": "CONTROLLED_BROWSER",
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47505511942",
+        "https://github.com/denchik37/aftercheck/actions/runs/47505609428"
+      ],
+      "limitations": "33 Circuit browser checks and 365 public Control Tower browser checks passed at clean source; screenshots preserve synthetic provenance.",
+      "acceptanceStatus": "Verified controlled",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-14",
+      "title": "Failures, expiry, stale responses, malformed inputs and concurrency",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Verified controlled",
+      "testCommands": [
+        "npm run test:circuit",
+        "python scripts/test-circuit-browser.py --out output/circuit-browser"
+      ],
+      "actualExecutionResult": "Controlled adversarial transport, service, OAuth and browser tests passed. No provider availability or production concurrency claim.",
+      "independentExpectedResult": "Failures retain uncertainty; lost starts block new starts; limits and cooldown survive restart and process contention.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-05/circuit-tests.txt",
+          "sha256": "97ae52621801382331d0f1c9c1ba110c718a159b34d59b35b47ea8c1a906f451"
+        },
+        {
+          "path": "evidence/2026-12-05/browser/acceptance.json",
+          "sha256": "5f21249f54e40a8ebe7c4473679f664278004aa6e006d207cdcd90357d0711d7"
+        }
+      ],
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM",
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47505511942",
+        "https://github.com/denchik37/aftercheck/actions/runs/47505609428"
+      ],
+      "limitations": "Controlled adversarial transport, service, OAuth and browser tests passed. No provider availability or production concurrency claim.",
+      "acceptanceStatus": "Verified controlled",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-15",
+      "title": "Security, dependency, privacy and confidentiality review",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Verified controlled",
+      "testCommands": [
+        "npm run verify",
+        "git diff --check",
+        "npm run test:circuit"
+      ],
+      "actualExecutionResult": "Scoped independent engineering review and disclosure scans completed. No root dependency changes; existing lockfile retained. Not an audit; hosted boundary remains unqualified.",
+      "independentExpectedResult": "No secrets or private context in source/assets/evidence; no execution proxy, browser permits or exposed local treasury runtime.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-05/circuit-tests.txt",
+          "sha256": "97ae52621801382331d0f1c9c1ba110c718a159b34d59b35b47ea8c1a906f451"
+        },
+        {
+          "path": "evidence/2026-12-05/artifact-manifest.json",
+          "sha256": "9f1844ac2fee926f18e68b92699989b0598f6100aa25edbf6faa54ec2d3fcafd"
+        }
+      ],
+      "environment": "SOURCE_AND_CONTROLLED_RUNTIME",
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47505511942",
+        "https://github.com/denchik37/aftercheck/actions/runs/47505609428"
+      ],
+      "limitations": "Scoped independent engineering review and disclosure scans completed. No root dependency changes; existing lockfile retained. Not an audit; hosted boundary remains unqualified.",
+      "acceptanceStatus": "Verified controlled",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-16",
+      "title": "F1-F4 and historical inspector regression",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Verified controlled",
+      "testCommands": [
+        "npm run verify",
+        "python scripts/test-public-control-tower.py --expected-revision b096d05b4b896d60db3c8d12096a12ec7c9de21f --out output/public-control-tower",
+        "npm run test:tower"
+      ],
+      "actualExecutionResult": "877 root tests passed. Push Verify tested the implementation SHA; PR Verify tested merge revision 67dbcdc349c854f2c14e727c516280ca535293f8 with the same Git tree. Both succeeded, including local-EVM execution, 279 Control Tower browser checks/11 downloads, and public browser 365 checks/14 downloads/14 independent replays.",
+      "independentExpectedResult": "Existing independent financial expectations, original evidence and local authority boundaries remain intact.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-05/public-control-tower-summary.json",
+          "sha256": "0f966527ed1d48b02f8d32b24568d8b03b9e7d810038f9aeba0dec3a4d17d4c1"
+        },
+        {
+          "path": "evidence/2026-12-05/ci-verification.json",
+          "sha256": "d0856cc955f5275d94cf31e16bba8455147ee60e10956a90814fd185bc01ff17"
+        }
+      ],
+      "environment": "LOCAL_AND_CI",
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47505511942",
+        "https://github.com/denchik37/aftercheck/actions/runs/47505609428"
+      ],
+      "limitations": "Controlled local-EVM and retained-evidence verification does not establish additional live-network acceptance or deployment.",
+      "acceptanceStatus": "Verified controlled",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-17",
+      "title": "HTTPS deployment and hosted genuine Circuit workflow",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Blocked",
+      "testCommands": [],
+      "actualExecutionResult": "Homepage returned200; release.json and unauthenticated Circuit status route returned404. Actual provider account/topology inaccessible; no deployment performed.",
+      "independentExpectedResult": "Exact released SHA, authenticated server, durable state, trusted proxy, no credential logging and real hosted linking/observation all verified.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-05/public-origin-observation.json",
+          "sha256": "59e3e3f6a1e82c920cc87adb4f3ae6e149a242ce579c059670222c7803a13938"
+        }
+      ],
+      "environment": "PUBLIC_HTTPS_OBSERVATION_ONLY",
+      "relevantCiRuns": [],
+      "limitations": "Homepage returned200; release.json and unauthenticated Circuit status route returned404. Actual provider account/topology inaccessible; no deployment performed.",
+      "acceptanceStatus": "Blocked",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    },
+    {
+      "id": "CI-18",
+      "title": "Demo and public claims match verified functionality",
+      "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "status": "Verified controlled",
+      "testCommands": [],
+      "actualExecutionResult": "Conditional 24-second Option B storyboard/voiceover and retained-evidence fallback prepared; current recommendation is supplementary controlled preview only. Official event rules checked on 5 December; entry/track/disclosure compatibility not established. No submission or partner message sent.",
+      "independentExpectedResult": "Use OptionC until genuine linking/activity qualify OptionB; OptionA needs actual consumed feedback. No endorsement or event eligibility claim.",
+      "evidence": [],
+      "environment": "SOURCE_REVIEW",
+      "relevantCiRuns": [],
+      "limitations": "No genuine Circuit connection or paper activity is available for recording. Event eligibility, required disclosure compatibility and any sponsor acceptance remain unestablished.",
+      "acceptanceStatus": "Verified controlled",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveProviderAccepted": false
+    }
+  ]
+}

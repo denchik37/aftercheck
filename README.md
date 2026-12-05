@@ -62,6 +62,7 @@ current partner response cannot establish exact prepared-action verification,
 a financial-policy PASS or a shared-capital reservation.
 
 Start with the [local and hosting runbook](docs/circuit/DEPLOYMENT.md),
+[exact-source readiness and CI-01–CI-18 acceptance](docs/circuit/READINESS.md),
 [capability matrix](docs/circuit/CAPABILITIES.md),
 [architecture and evidence boundary](docs/circuit/ARCHITECTURE.md), and
 [demo decision](docs/circuit/DEMO.md).

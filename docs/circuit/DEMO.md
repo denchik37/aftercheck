@@ -81,3 +81,36 @@ and later submission/terminal references. Idempotent retries must preserve
 uncertain exposure. This is a proposed contract, separate from the documented
 partner API. Any partner communication should report achieved observations and
 request only the missing interface required by the next demonstrated case.
+
+## Event rules checked on 5 December 2026
+
+These requirements apply only to an authorized Agentic Markets submission; no
+track selection, entry or eligibility is established here.
+
+The official [submission rules](https://ethglobal.com/events/agenticmarkets/info/details)
+give **6 December 2026, 12:00 EST / 17:00 UTC / 19:00 Europe/Bucharest** as the
+deadline. The demo must be **2–4 minutes**, at least **720p**, with human narration;
+text-to-speech/AI voiceover, accelerated playback and phone recordings are
+prohibited. The conditional Circuit segment must fit inside that total.
+
+Classic requires event-created project work. Continuity permits existing work
+under its own rules, with pre-existing and new contributions clearly identified;
+partner eligibility remains specific to the event/prize. Preserve real commit
+history. AI use requires attribution and meaningful human contribution. The
+rules also require spec-driven submissions to include all specs, prompts and
+planning artifacts. An event submission remains on hold pending confirmation of
+the entered track and review of the required disclosures against confidentiality;
+do not fabricate provenance or publish private governance.
+
+The official [aggregate prizes page](https://ethglobal.com/events/agenticmarkets/prizes)
+lists a $3,000 **Build with Uniswap** prize and a separate $2,000
+**Continuity-only** prize. Both require a public open-source repository,
+`FEEDBACK.md`, a completed [developer feedback form](https://developers.uniswap.org/hackathon-feedback)
+linking that file, and README pointers to the integration. Writing feedback alone
+does not complete the form or establish eligibility. The indexed
+[dedicated sponsor page](https://ethglobal.com/events/agenticmarkets/prizes/uniswap-foundation)
+still showed pending details, while the newer aggregate contained these terms.
+Direct retrieval was unavailable; this review used indexed official pages.
+Confirm the current applicable terms before entry. No submission, feedback-form
+transmission, sponsor approval or public-chain execution is authorized by this
+demo guidance.

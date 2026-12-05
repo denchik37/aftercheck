@@ -404,3 +404,20 @@ qualification ledger. The existing static specification remains distinct from
 credential-bearing operation. [Deployment requirements](docs/circuit/DEPLOYMENT.md)
 record the unfinished account/topology qualification and the persistent-storage
 requirement without claiming a deployed service or incurring a new resource.
+
+Adversarial review found that a request-ID header on the token response could
+echo authorization material. The exchange now drops that header regardless of
+success or failure. Stop qualification checks the durable original agent as
+well as the Paper session, retains nonterminal and errored replies, and allows
+only an explicitly confirmed retry of the original request identity. These
+checks prevent an ambiguous cleanup response from creating a false stopped
+claim or a fresh execution allowance.
+
+Actual controlled browser tests cover the callback, separate browser sessions,
+escaped provider text, start/stop confirmation, slow/revoked/malformed responses,
+mobile presentation, a real file download and network-denied independent replay.
+Separate POST receipts are retained because a subsequent active-session read
+cannot prove that a missing session stopped. The [dated acceptance record](docs/circuit/READINESS.md)
+preserves the source, failed development checks and corrections, final CI and
+the distinction between synthetic qualification and still-unperformed genuine
+provider/hosted qualification.
