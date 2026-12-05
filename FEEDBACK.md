@@ -374,3 +374,33 @@ that late completion of an old read cannot clear a newer in-flight read. The
 service now invalidates its coalesced read slot after every completed command,
 including an error after partial commit. This does not retroactively diagnose an
 earlier development browser failure that lacked enough error detail.
+
+## Circuit source and integration engineering — 5 December 2026
+
+Reviewing current generated partner OpenAPI and direct Markdown exposed material
+changes absent from cached rendered documentation: authorization-code PKCE,
+read-only wallet scope, paginated session activity and updated permit replacement
+behavior. The integration uses that reviewed contract and preserves the exact
+source digests in [the capability register](docs/circuit/CAPABILITIES.md).
+No authenticated Circuit exchange or genuine Paper run is claimed by this work.
+
+The partner response is useful for agent visibility but insufficient for exact
+F1 verification: symbols, decimal summaries and a provider success status do not
+supply the intended call, token contracts, recipient, encoded protection or
+independent execution evidence. The selected profile therefore recomputes
+coverage and keeps financial policy UNKNOWN. It does not reconstruct missing
+owner intent or combine isolated Paper balances with F3 treasury capacity.
+
+Controlled transport tests exercised process contention at the final available
+request, restart-persistent budgets, two reserved stop calls, lost-start
+idempotency, durable rate-limit cooldown and strict response bounds. A concrete
+shutdown test also exposed repeated ownership of transport close; close is now
+idempotent. Unknown provider statuses retain a validated Paper session identity
+for explicit cleanup, while remaining unknown in the financial and status view.
+
+Hosting research confirmed a separate deployment constraint: App Platform local
+SQLite files do not survive replacement and cannot be an authoritative durable
+qualification ledger. The existing static specification remains distinct from
+credential-bearing operation. [Deployment requirements](docs/circuit/DEPLOYMENT.md)
+record the unfinished account/topology qualification and the persistent-storage
+requirement without claiming a deployed service or incurring a new resource.

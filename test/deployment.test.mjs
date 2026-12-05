@@ -83,8 +83,12 @@ test('static publication includes only reviewed browser modules, genuine evidenc
   const additive = [...publicReplay.assets.map(a=>a.path),'demo-assets/public-build.json',
     ...publicEvidence.assets.filter(a=>a.path.startsWith('demo-evidence/')).map(a=>a.path),'demo-evidence/public-evidence-manifest.json'];
   const publicUi = ['index.html','public-demo.css','public-demo.js','public-replay-worker.js'];
+  const circuitReplay=JSON.parse(read('web/circuit-assets/circuit-build.json'));
+  assert.deepEqual(circuitReplay.assets.map(a=>a.path).sort(),['circuit-assets/circuit-contracts.js','circuit-assets/circuit-package.js']);
+  const circuitAssets=['circuit-assets/circuit-build.json',...circuitReplay.assets.map(a=>a.path)];
+  const circuitUi=['circuit-panel.js','circuit-panel.css','circuit-replay-worker.js','circuit.html'];
   assert.equal(new Set(additive).size,additive.length,'Additive public assets have unique exact paths');
-  assert.deepEqual(published.sort(), [...legacyPublished,...additive,...publicUi].sort());
+  assert.deepEqual(published.sort(), [...legacyPublished,...additive,...publicUi,...circuitAssets,...circuitUi].sort());
   // Preserve the exact original budget and give reviewed retained data and its
   // pure replay graph separate limits; no unlisted tree becomes public.
   const bytes = legacyPublished.reduce((sum, path) => sum + readFileSync(new URL(path, web)).length, 0);
@@ -92,7 +96,9 @@ test('static publication includes only reviewed browser modules, genuine evidenc
   assert.ok(additive.filter(p=>p.startsWith('demo-assets/')).reduce((n,p)=>n+readFileSync(new URL(p,web)).length,0)<=256_000);
   assert.ok(additive.filter(p=>p.startsWith('demo-evidence/')).reduce((n,p)=>n+readFileSync(new URL(p,web)).length,0)<=8*1024*1024);
   assert.ok(publicUi.reduce((n,p)=>n+readFileSync(new URL(p,web)).length,0)<=100_000,'Separate public presentation budget');
-  for(const entry of [...publicReplay.assets,...publicEvidence.assets]){
+  assert.ok(circuitReplay.assets.reduce((n,a)=>n+a.bytes,0)<=90_000,'Separate capability-free Circuit replay budget');
+  assert.ok(circuitUi.reduce((n,p)=>n+readFileSync(new URL(p,web)).length,0)<=70_000,'Separate Circuit UI budget');
+  for(const entry of [...publicReplay.assets,...publicEvidence.assets,...circuitReplay.assets]){
     const data=readFileSync(new URL(entry.path,web));
     assert.equal(data.length,entry.bytes,entry.path);
     assert.equal(createHash('sha256').update(data).digest('hex'),entry.sha256,entry.path);

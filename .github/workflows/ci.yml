@@ -163,6 +163,9 @@ jobs:
       - name: Exercise local compatibility reports and replay actual downloads offline
         run: |
           "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-conformance-workspace.py --out output/conformance-browser
+      - name: Exercise Circuit linking, Paper controls and downloads against a controlled synthetic upstream
+        run: |
+          "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-circuit-browser.py --out output/circuit-browser
       - name: Verify HTTP delivery and local report privacy
         run: |
           "$AFTERCHECK_BROWSER_VENV/bin/python" scripts/test-hosted-inspector.py \
@@ -185,6 +188,7 @@ jobs:
             output/outcome-browser/
             output/conformance-browser/
             output/public-control-tower/
+            output/circuit-browser/
           if-no-files-found: error
           retention-days: 30
   outcome-evm:

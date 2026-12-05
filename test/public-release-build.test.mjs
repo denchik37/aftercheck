@@ -25,6 +25,8 @@ test('public build binds every delivered byte, preserves legacy files, and publi
   assert.deepEqual(readFileSync(join(root,'build/public/control-tower.html')),readFileSync(join(root,'web/index.html')));
   for(const path of ['inspector.html','outcomes.html','report-viewer.html','evidence/sepolia.json','evidence/outcome-protection-gap.json'])assert.deepEqual(readFileSync(join(root,'build/public',path)),readFileSync(join(root,'web',path)),path);
   assert.equal(files.includes('control-tower.js'),false,'The trusted local operator transport is not shipped in public mode');
+  assert.equal(files.includes('circuit.html'),false,'The authenticated Circuit shell is served only by the explicit runtime');
+  assert.ok(files.includes('circuit-replay-worker.js')&&files.includes('circuit-assets/circuit-package.js'),'Public mode supports offline provider evidence replay');
   assert.ok(files.every(p=>!/(?:^|\/)(?:\.env|\.git|sessions?|credentials?|private_review|project_sources)(?:\.|\/|$)/.test(p)));
   assert.ok(files.every(p=>!/(?:\.sqlite|\.db|\.map|\.mjs|\.ts)$/.test(p)));
   const second=build();assert.equal(second.status,0,second.stderr);

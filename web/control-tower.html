@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'none'; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <title>Control Tower — Aftercheck</title>
   <link rel="stylesheet" href="./control-tower.css">
+  <link rel="stylesheet" href="./circuit-panel.css">
+  <script type="module" src="./circuit-panel.js"></script>
   <script type="module" src="./control-tower.js"></script>
 </head>
 <body>
@@ -40,6 +42,7 @@
         <button type="button" class="nav-item" data-view="agents"><span class="nav-icon" aria-hidden="true">◈</span>Agents</button>
         <button type="button" class="nav-item" data-view="operations"><span class="nav-icon" aria-hidden="true">⇄</span>Operations</button>
         <button type="button" class="nav-item" data-view="evidence"><span class="nav-icon" aria-hidden="true">▤</span>Evidence</button>
+        <button type="button" class="nav-item" data-view="integrations"><span class="nav-icon" aria-hidden="true">⊞</span>Integrations</button>
       </nav>
       <div class="sidebar-bottom"><div class="sidebar-note"><span class="status-dot" aria-hidden="true"></span><div>Cooperative coordination<small>Advisory · no wallet access</small></div></div><div class="other-workspaces"><a href="./inspector.html">Transaction inspector <span aria-hidden="true">→</span></a><a href="./outcomes.html">Outcome Contracts <span aria-hidden="true">→</span></a></div><p>Many agents. One treasury.<br>One mandate.</p></div>
     </aside>
@@ -56,7 +59,7 @@
           <div id="capital-attention" class="attention-stack"></div>
           <div class="overview-columns">
             <section class="panel obligations-panel" aria-labelledby="obligations-title"><div class="panel-heading"><div><span class="eyebrow">UPCOMING OBLIGATIONS</span><h2 id="obligations-title">Keep the essentials in view</h2></div><button class="text-button" data-view="mandate" type="button">Edit mandate <span aria-hidden="true">→</span></button></div><div id="overview-obligations"></div><div id="reserve-summary" class="reserve-summary"></div></section>
-            <section class="panel activity-panel" aria-labelledby="activity-title"><div class="panel-heading"><div><span class="eyebrow">ACTUAL COMMITTED ACTIVITY</span><h2 id="activity-title">What just happened</h2></div><span id="activity-count" class="small-label">No events</span></div><div id="activity-stream" class="activity-stream"></div></section>
+            <section class="panel activity-panel" aria-labelledby="activity-title"><div class="panel-heading"><div><span class="eyebrow">ACTUAL COMMITTED ACTIVITY</span><h2 id="activity-title">What just happened</h2></div><span id="activity-count" class="small-label">No events</span></div><div id="activity-stream" class="activity-stream"></div><div data-circuit-activity hidden></div></section>
           </div>
           <section aria-labelledby="overview-agents-title"><div class="section-heading"><div><p class="eyebrow">THREE REFERENCE STRATEGIES</p><h2 id="overview-agents-title">Independent plans. Shared capital.</h2></div><button class="text-button" data-view="agents" type="button">Manage agents <span aria-hidden="true">→</span></button></div><div id="overview-agents" class="agents-grid"></div></section>
           <section id="overview-compatibility" class="compatibility-summary panel"></section>
@@ -76,11 +79,13 @@
           <div id="proposal-demand" class="proposal-demand"></div><div id="agent-cards" class="agents-grid detailed"></div>
           <section class="panel"><div class="panel-heading"><div><span class="eyebrow">CLIENT FEEDBACK</span><h2>Actual responses, with their reasons</h2></div></div><div id="agent-feedback"></div></section>
           <div class="notice"><span class="notice-mark" aria-hidden="true">i</span><div><strong>Run agents evaluates and coordinates proposals.</strong><p>Signing and submission belong to the separate disposable local executor. A hold or favorable preflight grants no execution authority.</p></div></div>
+        <div data-circuit-agents></div>
         </section>
 
         <section id="view-operations" class="view" aria-labelledby="operations-title" hidden>
           <div class="page-heading"><div><p class="eyebrow">OUTCOME CONTRACTS</p><h1 id="operations-title">Intent. Action. Outcome.</h1><p>Compare what the owner required, what the call allowed, and what the evidence establishes.</p></div><div class="heading-actions"><label class="select-label" for="operation-select">Operation<select id="operation-select"></select></label></div></div>
           <div id="operation-detail"></div>
+        <div data-circuit-operations></div>
         </section>
 
         <section id="view-evidence" class="view" aria-labelledby="evidence-title" hidden>
@@ -90,6 +95,7 @@
 npm run replay:capital -- capital-package.json output/capital-replay</pre><p class="help">Run in a prepared checkout with networking disabled. Package identities and retained evaluation times remain unchanged.</p></details></section></div>
           <section class="panel"><div class="panel-heading"><div><span class="eyebrow">SCOPED DIAGNOSTICS</span><h2>Integration compatibility</h2></div></div><div id="compatibility-detail"></div></section>
         </section>
+      <section id="view-integrations" class="view" aria-label="External agent integrations" hidden><div data-circuit-panel data-circuit-mode="local"></div></section>
       </main>
       <footer class="app-footer"><span>Control Tower <span class="footer-dot">·</span> Built on Aftercheck</span><span>Local demonstration · Not audited</span></footer>
     </div>

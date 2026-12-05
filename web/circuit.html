@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Circuit integration — Control Tower</title>
+  <link rel="stylesheet" href="/control-tower.css">
+  <link rel="stylesheet" href="/public-demo.css">
+  <link rel="stylesheet" href="/circuit-panel.css">
+  <script type="module" src="/circuit-panel.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <div class="app-shell public-shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="wordmark" href="/"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>Control Tower<small>BUILT ON AFTERCHECK</small></span></a>
+      <div class="workspace-label"><span class="workspace-avatar" aria-hidden="true">C</span><div>External agents<small>Circuit · Paper only</small></div></div>
+      <p class="nav-caption">CONTROL TOWER</p>
+      <nav class="main-nav" aria-label="Control Tower views">
+        <a class="nav-item" href="/#overview"><span class="nav-icon" aria-hidden="true">▦</span>Overview</a>
+        <a class="nav-item" href="/#mandate"><span class="nav-icon" aria-hidden="true">≡</span>Mandate</a>
+        <a class="nav-item" href="/#agents"><span class="nav-icon" aria-hidden="true">◈</span>Agents</a>
+        <a class="nav-item" href="/#operations"><span class="nav-icon" aria-hidden="true">⇄</span>Operations</a>
+        <a class="nav-item" href="/#evidence"><span class="nav-icon" aria-hidden="true">▤</span>Evidence</a>
+        <a class="nav-item" href="/circuit" aria-current="page"><span class="nav-icon" aria-hidden="true">⊞</span>Integrations</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-note"><span class="status-dot" aria-hidden="true"></span><div>Separate environments<small>Provider Paper · retained treasury</small></div></div><div class="other-workspaces"><a href="/inspector.html">Transaction inspector →</a><a href="/outcomes.html">Outcome Contracts →</a></div><p>Many agents. One treasury.<br>One mandate.</p></div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar"><div class="breadcrumbs"><span>Control Tower</span><span aria-hidden="true">/</span><strong>Integrations</strong></div><span class="connection-label">Authenticated operator workspace</span></header>
+      <div class="environment-bar"><span class="badge neutral">CIRCUIT PAPER</span><span>Provider observations · simulated capital · no selected real wallet</span></div>
+      <main id="workspace" tabindex="-1"><div data-circuit-panel data-circuit-mode="service"></div></main>
+      <footer class="app-footer"><span>Control Tower · Built on Aftercheck</span><span>Scoped integration · Not audited</span></footer>
+    </div>
+  </div>
+  <noscript><p class="noscript">Enable JavaScript to connect Circuit. The independent evidence verifier remains available from the source repository.</p></noscript>
+</body>
+</html>

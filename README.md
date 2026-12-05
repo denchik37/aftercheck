@@ -48,6 +48,24 @@ the explicitly invoked local executor run as separate processes.
 The supported application runs locally on Linux. Hosted deployment and public
 prospective execution remain separate release decisions.
 
+## Circuit external-agent integration — 5 December 2026
+
+The optional Circuit adapter adds account linking with PKCE, Paper-only agent and
+session observations, explicitly confirmed Paper start/stop, and portable
+provider-evidence replay. The existing Control Tower experience remains usable
+without Circuit. The public static viewer imports evidence only; it has no
+account-linking backend.
+
+This is an implemented integration under qualification. Controlled tests do not
+establish genuine Circuit access, Paper activity or a hosted deployment. The
+current partner response cannot establish exact prepared-action verification,
+a financial-policy PASS or a shared-capital reservation.
+
+Start with the [local and hosting runbook](docs/circuit/DEPLOYMENT.md),
+[capability matrix](docs/circuit/CAPABILITIES.md),
+[architecture and evidence boundary](docs/circuit/ARCHITECTURE.md), and
+[demo decision](docs/circuit/DEMO.md).
+
 ## Capital Coordinator
 
 The [Capital Coordinator guide](docs/capital/README.md) adds persistent SQLite

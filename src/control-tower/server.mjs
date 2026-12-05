@@ -5,6 +5,10 @@ import {readFile, lstat, realpath} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve, join, extname} from 'node:path';
 import {parseJson, canonicalJson} from '../json-codec.ts';
+import {CircuitTransport} from '../circuit/transport.ts';
+import {createCircuitService} from '../circuit/service.mjs';
+import {createCircuitRoutes} from '../circuit/http.mjs';
+import {circuitBrowserFiles} from '../circuit/server.mjs';
 
 const webRoot = fileURLToPath(new URL('../../web/', import.meta.url));
 // Only reviewed browser distribution files are public. Runtime files placed
@@ -38,6 +42,9 @@ const PUBLIC_FILES = Object.freeze([
   'control-tower.css',
   'control-tower.html',
   'control-tower.js',
+  'circuit-panel.js',
+  'circuit-panel.css',
+  'circuit-replay-worker.js',
   'evidence/outcome-accepted.json',
   'evidence/outcome-mismatch.json',
   'evidence/outcome-protected-positive.json',
@@ -63,7 +70,7 @@ const equal = (a, b) => typeof a === 'string' && typeof b === 'string' && a.leng
   Buffer.byteLength(a) === Buffer.byteLength(b) && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 const safeCode = error => {
   const code = error?.code ?? error?.message;
-  return typeof code === 'string' && /^(?:TOWER|CAPITAL|OUTCOME|CONFORMANCE|JSON|INVALID|UNSAFE|DUPLICATE|TRAILING|UNTERMINATED|UNSUPPORTED)_[A-Z0-9_]{1,100}$/.test(code) ? code : 'TOWER_REQUEST_REJECTED';
+  return typeof code === 'string' && /^(?:CIRCUIT|TOWER|CAPITAL|OUTCOME|CONFORMANCE|JSON|INVALID|UNSAFE|DUPLICATE|TRAILING|UNTERMINATED|UNSUPPORTED)_[A-Z0-9_]{1,100}$/.test(code) ? code : 'TOWER_REQUEST_REJECTED';
 };
 const fail = (code, status = 400) => Object.assign(new Error(code), {status});
 function send(res, status, value, headers = {}) {
@@ -101,15 +108,16 @@ async function staticFiles() {
     await publicFile(path);
     files.set('/' + name, path);
   }
+  for(const [path,file] of await circuitBrowserFiles())files.set(path,file);
   return files;
 }
 /** Tests can inject a read-only fake app; the real CLI supplies the authorized local adapter. */
-export async function createTowerServer({app, host = '127.0.0.1', port = 0, accessCode = randomBytes(32).toString('hex')} = {}) {
+export async function createTowerServer({app, host = '127.0.0.1', port = 0, accessCode = randomBytes(32).toString('hex'), circuitOptions = null} = {}) {
   if (host !== '127.0.0.1' || !Number.isInteger(port) || port < 0 || port > 65535) throw fail('TOWER_LOOPBACK_REQUIRED');
   if (typeof accessCode !== 'string' || !/^[a-f0-9]{64}$/.test(accessCode)) throw fail('TOWER_ACCESS_CODE');
   if (!app || typeof app.state !== 'function' || typeof app.command !== 'function') throw fail('TOWER_APP_REQUIRED');
   const files = await staticFiles(), sessions = new Map();
-  let origin = '', expectedHost = '', active = 0, loginFailures = [], closed = false;
+  let origin = '', expectedHost = '', active = 0, loginFailures = [], closed = false, circuitRoutes = null;
   const cookies = req => {
     const raw = req.headers.cookie ?? ''; if (raw.length > 1024) return null;
     const matched = raw.split(';').map(s => s.trim()).filter(s => s.startsWith('tower-session='));
@@ -117,7 +125,7 @@ export async function createTowerServer({app, host = '127.0.0.1', port = 0, acce
     const token = matched[0].slice('tower-session='.length);
     if (!/^[a-f0-9]{64}$/.test(token)) return null;
     const session = sessions.get(token);
-    if (!session || session.expiresAt < Date.now()) {sessions.delete(token); return null;}
+    if (!session || session.expiresAt < Date.now()) {sessions.delete(token); circuitRoutes?.forget(token); return null;}
     return session;
   };
   const server = http.createServer({maxHeaderSize: 8192, headersTimeout: 10_000, requestTimeout: 30_000,
@@ -127,14 +135,16 @@ export async function createTowerServer({app, host = '127.0.0.1', port = 0, acce
       const hosts = req.rawHeaders.filter((_, i) => i % 2 === 0 && req.rawHeaders[i].toLowerCase() === 'host');
       if (hosts.length !== 1 || req.headers.host !== expectedHost || req.headers.forwarded || req.headers['x-forwarded-host'] ||
           req.headers['x-forwarded-proto'] || req.headers['x-forwarded-for']) throw fail('TOWER_HOST_REJECTED', 403);
-      if (req.headers.origin !== undefined && req.headers.origin !== origin) throw fail('TOWER_ORIGIN_REJECTED', 403);
-      if (req.headers['sec-fetch-site'] && !['same-origin', 'none'].includes(req.headers['sec-fetch-site'])) throw fail('TOWER_ORIGIN_REJECTED', 403);
+      const callbackNavigation = !!circuitRoutes && req.method === 'GET' && req.url?.split('?')[0] === '/circuit/linked';
+      if (!callbackNavigation && req.headers.origin !== undefined && req.headers.origin !== origin) throw fail('TOWER_ORIGIN_REJECTED', 403);
+      if (!callbackNavigation && req.headers['sec-fetch-site'] && !['same-origin', 'none'].includes(req.headers['sec-fetch-site'])) throw fail('TOWER_ORIGIN_REJECTED', 403);
       if (!['GET','POST','HEAD'].includes(req.method)) throw fail('TOWER_METHOD_REJECTED', 405);
-      if (!req.url?.startsWith('/') || req.url.startsWith('//') || req.url.length > 2048) throw fail('TOWER_PATH_REJECTED', 404);
+      if (!req.url?.startsWith('/') || req.url.startsWith('//') || req.url.length > (callbackNavigation ? 8192 : 2048)) throw fail('TOWER_PATH_REJECTED', 404);
       let rawPath;
       try {rawPath = decodeURIComponent(req.url.split('?')[0]);} catch {throw fail('TOWER_PATH_REJECTED', 404);}
       if (rawPath.includes('\\') || rawPath.includes('\0') || rawPath.split('/').some(s => s === '..' || s === '.')) throw fail('TOWER_PATH_REJECTED', 404);
       const url = new URL(req.url, origin), pathname = url.pathname;
+      if (callbackNavigation) {if(active>=4)throw fail('CIRCUIT_BUSY',503);active++;counted=true;await circuitRoutes.callback(req,res,url);return;}
       if (!pathname.startsWith('/api/')) {
         if (req.method === 'POST' || url.search) throw fail('TOWER_STATIC_REQUEST_REJECTED', 404);
         const path = files.get(pathname === '/' ? '/control-tower.html' : pathname === '/index.html' ? '/inspector.html' : pathname);
@@ -143,7 +153,7 @@ export async function createTowerServer({app, host = '127.0.0.1', port = 0, acce
         const data = await readFile(path), type = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'}[extname(path)];
         res.writeHead(200, {'Content-Type': type + (['.html','.css','.js','.json','.svg'].includes(extname(path)) ? '; charset=utf-8' : ''),
           'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY',
-          'Content-Security-Policy':`default-src 'none'; script-src ${pathname==='/report-viewer.html'?LEGACY_REPORT_SCRIPTS:"'self'"}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ${pathname==='/report-viewer.html'?"'none'":"'self'"}; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'`});
+          'Content-Security-Policy':`default-src 'none'; script-src ${pathname==='/report-viewer.html'?LEGACY_REPORT_SCRIPTS:"'self'"}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ${pathname==='/report-viewer.html'?"'none'":"'self'"}; worker-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'`});
         res.end(req.method === 'HEAD' ? undefined : data); return;
       }
       if (req.method === 'HEAD') throw fail('TOWER_METHOD_REJECTED', 405);
@@ -156,9 +166,9 @@ export async function createTowerServer({app, host = '127.0.0.1', port = 0, acce
         if (loginFailures.length >= 8) throw fail('TOWER_LOGIN_RATE_LIMIT', 429);
         const input = await body(req, 256); fields(input, ['accessCode']);
         if (!equal(input.accessCode, accessCode)) {loginFailures.push(Date.now()); throw fail('TOWER_UNAUTHENTICATED', 401);}
-        for (const [key, session] of sessions) if (session.expiresAt < Date.now()) sessions.delete(key);
+        for (const [key, session] of sessions) if (session.expiresAt < Date.now()) {sessions.delete(key);circuitRoutes?.forget(key);}
         if (sessions.size >= 8) throw fail('TOWER_SESSION_LIMIT', 429);
-        const token = randomBytes(32).toString('hex'), session = {csrfToken: randomBytes(32).toString('hex'), expiresAt: Date.now() + 8 * 60 * 60 * 1000};
+        const token = randomBytes(32).toString('hex'), session = {id:token,csrfToken: randomBytes(32).toString('hex'), expiresAt: Date.now() + 8 * 60 * 60 * 1000};
         sessions.set(token, session);
         send(res, 200, {authenticated:true, csrfToken:session.csrfToken}, {'Set-Cookie':`tower-session=${token}; HttpOnly; SameSite=Strict; Path=/api; Max-Age=28800`}); return;
       }
@@ -169,6 +179,10 @@ export async function createTowerServer({app, host = '127.0.0.1', port = 0, acce
       }
       if (!session) throw fail('TOWER_UNAUTHENTICATED', 401);
       if (req.method === 'POST' && !equal(req.headers['x-control-tower-csrf'], session.csrfToken)) throw fail('TOWER_CSRF_REJECTED', 403);
+      if (pathname.startsWith('/api/circuit/')) {
+        if (!circuitRoutes) {if (pathname === '/api/circuit/status' && req.method === 'GET' && !url.search) {send(res,200,{enabled:false,status:'DISABLED',executionAuthorized:false});return;}throw fail('CIRCUIT_DISABLED',503);}
+        await circuitRoutes.api(req,res,url,session,body,send);return;
+      }
       if (pathname === '/api/state' && req.method === 'GET' && !url.search) {send(res, 200, await app.state()); return;}
       if (pathname === '/api/command' && req.method === 'POST' && !url.search) {send(res, 200, await app.command(await body(req, MAX_COMMAND))); return;}
       if (pathname === '/api/replay' && req.method === 'POST' && !url.search) {
@@ -197,8 +211,17 @@ export async function createTowerServer({app, host = '127.0.0.1', port = 0, acce
   server.on('clientError', (_error, socket) => {if (socket.writable) socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');});
   await new Promise((resolve_, reject) => {server.once('error', reject);server.listen(port, host, resolve_);});
   expectedHost = `${host}:${server.address().port}`; origin = `http://${expectedHost}`;
+  if(circuitOptions) {
+    try {
+      const transport = circuitOptions.transport ?? new CircuitTransport({ledgerPath:circuitOptions.ledgerPath});
+      const service = createCircuitService({redirectUri:origin+'/circuit/linked',transport,
+        sourceSha:circuitOptions.sourceSha??null,provenance:circuitOptions.provenance??'LIVE_PROVIDER_OBSERVATION',
+        sessionAlive:id=>(sessions.get(id)?.expiresAt??0)>Date.now()});
+      circuitRoutes = createCircuitRoutes({service});
+    } catch(error) {await new Promise(resolve_=>server.close(resolve_));throw error;}
+  }
   return {server, url:origin, accessCode, async close() {
     if (closed) return; closed = true; sessions.clear();
-    await new Promise(resolve_ => {server.close(resolve_);server.closeAllConnections();}); await app.close?.();
+    try {circuitRoutes?.close();} finally {await new Promise(resolve_ => {server.close(resolve_);server.closeAllConnections();});await app.close?.();}
   }};
 }
