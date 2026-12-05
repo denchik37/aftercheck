@@ -125,10 +125,11 @@ test('One-shot consumer uses the fixed endpoint and consumes a real computed con
 
 test('Missing/expired configuration stops before the network and never supplies a fake policy default',async()=>{
   for(const mutate of [e=>{delete e.AFTERCHECK_POLICY_DIGEST;},e=>{e.AFTERCHECK_EXPERIMENT_TOKEN='short';},e=>{e.AFTERCHECK_INTENT_AMOUNT_DECIMAL='0';},
-    e=>{e.AFTERCHECK_EXPERIMENT_EXPIRES_AT=String(now);},e=>{e.AFTERCHECK_EXPERIMENT_EXPIRES_AT=String(now+1801);},e=>{e.AFTERCHECK_AGENT_ID='bad';}]){
+    e=>{e.AFTERCHECK_EXPERIMENT_EXPIRES_AT=String(now);},e=>{e.AFTERCHECK_EXPERIMENT_EXPIRES_AT=String(now+301);},e=>{e.AFTERCHECK_AGENT_ID='bad';}]){
     const ctx=context(),configuration=env();mutate(configuration);let called=false;
     const result=await runCircuitAdvisoryOnce(ctx,configuration,{now:()=>now,fetchImpl:async()=>{called=true;throw new Error('no network');}});
     assert.equal(result.status,'STOPPED_UNQUALIFIED');assert.equal(called,false);assert.equal(ctx.stops,1);
+    if(configuration.AFTERCHECK_EXPERIMENT_EXPIRES_AT===String(now+301))assert.equal(result.reason,'INVALID_CONFIGURATION');
   }
 });
 

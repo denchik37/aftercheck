@@ -62,7 +62,7 @@ export async function runCircuitAdvisoryOnce(
     if(!/^[A-Za-z0-9_-]{43,256}$/.test(token)||!/^[1-9][0-9]{0,11}$/.test(env.AFTERCHECK_EXPERIMENT_EXPIRES_AT!))throw new Error('INVALID_CONFIGURATION');
     expiresAt=Number(env.AFTERCHECK_EXPERIMENT_EXPIRES_AT);
     const at=now();
-    if(!Number.isSafeInteger(at)||at<0||!Number.isSafeInteger(expiresAt)||expiresAt-at>1800)throw new Error('INVALID_CONFIGURATION');
+    if(!Number.isSafeInteger(at)||at<0||!Number.isSafeInteger(expiresAt)||expiresAt-at>300)throw new Error('INVALID_CONFIGURATION');
     if(expiresAt<=at)return stop({status:'STOPPED_UNQUALIFIED',reason:'EXPERIMENT_EXPIRED'},failureMessage);
     request=await createCircuitAdvisoryRequest({schemaVersion:CIRCUIT_ADVISORY_REQUEST_SCHEMA,
       experimentId:env.AFTERCHECK_EXPERIMENT_ID!,proposalId:env.AFTERCHECK_PROPOSAL_ID!,agentId:env.AFTERCHECK_AGENT_ID!,

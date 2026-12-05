@@ -156,4 +156,3 @@ export class SqliteCircuitLedger implements CircuitLedger {
   }
   close(): void {if (!this.#closed) {this.#closed=true;this.#db.close();}}
 }
-
