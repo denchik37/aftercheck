@@ -215,17 +215,18 @@ def main() -> int:
                                    capture_output=True, timeout=120, close_fds=True,
                                    env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
                                         "LANG": "C.UTF-8", "TZ": "UTC"})
-        check("kernel_network_filter_exercised:" + identifier,
-              b"SECCOMP_NETWORK_BLOCKED\n" in completed.stderr and completed.returncode != 125)
+        kernel_blocked = b"SECCOMP_NETWORK_BLOCKED\n" in completed.stderr and completed.returncode != 125
         output_path = node_reports / (identifier + ".stdout.json")
         error_path = node_reports / (identifier + ".stderr.txt")
         output_path.write_bytes(completed.stdout)
         error_path.write_bytes(completed.stderr)
         metadata = {"id": identifier, "kind": kind, "exitCode": completed.returncode,
                     "inputSha256": sha256(path.read_bytes()), "stdoutSha256": sha256(completed.stdout),
-                    "stderrSha256": sha256(completed.stderr), "kernelNetworkProbe": "BLOCKED",
+                    "stderrSha256": sha256(completed.stderr),
+                    "kernelNetworkProbe": "BLOCKED" if kernel_blocked else "NOT_ESTABLISHED",
                     "readOnlyFilesystem": True, "expectedSuccess": success}
         (node_reports / (identifier + ".process.json")).write_text(json.dumps(metadata, indent=2) + "\n")
+        check("kernel_network_filter_exercised:" + identifier, kernel_blocked)
         if not success:
             check("independent_rejects_tamper:" + identifier, completed.returncode != 0)
             return None
@@ -318,12 +319,14 @@ def main() -> int:
             threading.Thread(target=server.serve_forever, daemon=True).start()
             origin = "http://127.0.0.1:" + str(server.server_port)
         summary["publicOrigin"] = origin if args.url else "LOOPBACK_STATIC_SERVER"
+        stage = "browser_runtime_launch"
         playwright = sync_playwright().start()
         browser = playwright.chromium.launch(headless=True, executable_path=args.chromium)
         summary["browserVersion"] = browser.version
         context = attach_context(browser.new_context(viewport={"width": 1440, "height": 1000},
             accept_downloads=True, service_workers="block", timezone_id="Europe/Bucharest"))
         page = context.new_page()
+        stage = "open_public_entry"
         response = page.goto(origin + "/?acceptance=" + args.expected_revision, wait_until="networkidle")
         check("public_entry_http_success", response is not None and response.status == 200)
         if args.url:
