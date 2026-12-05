@@ -1,6 +1,6 @@
 {
   "schemaVersion": "aftercheck.public-replay-build.v1",
-  "sourceDigest": "7a7747c4f75130f74b94c7c612ecd01c9e283bcd00e7accf602aa722f5065a2c",
+  "sourceDigest": "8e20c726844f706a64b04f1c1a2e46970bb3876d6ba31e4ac965e57fd2fab55f",
   "typescript": "5.9.3",
   "generatorDigest": "f6628746d0b4fe22f8bb0b0be65479cf18d671faaad5d85904e3aad973683541",
   "sources": [
@@ -10,7 +10,7 @@
     },
     {
       "path": "src/capital-engine.ts",
-      "sha256": "a717aba2d3b1d57becd17d0da72718070396d51a8fb5686017800acbc83785c5"
+      "sha256": "5dfed42ef4730b7ae8493d9af3ad7685ea1cd16f3eceae3d5ccd620a422e5274"
     },
     {
       "path": "src/capital-observation.ts",
@@ -50,7 +50,7 @@
     },
     {
       "path": "src/outcome-lineage.ts",
-      "sha256": "c943ee36ef8a470eccd90ac10ed5415139d4cbef385dba4933399e34599adfda"
+      "sha256": "a3e7cb7484ec5d54186d00f9343b5914d08fff712ca7a56fb4c4d33ebdd147aa"
     },
     {
       "path": "src/public-demo.ts",
@@ -95,8 +95,8 @@
     },
     {
       "path": "assets/outcome-package.js",
-      "bytes": 8442,
-      "sha256": "7e5c88a85e3912683193228cb103ddad6ea43630aa35b4637a3cff9ef8b3e5c3"
+      "bytes": 8667,
+      "sha256": "8ec1007bd5870ca425a659a276a807169eee2a0274f61b93a06a58d48c6ed698"
     },
     {
       "path": "assets/outcome-preflight-state.js",
@@ -139,8 +139,8 @@
     },
     {
       "path": "demo-assets/capital-engine.js",
-      "bytes": 37282,
-      "sha256": "42eb0ebb829cd358067f4a3836c5afebd095955bf137ba040afe721e61b63d4d"
+      "bytes": 37229,
+      "sha256": "a226500b7180ab93fe6ab5caa5bd1ebb6f0e59192bb3475b519cf329b492bfa9"
     },
     {
       "path": "demo-assets/capital-observation.js",
@@ -189,8 +189,8 @@
     },
     {
       "path": "demo-assets/outcome-lineage.js",
-      "bytes": 31816,
-      "sha256": "c35a37e0508a74003618b408fdede09a923baa4c05478430b8a49730f1521249"
+      "bytes": 32657,
+      "sha256": "324b7120828ea70397588ac6af6408fa2228267f6ce9200fc0cea4b3ad17b432"
     },
     {
       "path": "demo-assets/public-demo.js",

@@ -183,6 +183,11 @@ async function profileReference(record: OutcomeRecord, environment: OutcomeEnvir
 /** Derives the bound from the entire admitted calldata, never from policy/proposal amounts. */
 export async function maximumExecutableDebit(recordInput: unknown, environmentInput: unknown): Promise<ExecutableDebit> {
   const environment = parseOutcomeEnvironment(environmentInput), record = await parseOutcomeRecord(recordInput);
+  return maximumExecutableDebitFromRecord(record, environment);
+}
+// Private call-local reuse only: callers below have fully parsed and own both
+// immutable inputs. The public entry point always parses unknown input first.
+async function maximumExecutableDebitFromRecord(record: OutcomeRecord, environment: OutcomeEnvironment): Promise<ExecutableDebit> {
   assertEnvironment(record, environment);
   const profile = await profileReference(record, environment);
   const assetKey = await assetReference(environment, record.operation.policy.tokenIn);
@@ -204,6 +209,9 @@ export async function maximumExecutableDebit(recordInput: unknown, environmentIn
 }
 export async function operationReferences(recordInput: unknown, environmentInput: unknown): Promise<OperationReferences> {
   const environment = parseOutcomeEnvironment(environmentInput), record = await parseOutcomeRecord(recordInput);
+  return referencesFromRecord(record, environment);
+}
+async function referencesFromRecord(record: OutcomeRecord, environment: OutcomeEnvironment): Promise<OperationReferences> {
   assertEnvironment(record, environment);
   const {operation: o} = record;
   const profile = await profileReference(record, environment), environmentId = await environmentIdentity(environment);
@@ -219,10 +227,11 @@ export async function operationReferences(recordInput: unknown, environmentInput
     quoteDigest: record.quote?.digest ?? null, preparedRef, profile,
     assessmentRef: await digest('aftercheck.assessment-reference.v1', {environmentId, profileDigest: profile.digest, preflight}),
     outcomeRef: await digest('aftercheck.outcome-reference.v1', {environmentId, profileDigest: profile.digest, outcome}),
-    debit: await maximumExecutableDebit(record, environment)});
+    debit: await maximumExecutableDebitFromRecord(record, environment)});
 }
-async function snapshotFor(recordInput: unknown, environment: OutcomeEnvironment): Promise<JournalSnapshot> {
-  const record = await parseOutcomeRecord(recordInput), references = await operationReferences(record, environment);
+async function snapshotFor(recordInput: unknown, environmentInput: OutcomeEnvironment): Promise<JournalSnapshot> {
+  const environment = parseOutcomeEnvironment(environmentInput), record = await parseOutcomeRecord(recordInput);
+  const references = await referencesFromRecord(record, environment);
   return immutable({record, references, digest: await digest('aftercheck.journal-snapshot.v1', {record, references})});
 }
 async function sealJournal(input: Omit<OperationJournal, 'digest'>): Promise<OperationJournal> {
@@ -437,7 +446,13 @@ export async function parseOperationJournal(input: unknown): Promise<OperationJo
   return working!;
 }
 export async function projectOperationJournal(input: unknown): Promise<JournalProjection> {
-  return immutable(projectValidated(await parseOperationJournal(input)));
+  return (await inspectOperationJournal(input)).projection;
+}
+/** Complete validation remains mandatory. The owned pair lets one caller use
+ * both results without validating the same immutable journal a second time. */
+export async function inspectOperationJournal(input: unknown): Promise<{journal: OperationJournal; projection: JournalProjection}> {
+  const journal = await parseOperationJournal(input);
+  return Object.freeze({journal, projection: immutable(projectValidated(journal))});
 }
 
 /** Caller-supplied domain scan only. It is not a global or atomic registration lock. */
