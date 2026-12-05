@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "aftercheck.agent-skill-independent-publication-review.v1",
+  "reviewedAt": "2026-12-05T13:07:58.532874+00:00",
+  "sourceRevision": "f536b36c2f5622f81e8fe056a1cf683ab930d5e5",
+  "archive": "f536b36-qualification.tar.xz",
+  "archiveSha256": "d5ed2b2e5694b4e7251d4caf7215e841341db97eaf77028d2f1aa237a0cf086c",
+  "memberCount": 56,
+  "manifestMatchesAllMembers": true,
+  "regularFilesOnly": true,
+  "noUnsafeOrPrivatePaths": true,
+  "unchangedFiles": 53,
+  "normalizedFiles": [
+    "verification/agent-tests.log",
+    "verification/demo-command.log",
+    "verification/kernel-replay.json"
+  ],
+  "normalizationsPreciselyReproduced": true,
+  "credentialFilesRead": 56,
+  "actualDistinctCredentialsScanned": 56,
+  "credentialMatches": 0,
+  "financialPackages": [
+    {
+      "path": "primary/evidence/capital-package.json",
+      "sha256": "c8f562fbb5fe957844725743f1ceb6846d7034562a4d3e66ae56c0c852969451",
+      "packageDigest": "0xe71ca3343160a306f5718f24419b8f429840eb8220e7fa65d49847aeb8949384",
+      "originalBytesMatch": true
+    },
+    {
+      "path": "primary/evidence/gap-outcome-package.json",
+      "sha256": "b3178c73edcbf417bfbedf6df5b10c9f5de02514c9125ecc92d5250f2699ec05",
+      "packageDigest": "0x9200000dedc3cfa2c263414d0d2b11db19c7906787774dd15c06bed1487ed3d4",
+      "originalBytesMatch": true
+    },
+    {
+      "path": "primary/evidence/outcome-package.json",
+      "sha256": "bdf97a2391fc9a53341caac2720eef76ccba30965966444b9ba6f05e4ff4cd4f",
+      "packageDigest": "0xd68a5d9a9bca04d95e5389bf040a1e94043eda2bdc3cad58916aa189c4b68c26",
+      "originalBytesMatch": true
+    },
+    {
+      "path": "command-reproduction/evidence/capital-package.json",
+      "sha256": "88cd6de02b242f5c91cba2d35b20ef80d2d2aafb4f68f44c22c29cbaa93ccf77",
+      "packageDigest": "0x7b2dbb93ce1ccb8365c9d6dd42e4e4d688e9be1a176008589e7dc485bb8b9d0a",
+      "originalBytesMatch": true
+    },
+    {
+      "path": "command-reproduction/evidence/gap-outcome-package.json",
+      "sha256": "8d2e00b0016445bce31ab8aebdb476bb3cb37cb1687fc59251f3335886ea9001",
+      "packageDigest": "0xf8314b105ede3ed124ca6232ecd3ea1df41f6f1cfc97de9655070a7e698365ad",
+      "originalBytesMatch": true
+    },
+    {
+      "path": "command-reproduction/evidence/outcome-package.json",
+      "sha256": "1b8465c2e0032348a6ea7468abcc422f4949d88cf01cb25e27814a7d04a7d28d",
+      "packageDigest": "0x941426bbe1ff263602c9ef2fdaba951c5c686fcdd45fcb3eedbe8094df18a30c",
+      "originalBytesMatch": true
+    },
+    {
+      "path": "primary/race/race-capital-package.json",
+      "sha256": "e99d43a005ac394cd568e7a42dfbc822286c09c0f30a02af11af4ae5fdc5c846",
+      "packageDigest": "0xb1a6a8eed76b3a98d12b29bb476378eb957eea00ac6d86d496885fbbf3f6389a",
+      "originalBytesMatch": true
+    },
+    {
+      "path": "command-reproduction/race/race-capital-package.json",
+      "sha256": "b83af59021dc53d7f8ac9ce4fca66bd13d14d5518aaa801375995bcc1cf8f390",
+      "packageDigest": "0xcc3b39f78e196b52eea85a52cb5c25512e00140f5bd19fd69aea6e2a877f6893",
+      "originalBytesMatch": true
+    }
+  ],
+  "separateTimelines": [
+    {
+      "name": "primary",
+      "laneId": "0x2a402c0e588c6bdd59a7d988b1f9c5ef4fadaa595e31066eded2ea063d82da80",
+      "environment": {
+        "schemaVersion": "aftercheck.environment.v1",
+        "kind": "LOCAL_EVM",
+        "chainId": 31337,
+        "genesisHash": "0x499b23b86cdc427560b16fc1ef027e22ed34b1a7fc0514343b0b1c798981b3ff",
+        "instanceId": "capital-e16694e7-0b4c-4d25-99a6-9e4d2151df0f",
+        "forkOrigin": null
+      },
+      "sourceRevision": "f536b36c2f5622f81e8fe056a1cf683ab930d5e5"
+    },
+    {
+      "name": "primary/race",
+      "laneId": "0x90afbd35f0ae7f3a400cbbf304ae71714f6d7baafa809e548dfb6932afc2da65",
+      "environment": {
+        "schemaVersion": "aftercheck.environment.v1",
+        "kind": "LOCAL_EVM",
+        "chainId": 31337,
+        "genesisHash": "0x39f7970bb867f80a2c960609b38c026d49f94a1581e7c9359269c7c841b779ff",
+        "instanceId": "capital-cc9ee92c-eafe-481c-a75e-e76f484ff7b7",
+        "forkOrigin": null
+      },
+      "sourceRevision": "f536b36c2f5622f81e8fe056a1cf683ab930d5e5"
+    },
+    {
+      "name": "command-reproduction",
+      "laneId": "0x2126d79df1828525629c772a697db00f8569fa8fa59ca4e979143511984d6f8b",
+      "environment": {
+        "schemaVersion": "aftercheck.environment.v1",
+        "kind": "LOCAL_EVM",
+        "chainId": 31337,
+        "genesisHash": "0x9f7f9b9a6414efa03eece924d640037614bdda69d5f7874acde5ae833141f2a6",
+        "instanceId": "capital-fb70efc6-2239-4d81-b589-3c925250dcaf",
+        "forkOrigin": null
+      },
+      "sourceRevision": "f536b36c2f5622f81e8fe056a1cf683ab930d5e5"
+    },
+    {
+      "name": "command-reproduction/race",
+      "laneId": "0x35597eb08aa1363b165fc78a9f4e22d20355d3ebbb776520db1d65b69d78280b",
+      "environment": {
+        "schemaVersion": "aftercheck.environment.v1",
+        "kind": "LOCAL_EVM",
+        "chainId": 31337,
+        "genesisHash": "0x2cfa1c67582769c9bd02d6f302c961be6ff62542e556f4cbfb145b53d728cd8a",
+        "instanceId": "capital-98374def-3fdd-47f6-9679-031c41f878c0",
+        "forkOrigin": null
+      },
+      "sourceRevision": "f536b36c2f5622f81e8fe056a1cf683ab930d5e5"
+    }
+  ],
+  "prerequisiteOriginalHashesMatch": true,
+  "knownNamespaceFailurePreserved": true,
+  "issues": [
+    {
+      "kind": "TIMELINE_LABEL_OMISSION",
+      "missing": [
+        "command-reproduction/race"
+      ]
+    }
+  ],
+  "result": "PASS",
+  "visualReview": {
+    "screenshots": [
+      "desktop-gap-denied.png",
+      "desktop-agents.png",
+      "desktop-overview.png",
+      "mobile-gap-denied.png",
+      "mobile-agents.png",
+      "mobile-overview.png"
+    ],
+    "allSixInspected": true,
+    "visibleCredentialsOrAccessCodes": false,
+    "scopeLabelsVisible": true,
+    "denialAndCommitmentStatesConsistent": true
+  },
+  "prerequisiteReview": {
+    "codexOriginalStderrHashMatches": true,
+    "codexRawJsonlBytes": 0,
+    "readOnlyRuntimeFailureObserved": true,
+    "initialBrowserSummaryHashMatches": true,
+    "initialBrowserSummaryResult": "FAIL",
+    "initialBrowserSummaryChecks": 0,
+    "initialBrowserSummaryFailureType": "TargetClosedError",
+    "unshareOriginalResultMatches": true,
+    "cdn403OriginalArtifact": "REPORTED_OBSERVED_PREREQUISITE_FAILURE_ONLY: root agent reported an actual HTTP 403 during the official browser download attempt. No raw CDN failure log was retained or independently located. This record does not claim independent verification of that download response."
+  },
+  "originalReviewResult": "PASS_WITH_METADATA_CORRECTION",
+  "resolutions": [
+    {
+      "resolvedAt": "2026-12-05T13:09:42.448406+00:00",
+      "issueIndex": 0,
+      "issueKind": "TIMELINE_LABEL_OMISSION",
+      "status": "RESOLVED",
+      "originalReviewSha256": "3cf6f0216271d49feaabe5245b685b7879a305eec293d17c45d6007421514767",
+      "originalReviewResult": "PASS_WITH_METADATA_CORRECTION",
+      "resolution": "The artifact manifest and evidence README now identify primary, primary/race, command-reproduction and command-reproduction/race as four distinct local timelines. The original issue remains retained in this record.",
+      "correctedManifestSha256": "6cda02f9b78e1174f66c74bbe60dd35a3f2709a4b455f5c75f4d555f0b33a178",
+      "correctedReadmeSha256": "f85c2d171ef5ce6b504608d344184bff9625cf4cefe16941089ff6a650d1b252",
+      "declaredTimelines": [
+        "primary",
+        "primary/race",
+        "command-reproduction",
+        "command-reproduction/race"
+      ],
+      "archiveSha256Unchanged": "d5ed2b2e5694b4e7251d4caf7215e841341db97eaf77028d2f1aa237a0cf086c",
+      "validationScope": "Read corrected manifest and README and confirm unchanged compressed archive digest. Prior byte-for-byte, credential and screenshot review remains applicable; no redundant member rescan performed."
+    }
+  ],
+  "unresolvedIssues": []
+}

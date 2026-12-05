@@ -94,7 +94,7 @@ export async function createTowerApp(sessionDirectory) {
     const agents=raw.agents.map(a=>({actorId:a.actorId,strategy:a.actorId.toUpperCase(),amountInRaw:a.requestedInputRaw,ownerMinimumRaw:a.ownerMinimumRaw,
       trigger:a.latestResult?.result?.strategy??a.latestResult?.result?.trigger??null,result:a.latestResult?.result??null,resultContext:a.latestResult?{startedAt:a.latestResult.startedAt,completedAt:a.latestResult.completedAt,
         startedLaneRevision:a.latestResult.startedLaneRevision,completedLaneRevision:a.latestResult.completedLaneRevision}:null,
-      operationId:a.operationId,enabled:!!active?.permittedActors.some(p=>p.actorId===a.actorId)}));
+      operationId:a.operationId,integration:a.integration??null,enabled:!!active?.permittedActors.some(p=>p.actorId===a.actorId)}));
     const compatibility=[];
     for(const o of raw.operations){const p=await conformance(o);if(p)compatibility.push({id:p.digest,operationId:o.operationId,title:o.actorId[0].toUpperCase()+o.actorId.slice(1)+' integration observation',
       provenance:'CONTROLLED_EVM',view:compatibilityView(p.report),report:p.report,
@@ -105,7 +105,10 @@ export async function createTowerApp(sessionDirectory) {
       detail:{references:e.result.references,capacityBefore:e.result.capacityBefore,capacityAfter:e.result.capacityAfter,reservationId:e.result.reservationId,
         reservationState:e.result.reservationState,idempotentReplay:e.result.idempotentReplay}}));
     const applicationEvents=authored.activity.map(e=>({...e,source:'APPLICATION',actorId:'operator',operationId:null,revision:null,reasonCode:e.kind,decision:null}));
-    const activity=[...capitalEvents,...applicationEvents].sort((a,b)=>a.occurredAt-b.occurredAt||a.source.localeCompare(b.source)||a.sequence-b.sequence);
+    const toolEvents=(raw.toolActivity??[]).map((e,index)=>({id:e.id,sequence:index,source:'AGENT_TOOL_INVOCATION',kind:e.tool,
+      occurredAt:e.completedAt,actorId:e.actorId,operationId:e.operationId,revision:e.completionRevision,
+      reasonCode:e.reasonCode,decision:e.preflightDecision,detail:e}));
+    const activity=[...capitalEvents,...applicationEvents,...toolEvents].sort((a,b)=>a.occurredAt-b.occurredAt||a.source.localeCompare(b.source)||a.sequence-b.sequence);
     const proposals=raw.operations.filter(o=>o.feedback.references.quoteDigest!==null);
     const proposedDemandRaw=proposals.reduce((sum,o)=>sum+BigInt(c.ownerChoices.amountsRaw[o.actorId]),0n).toString();
     const initialCapacityRaw=active?capitalCapacity(c.initialBalanceRaw,active.reserveFloorRaw,[]).advisoryAvailableRaw:null;

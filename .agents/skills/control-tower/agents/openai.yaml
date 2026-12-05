@@ -1,0 +1,4 @@
+interface:
+  display_name: "Control Tower"
+  short_description: "Shared treasury accountability for Uniswap agents"
+  default_prompt: "Use $control-tower to read my assigned mandate and coordinate a supported proposal."

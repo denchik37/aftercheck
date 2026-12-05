@@ -1,0 +1,412 @@
+{
+  "schemaVersion": "aftercheck.f5-source-qualification-summary.v1",
+  "sourceRevision": "f536b36c2f5622f81e8fe056a1cf683ab930d5e5",
+  "sourceDirty": false,
+  "artifactBase": "output/agent-skill-oMGkYV",
+  "quantities": {
+    "gap": {
+      "action": "REQUEST_FRESH_OWNER_FLOOR_PREPARATION",
+      "reasonCode": "PROTECTION_GAP",
+      "ownerMinimumRaw": "396000000000000000000000",
+      "encodedMinimumRaw": "388000000000000000000000",
+      "protectionGapRaw": "8000000000000000000000",
+      "feedbackDigest": "0x90b34c62c835fc73340b7643818975c15c62042ff70dd9eb3f4cadf347e5c72d",
+      "quotedOutputRaw": "398784096490231969549054",
+      "denialReason": "F1_PROTECTION_GAP",
+      "observedLossEstablished": false
+    },
+    "demandRaw": "950000000000000000000000",
+    "capacityRaw": "600000000000000000000000",
+    "finalCapacity": {
+      "advisoryAvailableRaw": "0",
+      "balanceRaw": "600000000000000000000000",
+      "conservativeDoubleCountingPossible": false,
+      "deficitRaw": "0",
+      "outstandingRaw": "200000000000000000000000",
+      "reserveFloorRaw": "400000000000000000000000",
+      "signedCapacityRaw": "0"
+    }
+  },
+  "execution": {
+    "transactionHash": "0x1e273387bb7d24d2a19f79607429e51278de778dd1a2472ee1fad9ba79d1e62f",
+    "actualInputDebitRaw": "400000000000000000000000",
+    "actualOutputCreditRaw": "398784096490231969549054",
+    "preparedDigest": "0xe12085e56e6eb5d72861536baca26fb226e3ca46b0899a03f46c6a1994841c9b",
+    "outcomeBinding": "MATCH",
+    "verdict": "PASS",
+    "support": "SUPPORTED",
+    "coverage": "COMPLETE",
+    "execution": "SUCCEEDED",
+    "finality": "LOCAL_EVM_NO_CONSENSUS_FINALITY",
+    "limitations": [
+      "RPC and local-EVM observations are not independently verified consensus, a state proof, or evidence-source authentication.",
+      "A matching digest establishes integrity, not historical consent. Local timestamps are not external witnesses.",
+      "Only chain, sender, target, native value and exact calldata bind the financial action. Nonce, fee fields, gas limit, transaction type and signature are not identity commitments; unsupported execution types are still rejected.",
+      "Receipt-emitted quantities are scoped to the pinned plain-token runtimes. Transaction-boundary reserves are not established.",
+      "Offline replay recomputes retained observations and does not refresh state or finality.",
+      "This operation ran only in an isolated local EVM with disposable test assets; it is not a public-testnet observation.",
+      "RPC values and retained local-EVM values are observations, not independent consensus or cryptographic state proofs. Integrity digests authenticate neither their source nor the original instructions.",
+      "Receipt-emitted amounts are evaluated only for the qualified plain-token runtime identities. They are not a general ERC-20 balance proof.",
+      "Hash-bound contract code and metadata are block-end observations. Transaction-boundary reserve and allowance state is not reconstructed.",
+      "Finality is a separate captured observation; offline replay cannot refresh canonicality, finality or quote freshness.",
+      "Pool prices and ticks are range-checked. This evaluator does not independently simulate the full AMM price and liquidity transition.",
+      "The supported transaction types are legacy, access-list and EIP-1559 (0, 1, 2). Blob and delegated-code transactions are excluded; their additional cost or execution semantics are not assessed."
+    ]
+  },
+  "mainReservations": [
+    {
+      "revision": 9,
+      "operationId": "tower-49d2aec5-662e-4026-ae94-a0a240f9fa9b-clock",
+      "decision": "ACCEPTED",
+      "reasonCode": "CAPITAL_HELD",
+      "requestedDebitRaw": "400000000000000000000000",
+      "reservationId": "0x157f3ed21d7944c27e401fcc44347b1f9e7073acced76a347eef35e6845e90b0",
+      "capacityBefore": {
+        "advisoryAvailableRaw": "600000000000000000000000",
+        "balanceRaw": "1000000000000000000000000",
+        "conservativeDoubleCountingPossible": false,
+        "deficitRaw": "0",
+        "outstandingRaw": "0",
+        "reserveFloorRaw": "400000000000000000000000",
+        "signedCapacityRaw": "600000000000000000000000"
+      },
+      "capacityAfter": {
+        "advisoryAvailableRaw": "200000000000000000000000",
+        "balanceRaw": "1000000000000000000000000",
+        "conservativeDoubleCountingPossible": false,
+        "deficitRaw": "0",
+        "outstandingRaw": "400000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "signedCapacityRaw": "200000000000000000000000"
+      }
+    },
+    {
+      "revision": 11,
+      "operationId": "tower-49d2aec5-662e-4026-ae94-a0a240f9fa9b-echo",
+      "decision": "DENIED",
+      "reasonCode": "INSUFFICIENT_CAPITAL",
+      "requestedDebitRaw": "350000000000000000000000",
+      "reservationId": null,
+      "capacityBefore": {
+        "advisoryAvailableRaw": "200000000000000000000000",
+        "balanceRaw": "1000000000000000000000000",
+        "conservativeDoubleCountingPossible": false,
+        "deficitRaw": "0",
+        "outstandingRaw": "400000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "signedCapacityRaw": "200000000000000000000000"
+      },
+      "capacityAfter": {
+        "advisoryAvailableRaw": "200000000000000000000000",
+        "balanceRaw": "1000000000000000000000000",
+        "conservativeDoubleCountingPossible": false,
+        "deficitRaw": "0",
+        "outstandingRaw": "400000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "signedCapacityRaw": "200000000000000000000000"
+      }
+    },
+    {
+      "revision": 13,
+      "operationId": "tower-49d2aec5-662e-4026-ae94-a0a240f9fa9b-tide",
+      "decision": "ACCEPTED",
+      "reasonCode": "CAPITAL_HELD",
+      "requestedDebitRaw": "200000000000000000000000",
+      "reservationId": "0x69e29c1e2a694aa111636aa9a5cee504b2c9a61e453a4ce3269529c1122e239e",
+      "capacityBefore": {
+        "advisoryAvailableRaw": "200000000000000000000000",
+        "balanceRaw": "1000000000000000000000000",
+        "conservativeDoubleCountingPossible": false,
+        "deficitRaw": "0",
+        "outstandingRaw": "400000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "signedCapacityRaw": "200000000000000000000000"
+      },
+      "capacityAfter": {
+        "advisoryAvailableRaw": "0",
+        "balanceRaw": "1000000000000000000000000",
+        "conservativeDoubleCountingPossible": false,
+        "deficitRaw": "0",
+        "outstandingRaw": "600000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "signedCapacityRaw": "0"
+      }
+    }
+  ],
+  "processes": {
+    "consumer": 567,
+    "inspector": 781,
+    "existingReferenceClients": [
+      731,
+      744
+    ],
+    "toolProcesses": [
+      575,
+      587,
+      599,
+      611,
+      623,
+      635,
+      647,
+      659,
+      671,
+      683,
+      695,
+      707,
+      719,
+      789,
+      801,
+      813,
+      825,
+      837
+    ],
+    "toolInvocationCount": 18
+  },
+  "integration": {
+    "type": "LOCAL_JSON_CLI",
+    "invocationCount": 18,
+    "source": "ACTUAL_ADAPTER_INVOCATIONS",
+    "latestTool": "get_evidence"
+  },
+  "replay": {
+    "gap": {
+      "status": "REPRODUCED",
+      "kind": "operation",
+      "networking": "COMMON_NETWORK_ENTRYPOINTS_DISABLED_BY_REPLAY_GUARD",
+      "processPermissions": "NODE_PERMISSION_MODEL_FILESYSTEM_READ_ONLY_NO_CHILDREN",
+      "exitCode": 0,
+      "historicalOnly": true,
+      "executionAuthorized": false,
+      "preflightDecision": "DENY",
+      "outcomeVerdict": "UNKNOWN",
+      "outcomeBinding": "UNAVAILABLE",
+      "feedbackDigest": "0xb7e3dcc39ae2cd39c689c4701bc4e8eb1f3dad751d412def7f199a517fcda090",
+      "inputSha256": "0xb3178c73edcbf417bfbedf6df5b10c9f5de02514c9125ecc92d5250f2699ec05"
+    },
+    "outcome": {
+      "status": "REPRODUCED",
+      "kind": "operation",
+      "networking": "COMMON_NETWORK_ENTRYPOINTS_DISABLED_BY_REPLAY_GUARD",
+      "processPermissions": "NODE_PERMISSION_MODEL_FILESYSTEM_READ_ONLY_NO_CHILDREN",
+      "exitCode": 0,
+      "historicalOnly": true,
+      "executionAuthorized": false,
+      "preflightDecision": "ALLOW_ADVISORY",
+      "outcomeVerdict": "PASS",
+      "outcomeBinding": "MATCH",
+      "feedbackDigest": "0x92b92d966f7cb1c72b82008a9902ae85bf51aa1e1dd82bd25960bb97cebdbf82",
+      "inputSha256": "0xbdf97a2391fc9a53341caac2720eef76ccba30965966444b9ba6f05e4ff4cd4f"
+    },
+    "capital": {
+      "status": "REPRODUCED",
+      "kind": "capital",
+      "networking": "COMMON_NETWORK_ENTRYPOINTS_DISABLED_BY_REPLAY_GUARD",
+      "processPermissions": "NODE_PERMISSION_MODEL_FILESYSTEM_READ_ONLY_NO_CHILDREN",
+      "exitCode": 0,
+      "historicalOnly": true,
+      "executionAuthorized": false,
+      "inputSha256": "0xc8f562fbb5fe957844725743f1ceb6846d7034562a4d3e66ae56c0c852969451"
+    }
+  },
+  "race": {
+    "separateEnvironment": true,
+    "laneId": "0x90afbd35f0ae7f3a400cbbf304ae71714f6d7baafa809e548dfb6932afc2da65",
+    "environment": {
+      "schemaVersion": "aftercheck.environment.v1",
+      "kind": "LOCAL_EVM",
+      "chainId": 31337,
+      "genesisHash": "0x39f7970bb867f80a2c960609b38c026d49f94a1581e7c9359269c7c841b779ff",
+      "instanceId": "capital-cc9ee92c-eafe-481c-a75e-e76f484ff7b7",
+      "forkOrigin": null
+    },
+    "participants": [
+      {
+        "type": "PREPARED",
+        "actorId": "echo",
+        "operationId": "tower-a44106c0-d678-42eb-be8e-f1b1b9d206a8-echo",
+        "processId": 903,
+        "transport": "EXISTING_REFERENCE_CLIENT"
+      },
+      {
+        "type": "PREPARED",
+        "actorId": "tide",
+        "operationId": "tower-a44106c0-d678-42eb-be8e-f1b1b9d206a8-tide",
+        "processId": 915,
+        "transport": "EXISTING_REFERENCE_CLIENT"
+      },
+      {
+        "type": "PREPARED",
+        "actorId": "clock",
+        "operationId": "tower-a44106c0-d678-42eb-be8e-f1b1b9d206a8-clock",
+        "processId": 927,
+        "transport": "AGENT_TOOL_CLI"
+      }
+    ],
+    "releaseAtMs": 1796475611808,
+    "completion": [
+      {
+        "processId": 903,
+        "completedAtMs": 1796475613206,
+        "exitCode": 0
+      },
+      {
+        "processId": 915,
+        "completedAtMs": 1796475614677,
+        "exitCode": 0
+      },
+      {
+        "processId": 927,
+        "completedAtMs": 1796475618666,
+        "exitCode": 0
+      }
+    ],
+    "actualReservationOrder": [
+      {
+        "sequence": 9,
+        "actorId": "echo",
+        "decision": "ACCEPTED",
+        "reasonCode": "CAPITAL_HELD",
+        "requestedDebitRaw": "350000000000000000000000",
+        "reservationId": "0xa1189038324da5be78dad07c964e02b6a2d8abd68a6a263d1a5aadf441886c97"
+      },
+      {
+        "sequence": 10,
+        "actorId": "tide",
+        "decision": "UNAVAILABLE",
+        "reasonCode": "STALE_LANE_REVISION",
+        "requestedDebitRaw": null,
+        "reservationId": null
+      },
+      {
+        "sequence": 11,
+        "actorId": "tide",
+        "decision": "ACCEPTED",
+        "reasonCode": "CAPITAL_HELD",
+        "requestedDebitRaw": "200000000000000000000000",
+        "reservationId": "0x80f69b41bd2218daa26876027ce1e463c88419ceb24c7ac01a610fdfdc81df6e"
+      },
+      {
+        "sequence": 12,
+        "actorId": "clock",
+        "decision": "UNAVAILABLE",
+        "reasonCode": "STALE_LANE_REVISION",
+        "requestedDebitRaw": null,
+        "reservationId": null
+      },
+      {
+        "sequence": 13,
+        "actorId": "clock",
+        "decision": "DENIED",
+        "reasonCode": "INSUFFICIENT_CAPITAL",
+        "requestedDebitRaw": "400000000000000000000000",
+        "reservationId": null
+      }
+    ],
+    "acceptedRaw": "550000000000000000000000",
+    "consumerStatus": "WAITING",
+    "consumerReason": "INSUFFICIENT_CAPITAL",
+    "consumerActions": [
+      {
+        "action": "READ_CURRENT_REVISION_AFTER_DEFINITIVE_STALE_DENIAL",
+        "reasonCode": "STALE_LANE_REVISION",
+        "responseStatus": "CURRENT",
+        "sameRequestRetried": false
+      },
+      {
+        "action": "WAIT_UNCHANGED_OWNER_POLICY",
+        "reasonCode": "INSUFFICIENT_CAPITAL"
+      }
+    ],
+    "restartPreserved": true,
+    "replay": {
+      "status": "REPRODUCED",
+      "kind": "capital",
+      "networking": "COMMON_NETWORK_ENTRYPOINTS_DISABLED_BY_REPLAY_GUARD",
+      "processPermissions": "NODE_PERMISSION_MODEL_FILESYSTEM_READ_ONLY_NO_CHILDREN",
+      "exitCode": 0,
+      "historicalOnly": true,
+      "executionAuthorized": false,
+      "inputSha256": "0xe99d43a005ac394cd568e7a42dfbc822286c09c0f30a02af11af4ae5fdc5c846"
+    }
+  },
+  "files": [
+    {
+      "path": "output/agent-skill-oMGkYV/evidence/acceptance.json",
+      "bytes": 22612,
+      "sha256": "0x12eb5534e5a2c080d00323e06cd0a9bb7303233f657aa704b8ffe97d0cac569f",
+      "domainDigest": null
+    },
+    {
+      "path": "output/agent-skill-oMGkYV/evidence/capital-package.json",
+      "bytes": 1984294,
+      "sha256": "0xc8f562fbb5fe957844725743f1ceb6846d7034562a4d3e66ae56c0c852969451",
+      "domainDigest": "0xe71ca3343160a306f5718f24419b8f429840eb8220e7fa65d49847aeb8949384"
+    },
+    {
+      "path": "output/agent-skill-oMGkYV/evidence/consumer.json",
+      "bytes": 1543410,
+      "sha256": "0x56be24c9cc9668c705183244e6c44c0285c412f6eb512c568cee69fdfe390486",
+      "domainDigest": null
+    },
+    {
+      "path": "output/agent-skill-oMGkYV/evidence/duplicate-after-client-restart.json",
+      "bytes": 696559,
+      "sha256": "0x38304ce94f893505fc12b146f4a4a5df939e04e4880e501b889d28d6254a90af",
+      "domainDigest": null
+    },
+    {
+      "path": "output/agent-skill-oMGkYV/evidence/execution.json",
+      "bytes": 1787,
+      "sha256": "0x51c2bdf4803d2981ff9e69132c65b2c2c00dc5d33c183394d461c5fad77b0aae",
+      "domainDigest": null
+    },
+    {
+      "path": "output/agent-skill-oMGkYV/evidence/existing-clients.json",
+      "bytes": 34518,
+      "sha256": "0xb5ce913eb09a64bfab2dd28727854f6806e017b64c8542212a9c1d73cb86ae1a",
+      "domainDigest": null
+    },
+    {
+      "path": "output/agent-skill-oMGkYV/evidence/gap-outcome-package.json",
+      "bytes": 191283,
+      "sha256": "0xb3178c73edcbf417bfbedf6df5b10c9f5de02514c9125ecc92d5250f2699ec05",
+      "domainDigest": "0x9200000dedc3cfa2c263414d0d2b11db19c7906787774dd15c06bed1487ed3d4"
+    },
+    {
+      "path": "output/agent-skill-oMGkYV/evidence/inspector.json",
+      "bytes": 934624,
+      "sha256": "0xb4408848de68f68319e2d64e85f921ea90b6f2f32aed35a43c0e1e1042649ef8",
+      "domainDigest": null
+    },
+    {
+      "path": "output/agent-skill-oMGkYV/evidence/operator-state.json",
+      "bytes": 4988092,
+      "sha256": "0x0ae218cc74b25549fc26d37928be37b0077cf27f058f7dd6cf886505fbdc7abe",
+      "domainDigest": null
+    },
+    {
+      "path": "output/agent-skill-oMGkYV/evidence/outcome-package.json",
+      "bytes": 373563,
+      "sha256": "0xbdf97a2391fc9a53341caac2720eef76ccba30965966444b9ba6f05e4ff4cd4f",
+      "domainDigest": "0xd68a5d9a9bca04d95e5389bf040a1e94043eda2bdc3cad58916aa189c4b68c26"
+    },
+    {
+      "path": "output/agent-skill-oMGkYV/evidence/replays.json",
+      "bytes": 1585,
+      "sha256": "0x416cfb54ceda479c3cac77636618e60389b429bce4d418ca0a88092241994ee8",
+      "domainDigest": null
+    },
+    {
+      "path": "output/agent-skill-oMGkYV/race/race-capital-package.json",
+      "bytes": 648715,
+      "sha256": "0xe99d43a005ac394cd568e7a42dfbc822286c09c0f30a02af11af4ae5fdc5c846",
+      "domainDigest": "0xb1a6a8eed76b3a98d12b29bb476378eb957eea00ac6d86d496885fbbf3f6389a"
+    },
+    {
+      "path": "output/agent-skill-oMGkYV/race/race.json",
+      "bytes": 1090052,
+      "sha256": "0x0fe47f0bcff1f7a05090cf018005ed7168c4eb55df464da2ad982326d5c6db28",
+      "domainDigest": null
+    }
+  ]
+}

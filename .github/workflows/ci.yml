@@ -240,6 +240,10 @@ jobs:
         run: |
           set -o pipefail
           npm run test:tower 2>&1 | tee output/control-tower-runtime.log
+      - name: Verify the external agent skill, strict adapter and actual competing consumers
+        run: |
+          set -o pipefail
+          npm run test:agent-skill 2>&1 | tee output/agent-skill-tests.log
       - name: Install isolated Control Tower browser test runtime
         run: |
           python3 -m venv "$AFTERCHECK_TOWER_VENV"
@@ -249,6 +253,10 @@ jobs:
         run: |
           set -o pipefail
           "$AFTERCHECK_TOWER_VENV/bin/python" scripts/test-control-tower.py --out output/control-tower-browser 2>&1 | tee output/control-tower-browser.log
+      - name: Inspect actual agent tool participation in the operator UI
+        run: |
+          set -o pipefail
+          "$AFTERCHECK_TOWER_VENV/bin/python" scripts/agent-skill/browser.py --out output/agent-skill-browser 2>&1 | tee output/agent-skill-browser.log
       - name: Retain controlled execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -275,6 +283,14 @@ jobs:
             output/capital-demo/demonstration-summary.json
             output/capital-demo/tomorrow-is-payday/evidence/
             output/capital-demo/independent-race-100/evidence/
+            output/agent-skill-tests.log
+            output/agent-adapter-*/acceptance.json
+            output/agent-adapter-*/gap-package.json
+            output/agent-skill-*/evidence/
+            output/agent-skill-*/race/race.json
+            output/agent-skill-*/race/race-capital-package.json
+            output/agent-skill-browser.log
+            output/agent-skill-browser/
             output/control-tower-runtime.log
             output/control-tower-browser.log
             output/control-tower-browser/

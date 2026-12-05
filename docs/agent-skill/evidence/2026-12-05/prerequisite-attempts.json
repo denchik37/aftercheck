@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "aftercheck.agent-skill-prerequisite-record.v1",
+  "recordedAt": "2026-12-05T13:06:49.888572+00:00",
+  "attempts": [
+    {
+      "tool": "codex-cli 0.172.0-alpha.2",
+      "result": "BLOCKED_BEFORE_MODEL_TURN",
+      "exitCode": 1,
+      "reason": "App-server startup required writes to read-only runtime state. No financial tools invoked.",
+      "originalStderrSha256": "d2634008486d1fcd20af0c684eceb2d332c493ac29aa535fe353125d42790e1d",
+      "publicLog": "Sanitized summary only; no runtime configuration or credentials published."
+    },
+    {
+      "tool": "initial Chromium wrapper",
+      "result": "FAILED_BEFORE_BROWSER_ASSERTIONS",
+      "checks": 0,
+      "reason": "Wrapper target executable unavailable.",
+      "originalSummarySha256": "96fc50a3bc3c711b7fb9a10ba22171e3aea9576ba74fcaef333750c07e438e22"
+    },
+    {
+      "tool": "Playwright browser dependency download",
+      "result": "UNAVAILABLE",
+      "reason": "Official CDN returned HTTP403. Isolated MIT @sparticuz/chromium158.0.0 supplied actual local test browser.",
+      "evidenceBasis": "Agent-observed actual prerequisite failure; no retained raw download log."
+    },
+    {
+      "tool": "unshare --net true",
+      "result": "UNAVAILABLE",
+      "exitCode": 1,
+      "reason": "Operation not permitted. Separate Linux seccomp networking prohibition subsequently passed."
+    }
+  ]
+}
