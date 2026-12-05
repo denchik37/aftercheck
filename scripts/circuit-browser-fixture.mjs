@@ -61,7 +61,7 @@ try{
     else if(command.kind==='stop')break;
     else if(command.kind!=='stats')throw new Error('FIXTURE_COMMAND_REJECTED');
     process.stdout.write(JSON.stringify({type:'result',id:command.id,calls:calls.length,tokenExchanges:calls.filter(c=>c.path==='/oauth/token').length,
-      starts:sessions.size,stopped:sessions.get(sessionId)?.status==='stopped',budget:transport.summary()})+'\n');
+      starts:sessions.size,stopped:sessions.get(sessionId)?.status==='stopped',budget:await transport.summary()})+'\n');
   }
 }catch(error){process.stderr.write(/^FIXTURE_[A-Z_]+$/.test(error?.message)?error.message+'\n':'FIXTURE_FAILED\n');process.exitCode=1;}
-finally{input.close();await server?.close();transport.close();await rm(directory,{recursive:true,force:true});}
+finally{input.close();await server?.close();await transport.close();await rm(directory,{recursive:true,force:true});}

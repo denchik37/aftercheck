@@ -7,6 +7,13 @@ account authorization and token exchange remain separate gates. See the
 [dated continuation record](CONTINUATION_2026-12-05.md) for the source-bound
 registration result, reconciled baseline and remaining acceptance work.
 
+The continuation adds a PostgreSQL ledger, one-way transfer of the existing
+qualification allowance, database-backed readiness, and an exact-source runtime
+packager. These are implementation and controlled-qualification results;
+no database or hosted Circuit service has been provisioned. Hosted account
+linking is held by default. See [hosted preparation](HOSTED_PREPARATION.md) and
+[ledger operations](LEDGER_OPERATIONS.md) before selecting any runtime topology.
+
 ## Repository baseline
 
 [`../../.do/app.yaml`](../../.do/app.yaml) and the
@@ -24,7 +31,11 @@ for the existing retained-evidence release. Its hostname is
 production callback is
 `https://aftercheck-control-tower-p5fhe.ondigitalocean.app/circuit/linked`.
 Provider allowlisting of this callback and genuine hosted account linking have
-not been established by the development registration observation. Preserve
+not been established. A subsequent fixed public probe on 5 December returned
+HTTP 400 `invalid_request` for this production URL; that response does not
+establish the reason for rejection. The exact development URL again returned
+HTTP 302. See the [retained observation](evidence/2026-12-05-continuation/public-interface.json).
+Preserve
 `http://127.0.0.1:4173/circuit/linked` as the development callback.
 
 The separate historical application at
@@ -87,6 +98,21 @@ trusted proxy addresses. Hosted startup requires a protected
 the deployed source. A verified public release can be supplied with
 `--public-directory`; only its checked manifest files are served.
 
+The PostgreSQL runtime selects `--database postgres` and takes its verified-TLS
+connection from protected `CIRCUIT_DATABASE_URL` and, where required,
+`CIRCUIT_DATABASE_CA` certificate text. It refuses to open against an absent or
+incompatible grant. Initialization is a separate operator-only transfer and
+never runs at service startup. Use a distinct restricted runtime database role.
+Code rollback must keep the same current authority data.
+
+Both the CLI and programmatic hosted constructor disable linking by default.
+The hosted enablement flag may be changed only after the actual security,
+registration and resource gates are established. Readiness checks database
+authority but makes no Circuit requests. An optional separate probe listener
+must be internal-only in the eventual provider specification. Memory-only
+permits and browser sessions are intentionally forgotten on restart; consumed
+requests and unresolved attempts persist in PostgreSQL.
+
 Before enabling it on an existing authorized Aftercheck host, establish:
 
 1. The actual resource, current deployment, final HTTPS origin, exact registered
@@ -121,17 +147,23 @@ configuration**. A single replica does not fix replacement durability.
 | Candidate | Required work | Cost/authorization status |
 | --- | --- | --- |
 | Existing dedicated Aftercheck runtime with persistent private filesystem | Verify actual resource and proxy, keep one durable ledger, run hosted acceptance | Availability and marginal cost unknown; do not assume such a resource exists |
-| App Platform web service plus a persistent transactional database | Implement and qualify a durable budget-store adapter; preserve atomic admission and uncertain attempts | New resources and charges require a concrete approved configuration |
+| App Platform web service plus a persistent transactional database | PostgreSQL adapter and restricted runtime preparation are implemented; actual account/proxy/storage/release qualification remains | New resources and charges require a concrete approved configuration |
 | Existing static site | Publish only reviewed viewer/replay assets | Cannot handle OAuth token exchange or store a provider permit |
 
 [Official pricing](https://docs.digitalocean.com/products/app-platform/details/pricing/)
-reviewed on 5 December 2026 lists `apps-s-1vcpu-0.5gb` at **$5/month** and a
-512 MB development database at **$7/month**. Their **$12/month sum** is an
-illustrative development configuration before applicable extra charges, not an
-account-specific quote, authorization or implemented deployment plan. The
+reviewed on 5 December 2026 lists `apps-s-1vcpu-0.5gb` at **$5/month**. The
+[managed PostgreSQL calculator](https://www.digitalocean.com/pricing/managed-databases)
+lists a one-node 1 GiB / 1 vCPU / 10 GiB configuration at **$15.15/month**.
+With a static component inside the paid app, the provisional total is
+**$20.15/month**, **$17.15/month above the recorded $3 static application**,
+before applicable overages and taxes. An authenticated account-specific estimate
+and explicit owner approval remain required; no such charge has been incurred.
+The
 [database guide](https://docs.digitalocean.com/products/app-platform/how-to/manage-databases/)
 describes dev databases as development-only and recommends managed databases for
-production. The current SQLite implementation has no PostgreSQL adapter.
+production. The cheaper development database is not the proposed production
+authority store. An already authorized compatible persistent resource could
+change the incremental cost, but its existence must be inspected.
 
 Do not treat object storage snapshots as an atomic cross-worker budget ledger or
 ship a temporary writable container merely to make the callback appear live.

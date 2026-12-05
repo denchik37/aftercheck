@@ -4,12 +4,6 @@ on:
   push:
     branches:
       - feat/circuit-runtime-preparation
-    paths:
-      - '.github/workflows/circuit-sdk-qualification.yml'
-      - 'integrations/circuit-advisory-agent/**'
-      - 'src/circuit-advisory-contracts.ts'
-      - 'scripts/check-circuit-advisory-sdk.mjs'
-      - 'scripts/circuit-advisory-sources.mjs'
 permissions:
   contents: read
 jobs:

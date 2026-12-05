@@ -1,5 +1,6 @@
 /* Circuit uses the existing Control Tower visual system and independent evidence scope. */
 .circuit-panel{--circuit-accent:#255d50;--circuit-soft:#edf5f1;color:var(--ink,#1d2925)}
+.circuit-panel .badge{flex-shrink:0;overflow-wrap:normal;word-break:normal}
 .circuit-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:24px}
 .circuit-heading h2{font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.04em;margin:8px 0 12px}
 .circuit-heading p{max-width:620px;color:var(--muted,#66736d);line-height:1.65;margin:0}

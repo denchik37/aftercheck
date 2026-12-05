@@ -1,27 +1,19 @@
 /** Circuit v0.1 transport. This module never selects an execution venue or interprets a financial result.
- * One private SQLite ledger counts every outbound attempt before dispatch, across processes/restarts.
+ * One authoritative private ledger counts reserved attempts before dispatch, across processes/restarts.
  * The only partner mutations implemented here are explicitly requested Paper session start/stop.
  */
-import {DatabaseSync} from 'node:sqlite';
-import {closeSync, constants, existsSync, lstatSync, mkdirSync, openSync, realpathSync} from 'node:fs';
-import {dirname, relative, resolve, sep} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {SqliteCircuitLedger} from './sqlite-ledger.ts';
+import {CircuitTransportError, type CircuitBudgetSummary, type CircuitLedger, type RequestKind} from './ledger.ts';
+export {CircuitTransportError, CIRCUIT_REQUEST_LIMIT, CIRCUIT_START_LIMIT, CIRCUIT_CLEANUP_RESERVE} from './ledger.ts';
+export type {CircuitBudgetSummary, CircuitLedger} from './ledger.ts';
 import {parseJson} from '../json-codec.ts';
 
 export const CIRCUIT_ORIGIN = 'https://api.circuit.org';
 export const CIRCUIT_CLIENT_ID = 'control-tower';
 export const CIRCUIT_API_VERSION = '0.1';
-export const CIRCUIT_REQUEST_LIMIT = 60;
-export const CIRCUIT_START_LIMIT = 2;
-export const CIRCUIT_CLEANUP_RESERVE = 2;
 export const CIRCUIT_MAX_RESPONSE_BYTES = 1_000_000;
 const UUID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const REQUEST_ID = /^[a-z0-9._:-]{1,128}$/i;
-const UNRESOLVED_STARTS = `SELECT a.idempotency_key,a.subject_id FROM circuit_attempts a
-  WHERE a.kind='start' AND a.outcome<>'succeeded'
-    AND NOT EXISTS (SELECT 1 FROM circuit_attempts b WHERE b.kind='start' AND b.idempotency_key=a.idempotency_key AND b.subject_id=a.subject_id AND b.outcome='succeeded')
-    AND NOT EXISTS (SELECT 1 FROM circuit_sessions s WHERE s.start_attempt=a.id)`;
-type RequestKind = 'token' | 'read' | 'start' | 'stop';
 type JsonRecord = Record<string, unknown>;
 
 export interface CircuitResult<T = unknown> {
@@ -33,14 +25,10 @@ export interface CircuitResult<T = unknown> {
   httpStatus: number;
 }
 export interface CircuitTokenData {access_token: string; token_type?: string; expires_in?: number;}
-export interface CircuitBudgetSummary {
-  requestLimit: number; requestsUsed: number; requestsRemaining: number;
-  startLimit: number; startAttempts: number; cleanupReserve: number;
-  startedSessionIds: string[]; stoppedSessionIds: string[]; unresolvedStartAttempts: number;
-  retryAfterMs: number | null;
-}
 export interface CircuitTransportOptions {
-  ledgerPath: string;
+  ledgerPath?: string;
+  /** One authoritative ledger, supplied by trusted server construction only. */
+  ledger?: CircuitLedger;
   /** Trusted dependency injection for controlled tests. Never read from imports or HTTP parameters. */
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
@@ -49,17 +37,6 @@ export interface CircuitTransportOptions {
 }
 export interface CircuitReadOptions {includeAgents?: boolean; sessionId?: string | null; chatId?: string | null; cursor?: string | null;}
 
-export class CircuitTransportError extends Error {
-  readonly code: string;
-  readonly httpStatus: number | null;
-  readonly requestId: string | null;
-  readonly retryAfterMs: number | null;
-  constructor(code: string, details: {httpStatus?: number | null; requestId?: string | null; retryAfterMs?: number | null} = {}) {
-    super(code); this.name = 'CircuitTransportError'; this.code = code;
-    this.httpStatus = details.httpStatus ?? null; this.requestId = details.requestId ?? null;
-    this.retryAfterMs = details.retryAfterMs ?? null;
-  }
-}
 function error(code: string): never {throw new CircuitTransportError(code);}
 function record(input: unknown): JsonRecord {
   if (!input || typeof input !== 'object' || Array.isArray(input)) error('CIRCUIT_RESPONSE_SCHEMA');
@@ -100,141 +77,26 @@ function statusCode(status: number): string {
     409:'CIRCUIT_CONFLICT',429:'CIRCUIT_RATE_LIMITED',503:'CIRCUIT_PROVIDER_UNAVAILABLE'} as Record<number,string>)[status] ?? 'CIRCUIT_PROVIDER_ERROR';
 }
 
-function privateLedgerPath(input: string): string {
-  if (typeof input !== 'string' || input.length === 0) error('CIRCUIT_LEDGER_PATH');
-  const path = resolve(input), directory = dirname(path);
-  const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-  const withinRepository = relative(repositoryRoot,path);
-  // Source and static output are never private storage. The existing ignored output/ tree is allowed.
-  if (!withinRepository.startsWith('..'+sep) && withinRepository !== '..' &&
-      !withinRepository.startsWith('output'+sep)) error('CIRCUIT_LEDGER_PUBLIC_PATH');
-  if (!existsSync(directory)) mkdirSync(directory, {recursive:true, mode:0o700});
-  const directoryInfo = lstatSync(directory);
-  if (!directoryInfo.isDirectory() || directoryInfo.isSymbolicLink() || realpathSync(directory) !== directory) error('CIRCUIT_LEDGER_PATH');
-  if (process.platform !== 'win32' && (directoryInfo.mode & 0o077) !== 0) error('CIRCUIT_LEDGER_PERMISSIONS');
-  for (const candidate of [path,`${path}-wal`,`${path}-shm`,`${path}-journal`]) {
-    if (!existsSync(candidate)) continue;
-    const info = lstatSync(candidate);
-    if (!info.isFile() || info.isSymbolicLink() || info.nlink !== 1) error('CIRCUIT_LEDGER_PATH');
-    if (process.platform !== 'win32' && (info.mode & 0o077) !== 0) error('CIRCUIT_LEDGER_PERMISSIONS');
-  }
-  const descriptor = openSync(path, constants.O_CREAT | constants.O_RDWR | (constants.O_NOFOLLOW ?? 0), 0o600);
-  closeSync(descriptor);
-  return path;
-}
-
-/** Durable request counters are not adjustable via runtime/user configuration. A new grant needs a reviewed amendment. */
-class QualificationLedger {
-  #db!: DatabaseSync;
-  #closed = false;
-  constructor(path: string) {
-    try {
-      this.#db = new DatabaseSync(privateLedgerPath(path), {timeout:1500, enableForeignKeyConstraints:true, allowExtension:false});
-      this.#db.exec('PRAGMA trusted_schema=OFF; PRAGMA synchronous=FULL; PRAGMA journal_mode=DELETE;');
-      this.#db.exec(`CREATE TABLE IF NOT EXISTS circuit_attempts (
-        id INTEGER PRIMARY KEY, kind TEXT NOT NULL CHECK(kind IN ('token','read','start','stop')),
-        started_at INTEGER NOT NULL, finished_at INTEGER, outcome TEXT NOT NULL CHECK(outcome IN ('reserved','succeeded','failed')),
-        http_status INTEGER, request_id TEXT, failure_code TEXT, idempotency_key TEXT, subject_id TEXT
-      ) STRICT;
-      CREATE TABLE IF NOT EXISTS circuit_sessions (
-        session_id TEXT PRIMARY KEY, start_attempt INTEGER NOT NULL REFERENCES circuit_attempts(id), stopped INTEGER NOT NULL CHECK(stopped IN (0,1))
-      ) STRICT;
-      CREATE TABLE IF NOT EXISTS circuit_ledger_version (singleton INTEGER PRIMARY KEY CHECK(singleton=1), version INTEGER NOT NULL CHECK(version=1)) STRICT;
-      INSERT OR IGNORE INTO circuit_ledger_version VALUES(1,1);
-      CREATE TABLE IF NOT EXISTS circuit_cooldown (singleton INTEGER PRIMARY KEY CHECK(singleton=1), until_ms INTEGER NOT NULL CHECK(until_ms>=0)) STRICT;
-      INSERT OR IGNORE INTO circuit_cooldown VALUES(1,0);`);
-    } catch (caught) {
-      try {this.#db.close();} catch {}
-      if (caught instanceof CircuitTransportError) throw caught;
-      throw new CircuitTransportError('CIRCUIT_LEDGER_UNAVAILABLE');
-    }
-  }
-  summary(at = Date.now()): CircuitBudgetSummary {
-    if (this.#closed) error('CIRCUIT_LEDGER_CLOSED');
-    const row = this.#db.prepare("SELECT COUNT(*) requests, COALESCE(SUM(kind='start'),0) starts FROM circuit_attempts").get() as {requests:number;starts:number};
-    const unresolved = this.#db.prepare(UNRESOLVED_STARTS).all();
-    const sessions = this.#db.prepare('SELECT session_id,stopped FROM circuit_sessions ORDER BY start_attempt').all() as {session_id:string;stopped:number}[];
-    const cooldown = this.#db.prepare('SELECT until_ms FROM circuit_cooldown WHERE singleton=1').get() as {until_ms:number};
-    return {requestLimit:CIRCUIT_REQUEST_LIMIT,requestsUsed:row.requests,requestsRemaining:Math.max(0,CIRCUIT_REQUEST_LIMIT-row.requests),
-      startLimit:CIRCUIT_START_LIMIT,startAttempts:row.starts,cleanupReserve:CIRCUIT_CLEANUP_RESERVE,
-      startedSessionIds:sessions.map(x=>x.session_id),stoppedSessionIds:sessions.filter(x=>x.stopped===1).map(x=>x.session_id),unresolvedStartAttempts:unresolved.length,
-      retryAfterMs:cooldown.until_ms>at?cooldown.until_ms-at:null};
-  }
-  reserve(kind: RequestKind, at: number, idempotencyKey: string | null, sessionId: string | null): number {
-    try {
-      this.#db.exec('BEGIN IMMEDIATE');
-      const current = this.summary(at);
-      if (current.retryAfterMs !== null) throw new CircuitTransportError('CIRCUIT_RATE_LIMITED',{retryAfterMs:current.retryAfterMs});
-      const maximum = kind === 'stop' ? CIRCUIT_REQUEST_LIMIT : CIRCUIT_REQUEST_LIMIT-CIRCUIT_CLEANUP_RESERVE;
-      if (current.requestsUsed >= maximum) error('CIRCUIT_REQUEST_BUDGET_EXHAUSTED');
-      if (kind === 'start' && current.startAttempts >= CIRCUIT_START_LIMIT) error('CIRCUIT_SESSION_BUDGET_EXHAUSTED');
-      if (kind === 'start' && current.unresolvedStartAttempts>0) {
-        const unresolved = this.#db.prepare(UNRESOLVED_STARTS).all() as {idempotency_key:string;subject_id:string}[];
-        if (unresolved.some(attempt=>attempt.idempotency_key!==idempotencyKey || attempt.subject_id!==sessionId)) error('CIRCUIT_START_UNRESOLVED');
-      }
-      if (kind === 'stop' && !current.startedSessionIds.includes(sessionId!)) error('CIRCUIT_SESSION_NOT_OWNED');
-      if (idempotencyKey) {
-        const previous = this.#db.prepare('SELECT kind,subject_id FROM circuit_attempts WHERE idempotency_key=? LIMIT 1').get(idempotencyKey) as {kind:string;subject_id:string|null}|undefined;
-        // Explicit retries with unchanged identifiers are safe; an implicit new session may never reuse a key.
-        if (previous && (previous.kind !== kind || previous.subject_id !== sessionId)) error('CIRCUIT_IDEMPOTENCY_CONFLICT');
-      }
-      const inserted = this.#db.prepare("INSERT INTO circuit_attempts(kind,started_at,outcome,idempotency_key,subject_id) VALUES(?,?,'reserved',?,?)").run(kind,at,idempotencyKey,sessionId);
-      this.#db.exec('COMMIT');
-      return Number(inserted.lastInsertRowid);
-    } catch (caught) {
-      try {this.#db.exec('ROLLBACK');} catch {}
-      if (caught instanceof CircuitTransportError) throw caught;
-      throw new CircuitTransportError('CIRCUIT_LEDGER_UNAVAILABLE');
-    }
-  }
-  finish(id: number, at: number, outcome: 'succeeded'|'failed', httpStatus: number|null, requestId: string|null, failureCode: string|null): void {
-    try {this.#db.prepare('UPDATE circuit_attempts SET finished_at=?,outcome=?,http_status=?,request_id=?,failure_code=? WHERE id=? AND outcome=\'reserved\'').run(at,outcome,httpStatus,requestId,failureCode,id);}
-    catch {throw new CircuitTransportError('CIRCUIT_LEDGER_UNAVAILABLE');}
-  }
-  rememberSession(id: number, sessionId: string, stopped: boolean): void {
-    try {this.#db.prepare('INSERT INTO circuit_sessions VALUES(?,?,?) ON CONFLICT(session_id) DO NOTHING').run(sessionId,id,stopped?1:0);}
-    catch {throw new CircuitTransportError('CIRCUIT_LEDGER_UNAVAILABLE');}
-  }
-  markStopped(sessionId: string): void {
-    try {this.#db.prepare('UPDATE circuit_sessions SET stopped=1 WHERE session_id=?').run(sessionId);}
-    catch {throw new CircuitTransportError('CIRCUIT_LEDGER_UNAVAILABLE');}
-  }
-  sessionAgentId(sessionId: string): string {
-    try {
-      const row = this.#db.prepare(`SELECT a.subject_id AS agent_id FROM circuit_sessions s
-        JOIN circuit_attempts a ON a.id=s.start_attempt AND a.kind='start' WHERE s.session_id=?`).get(sessionId) as {agent_id:string}|undefined;
-      if (!row) error('CIRCUIT_SESSION_NOT_OWNED');
-      if (typeof row.agent_id !== 'string' || !UUID.test(row.agent_id)) error('CIRCUIT_LEDGER_UNAVAILABLE');
-      return row.agent_id;
-    } catch (caught) {
-      if (caught instanceof CircuitTransportError) throw caught;
-      throw new CircuitTransportError('CIRCUIT_LEDGER_UNAVAILABLE');
-    }
-  }
-  cooldown(until: number): void {
-    try {this.#db.prepare('UPDATE circuit_cooldown SET until_ms=MAX(until_ms,?) WHERE singleton=1').run(until);}
-    catch {throw new CircuitTransportError('CIRCUIT_LEDGER_UNAVAILABLE');}
-  }
-  close(): void {if (!this.#closed) {this.#closed=true;this.#db.close();}}
-}
 
 export class CircuitTransport {
-  #ledger: QualificationLedger;
+  #ledger: CircuitLedger;
   #fetch: typeof fetch;
   #timeout: number;
   #now: () => number;
+  #closed = false;
   constructor(options: CircuitTransportOptions) {
     this.#timeout = options.timeoutMs ?? 12_000;
     if (!Number.isSafeInteger(this.#timeout) || this.#timeout < 1 || this.#timeout > 30_000) error('CIRCUIT_INVALID_TIMEOUT');
     this.#now = options.now ?? Date.now;
     clockValue(this.#now);
     this.#fetch = options.fetchImpl ?? fetch;
-    this.#ledger = new QualificationLedger(options.ledgerPath);
+    if ((options.ledgerPath === undefined) === (options.ledger === undefined)) error('CIRCUIT_LEDGER_CONFIGURATION');
+    this.#ledger = options.ledger ?? new SqliteCircuitLedger(options.ledgerPath!);
   }
-  summary(): CircuitBudgetSummary {return this.#ledger.summary(clockValue(this.#now));}
-  close(): void {this.#ledger.close();}
+  async summary(): Promise<CircuitBudgetSummary> {return await this.#ledger.summary(clockValue(this.#now));}
+  async close(): Promise<void> {if(!this.#closed){this.#closed=true;await this.#ledger.close();}}
 
-  async exchangeCode(input: {code: string; codeVerifier: string; redirectUri: string; clientId?: string}): Promise<CircuitResult<CircuitTokenData>> {
+  async exchangeCode(input: {code: string; codeVerifier: string; redirectUri: string; clientId?: string}, beforeDispatch?: ()=>void): Promise<CircuitResult<CircuitTokenData>> {
     if ((input.clientId ?? CIRCUIT_CLIENT_ID) !== CIRCUIT_CLIENT_ID) error('CIRCUIT_APP_ID');
     if (typeof input.code !== 'string' || !/^[\x21-\x7e]{1,2048}$/.test(input.code)) error('CIRCUIT_INVALID_CODE');
     if (typeof input.codeVerifier !== 'string' || !/^[A-Za-z0-9._~-]{43,128}$/.test(input.codeVerifier)) error('CIRCUIT_INVALID_VERIFIER');
@@ -254,9 +116,9 @@ export class CircuitTransport {
         result.expires_in = raw.expires_in as number;
       }
       return result;
-    });
+    },beforeDispatch);
   }
-  async read(permit: string, input: CircuitReadOptions = {}): Promise<CircuitResult> {
+  async read(permit: string, input: CircuitReadOptions = {}, beforeDispatch?: ()=>void): Promise<CircuitResult> {
     secret(permit);
     const query = new URLSearchParams();
     if (input.includeAgents !== undefined && typeof input.includeAgents !== 'boolean') error('CIRCUIT_INVALID_QUERY');
@@ -267,9 +129,9 @@ export class CircuitTransport {
       if (!input.sessionId || typeof input.cursor !== 'string' || input.cursor.length < 1 || input.cursor.length > 1024 || /[\x00-\x1f\x7f]/.test(input.cursor)) error('CIRCUIT_INVALID_QUERY');
       query.set('cursor',input.cursor);
     }
-    return this.#request('read','/partner/v0.1'+(query.size?'?'+query.toString():''),{method:'GET',headers:{authorization:'Bearer '+permit}},null,null,record);
+    return this.#request('read','/partner/v0.1'+(query.size?'?'+query.toString():''),{method:'GET',headers:{authorization:'Bearer '+permit}},null,null,record,beforeDispatch);
   }
-  async startPaper(permit: string, input: {agentId: string; idempotencyKey: string}): Promise<CircuitResult> {
+  async startPaper(permit: string, input: {agentId: string; idempotencyKey: string}, beforeDispatch?: ()=>void): Promise<CircuitResult> {
     secret(permit);uuid(input.agentId);uuid(input.idempotencyKey);
     return this.#request('start','/partner/v0.1',{method:'POST',headers:{authorization:'Bearer '+permit,'content-type':'application/json','idempotency-key':input.idempotencyKey},
       body:JSON.stringify({kind:'start',agentId:input.agentId,walletId:null,amount:null})},input.idempotencyKey,input.agentId,data=>{
@@ -278,26 +140,35 @@ export class CircuitTransport {
       sessionStatus(value.status);
       uuid(value.id);
       return value;
-    });
+    },beforeDispatch);
   }
-  async stopPaper(permit: string, input: {sessionId: string; idempotencyKey: string}): Promise<CircuitResult> {
+  async stopPaper(permit: string, input: {sessionId: string; idempotencyKey: string}, beforeDispatch?: ()=>void): Promise<CircuitResult> {
     secret(permit);uuid(input.sessionId);uuid(input.idempotencyKey);
-    const expectedAgentId = this.#ledger.sessionAgentId(input.sessionId);
+    const expectedAgentId = await this.#ledger.sessionAgentId(input.sessionId);
     return this.#request('stop','/partner/v0.1',{method:'POST',headers:{authorization:'Bearer '+permit,'content-type':'application/json','idempotency-key':input.idempotencyKey},
       body:JSON.stringify({kind:'stop',sessionId:input.sessionId})},input.idempotencyKey,input.sessionId,data=>{
       const value = record(data);
       if (value.kind !== 'session' || value.walletId !== null || value.id !== input.sessionId || value.agentId !== expectedAgentId) error('CIRCUIT_PAPER_SESSION_IDENTITY');
       sessionStatus(value.status);
       return value;
-    });
+    },beforeDispatch);
   }
-  async #request<T>(kind: RequestKind, path: string, init: RequestInit, idempotencyKey: string|null, sessionId: string|null, validate: (data: unknown)=>T): Promise<CircuitResult<T>> {
-    const started = clockValue(this.#now), requestNumber = this.#ledger.reserve(kind,started,idempotencyKey,sessionId);
+  async #request<T>(kind: RequestKind, path: string, init: RequestInit, idempotencyKey: string|null, sessionId: string|null, validate: (data: unknown)=>T, beforeDispatch?: ()=>void): Promise<CircuitResult<T>> {
+    if(this.#closed)error('CIRCUIT_LEDGER_CLOSED');
+    if(beforeDispatch!==undefined&&typeof beforeDispatch!=='function')error('CIRCUIT_DISPATCH_GUARD');
+    const started = clockValue(this.#now), requestNumber = await this.#ledger.reserve(kind,started,idempotencyKey,sessionId);
     const controller = new AbortController();
     let response: Response|undefined, requestId: string|null = null, timedOut = false;
     let timer: ReturnType<typeof setTimeout>;
     const deadline = new Promise<never>((_,reject)=>{timer=setTimeout(()=>{timedOut=true;controller.abort();reject(new CircuitTransportError('CIRCUIT_TIMEOUT'));},this.#timeout);});
     const dispatch = async (): Promise<T> => {
+      if(this.#closed)error('CIRCUIT_LEDGER_CLOSED');
+      // A remote reserve yields control. Revalidate the original operator/session
+      // immediately before dispatch, without any asynchronous gap afterwards.
+      try{beforeDispatch?.();}catch(caught){
+        const code=(caught as {message?:unknown})?.message;
+        throw new CircuitTransportError(typeof code==='string'&&/^CIRCUIT_[A-Z0-9_]{1,100}$/.test(code)?code:'CIRCUIT_DISPATCH_REJECTED');
+      }
       response = await this.#fetch(CIRCUIT_ORIGIN+path,{...init,redirect:'error',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal,
         headers:{accept:'application/json',...init.headers}});
       if (response.redirected || (response.url && new URL(response.url).origin !== CIRCUIT_ORIGIN)) error('CIRCUIT_REDIRECT_REFUSED');
@@ -331,17 +202,18 @@ export class CircuitTransport {
     };
     try {
       const data = await Promise.race([dispatch(),deadline]);
+      clearTimeout(timer!);
       const finished = clockValue(this.#now);
       if (kind === 'start') {
         const session = record(data);
-        this.#ledger.rememberSession(requestNumber,session.id as string,confirmedStopped(session));
-      } else if (kind === 'stop' && confirmedStopped(record(data))) this.#ledger.markStopped(sessionId!);
-      this.#ledger.finish(requestNumber,finished,'succeeded',response!.status,requestId,null);
+        await this.#ledger.rememberSession(requestNumber,session.id as string,confirmedStopped(session));
+      } else if (kind === 'stop' && confirmedStopped(record(data))) await this.#ledger.markStopped(sessionId!);
+      await this.#ledger.finish(requestNumber,finished,'succeeded',response!.status,requestId,null);
       return {data,requestId,observedAt:Math.floor(finished/1000),requestNumber,httpStatus:response!.status};
     } catch (caught) {
       const failure = timedOut ? new CircuitTransportError('CIRCUIT_TIMEOUT') : caught instanceof CircuitTransportError ? caught : new CircuitTransportError('CIRCUIT_TRANSPORT_ERROR');
-      if ([429,503].includes(failure.httpStatus??0) && failure.retryAfterMs!==null) this.#ledger.cooldown(Math.min(Number.MAX_SAFE_INTEGER,clockValue(this.#now)+failure.retryAfterMs));
-      this.#ledger.finish(requestNumber,clockValue(this.#now),'failed',response?.status??null,requestId,failure.code);
+      if ([429,503].includes(failure.httpStatus??0) && failure.retryAfterMs!==null) await this.#ledger.cooldown(Math.min(Number.MAX_SAFE_INTEGER,clockValue(this.#now)+failure.retryAfterMs));
+      await this.#ledger.finish(requestNumber,clockValue(this.#now),'failed',response?.status??null,requestId,failure.code);
       throw failure;
     } finally {
       clearTimeout(timer!);controller.abort();

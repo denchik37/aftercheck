@@ -22,6 +22,10 @@ jobs:
           node --version | tee output/node-version.txt
       - name: Install from lockfile
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Qualify Circuit PostgreSQL authority and verified TLS
+        run: |
+          set -o pipefail
+          node scripts/circuit/postgres-ci.mjs 2>&1 | tee output/circuit-postgres.log
       - name: Validate DigitalOcean app-spec schema without credentials
         run: |
           set -o pipefail

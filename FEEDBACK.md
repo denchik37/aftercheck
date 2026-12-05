@@ -489,3 +489,30 @@ cannot prove that a missing session stopped. The [dated acceptance record](docs/
 preserves the source, failed development checks and corrections, final CI and
 the distinction between synthetic qualification and still-unperformed genuine
 provider/hosted qualification.
+# Circuit continuation: 5 December 2026
+
+The current public authorization entry accepts `control-tower` with the exact
+numeric-loopback callback. The dedicated production callback returned HTTP 400
+`invalid_request` in a separate fixed, unauthenticated probe. That result does
+not identify the provider's reason; completed linking and hosted acceptance
+remain separate from registration entry. The current partner OpenAPI is still
+API 0.1 with the previously reviewed byte digest.
+
+The official SDK describes outbound HTTPS, process/event identities and a stop
+operation. A bounded, no-money-action evidence-feedback agent is prepared for
+type qualification against the actual pinned declarations. Its incomplete
+proposal can only consume a bound UNKNOWN/UNSUPPORTED + WAIT response. SDK
+process identity has not been equated with a partner session, and no genuine
+consumed-feedback claim follows from controlled tests or typechecking.
+
+App Platform's ephemeral filesystem cannot retain the existing qualification
+ledger safely. Hosted preparation therefore uses transactional PostgreSQL,
+keeps the original global allowance, checks authority before opening the
+listener, and rechecks session authorization after asynchronous admission and
+before provider dispatch. A restart forgets permits but must preserve consumed
+requests and unresolved attempts. Deployment and genuine hosted acceptance
+remain explicit gates.
+
+At this checkpoint there have been zero authenticated provider qualification
+requests and zero genuine Paper starts in this continuation. Controlled tests
+remain labeled synthetic. Final demo integration is deferred.
