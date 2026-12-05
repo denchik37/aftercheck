@@ -1,6 +1,8 @@
 {
   "schemaVersion": "aftercheck.circuit-acceptance.v1",
   "recordedAt": "2026-12-05T09:55:26Z",
+  "recordScope": "ORIGINAL_IMPLEMENTATION_CAPTURE_WITH_SEPARATE_SUBSEQUENT_OBSERVATIONS",
+  "continuationRecord": "CONTINUATION_2026-12-05.md",
   "implementationSourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
   "profile": "CIRCUIT_PARTNER_0_1_PAPER_OBSERVATION",
   "apiVersion": "0.1",
@@ -48,7 +50,32 @@
       "limitations": "No registration confirmation was available; no genuine authorization exchange was attempted.",
       "acceptanceStatus": "Blocked",
       "deploymentStatus": "NOT_DEPLOYED",
-      "liveProviderAccepted": false
+      "liveProviderAccepted": false,
+      "subsequentObservations": [
+        {
+          "observedAt": "2026-12-05T17:07:33Z",
+          "sourceSha": "6494d8c23a38580b41c73be0a3908d4d4eef92c4",
+          "scope": "DEVELOPMENT_AUTHORIZATION_ENTRY_POINT_ONLY",
+          "status": "Verified live, scoped",
+          "applicationId": "control-tower",
+          "returnUrl": "http://127.0.0.1:4173/circuit/linked",
+          "testCommand": "python3 heredoc in .github/workflows/circuit-registration-observation.yml at the recorded source SHA",
+          "actualExecutionResult": "Registered candidate returned HTTP 302 to a Circuit origin without a reported known OAuth error. Invalid-client control returned HTTP 400 invalid_client. Neither redirect following nor token exchange occurred.",
+          "independentExpectedResult": "The registered application and exact development redirect enter Circuit authorization while an unregistered client is rejected.",
+          "evidence": {
+            "path": "evidence/2026-12-05-continuation/registration-entry.json",
+            "sha256": "e71775b5ea4c1cfa7475e34ee9f8a3b325a1baa34943d8eb8f0d52d64d429c05"
+          },
+          "relevantCiRun": "https://github.com/denchik37/aftercheck/actions/runs/47545975253",
+          "environment": "LIVE_PUBLIC_CIRCUIT_AUTHORIZATION_ENTRY_POINT",
+          "unauthenticatedAuthorizationRequests": 2,
+          "authenticatedPartnerRequests": 0,
+          "paperStarts": 0,
+          "limitations": "No completed account linking, approval-screen display-name check, authenticated partner observation or production callback acceptance. The original gate record remains preserved; this subcase does not establish full CI-01 acceptance.",
+          "acceptanceStatus": "DEVELOPMENT_ENTRY_POINT_ACCEPTED_ONLY",
+          "deploymentStatus": "NOT_DEPLOYED"
+        }
+      ]
     },
     {
       "id": "CI-02",

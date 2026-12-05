@@ -1,6 +1,24 @@
 # F5 Circuit readiness — 5 December 2026
 
-## Result
+## Continuation update
+
+The [F5.1–F5.4 continuation record](CONTINUATION_2026-12-05.md) supersedes this
+earlier record's pending-registration and historical-host assumptions. The
+registered development authorization entry point has been observed live with
+a negative control; genuine approval, callback exchange and Paper activity
+remain unexecuted. Current-main reconciliation is recorded separately from
+the original controlled implementation and its retained evidence.
+
+The dedicated public origin is
+`https://aftercheck-control-tower-p5fhe.ondigitalocean.app/`. Static publication
+does not establish an authenticated Circuit service. Use the updated
+[deployment runbook](DEPLOYMENT.md) for current URLs and local startup.
+
+Final demo integration is deferred to a separate later workstream. The previous
+demo material below remains a dated historical record; it is not acceptance of
+a final presentation or an instruction to change the current storyline.
+
+## Original implementation result
 
 The optional Circuit integration is implemented and qualified against controlled
 synthetic provider responses. It is not yet a genuinely linked or deployed

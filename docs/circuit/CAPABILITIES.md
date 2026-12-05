@@ -1,5 +1,24 @@
 # Circuit capability qualification
 
+## Continuation update — 5 December 2026
+
+The `control-tower` authorization entry point was observed accepting the exact
+`http://127.0.0.1:4173/circuit/linked` callback at 17:07 UTC: HTTP 302 to a Circuit
+origin, while an invalid-client negative control returned HTTP 400
+`invalid_client`. This is **Observed live, scoped to the unauthenticated entry
+point**. No redirect was followed, no code was exchanged and no authenticated
+partner request or genuine Paper start was made. It does not close CI-02 or the
+hosted portion of CI-01.
+
+The intended production origin is now the dedicated
+`https://aftercheck-control-tower-p5fhe.ondigitalocean.app`; its exact callback
+remains separately unqualified. The [continuation record](CONTINUATION_2026-12-05.md)
+contains the executed evidence and the current baseline. The initial source
+review below is preserved as an earlier checkpoint; its pending-registration
+and historical-host assumptions are superseded by this update.
+
+## Original implementation source review
+
 **Source review: 5 December 2026. Partner API: 0.1.** This record distinguishes
 published provider semantics from executed integration acceptance. No successful
 authenticated Circuit exchange, account linking or Paper session is established

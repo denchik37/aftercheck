@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "aftercheck.circuit-registration-observation.v1",
+  "observedAt": "2026-12-05T17:07:33Z",
+  "sourceSha": "6494d8c23a38580b41c73be0a3908d4d4eef92c4",
+  "sourceWorkflow": ".github/workflows/circuit-registration-observation.yml",
+  "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47545975253",
+  "ciJob": "https://github.com/denchik37/aftercheck/actions/runs/47545975253/job/145754555103",
+  "environment": "GITHUB_ACTIONS_PUBLIC_CIRCUIT_AUTHORIZATION_ENTRY_POINT",
+  "applicationId": "control-tower",
+  "redirectUri": "http://127.0.0.1:4173/circuit/linked",
+  "issuer": "https://api.circuit.org",
+  "endpointPath": "/oauth/authorize",
+  "method": "GET",
+  "authorizationRequest": {
+    "responseType": "code",
+    "scope": "",
+    "pkceMethod": "S256",
+    "freshStateAndVerifierGeneratedPerRequest": true
+  },
+  "independentExpectedResult": "The registered application and exact development redirect enter Circuit authorization; a deliberately unregistered client is rejected before authorization.",
+  "observations": [
+    {
+      "case": "registered_candidate",
+      "httpStatus": 302,
+      "redirectClass": "circuit",
+      "reportedKnownOAuthError": null,
+      "displayNamePresentInResponseBody": false,
+      "bodyTruncated": false,
+      "redirectFollowed": false,
+      "tokenExchange": false
+    },
+    {
+      "case": "negative_control",
+      "httpStatus": 400,
+      "reportedKnownOAuthError": "invalid_client",
+      "displayNamePresentInResponseBody": false,
+      "bodyTruncated": false,
+      "redirectFollowed": false,
+      "tokenExchange": false
+    }
+  ],
+  "requestAccounting": {
+    "unauthenticatedAuthorizationRequests": 2,
+    "authenticatedPartnerRequests": 0,
+    "paperSessionStarts": 0
+  },
+  "acceptance": "VERIFIED_LIVE_SCOPED_AUTHORIZATION_ENTRY_POINT",
+  "limitations": [
+    "No user approval, callback processing, authorization-code exchange or authenticated partner observation occurred.",
+    "The production redirect was not part of this test.",
+    "The application display name was not observed on an approval screen.",
+    "This observation does not establish a deployed Circuit backend or completed account linking."
+  ],
+  "retention": "Sanitized projection of the two published CI result records. No generated state, verifier, full redirect URL, response body or reusable authorization material is retained."
+}

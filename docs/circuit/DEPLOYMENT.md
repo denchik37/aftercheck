@@ -1,27 +1,37 @@
 # Circuit deployment boundary and runbook
 
-**5 December 2026: hosted Circuit qualification is unestablished.** The current
-repository specification is a static retained-evidence release. It does not host
-an authenticated Circuit callback or credential-bearing API. The actual current
-DigitalOcean account resources, deployed revision, price and callback behavior
-were not authenticated during this qualification. No new resource, paid plan or
-deployment is established by this document.
+**Updated 5 December 2026: the dedicated public Control Tower release is static;
+hosted Circuit linking remains unqualified.** The registration entry point for
+the exact development callback has been observed successfully. A completed
+account authorization and token exchange remain separate gates. See the
+[dated continuation record](CONTINUATION_2026-12-05.md) for the source-bound
+registration result, reconciled baseline and remaining acceptance work.
 
 ## Repository baseline
 
 [`../../.do/app.yaml`](../../.do/app.yaml) and the
-[deploy template](../../.do/deploy.template.yaml) describe the `inspector` Static
-Site, build `build/public`, and `release/digitalocean` source branch.
-[`release-policy.json`](../../.do/release-policy.json) has `enabled: false` at the
-reviewed baseline. That setting describes repository promotion behavior; it is
-not proof that provider-side auto-deploy is disabled or enabled.
+[deploy template](../../.do/deploy.template.yaml) describe the dedicated
+`aftercheck-control-tower` application and `control-tower` Static Site, build
+`build/public`, and `release/digitalocean` source branch.
+[`release-policy.json`](../../.do/release-policy.json) has `enabled: true` at the
+reconciled baseline. Its exact-source CI, public acceptance and rollback checks
+must be preserved. The static release branch is not an implicit backend release
+or authorization to deploy new components.
 
 The [public-delivery runbook](../releases/PUBLIC_DELIVERY.md) remains authoritative
 for the existing retained-evidence release. Its hostname is
-`https://aftercheck-g4nsb.ondigitalocean.app/`. The selected Circuit path is
-`/circuit/linked`; both final origin and provider allowlisting must be confirmed
-before claiming a working hosted callback. Do not replace the accepted public
-release or alter release references to manufacture deployment completion.
+`https://aftercheck-control-tower-p5fhe.ondigitalocean.app/`. The intended exact
+production callback is
+`https://aftercheck-control-tower-p5fhe.ondigitalocean.app/circuit/linked`.
+Provider allowlisting of this callback and genuine hosted account linking have
+not been established by the development registration observation. Preserve
+`http://127.0.0.1:4173/circuit/linked` as the development callback.
+
+The separate historical application at
+`https://aftercheck-g4nsb.ondigitalocean.app/` is not the F5 deployment target.
+Do not repurpose it or manually advance release references. The current public
+application may expose offline Circuit evidence replay; it must not advertise
+account connection until the authenticated backend is separately qualified.
 
 ## Local use
 
@@ -56,12 +66,14 @@ work, but the other application screens are not served. The existing local
 Control Tower already serves those screens and needs no separate public build.
 
 Run only one service on that port. Use the same qualification ledger across
-restarts; do not create fresh files to evade consumed limits. Circuit's current
-documentation explicitly names HTTP `localhost`; acceptance of the selected
-`127.0.0.1` return URL remains a provider dependency. The existing Control Tower
-loopback policy is preserved.
+restarts; do not create fresh files to evade consumed limits. The registered
+numeric-loopback callback passed the public authorization-entry check described
+in the [continuation record](CONTINUATION_2026-12-05.md). An alternate `localhost`
+URL is a different exact registration; do not substitute it. The browser
+approving Circuit must reach the same local process at `127.0.0.1:4173`.
+A remote browser's loopback address is not the operator's machine.
 
-Once registration permits genuine linking, approve with every wallet unselected.
+For genuine linking, approve with every wallet unselected.
 Inspect the returned empty-wallet connection before any Paper test. Use explicit
 refresh, start one confirmed Paper-compatible public strategy, inspect bounded
 activity, stop it and retain the actual stop response. No automated test in this
