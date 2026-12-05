@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "aftercheck.manual-browser-observation.v1",
+  "observedAt": "2026-12-05T20:06:25Z",
+  "environment": "CONNECTED_OPERATOR_BROWSER_PUBLIC_HTTPS",
+  "origin": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app",
+  "path": "/",
+  "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+  "sourceIdentityEvidence": "Exact source SHA displayed by the release footer, matching the previously accepted public release.",
+  "method": "Read the actual visible page after the initial load and one deliberate reload had both reported the replay deadline. This retained observation re-read the resulting page without another reload.",
+  "result": "FAILED",
+  "failureCode": "PUBLIC_REPLAY_TIME_LIMIT",
+  "visibleState": "Verification unavailable",
+  "visibleMessage": "The demonstration could not establish its source-bound evidence. PUBLIC_REPLAY_TIME_LIMIT. Use the repository or the full local application; no replacement results are shown.",
+  "expectedResult": "The original retained record is completely recomputed within the existing deadline and the verified treasury display becomes available.",
+  "configuredWorkerDeadlineMs": 45000,
+  "measuredWallTimeMs": null,
+  "pageVisibilityPreviouslyObserved": "visible",
+  "financialResultsAccepted": false,
+  "replacementResultsShown": false,
+  "limitations": [
+    "This is a manual browser observation, not an instrumented timing capture or a provider deployment-control-plane response.",
+    "The observation establishes a failure in this connected browser. It does not establish that every browser or the controlled CI environment fails.",
+    "Separate controlled startup profiling succeeded on the same source. Those results do not override this failure or establish its cause.",
+    "No conclusion about browser extensions, module-load latency or device performance is established.",
+    "The pending F5 branch had not changed the relevant public replay or financial core source when this baseline was observed.",
+    "No provider permit, private account activity or browser extension details are retained."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "sourceBaseSha": "b81ecc8ce95b79b4d93bad4f1a7679b6fee91985",
+  "workingTreeDirty": true,
+  "testSourceSha256": "7d1e0ae8f4e3822b8fae456be892446fa629c4727fe2799a906a21bed990817b",
+  "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/replay-local-validation.test.mjs",
+  "actualResult": {
+    "exitCode": 1,
+    "tests": 4,
+    "passed": 3,
+    "failed": 1
+  },
+  "classification": "TEST_EXPECTATION_PROTOTYPE_MISMATCH",
+  "failure": "Line17 compared strict-parser null-prototype objects against a JSON.parse fixture using deepStrictEqual. Financial content parity was already established separately by exact serialized hashes.",
+  "correction": "Compare exact canonical JSON and retain explicit ownership/freezing/mutation assertions."
+}

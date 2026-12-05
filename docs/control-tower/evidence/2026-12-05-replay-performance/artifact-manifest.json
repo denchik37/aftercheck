@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "aftercheck.artifact-retention.v1",
+  "scope": "Public replay performance observations and original controlled harnesses; no provider credentials or private browser contents.",
+  "artifacts": [
+    {
+      "path": "baseline-b81-browser.json",
+      "bytes": 18017,
+      "sha256": "1e5a495ee03851ede6a10898717db10f33f7f6ad0e69e2413a919d4e9c553c93"
+    },
+    {
+      "path": "baseline-b81-node.json",
+      "bytes": 857,
+      "sha256": "ec91af43596b4f237d1c663041913584952dcd136401a1f2b1e4c2bebc48f92a"
+    },
+    {
+      "path": "baseline-controlled-browser.json",
+      "bytes": 18061,
+      "sha256": "3da91fed875503c24260d2c8fa9fab074402c1bf973093e4579abfbdd564f37e"
+    },
+    {
+      "path": "baseline-cpu-summary.json",
+      "bytes": 10989,
+      "sha256": "4d87d1fc59aaa13033b365aecbab06fab35203810cf8e09c1874366062541e6c"
+    },
+    {
+      "path": "baseline-prefix-cost.json",
+      "bytes": 952,
+      "sha256": "2c3c00bfd7ffcda28bdcde6e67a01825daa632a7909ca7a442e5c5e2fc200f1f"
+    },
+    {
+      "path": "candidate-c0d-browser.json",
+      "bytes": 18033,
+      "sha256": "82906dafc48df6eba9517b53cd25b1d0a0447c91a29b3a3b8bc4aca760b80174"
+    },
+    {
+      "path": "candidate-c0d-node.json",
+      "bytes": 850,
+      "sha256": "db6145c0a3e7f8b4db64c0b9af728f1c2cf078514e204057a4af135393dcff61"
+    },
+    {
+      "path": "candidate-development-node.json",
+      "bytes": 849,
+      "sha256": "e85535f262b44fafdc2c6bfe12755349c92ee8fc93e2068535b436c80701cbd8"
+    },
+    {
+      "path": "harness/measure-replay.mts",
+      "bytes": 1618,
+      "sha256": "7bb1d2f09a880131a457bc52f4bf57e821b9a4e3298580a07429f8d7312ce8a2"
+    },
+    {
+      "path": "harness/public-startup-diagnostic.py",
+      "bytes": 3279,
+      "sha256": "edb1a00f6c1d06d0ea723317f9e6c79ee2d83ae6dbcb0230dcebde53dfa938bb"
+    },
+    {
+      "path": "local-qualification.json",
+      "bytes": 2006,
+      "sha256": "6bc8dc3da8d346f010891a186695b5a25668819b1b811daaf7edb4632d3dca7a"
+    },
+    {
+      "path": "owner-browser-baseline.json",
+      "bytes": 2090,
+      "sha256": "21a0eb60fd11bbbbdf07784ef3025fce68ccfd5cd3e3d3628757bd4ab4ac5226"
+    },
+    {
+      "path": "performance-parity-summary.json",
+      "bytes": 1845,
+      "sha256": "df064d4aa979a719cf32f92cd7adcd25a2c4e6040b3b7daf8386585b3bc9ef36"
+    },
+    {
+      "path": "reviewed-source.json",
+      "bytes": 1730,
+      "sha256": "eb206fd6f2c0bd7bca282327856e7d2e40347a906cd7cca09552c3935f59e405"
+    },
+    {
+      "path": "test-development-finding.json",
+      "bytes": 784,
+      "sha256": "cf2ca0c2aced59356f35dfa18cc8043a4b0630dc3e13f9450d12dc6cee3d6d92"
+    }
+  ]
+}

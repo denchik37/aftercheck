@@ -1,0 +1,512 @@
+{
+  "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+  "environment": "CONTROLLED_NODE_CPU_PROFILE",
+  "profileSha256": "69f914e9a101daff0810f24087701ba914dfc1a1f7c87da2d30a712cc1da08d6",
+  "sampledMs": 12502.499,
+  "self": [
+    {
+      "function": "encode",
+      "source": "src/json-codec.ts",
+      "line": 74,
+      "sampledMs": 3765.108,
+      "percent": 30.11
+    },
+    {
+      "function": "value",
+      "source": "src/json-codec.ts",
+      "line": 21,
+      "sampledMs": 2614.18,
+      "percent": 20.91
+    },
+    {
+      "function": "assessPreflightState",
+      "source": "src/outcome-preflight-state.ts",
+      "line": 67,
+      "sampledMs": 1024.283,
+      "percent": 8.19
+    },
+    {
+      "function": "encodeUtf8String",
+      "source": "",
+      "line": 0,
+      "sampledMs": 1021.338,
+      "percent": 8.17
+    },
+    {
+      "function": "(idle)",
+      "source": "",
+      "line": 0,
+      "sampledMs": 666.301,
+      "percent": 5.33
+    },
+    {
+      "function": "(garbage collector)",
+      "source": "",
+      "line": 0,
+      "sampledMs": 572.855,
+      "percent": 4.58
+    },
+    {
+      "function": "string",
+      "source": "src/json-codec.ts",
+      "line": 9,
+      "sampledMs": 493.592,
+      "percent": 3.95
+    },
+    {
+      "function": "(anonymous)",
+      "source": "src/outcome-preflight-state.ts",
+      "line": 93,
+      "sampledMs": 273.997,
+      "percent": 2.19
+    },
+    {
+      "function": "encode",
+      "source": "encoding",
+      "line": 355,
+      "sampledMs": 268.571,
+      "percent": 2.15
+    },
+    {
+      "function": "(anonymous)",
+      "source": "src/json-codec.ts",
+      "line": 80,
+      "sampledMs": 223.284,
+      "percent": 1.79
+    },
+    {
+      "function": "run",
+      "source": "",
+      "line": 0,
+      "sampledMs": 213.373,
+      "percent": 1.71
+    },
+    {
+      "function": "freeze",
+      "source": "src/outcome-contracts.ts",
+      "line": 86,
+      "sampledMs": 160.667,
+      "percent": 1.29
+    },
+    {
+      "function": "RegExp: ^0x(?:[a-fA-F0-9]{2})*$",
+      "source": "",
+      "line": 0,
+      "sampledMs": 146.784,
+      "percent": 1.17
+    },
+    {
+      "function": "digestBytes",
+      "source": "src/outcome-contracts.ts",
+      "line": 89,
+      "sampledMs": 132.792,
+      "percent": 1.06
+    },
+    {
+      "function": "(program)",
+      "source": "",
+      "line": 0,
+      "sampledMs": 110.806,
+      "percent": 0.89
+    },
+    {
+      "function": "(anonymous)",
+      "source": "src/outcome-reconcile.ts",
+      "line": 321,
+      "sampledMs": 75.473,
+      "percent": 0.6
+    },
+    {
+      "function": "HashJob",
+      "source": "",
+      "line": 0,
+      "sampledMs": 65.934,
+      "percent": 0.53
+    },
+    {
+      "function": "RegExp: ..",
+      "source": "",
+      "line": 0,
+      "sampledMs": 57.513,
+      "percent": 0.46
+    },
+    {
+      "function": "whitespace",
+      "source": "src/json-codec.ts",
+      "line": 8,
+      "sampledMs": 47.486,
+      "percent": 0.38
+    },
+    {
+      "function": "prepareExecution",
+      "source": "src/outcome-contracts.ts",
+      "line": 187,
+      "sampledMs": 42.66,
+      "percent": 0.34
+    },
+    {
+      "function": "post",
+      "source": "node:inspector",
+      "line": 115,
+      "sampledMs": 38.764,
+      "percent": 0.31
+    },
+    {
+      "function": "(anonymous)",
+      "source": "src/json-codec.ts",
+      "line": 78,
+      "sampledMs": 28.223,
+      "percent": 0.23
+    },
+    {
+      "function": "RegExp: [\\x20\\t\\r\\n]",
+      "source": "",
+      "line": 0,
+      "sampledMs": 25.571,
+      "percent": 0.2
+    },
+    {
+      "function": "(anonymous)",
+      "source": "src/outcome-reconcile.ts",
+      "line": 324,
+      "sampledMs": 21.834,
+      "percent": 0.17
+    },
+    {
+      "function": "dataHex",
+      "source": "src/outcome-contracts.ts",
+      "line": 74,
+      "sampledMs": 21.021,
+      "percent": 0.17
+    }
+  ],
+  "inclusive": [
+    {
+      "function": "(root)",
+      "source": "",
+      "line": 0,
+      "sampledMs": 12502.499,
+      "percent": 100.0
+    },
+    {
+      "function": "detach",
+      "source": "src/outcome-contracts.ts",
+      "line": 83,
+      "sampledMs": 6131.291,
+      "percent": 49.04
+    },
+    {
+      "function": "canonicalJson",
+      "source": "src/json-codec.ts",
+      "line": 72,
+      "sampledMs": 4938.961,
+      "percent": 39.5
+    },
+    {
+      "function": "encode",
+      "source": "src/json-codec.ts",
+      "line": 74,
+      "sampledMs": 4016.615,
+      "percent": 32.13
+    },
+    {
+      "function": "parseJson",
+      "source": "src/json-codec.ts",
+      "line": 5,
+      "sampledMs": 3462.689,
+      "percent": 27.7
+    },
+    {
+      "function": "(anonymous)",
+      "source": "src/json-codec.ts",
+      "line": 80,
+      "sampledMs": 3414.86,
+      "percent": 27.31
+    },
+    {
+      "function": "immutable",
+      "source": "src/outcome-contracts.ts",
+      "line": 84,
+      "sampledMs": 3284.247,
+      "percent": 26.27
+    },
+    {
+      "function": "parseOutcomeRecord",
+      "source": "src/outcome-package.ts",
+      "line": 25,
+      "sampledMs": 3188.323,
+      "percent": 25.5
+    },
+    {
+      "function": "value",
+      "source": "src/json-codec.ts",
+      "line": 21,
+      "sampledMs": 3182.632,
+      "percent": 25.46
+    },
+    {
+      "function": "parsePreflightState",
+      "source": "src/outcome-preflight-state.ts",
+      "line": 32,
+      "sampledMs": 2279.109,
+      "percent": 18.23
+    },
+    {
+      "function": "(anonymous)",
+      "source": "src/json-codec.ts",
+      "line": 78,
+      "sampledMs": 2263.299,
+      "percent": 18.1
+    },
+    {
+      "function": "assessPreflightState",
+      "source": "src/outcome-preflight-state.ts",
+      "line": 67,
+      "sampledMs": 1738.252,
+      "percent": 13.9
+    },
+    {
+      "function": "outcomeDigest",
+      "source": "src/outcome-contracts.ts",
+      "line": 94,
+      "sampledMs": 1587.984,
+      "percent": 12.7
+    },
+    {
+      "function": "parseOperationJournal",
+      "source": "src/outcome-lineage.ts",
+      "line": 379,
+      "sampledMs": 1347.156,
+      "percent": 10.78
+    },
+    {
+      "function": "encode",
+      "source": "encoding",
+      "line": 355,
+      "sampledMs": 1289.909,
+      "percent": 10.32
+    },
+    {
+      "function": "sealJournal",
+      "source": "src/outcome-lineage.ts",
+      "line": 228,
+      "sampledMs": 1050.876,
+      "percent": 8.41
+    },
+    {
+      "function": "encodeUtf8String",
+      "source": "",
+      "line": 0,
+      "sampledMs": 1021.338,
+      "percent": 8.17
+    },
+    {
+      "function": "operationReferences",
+      "source": "src/outcome-lineage.ts",
+      "line": 205,
+      "sampledMs": 829.097,
+      "percent": 6.63
+    },
+    {
+      "function": "snapshotFor",
+      "source": "src/outcome-lineage.ts",
+      "line": 224,
+      "sampledMs": 783.941,
+      "percent": 6.27
+    },
+    {
+      "function": "evaluatePreflight",
+      "source": "src/outcome-engine.ts",
+      "line": 24,
+      "sampledMs": 724.209,
+      "percent": 5.79
+    },
+    {
+      "function": "applyCapitalCommand",
+      "source": "src/capital-engine.ts",
+      "line": 110,
+      "sampledMs": 689.313,
+      "percent": 5.51
+    },
+    {
+      "function": "digest",
+      "source": "src/outcome-lineage.ts",
+      "line": 123,
+      "sampledMs": 680.112,
+      "percent": 5.44
+    },
+    {
+      "function": "(idle)",
+      "source": "",
+      "line": 0,
+      "sampledMs": 666.301,
+      "percent": 5.33
+    },
+    {
+      "function": "evaluateRecord",
+      "source": "src/outcome-package.ts",
+      "line": 45,
+      "sampledMs": 639.399,
+      "percent": 5.11
+    },
+    {
+      "function": "(garbage collector)",
+      "source": "",
+      "line": 0,
+      "sampledMs": 572.855,
+      "percent": 4.58
+    }
+  ],
+  "topPaths": [
+    {
+      "sampledMs": 1024.283,
+      "frames": [
+        {
+          "function": "(root)",
+          "source": "",
+          "line": 0
+        },
+        {
+          "function": "assessPreflightState",
+          "source": "src/outcome-preflight-state.ts",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "sampledMs": 666.301,
+      "frames": [
+        {
+          "function": "(root)",
+          "source": "",
+          "line": 0
+        },
+        {
+          "function": "(idle)",
+          "source": "",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "sampledMs": 572.855,
+      "frames": [
+        {
+          "function": "(root)",
+          "source": "",
+          "line": 0
+        },
+        {
+          "function": "(garbage collector)",
+          "source": "",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "sampledMs": 400.869,
+      "frames": [
+        {
+          "function": "(root)",
+          "source": "",
+          "line": 0
+        },
+        {
+          "function": "parsePreflightState",
+          "source": "src/outcome-preflight-state.ts",
+          "line": 32
+        },
+        {
+          "function": "immutable",
+          "source": "src/outcome-contracts.ts",
+          "line": 84
+        },
+        {
+          "function": "detach",
+          "source": "src/outcome-contracts.ts",
+          "line": 83
+        },
+        {
+          "function": "parseJson",
+          "source": "src/json-codec.ts",
+          "line": 5
+        },
+        {
+          "function": "value",
+          "source": "src/json-codec.ts",
+          "line": 21
+        },
+        {
+          "function": "value",
+          "source": "src/json-codec.ts",
+          "line": 21
+        },
+        {
+          "function": "value",
+          "source": "src/json-codec.ts",
+          "line": 21
+        },
+        {
+          "function": "value",
+          "source": "src/json-codec.ts",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "sampledMs": 318.11,
+      "frames": [
+        {
+          "function": "(root)",
+          "source": "",
+          "line": 0
+        },
+        {
+          "function": "parseOutcomeRecord",
+          "source": "src/outcome-package.ts",
+          "line": 25
+        },
+        {
+          "function": "immutable",
+          "source": "src/outcome-contracts.ts",
+          "line": 84
+        },
+        {
+          "function": "detach",
+          "source": "src/outcome-contracts.ts",
+          "line": 83
+        },
+        {
+          "function": "parseJson",
+          "source": "src/json-codec.ts",
+          "line": 5
+        },
+        {
+          "function": "value",
+          "source": "src/json-codec.ts",
+          "line": 21
+        },
+        {
+          "function": "value",
+          "source": "src/json-codec.ts",
+          "line": 21
+        },
+        {
+          "function": "value",
+          "source": "src/json-codec.ts",
+          "line": 21
+        },
+        {
+          "function": "value",
+          "source": "src/json-codec.ts",
+          "line": 21
+        },
+        {
+          "function": "value",
+          "source": "src/json-codec.ts",
+          "line": 21
+        }
+      ]
+    }
+  ]
+}

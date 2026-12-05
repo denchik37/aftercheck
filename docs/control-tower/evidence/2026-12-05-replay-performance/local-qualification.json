@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "aftercheck.local-qualification.v1",
+  "recordedAt": "2026-12-05T20:15:04Z",
+  "sourceSha": "c0d7a12642f9912b4d68ac3cdc178462c96cf5e4",
+  "treeSha": "6be9217e7a5ae8c6e4840958bf51736af6fd8888",
+  "workingTreeDirty": false,
+  "environment": "CONTROLLED_LOCAL_NODE_24",
+  "command": "npm run verify",
+  "actualResult": {
+    "exitCode": 0,
+    "tests": 984,
+    "passed": 984,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "testDurationMs": 93072.120613,
+    "typecheck": "PASS",
+    "browserBuildDrift": "PASS",
+    "controlTowerCheck": "PASS",
+    "publicEvidenceAndBuild": "PASS",
+    "circuitChecks": "PASS"
+  },
+  "independentExpectedResult": "Existing financial, lifecycle and evidence regressions remain correct; unknown-input validation and mutation isolation remain enforced; generated browser code exactly matches reviewed source.",
+  "originalLog": {
+    "fileName": "verify-c0d7a12.log",
+    "bytes": 108428,
+    "sha256": "f9cd1809f84e13e97a4125540534ec08b67ad489e475b4fd102065248f4cd043",
+    "retention": "Original local execution artifact; this repository record retains its result and digest. Published-source CI logs are separate."
+  },
+  "independentReview": {
+    "type": "AI_ENGINEERING_REVIEW",
+    "sourceSha": "c0d7a12642f9912b4d68ac3cdc178462c96cf5e4",
+    "result": "NO_PUBLICATION_BLOCKING_FINDING",
+    "scope": "Unknown-input validation, synchronous detachment, immutable ownership, unchanged financial and settlement checks, complete-result parity, and generated source/asset digests.",
+    "auditClaim": false
+  },
+  "limitations": [
+    "Local clean commit identity is preserved; later publication and deployment have separate exact identities.",
+    "This is not a genuine Circuit account-linking or Paper-activity test.",
+    "The connected operator-browser timeout remains unresolved until the subsequent actual release is tested.",
+    "No public-chain execution, paid resource or provider permission was introduced."
+  ]
+}

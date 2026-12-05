@@ -1,0 +1,27 @@
+{
+  "sourceSha": "b81ecc8ce95b79b4d93bad4f1a7679b6fee91985",
+  "workingTreeDirty": false,
+  "inputSha256": "018ba3e64a8b17146bd64fdfd127db291a659aa379b20769318a6e55da7dcf16",
+  "environment": "CONTROLLED_NODE_PURE_REPLAY",
+  "label": "baseline",
+  "measurements": [
+    {
+      "name": "initial-checkpoint-5",
+      "elapsedMs": 10662.336003999999,
+      "bytes": 54992,
+      "sha256": "bd12df9fa109d76f7d450977e67623dfe2391345a734f8bec1647a8a9017657a"
+    },
+    {
+      "name": "full-capital-replay",
+      "elapsedMs": 10069.909680000002,
+      "bytes": 1331002,
+      "sha256": "9df2b2bcd206267fc7344f6c4e304c7d343607158f303bffccfb676535af15c3"
+    },
+    {
+      "name": "final-checkpoint-16",
+      "elapsedMs": 1216.8053930000024,
+      "bytes": 351945,
+      "sha256": "2300b315d3a7d287c0e99de66989d2215ff480e77f79e80db1bb1e229404ac16"
+    }
+  ]
+}

@@ -63,10 +63,15 @@ The [registration and hosting record](REGISTRATION_AND_HOSTING_2026-12-05.md)
 preserves the observation and its limits. Recheck the quote before provisioning.
 Approval of this cost does not establish the ingress or callback-privacy gates.
 
-Do not substitute a development database or an ephemeral SQLite file to avoid that
-decision. DigitalOcean's [storage documentation](https://docs.digitalocean.com/products/app-platform/how-to/store-data/)
-describes the local filesystem and its replacement behavior; the durable grant
-must survive application replacement.
+Managed PostgreSQL is the selected proposal for ongoing hosted operation.
+DigitalOcean [recommends managed databases for production](https://docs.digitalocean.com/products/app-platform/how-to/manage-databases/)
+and [does not provide built-in backups for development databases](https://docs.digitalocean.com/support/how-do-i-back-up-my-dev-database-on-app-platform/)
+(official documentation rechecked 5 December 2026). A development database is not
+qualified by this proposal. An ephemeral SQLite file cannot preserve the durable
+grant through application replacement; see DigitalOcean's
+[storage documentation](https://docs.digitalocean.com/products/app-platform/how-to/store-data/).
+The existing local SQLite path remains available without new cloud resources,
+provided it runs on the operator's own machine and the same ledger is retained.
 
 ## Prepare an exact-source runtime
 

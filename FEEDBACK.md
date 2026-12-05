@@ -599,3 +599,29 @@ type check passed separately. The [F5.1–F5.4 acceptance record](docs/circuit/F
 binds these results to that exact source and retains the earlier failure. Genuine
 Circuit use remains zero, hosted operation remains held, and the later static
 release requires its own actual delivery acceptance.
+
+## Public replay usability during Circuit release review
+
+The actual connected browser reported `PUBLIC_REPLAY_TIME_LIMIT` on public
+source `084cc9f`, including after a deliberate reload. Financial results remained
+unavailable. The earlier successful controlled and public-delivery runs are
+preserved; they do not erase this later browser-specific finding.
+
+Bounded profiling found repeated strict parsing of already owned immutable
+records within nested replay calls. A narrow private-helper change preserves
+validation at every unknown-input boundary and leaves all financial, digest,
+chronology and settlement checks intact. The clean reviewed local candidate
+`c0d7a12` reduced controlled cold Chromium startup from 9.588 to 7.181 seconds;
+its complete Node replay and both checkpoint outputs matched the baseline byte
+for byte. Four focused mutation and malformed-input tests passed. A prototype
+mismatch in an initial test expectation is retained as a development finding,
+not a financial mismatch. The 45-second bound was not increased.
+The exact clean candidate subsequently passed `npm run verify`: 984 tests,
+zero failures and zero skips, with all type and generated-asset checks passing.
+
+The [source-bound performance record](docs/control-tower/PUBLIC_REPLAY_PERFORMANCE_2026-12-05.md)
+separates controlled measurements from the unresolved operator-browser result.
+Published-source CI and actual released-browser acceptance remain required.
+This changes no Circuit authority or demo narrative, and it establishes no
+genuine provider activity. Local qualification remains possible without cloud
+spending once the service runs on the operator's own registered loopback host.

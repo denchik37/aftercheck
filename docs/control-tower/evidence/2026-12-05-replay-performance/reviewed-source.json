@@ -1,0 +1,52 @@
+{
+  "sourceSha": "c0d7a12642f9912b4d68ac3cdc178462c96cf5e4",
+  "treeSha": "6be9217e7a5ae8c6e4840958bf51736af6fd8888",
+  "scope": "Local clean reviewed performance commit; subsequent published-source CI must be observed separately.",
+  "files": [
+    {
+      "path": "src/capital-engine.ts",
+      "bytes": 32359,
+      "sha256": "5dfed42ef4730b7ae8493d9af3ad7685ea1cd16f3eceae3d5ccd620a422e5274"
+    },
+    {
+      "path": "src/outcome-lineage.ts",
+      "bytes": 36889,
+      "sha256": "a3e7cb7484ec5d54186d00f9343b5914d08fff712ca7a56fb4c4d33ebdd147aa"
+    },
+    {
+      "path": "src/outcome-package.ts",
+      "bytes": 9377,
+      "sha256": "bf61ba93e70b47d7c669c2c4506f46a2ddeea94cb9daaa52220e4a8959296cc1"
+    },
+    {
+      "path": "test/replay-local-validation.test.mjs",
+      "bytes": 3911,
+      "sha256": "94eab3ffbc80f771904a8f530e74c5a43cf3164a3731cb5b2f74c323bb7126f8"
+    },
+    {
+      "path": "web/assets/browser-build.json",
+      "bytes": 7343,
+      "sha256": "b0b5b7b49e2387fb52154851993ddd9ad51b2c35ed642cceeaa89f04b52b2b31"
+    },
+    {
+      "path": "web/assets/outcome-package.js",
+      "bytes": 8667,
+      "sha256": "8ec1007bd5870ca425a659a276a807169eee2a0274f61b93a06a58d48c6ed698"
+    },
+    {
+      "path": "web/demo-assets/capital-engine.js",
+      "bytes": 37229,
+      "sha256": "a226500b7180ab93fe6ab5caa5bd1ebb6f0e59192bb3475b519cf329b492bfa9"
+    },
+    {
+      "path": "web/demo-assets/outcome-lineage.js",
+      "bytes": 32657,
+      "sha256": "324b7120828ea70397588ac6af6408fa2228267f6ce9200fc0cea4b3ad17b432"
+    },
+    {
+      "path": "web/demo-assets/public-build.json",
+      "bytes": 6559,
+      "sha256": "b45ca9ddddad08c89ee405bbf6051fbe1cae89e0eba6cde45c42cd23f6cf76ae"
+    }
+  ]
+}
