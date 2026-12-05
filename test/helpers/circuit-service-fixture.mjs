@@ -47,7 +47,7 @@ export async function syntheticCircuit(t,{permitOverride=null,ledgerFactory=null
       activityCursor:null,retryAfterMs:null,chat:null});
   };
   const path=join(directory,'qualification.sqlite');
-  const transport=new CircuitTransport({...ledgerFactory?{ledger:ledgerFactory(new SqliteCircuitLedger(path))}:{ledgerPath:path},fetchImpl});
+  const transport=new CircuitTransport({...ledgerFactory?{ledger:ledgerFactory(new SqliteCircuitLedger(path))}:{ledgerPath:path},fetchImpl,allowControlledLoopback:true});
   t.after(async()=>{try{await transport.close();}catch{}await rm(directory,{recursive:true,force:true});});
   return {transport,directory,permit,calls,sessions,control};
 }

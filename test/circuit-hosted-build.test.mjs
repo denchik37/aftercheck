@@ -53,6 +53,7 @@ test('CI-15/17 runtime artifact is deterministic, excludes private authority and
   mkdirSync(join(f.directory,'output/private'),{recursive:true});writeFileSync(join(f.directory,'output/private/qualification.sqlite'),'private-ledger-marker');
   const first=f.build(),second=f.build('build/second');assert.deepEqual(first,second);
   assert.equal(first.includesLedgerState,false);assert.equal(first.defaultHostedLinking,'HELD');
+  assert.equal(first.registration.appId,'control-tower-prod1');assert.equal(first.registration.redirectUri,origin+'/circuit/linked');
   for(const entry of first.files){
     assert(!/(?:^|\/)(?:\.git|output|test|tests|capital-store|capital-coordinator|executor|anvil|circuit-ledger\.mjs)(?:\.|\/|$)/.test(entry.path));
     assert.equal(sha256(readFileSync(join(f.directory,'build/runtime',entry.path))),entry.sha256);
@@ -97,6 +98,8 @@ test('CI-17 review packet binds compatible static/backend assets and remains hel
   const f=reviewFixture(t),before=readFileSync(join(f.directory,'.do/app.yaml')),review=f.review();
   assert.equal(review.deployable,false);assert.equal(review.service.automaticDeploy,false);assert.equal(review.service.fixedInstanceCount,1);
   assert.equal(review.service.linkingEnabled,false);assert.equal(review.service.publicEnvironment.CIRCUIT_HOSTED_LINKING_ENABLED,'false');
+  assert.equal(review.providerRegistration.appId,'control-tower-prod1');assert.equal(review.providerRegistration.displayName,'Control Tower Production-1');
+  assert.equal(review.service.publicEnvironment.CIRCUIT_APP_ID,'control-tower-prod1');
   assert.equal(review.returnUrl,origin+'/circuit/linked');assert.equal(review.ledgerSchemaVersion,1);
   assert.deepEqual(before,readFileSync(join(f.directory,'.do/app.yaml')),'Review preparation never rewrites the accepted static app spec');
   assert.deepEqual(review.service.secretEnvironmentNames,['CIRCUIT_OPERATOR_ACCESS_CODE','CIRCUIT_DATABASE_URL','CIRCUIT_DATABASE_CA']);

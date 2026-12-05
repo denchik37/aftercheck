@@ -71,6 +71,7 @@ function apply(data,ticket,epoch) {
   }
   if(data?.schemaVersion!=='aftercheck.circuit-state.v1'||data.mode!=='PAPER_ONLY'||data.capabilities?.liveTrading!==false||
     !Number.isSafeInteger(data.revision)||state.data&&data.revision<state.data.revision)throw new Error('CIRCUIT_STATE_REJECTED');
+  pageRegistration(data.registration);
   state.applied=ticket;state.data=data;state.imported=false;state.lastFailure=false;return true;
 }
 async function loadStatus() {
@@ -88,10 +89,9 @@ async function command(name,input={}) {
   try {
     const data=await request('/api/circuit/'+name,'POST',input);
     if(name==='connect'){
-      const url=new URL(data.authorizationUrl);
-      if(url.origin!=='https://api.circuit.org'||url.pathname!=='/oauth/authorize'||url.username||url.password||url.hash||
-        url.searchParams.get('client_id')!=='control-tower')throw new Error('CIRCUIT_AUTHORIZATION_URL_REJECTED');
-      location.assign(url.href);return;
+      const registration=pageRegistration(data.registration),current=pageRegistration(state.data?.registration);
+      if(registration.appId!==current.appId||registration.redirectUri!==current.redirectUri)throw new Error('CIRCUIT_AUTHORIZATION_URL_REJECTED');
+      location.assign(authorizationLink(data.authorizationUrl,registration));return;
     }
     if(apply(data,ticket,epoch)){
       state.message=name==='disconnect'?'The local connection has been removed. This does not revoke Circuit authorization or stop agents. Use Circuit connection settings to remove the app.':
@@ -108,7 +108,42 @@ async function command(name,input={}) {
   }
   finally{state.busy=false;render();}
 }
-function providerLink(value){try{const u=new URL(value);return u.origin==='https://app.circuit.org'&&u.searchParams.get('app')==='control-tower'&&!u.username&&!u.password?u.href:null;}catch{return null;}}
+// Match the server's nonsecret registration to this page's origin. A response
+// cannot turn either known app ID into an arbitrary callback or provider URL.
+function pageRegistration(value){
+  const origin=location.origin,production=origin==='https://aftercheck-control-tower-p5fhe.ondigitalocean.app';
+  const local=/^http:\/\/127\.0\.0\.1:[1-9][0-9]{0,4}$/.test(origin)&&Number(new URL(origin).port)<=65535;
+  if(!production&&!local)throw new Error('CIRCUIT_REGISTRATION_REJECTED');
+  const registered=production?'https://aftercheck-control-tower-p5fhe.ondigitalocean.app/circuit/linked':'http://127.0.0.1:4173/circuit/linked';
+  const expected={appId:production?'control-tower-prod1':'control-tower',displayName:production?'Control Tower Production-1':'Control Tower',
+    environment:production?'PRODUCTION':'DEVELOPMENT',redirectUri:origin+'/circuit/linked',registeredRedirectUri:registered,
+    callbackRegistered:origin+'/circuit/linked'===registered};
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==Object.keys(expected).length||
+    Object.keys(expected).some(key=>value[key]!==expected[key]))throw new Error('CIRCUIT_REGISTRATION_REJECTED');
+  return expected;
+}
+function exactQuery(url,names){
+  const keys=[...url.searchParams.keys()];
+  return keys.length===names.length&&new Set(keys).size===keys.length&&keys.every(key=>names.includes(key));
+}
+function authorizationLink(value,registration){
+  const r=pageRegistration(registration),url=new URL(value);
+  if(url.origin!=='https://api.circuit.org'||url.pathname!=='/oauth/authorize'||url.username||url.password||url.hash||url.href!==value||
+    !exactQuery(url,['response_type','client_id','redirect_uri','scope','state','code_challenge','code_challenge_method'])||
+    url.searchParams.get('client_id')!==r.appId||url.searchParams.get('redirect_uri')!==r.redirectUri||
+    url.searchParams.get('response_type')!=='code'||url.searchParams.get('scope')!==''||url.searchParams.get('code_challenge_method')!=='S256'||
+    !/^[A-Za-z0-9_-]{43}$/.test(url.searchParams.get('state')??'')||!/^[A-Za-z0-9_-]{43}$/.test(url.searchParams.get('code_challenge')??''))
+    throw new Error('CIRCUIT_AUTHORIZATION_URL_REJECTED');
+  return url.href;
+}
+function providerLink(value,registration=state.data?.registration){
+  try{
+    const r=pageRegistration(registration),u=new URL(value);
+    return u.href===value&&u.origin==='https://app.circuit.org'&&u.pathname==='/'&&!u.username&&!u.password&&!u.hash&&
+      exactQuery(u,['app','return_url','connections'])&&u.searchParams.get('app')===r.appId&&u.searchParams.get('return_url')===r.redirectUri&&
+      u.searchParams.get('connections')===''?u.href:null;
+  }catch{return null;}
+}
 function connectionHtml() {
   if(!live)return `<div class="circuit-connection-top"><h3>Independent provider evidence</h3>${badge('OFFLINE REPLAY')}</div><p class="circuit-connection-copy">Import a Circuit observation package to inspect retained activity and recompute its evidence coverage. Its original live or synthetic provenance stays visible. This public viewer does not link accounts or request a permit.</p>${empty('No live account connection in this view','The authenticated Control Tower runtime provides account linking. Your imported file stays in this browser.')}`;
   if(!state.authenticated)return `<div class="circuit-connection-top"><h3>Private operator access</h3>${badge('SIGN IN REQUIRED')}</div><p class="circuit-connection-copy">Connect your Circuit account from an authenticated Control Tower session. Paper trading uses a separate simulated account.</p>${mode==='service'?`<form class="circuit-login" data-circuit-login><label for="circuit-access-code">Operator access code</label><input id="circuit-access-code" name="accessCode" type="password" autocomplete="off" required maxlength="160" placeholder="Code from the application operator"><div class="circuit-actions"><button class="button primary" type="submit" ${state.busy?'disabled':''}>Open integration</button></div><p class="help">The code is sent only to this Control Tower service.</p></form>`:empty('Sign in to your local workspace','Use the access code displayed by the Control Tower startup command, then open Integrations.')}`;

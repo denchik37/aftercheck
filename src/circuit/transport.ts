@@ -7,9 +7,10 @@ import {CircuitTransportError, type CircuitBudgetSummary, type CircuitLedger, ty
 export {CircuitTransportError, CIRCUIT_REQUEST_LIMIT, CIRCUIT_START_LIMIT, CIRCUIT_CLEANUP_RESERVE} from './ledger.ts';
 export type {CircuitBudgetSummary, CircuitLedger} from './ledger.ts';
 import {parseJson} from '../json-codec.ts';
+import {circuitRegistration,CIRCUIT_DEVELOPMENT_CLIENT_ID} from './registration.ts';
 
 export const CIRCUIT_ORIGIN = 'https://api.circuit.org';
-export const CIRCUIT_CLIENT_ID = 'control-tower';
+export const CIRCUIT_CLIENT_ID = CIRCUIT_DEVELOPMENT_CLIENT_ID;
 export const CIRCUIT_API_VERSION = '0.1';
 export const CIRCUIT_MAX_RESPONSE_BYTES = 1_000_000;
 const UUID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
@@ -31,6 +32,8 @@ export interface CircuitTransportOptions {
   ledger?: CircuitLedger;
   /** Trusted dependency injection for controlled tests. Never read from imports or HTTP parameters. */
   fetchImpl?: typeof fetch;
+  /** Test-only loopback callback exception; requires an injected controlled transport. Never exposed by CLI/HTTP. */
+  allowControlledLoopback?: boolean;
   timeoutMs?: number;
   /** Milliseconds since epoch, like Date.now. */
   now?: () => number;
@@ -84,7 +87,11 @@ export class CircuitTransport {
   #timeout: number;
   #now: () => number;
   #closed = false;
+  #allowControlledLoopback=false;
   constructor(options: CircuitTransportOptions) {
+    if(options.allowControlledLoopback!==undefined&&typeof options.allowControlledLoopback!=='boolean'||
+      options.allowControlledLoopback===true&&typeof options.fetchImpl!=='function')error('CIRCUIT_CONTROLLED_TRANSPORT_REQUIRED');
+    this.#allowControlledLoopback=options.allowControlledLoopback===true;
     this.#timeout = options.timeoutMs ?? 12_000;
     if (!Number.isSafeInteger(this.#timeout) || this.#timeout < 1 || this.#timeout > 30_000) error('CIRCUIT_INVALID_TIMEOUT');
     this.#now = options.now ?? Date.now;
@@ -97,14 +104,12 @@ export class CircuitTransport {
   async close(): Promise<void> {if(!this.#closed){this.#closed=true;await this.#ledger.close();}}
 
   async exchangeCode(input: {code: string; codeVerifier: string; redirectUri: string; clientId?: string}, beforeDispatch?: ()=>void): Promise<CircuitResult<CircuitTokenData>> {
-    if ((input.clientId ?? CIRCUIT_CLIENT_ID) !== CIRCUIT_CLIENT_ID) error('CIRCUIT_APP_ID');
+    let registration;
+    try{registration=circuitRegistration(input.redirectUri,input.clientId,{allowControlledLoopback:this.#allowControlledLoopback});}
+    catch(caught){error((caught as Error).message==='CIRCUIT_CLIENT_ID'?'CIRCUIT_APP_ID':'CIRCUIT_REDIRECT_URI');}
     if (typeof input.code !== 'string' || !/^[\x21-\x7e]{1,2048}$/.test(input.code)) error('CIRCUIT_INVALID_CODE');
     if (typeof input.codeVerifier !== 'string' || !/^[A-Za-z0-9._~-]{43,128}$/.test(input.codeVerifier)) error('CIRCUIT_INVALID_VERIFIER');
-    let redirect: URL;
-    try {redirect = new URL(input.redirectUri);} catch {error('CIRCUIT_REDIRECT_URI');}
-    if (redirect.username || redirect.password || redirect.search || redirect.hash || redirect.pathname !== '/circuit/linked' ||
-      !(redirect.protocol === 'https:' || redirect.protocol === 'http:' && ['localhost','127.0.0.1'].includes(redirect.hostname))) error('CIRCUIT_REDIRECT_URI');
-    const body = new URLSearchParams({grant_type:'authorization_code',code:input.code,client_id:CIRCUIT_CLIENT_ID,redirect_uri:input.redirectUri,code_verifier:input.codeVerifier}).toString();
+    const body = new URLSearchParams({grant_type:'authorization_code',code:input.code,client_id:registration.appId,redirect_uri:registration.redirectUri,code_verifier:input.codeVerifier}).toString();
     return this.#request('token','/oauth/token',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body},null,null,data=>{
       const raw = record(data), result: CircuitTokenData = {access_token:secret(raw.access_token)};
       if (raw.token_type !== undefined) {

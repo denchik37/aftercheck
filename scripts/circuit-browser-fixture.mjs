@@ -46,7 +46,7 @@ const fetchImpl=async(input,init)=>{
       amounts:[{amount:'9007199254740993.000000000000000001',symbol:'TEST',network:'paper',valueUsd:null}],url:'https://example.invalid/never-follow'}]:null,
     activityCursor:null,retryAfterMs:null,chat:null});
 };
-const transport=new CircuitTransport({ledgerPath:join(directory,'qualification.sqlite'),fetchImpl});
+const transport=new CircuitTransport({ledgerPath:join(directory,'qualification.sqlite'),fetchImpl,allowControlledLoopback:true});
 let server;
 const input=createInterface({input:process.stdin,crlfDelay:Infinity});
 try{

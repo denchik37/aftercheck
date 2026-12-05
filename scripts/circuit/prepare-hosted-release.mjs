@@ -7,6 +7,7 @@ import {isIP} from 'node:net';
 import {createHash} from 'node:crypto';
 import {parseJson} from '../../src/json-codec.ts';
 import {runtimeSources} from './prepare-hosted-runtime.mjs';
+import {circuitRegistration,CIRCUIT_PRODUCTION_REDIRECT} from '../../src/circuit/registration.ts';
 
 const origin='https://aftercheck-control-tower-p5fhe.ondigitalocean.app';
 const appId='39307ee1-94c3-4507-b085-f0919302bcbc';
@@ -52,9 +53,11 @@ export function prepareHostedReview({root,runtimeDirectory,publicDirectory,quali
     fail('CIRCUIT_HOSTED_REVIEW_PROBE');
   const runtime=json(resolve(runtimeDirectory,'circuit-runtime.json'));
   const {artifactDigest,...definition}=runtime;
+  const registration=circuitRegistration(CIRCUIT_PRODUCTION_REDIRECT);
   if(runtime.schemaVersion!=='aftercheck.circuit-runtime.v1'||runtime.sourceSha!==qualification.backendSourceSha||
     artifactDigest!==qualification.runtimeArtifactDigest||artifactDigest!==sha256('aftercheck.circuit-runtime.v1\n'+JSON.stringify(definition))||
     runtime.ledgerSchemaVersion!==1||runtime.defaultHostedLinking!=='HELD'||runtime.financialAuthority!=='NONE'||
+    JSON.stringify(runtime.registration)!==JSON.stringify(registration)||
     runtime.includesTreasuryRuntime!==false||runtime.includesSigner!==false||runtime.includesLedgerState!==false||
     runtime.includesProviderCredentials!==false||!Array.isArray(runtime.files)||runtime.files.length>100)fail('CIRCUIT_HOSTED_REVIEW_ARTIFACT');
   const seen=new Set(),webFiles=[];
@@ -95,7 +98,7 @@ export function prepareHostedReview({root,runtimeDirectory,publicDirectory,quali
   }
   if(sha256(bytes(resolve(root,'.do/app.yaml')))!==qualification.staticAppSpecSha256)fail('CIRCUIT_HOSTED_REVIEW_STATIC_SPEC_CHANGED');
   return {schemaVersion:'aftercheck.circuit-hosted-review.v1',deployable:false,status:'PREPARED_REVIEW_ONLY',
-    applicationId:appId,applicationName:'aftercheck-control-tower',publicOrigin:origin,returnUrl:origin+'/circuit/linked',
+    applicationId:appId,applicationName:'aftercheck-control-tower',publicOrigin:origin,returnUrl:origin+'/circuit/linked',providerRegistration:registration,
     backendSourceSha:runtime.sourceSha,runtimeArtifactDigest:artifactDigest,staticSourceSha:release.sourceSha,
     staticReleaseManifestSha256:sha256(bytes(resolve(publicDirectory,'release.json'))),staticAppSpecSha256:qualification.staticAppSpecSha256,
     sharedBrowserBindings:webFiles,ledgerSchemaVersion:1,ledgerGrant:'control-tower-paper-qualification-2026-12-05',
@@ -104,7 +107,7 @@ export function prepareHostedReview({root,runtimeDirectory,publicDirectory,quali
         '--database','postgres','--host','0.0.0.0','--port','8080','--origin',origin,'--trusted-proxy',peers.join(','),
         '--probe-host','0.0.0.0','--probe-port',String(probe.port)],
       secretEnvironmentNames:['CIRCUIT_OPERATOR_ACCESS_CODE','CIRCUIT_DATABASE_URL','CIRCUIT_DATABASE_CA'],
-      publicEnvironment:{CIRCUIT_SOURCE_SHA:runtime.sourceSha,CIRCUIT_HOSTED_LINKING_ENABLED:'false'}},
+      publicEnvironment:{CIRCUIT_SOURCE_SHA:runtime.sourceSha,CIRCUIT_HOSTED_LINKING_ENABLED:'false',CIRCUIT_APP_ID:registration.appId}},
     reviewedEvidence:{proxy:proxy.evidenceSha256,callbackPrivacy:privacy.evidenceSha256,internalProbeIsolation:probe.isolationEvidenceSha256},
     requiredBeforeProvisioning:['EXACT_OWNER_COST_APPROVAL','AUTHENTICATED_APPLICATION_AND_DATABASE_INSPECTION','PROVIDER_SPEC_SCHEMA_AND_ROUTE_REVIEW'],
     requiredBeforeLinking:['PRODUCTION_REDIRECT_ACCEPTED','ACTUAL_RELEASE_AND_ROLLBACK_ACCEPTANCE','ACTUAL_PROXY_AND_LOG_PRIVACY_RECHECK'],

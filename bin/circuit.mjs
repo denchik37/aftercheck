@@ -4,6 +4,7 @@ import {resolve} from 'node:path';
 import {CircuitTransport} from '../src/circuit/transport.ts';
 import {PostgresCircuitLedger} from '../src/circuit/postgres-ledger.ts';
 import {createCircuitServer} from '../src/circuit/server.mjs';
+import {circuitRegistration} from '../src/circuit/registration.ts';
 let running,transport;
 try{
   const args=process.argv.slice(2),values={};
@@ -13,10 +14,11 @@ try{
   const accessCode=process.env.CIRCUIT_OPERATOR_ACCESS_CODE;
   if(publicOrigin&&!accessCode)throw new Error('CIRCUIT_HOSTED_ACCESS_CODE_REQUIRED');
   if(publicOrigin&&!/^[a-f0-9]{40}$/.test(process.env.CIRCUIT_SOURCE_SHA??''))throw new Error('CIRCUIT_HOSTED_SOURCE_REQUIRED');
+  const registration=circuitRegistration((publicOrigin??`http://127.0.0.1:${port}`)+'/circuit/linked',process.env.CIRCUIT_APP_ID);
   if(values['--database'])transport=new CircuitTransport({ledger:await PostgresCircuitLedger.open({
     connectionString:process.env.CIRCUIT_DATABASE_URL,ca:process.env.CIRCUIT_DATABASE_CA})});
   running=await createCircuitServer({host,port,publicOrigin,...(transport?{transport}:{ledgerPath:resolve(values['--ledger'])}),
-    linkingEnabled:publicOrigin?process.env.CIRCUIT_HOSTED_LINKING_ENABLED==='true':true,
+    clientId:registration.appId,linkingEnabled:publicOrigin?process.env.CIRCUIT_HOSTED_LINKING_ENABLED==='true':true,
     probePort:values['--probe-port']===undefined?null:Number(values['--probe-port']),probeHost:values['--probe-host']??'127.0.0.1',
     trustedProxyAddresses:values['--trusted-proxy']?.split(',')??[],...(accessCode?{accessCode}:{}),
     sourceSha:process.env.CIRCUIT_SOURCE_SHA??null,publicDirectory:values['--public-directory']?resolve(values['--public-directory']):null});

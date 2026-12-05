@@ -7,6 +7,7 @@ import {resolve,join,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseJson,canonicalJson} from '../json-codec.ts';
 import {CircuitTransport} from './transport.ts';
+import {circuitRegistration} from './registration.ts';
 import {createCircuitService} from './service.mjs';
 import {createCircuitRoutes} from './http.mjs';
 
@@ -72,7 +73,7 @@ export async function circuitBrowserFiles() {
 
 export async function createCircuitServer({host='127.0.0.1',port=4173,publicOrigin=null,trustedProxyAddresses=[],
   accessCode=null,ledgerPath,transport=null,sourceSha=null,
-  provenance='LIVE_PROVIDER_OBSERVATION',publicDirectory=null,probePort=null,probeHost='127.0.0.1',linkingEnabled=publicOrigin===null}={}) {
+  provenance='LIVE_PROVIDER_OBSERVATION',publicDirectory=null,probePort=null,probeHost='127.0.0.1',linkingEnabled=publicOrigin===null,clientId}={}) {
   if(!['127.0.0.1','0.0.0.0'].includes(host)||!Number.isInteger(port)||port<0||port>65535)throw fail('CIRCUIT_BIND_ADDRESS');
   if(probePort!==null&&(!Number.isInteger(probePort)||probePort<0||probePort>65535||!['127.0.0.1','0.0.0.0'].includes(probeHost)))throw fail('CIRCUIT_PROBE_CONFIGURATION');
   const secure=publicOrigin!==null;
@@ -85,6 +86,8 @@ export async function createCircuitServer({host='127.0.0.1',port=4173,publicOrig
   if(typeof linkingEnabled!=='boolean')throw fail('CIRCUIT_LINKING_CONFIGURATION');
   if(!secure&&accessCode===null)accessCode=randomBytes(32).toString('hex');
   if(typeof accessCode!=='string'||!/^[a-f0-9]{64}$/.test(accessCode))throw fail('CIRCUIT_ACCESS_CODE');
+  if(secure||port!==0)circuitRegistration((publicOrigin??`http://127.0.0.1:${port}`)+'/circuit/linked',clientId,
+    {allowControlledLoopback:provenance==='SYNTHETIC_FIXTURE'});
   const files=await circuitBrowserFiles(),sessions=new Map();
   // An optional complete public release is verified before it is served. There
   // is no directory listing, discovery of private files or arbitrary path read.
@@ -108,7 +111,7 @@ export async function createCircuitServer({host='127.0.0.1',port=4173,publicOrig
   const readiness=async()=>{
     if(closed)throw fail('CIRCUIT_NOT_READY',503);
     await client.summary();
-    return {status:'ready',sourceSha,mode:'PAPER_ONLY',financialAuthority:'NONE',ledgerSchemaVersion:1,linkingEnabled};
+    return {status:'ready',sourceSha,mode:'PAPER_ONLY',financialAuthority:'NONE',ledgerSchemaVersion:1,linkingEnabled,registration:service.registration};
   };
   const closeListener=listener=>new Promise(ok=>{if(!listener?.listening){ok();return;}listener.close(ok);listener.closeAllConnections();});
   const sessionFrom=req=>{
@@ -190,7 +193,7 @@ export async function createCircuitServer({host='127.0.0.1',port=4173,publicOrig
   try{
     await new Promise((ok,reject)=>{server.once('error',reject);server.listen(port,host,ok);});
     origin=publicOrigin??`http://127.0.0.1:${server.address().port}`;expectedHost=new URL(origin).host;
-    service=createCircuitService({redirectUri:origin+'/circuit/linked',transport:client,sourceSha,provenance,linkingEnabled,
+    service=createCircuitService({redirectUri:origin+'/circuit/linked',clientId,transport:client,sourceSha,provenance,linkingEnabled,
       sessionAlive:id=>(sessions.get(id)?.expiresAt??0)>Date.now()});
     routes=createCircuitRoutes({service,secure,returnPath:'/circuit'});
     if(probePort!==null){

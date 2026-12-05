@@ -86,9 +86,11 @@ test('CI-03/17 hosted constructors default to held linking and local probes pres
   await assert.rejects(createCircuitServer({port:0,probePort:0,probeHost:'0.0.0.0'}),/CIRCUIT_LOOPBACK_REQUIRED/);
   const f=await syntheticCircuit(t),accessCode=randomBytes(32).toString('hex');
   const running=await createCircuitServer({port:0,probePort:0,transport:f.transport,accessCode,
-    publicOrigin:'https://example.test',trustedProxyAddresses:['127.0.0.1'],provenance:'SYNTHETIC_FIXTURE'});
+    publicOrigin:'https://aftercheck-control-tower-p5fhe.ondigitalocean.app',trustedProxyAddresses:['127.0.0.1'],provenance:'SYNTHETIC_FIXTURE'});
   t.after(()=>running.close());
   const readiness=await send(running.probeServer,'/readyz');
   assert.equal(readiness.status,200);assert.equal(readiness.value.linkingEnabled,false);
+  assert.equal(readiness.value.registration.appId,'control-tower-prod1');
+  assert.equal(readiness.value.registration.displayName,'Control Tower Production-1');
   assert.equal(f.calls.length,0);
 });

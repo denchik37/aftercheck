@@ -14,13 +14,14 @@ const errorView = error => ({code:/^CIRCUIT_[A-Z0-9_]{1,100}$/.test(error?.code?
   requestId:typeof error?.requestId==='string'&&/^[A-Za-z0-9_.:-]{1,160}$/.test(error.requestId)?error.requestId:null,
   retryAfterMs:Number.isSafeInteger(error?.retryAfterMs)&&error.retryAfterMs>=0?Math.min(error.retryAfterMs,3_600_000):null});
 
-export function createCircuitService({redirectUri, transport, sourceSha=null, now=Date.now,
+export function createCircuitService({redirectUri,clientId, transport, sourceSha=null, now=Date.now,
   provenance='LIVE_PROVIDER_OBSERVATION', sessionAlive=()=>false,linkingEnabled=true}={}) {
   if(typeof linkingEnabled!=='boolean')fail('CIRCUIT_LINKING_CONFIGURATION');
   if(!transport || typeof transport.read!=='function' || typeof transport.summary!=='function') fail('CIRCUIT_TRANSPORT_REQUIRED');
   if(sourceSha!==null&&!/^[a-f0-9]{40}$/.test(sourceSha)) fail('CIRCUIT_SOURCE_SHA');
   if(!['LIVE_PROVIDER_OBSERVATION','SYNTHETIC_FIXTURE'].includes(provenance)) fail('CIRCUIT_PROVENANCE');
-  const oauth = new CircuitOAuth({redirectUri, now}), records = new Map();
+  const allowControlledLoopback=provenance==='SYNTHETIC_FIXTURE';
+  const oauth = new CircuitOAuth({redirectUri,clientId,now,allowControlledLoopback}), records = new Map();
   let closed=false;
   function record(sessionId) {
     if(closed || !/^[a-f0-9]{64}$/.test(sessionId) || !sessionAlive(sessionId)) fail('CIRCUIT_SESSION_REQUIRED');
@@ -48,7 +49,8 @@ export function createCircuitService({redirectUri, transport, sourceSha=null, no
     const r=record(sessionId);expire(r);
     return {schemaVersion:'aftercheck.circuit-state.v1',enabled:true,status:r.status,revision:r.revision,mode:'PAPER_ONLY',
       permitExpiresAt:r.permitExpiresAt,snapshot:r.snapshot,report:r.report,observationStatus:r.observationStatus,
-      lastSyncedAt:r.lastSyncedAt,lastError:r.lastError,budget:summary(b),connectionsUrl:circuitConnectionsUrl(redirectUri),
+      lastSyncedAt:r.lastSyncedAt,lastError:r.lastError,budget:summary(b),registration:oauth.registration,
+      connectionsUrl:circuitConnectionsUrl(redirectUri,oauth.clientId,{allowControlledLoopback}),
       capabilities:{accountLinking:linkingEnabled,paperStart:r.status==='CONNECTED'&&!r.busy&&!r.pendingAction&&!b.retryAfterMs&&
         !b.unresolvedStartAttempts&&b.startAttempts<2&&b.requestsRemaining>=4,
         paperStop:r.status==='CONNECTED'&&!r.busy&&!b.retryAfterMs&&[...r.ownedSessions.values()].some(s=>(s.status!=='stopped'||s.hasProviderError)&&r.ownedEpochs.get(s.id)===r.generation),
@@ -225,7 +227,7 @@ export function createCircuitService({redirectUri, transport, sourceSha=null, no
     r.observationStatus=r.snapshot?'STALE':'NONE';r.lastError=null;r.revision++;
     return state(sessionId);
   }
-  return {begin,callback,status:state,sync,start:(id,input)=>action(id,input,'start'),stop:(id,input)=>action(id,input,'stop'),disconnect,
+  return {registration:oauth.registration,begin,callback,status:state,sync,start:(id,input)=>action(id,input,'start'),stop:(id,input)=>action(id,input,'stop'),disconnect,
     export(sessionId){const r=record(sessionId);if(!r.package)fail('CIRCUIT_EVIDENCE_UNAVAILABLE');return r.package;},
     forget(sessionId){oauth.forget(sessionId);const r=records.get(sessionId);if(r){r.permit=null;r.generation++;}records.delete(sessionId);},
     async close(){if(closed)return;closed=true;oauth.close();for(const r of records.values()){r.permit=null;r.generation++;}records.clear();await transport.close?.();}};

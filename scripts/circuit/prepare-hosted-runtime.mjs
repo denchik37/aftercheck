@@ -6,10 +6,11 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import ts from 'typescript';
+import {circuitRegistration,CIRCUIT_PRODUCTION_REDIRECT} from '../../src/circuit/registration.ts';
 
 export const runtimeSources=Object.freeze([
   'bin/circuit.mjs',
-  'src/circuit/http.mjs','src/circuit/oauth.ts','src/circuit/server.mjs','src/circuit/service.mjs',
+  'src/circuit/http.mjs','src/circuit/oauth.ts','src/circuit/registration.ts','src/circuit/server.mjs','src/circuit/service.mjs',
   'src/circuit/transport.ts','src/circuit/ledger.ts','src/circuit/sqlite-ledger.ts',
   'src/circuit/postgres-ledger.ts','src/circuit/ledger-transfer.ts',
   'src/circuit-contracts.ts','src/circuit-package.ts','src/json-codec.ts',
@@ -133,7 +134,7 @@ export function prepareCircuitRuntime({root,destination,sourceSha}){
     apiVersion:'0.1',minimumNodeMajor:24,
     entrypoint:'bin/circuit.mjs',mode:'PAPER_ONLY',financialAuthority:'NONE',
     includesTreasuryRuntime:false,includesSigner:false,includesLedgerState:false,includesProviderCredentials:false,
-    defaultHostedLinking:'HELD',
+    defaultHostedLinking:'HELD',registration:circuitRegistration(CIRCUIT_PRODUCTION_REDIRECT),
     sourcePackageSha256:deps.originalPackageSha256,sourceLockSha256:deps.originalLockSha256,
     builderSha256:hash(safeBytes(root,buildScript)),files:entries};
   const manifest={...definition,artifactDigest:hash('aftercheck.circuit-runtime.v1\n'+JSON.stringify(definition))};

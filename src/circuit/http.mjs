@@ -35,7 +35,7 @@ export function createCircuitRoutes({service,secure=false,returnPath='/control-t
       const input=await readBody(req,8192);
       if(pathname==='/api/circuit/connect'){
         fields(input,[]);const result=await service.begin(session.id,session.expiresAt);
-        send(res,200,{authorizationUrl:result.authorizationUrl},{'Set-Cookie':callbackCookie(result.cookie,secure,300)});return;
+        send(res,200,{authorizationUrl:result.authorizationUrl,registration:service.registration},{'Set-Cookie':callbackCookie(result.cookie,secure,300)});return;
       }
       if(pathname==='/api/circuit/disconnect'){fields(input,[]);send(res,200,await service.disconnect(session.id),{'Set-Cookie':callbackCookie('',secure,0)});return;}
       if(pathname==='/api/circuit/sync'){send(res,200,await service.sync(session.id,input));return;}
