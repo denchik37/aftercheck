@@ -238,8 +238,11 @@ test('Malformed, oversized, duplicate-key and sensitive success responses cannot
   }
 });
 
+// Injected stall fixtures allow real ledger reservation/fsync to finish before the
+// transport stalls. Exhausting a 40 ms setup deadline can correctly forbid dispatch,
+// but does not exercise the transport/body/cancellation behavior asserted here.
 test('A timed-out request is counted and never automatically retried', async () => {
-  const c = await setup({}, {timeoutMs: 40});
+  const c = await setup({}, {timeoutMs: 500});
   try {
     let calls = 0;
     const r = await c.run({fetchImpl: async (_url, init) => { calls++; return new Promise((_resolve, reject) => {
@@ -253,7 +256,7 @@ test('A timed-out request is counted and never automatically retried', async () 
 });
 
 test('A stalled error body cannot turn a timeout into an unobserved remote diagnostic', async () => {
-  const c = await setup({}, {timeoutMs: 40});
+  const c = await setup({}, {timeoutMs: 500});
   try {
     let cancelled = false;
     const r = await c.run({fetchImpl: async () => new Response(new ReadableStream({
@@ -270,7 +273,7 @@ test('A stalled error body cannot turn a timeout into an unobserved remote diagn
 });
 
 test('A transport ignoring abort remains durably consumed as RESERVED and cannot be retried', async () => {
-  const c = await setup({}, {timeoutMs: 40});
+  const c = await setup({}, {timeoutMs: 500});
   try {
     let dispatched = 0;
     const r = await c.run({fetchImpl: async () => { dispatched++; return new Promise(() => {}); }});
@@ -342,7 +345,7 @@ test('Read-only RPC is opt-in, exactly bounded and follows the actual separately
 
 test('RPC wall time is bounded even when fetch, body reads or body cancellation ignore abort', async () => {
   for (const mode of ['fetch-ignores-abort', 'body-ignores-abort', 'cancel-never-settles']) {
-    const c = await setup({preparationMode: 'QUOTE_ONLY'}, {maxRpcRequests: 25, timeoutMs: 40});
+    const c = await setup({preparationMode: 'QUOTE_ONLY'}, {maxRpcRequests: 25, timeoutMs: 500});
     let timer;
     try {
       let rpcCalls = 0;
@@ -356,7 +359,7 @@ test('RPC wall time is bounded even when fetch, body reads or body cancellation 
         return new Response(new ReadableStream({cancel() { return new Promise(() => {}); }}),
           {headers: {'content-type': 'application/json', 'content-length': '999999999'}});
       }});
-      const r = await Promise.race([run, new Promise((_resolve, reject) => { timer = setTimeout(() => reject(new Error('PROBE_WALL_TIME_UNBOUNDED')), 1500); })]);
+      const r = await Promise.race([run, new Promise((_resolve, reject) => { timer = setTimeout(() => reject(new Error('PROBE_WALL_TIME_UNBOUNDED')), 5000); })]);
       assert.equal(rpcCalls, 1, mode);
       assert.equal(r.observation.input.preflightState, null, mode);
       assert.ok(r.acquisitionLog.errors.includes('CONFORMANCE_RPC_TIMEOUT'), mode);
@@ -369,7 +372,7 @@ test('RPC wall time is bounded even when fetch, body reads or body cancellation 
 });
 
 test('A timeout during state capture stops later RPC dispatch while retaining incomplete observations', async () => {
-  const c = await setup({preparationMode: 'QUOTE_ONLY'}, {maxRpcRequests: 25, timeoutMs: 40});
+  const c = await setup({preparationMode: 'QUOTE_ONLY'}, {maxRpcRequests: 25, timeoutMs: 500});
   let timer;
   try {
     const now = Math.floor(Date.now() / 1000), methods = [];
@@ -380,7 +383,7 @@ test('A timeout during state capture stops later RPC dispatch while retaining in
       if (request.method === 'eth_getCode') return new Promise(() => {});
       return json({jsonrpc: '2.0', id: request.id, result: request.method === 'eth_chainId' ? '0xaa36a7' : block});
     }});
-    const r = await Promise.race([run, new Promise((_resolve, reject) => { timer = setTimeout(() => reject(new Error('PROBE_WALL_TIME_UNBOUNDED')), 1500); })]);
+    const r = await Promise.race([run, new Promise((_resolve, reject) => { timer = setTimeout(() => reject(new Error('PROBE_WALL_TIME_UNBOUNDED')), 5000); })]);
     assert.deepEqual(methods, ['eth_chainId', 'eth_getBlockByNumber', 'eth_getCode']);
     assert.notEqual(r.observation.input.preflightState, null);
     assert.ok(r.observation.input.preflightState.state.every(row => row.result === undefined));

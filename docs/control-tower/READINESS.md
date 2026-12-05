@@ -1,5 +1,24 @@
 # Control Tower readiness and gate scope
 
+## Public browser application amendment — 5 December 2026
+
+The additive [public retained-evidence application](PUBLIC_DEMO.md) exposes the
+five product views, original recorded checkpoints, fourteen unchanged package
+downloads and complete shared-evaluator replay in the browser. The original
+authenticated local application remains the supported place for new mandates,
+strategy runs and cooperative commitments. No hosted coordinator or public
+financial acquisition is introduced.
+
+The [delivery protocol](../releases/PUBLIC_DELIVERY.md) binds public assets to an
+exact verified source and verifies actual external bytes and browser behavior
+before accepting a release. Its activation switch remains disabled until an
+initial deployment passes that acceptance. This implementation is not proof of
+a DigitalOcean deployment, a current provider cost estimate, or a successful
+second automatic release. Actual deployment status belongs in the dated
+[DigitalOcean record](../DIGITALOCEAN_DEPLOYMENT.md), with observed source and
+workflow identities. The earlier G0–G6 and financial boundaries below remain in
+force.
+
 ## Integrated release amendment — 4 December 2026
 
 All four authorized PRs have merged. Use the

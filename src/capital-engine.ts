@@ -6,7 +6,7 @@ import {positiveAmount, rawAmount} from './values.ts';
 import {normalizedOutcomeAction} from './outcome-action-ports.ts';
 import {parseOperationJournal, projectOperationJournal, recordExternalHandoff, recordSubmissionUncertain,
   invalidateOperationObservation, settlementFacingFacts, type OperationJournal} from './outcome-lineage.ts';
-import {validateLocalCapitalObservation, normalizeCapitalBlock, type CapitalObservationFacts} from './capital-observer.ts';
+import {validateLocalCapitalObservation, normalizeCapitalBlock, type CapitalObservationFacts} from './capital-observation.ts';
 import {CAPITAL_VERSION, MAX_CAPITAL_EVENTS, parseCapitalConfig, parseCapitalCommand, parseCapitalSnapshot, parseSharedPolicy,
   capitalLaneIdentity, capitalCapacity, countsAgainstCapacity, capitalRevision,
   type CapitalConfig, type CapitalState, type CapitalCommand, type CapitalContext, type CapitalResult,

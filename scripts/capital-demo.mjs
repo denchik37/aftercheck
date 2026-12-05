@@ -49,7 +49,7 @@ function child(requestFile,barrier){
 export async function runCapitalDemonstration(outputInput){
   const output=resolve(outputInput),sourceRevision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
   await mkdir(output,{recursive:true,mode:0o700});
-  const sourceFiles=['src/capital-contracts.ts','src/capital-engine.ts','src/capital-observer.ts','src/capital-store.ts','src/capital-package.ts','scripts/capital-agent.mjs','scripts/capital-demo.mjs','scripts/capital-replay.mjs','scripts/outcome-local-evm/run-capital.mjs','scripts/outcome-local-evm/capital-read.mjs'];
+  const sourceFiles=['src/capital-contracts.ts','src/capital-engine.ts','src/capital-observer.ts','src/capital-observation.ts','src/capital-store.ts','src/capital-package.ts','scripts/capital-agent.mjs','scripts/capital-demo.mjs','scripts/capital-replay.mjs','scripts/outcome-local-evm/run-capital.mjs','scripts/outcome-local-evm/capital-read.mjs'];
   const hashes=async()=>Object.fromEntries(await Promise.all(sourceFiles.map(async f=>[f,createHash('sha256').update(await readFile(resolve(root,f))).digest('hex')])));
   const sourceBefore=await hashes(),results=[];
   await save(resolve(output,'source-before.json'),{sourceRevision,sourceFilesSha256:sourceBefore,startedAt:new Date().toISOString(),

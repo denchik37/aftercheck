@@ -2,13 +2,18 @@ spec:
   name: aftercheck
   static_sites:
     - name: inspector
-      environment_slug: html
+      environment_slug: node-js
       git:
         repo_clone_url: https://github.com/denchik37/aftercheck.git
-        branch: main
-      source_dir: web
-      output_dir: .
-      index_document: inspector.html
+        branch: release/digitalocean
+      source_dir: /
+      build_command: node scripts/build-public-release.mjs
+      output_dir: build/public
+      index_document: index.html
+      envs:
+        - key: PUBLIC_RELEASE_SOURCE_SHA
+          scope: BUILD_TIME
+          value: ${_self.COMMIT_HASH}
   ingress:
     rules:
       - component:

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "aftercheck.static-reviewer-candidate.v1",
+  "status": "GENERATED_FROM_PASS_TAKE_NOT_DEPLOYED",
+  "sourceRevision": "219fa2df0a457c360d857aea57e38ba2dd223635",
+  "sourceTree": "5faf6d1f7531f0228719b77750c1610cff7b6ad2",
+  "sessionId": "tower-9e927e8a-1bae-4bb8-bdd2-c728c5e83f6c",
+  "environment": "DISPOSABLE_LOCAL_EVM",
+  "recordedAtStart": "2026-12-04T21:29:49.424285+00:00",
+  "recordedAtEnd": "2026-12-04T21:33:23.101221+00:00",
+  "recordingSummarySha256": "e38d9ac6deb518b9c541acefac16431991ec4f833cc8f074b6c162d675109116",
+  "recordingResult": "PASS",
+  "publicRpcRequests": 0,
+  "publicTradingApiRequests": 0,
+  "financialEvaluationPerformedByBuilder": false,
+  "presentationOnly": true,
+  "exactIntegerFormatting": {
+    "decimals": 18,
+    "rounding": "NONE",
+    "floatUsed": false
+  },
+  "rawPackagesAndCaptureBytesChanged": false,
+  "assets": [
+    {
+      "path": "captures/03-active-capacity.png",
+      "bytes": 153600,
+      "sha256": "6b3027374247901e98394818647223a6551222cd3a63816dcc4a4ab5e9e2bb03",
+      "kind": "actual_application_capture"
+    },
+    {
+      "path": "captures/02-reviewed-mandate.png",
+      "bytes": 139136,
+      "sha256": "5e9aa6089d67495b66bb8b842679b00c7454e411a27ec8eb9bff5ee5af90c13a",
+      "kind": "actual_application_capture"
+    },
+    {
+      "path": "captures/05-clock-protection-gap.png",
+      "bytes": 161795,
+      "sha256": "6955eba3893936fff2ffe4701db57bdfbf70cfd261f36087d2c15994a8ba0970",
+      "kind": "actual_application_capture"
+    },
+    {
+      "path": "captures/07-shared-capital-decisions.png",
+      "bytes": 152272,
+      "sha256": "ef17ca3cf24e6377d82e373b0e274f220a9292720230641e37809a52ed6f6104",
+      "kind": "actual_application_capture"
+    },
+    {
+      "path": "captures/09-separate-retained-adverse.png",
+      "bytes": 159775,
+      "sha256": "857199aadb4a5d4a9a709bc4de50985603fe073c408bf29d60bdeabef21df9b0",
+      "kind": "actual_application_capture"
+    },
+    {
+      "path": "captures/15-final-overview.png",
+      "bytes": 178736,
+      "sha256": "94e08bd060a22ce39c7bc5659f5787f456e935602567b9522cdf8d0952265302",
+      "kind": "actual_application_capture"
+    },
+    {
+      "path": "evidence/clock-preparation-1-denied.json",
+      "inputPath": "downloads/clock-preparation-1-denied.json",
+      "bytes": 186469,
+      "sha256": "f75426240356dfabee8a738ec2bbdb61cc0f939c9ece9d1a0758a4b0eab7d01a",
+      "kind": "operation",
+      "packageDigest": "0xab928197f765bed48afc5e13b4287921c99356c3bd4082cdf7ab9d3f6e990857",
+      "recordedIndependentReplayExitCode": 0
+    },
+    {
+      "path": "evidence/current-operation-package.json",
+      "inputPath": "downloads/current-operation-package.json",
+      "bytes": 364795,
+      "sha256": "c51116ff3944f4d48d32424a98660d3a67b0952fe1941add9a874d1c471049a6",
+      "kind": "operation",
+      "packageDigest": "0x08f1e227cf86f479a95b8192df7b0d43487c144698dffd377e203379f8149512",
+      "recordedIndependentReplayExitCode": 0
+    },
+    {
+      "path": "evidence/current-capital-package.json",
+      "inputPath": "downloads/current-capital-package.json",
+      "bytes": 1894412,
+      "sha256": "018ba3e64a8b17146bd64fdfd127db291a659aa379b20769318a6e55da7dcf16",
+      "kind": "capital",
+      "packageDigest": "0x3e230523d85ec7eb63c2ba3ee647afa8475367b4476b8e7e4b46981bcee4fe77",
+      "recordedIndependentReplayExitCode": 0
+    },
+    {
+      "path": "evidence/current-conformance-package.json",
+      "inputPath": "downloads/current-conformance-package.json",
+      "bytes": 374960,
+      "sha256": "c20f717e451e0411a5855a1f263622a583bc1acb61249da677f15eac092044cb",
+      "kind": "conformance",
+      "packageDigest": "0xf19aa7c292c3c2111370e0167b06071d7fb17d05b9a122e0a46e03f2a65b23ad",
+      "recordedIndependentReplayExitCode": 0
+    },
+    {
+      "path": "evidence/retained-protection-gap.json",
+      "inputPath": "downloads/retained-protection-gap.json",
+      "bytes": 364623,
+      "sha256": "4aedebe8017c10fa931d8e397ac401a5acf23936bfd2375eead1830ca940661d",
+      "kind": "operation",
+      "packageDigest": "0x50dbcb359003e685da694b622e25410257f432aeefbb763119ab3e47389b8ea8",
+      "recordedIndependentReplayExitCode": 0
+    },
+    {
+      "path": "evidence/retained-protected-positive.json",
+      "inputPath": "downloads/retained-protected-positive.json",
+      "bytes": 364499,
+      "sha256": "444e74ab3329b1e7c7a938475553117c385d74d67b90cf218455f34855d1c58b",
+      "kind": "operation",
+      "packageDigest": "0x1bfe0c9aaedf2044ae5fd1f799dd51f28c3adf8f60e39c16ad7b61d14e307003",
+      "recordedIndependentReplayExitCode": 0
+    }
+  ],
+  "checks": [
+    "PASS take",
+    "exact clean source/tree",
+    "same-session canonical checkpoints",
+    "capture dimensions and recorded SHA-256",
+    "download byte counts and recorded SHA-256",
+    "recorded separate-process replay exit 0",
+    "selected package schema and identity coherence",
+    "unchanged Clock owner policy",
+    "separate retained operation identities",
+    "local-only acquired evidence",
+    "no selected package secret field keys",
+    "exact canonical raw amounts"
+  ],
+  "limitations": [
+    "Builder does not independently replay financial reports or attest source truth.",
+    "No signing, live quote, reservation, execution or deployment capability.",
+    "No private session, database, credential or Project instruction copied.",
+    "Root must inspect actual rendered page and selected assets before publication.",
+    "Not a hosted interactive product or finalist-hosting compliance evidence."
+  ],
+  "sourceReferences": {
+    "repository": "https://github.com/denchik37/aftercheck/tree/219fa2df0a457c360d857aea57e38ba2dd223635",
+    "verifyCI": "https://github.com/denchik37/aftercheck/actions/runs/47421154025"
+  }
+}
