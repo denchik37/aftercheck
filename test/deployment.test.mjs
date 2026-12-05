@@ -75,13 +75,28 @@ test('static publication includes only reviewed browser modules, genuine evidenc
     assert.equal(createHash('sha256').update(readFileSync(new URL(file,web))).digest('hex'),hash,'New controlled sample bytes must retain their original capture identity');
   }
   assert.deepEqual(manifest.assets.map(asset => asset.path).sort(), approvedAssets.sort());
-  assert.deepEqual(published.sort(), ['inspector.html', 'workspace.css', 'report-viewer.html', 'evidence/sepolia.json',
+  const legacyPublished = ['inspector.html', 'workspace.css', 'report-viewer.html', 'evidence/sepolia.json',
     'outcomes.html','outcomes.css','control-tower.html','control-tower.css','control-tower.js',...outcomeFiles,
-    'assets/browser-build.json', ...approvedAssets, ...cases.map(([name]) => 'samples/' + name + '.json')].sort());
-  // The original complete distribution budget is unchanged. The local operator
-  // UI additionally has its own 120,000-byte budget in check:control-tower.
-  const bytes = published.reduce((sum, path) => sum + readFileSync(new URL(path, web)).length, 0);
+    'assets/browser-build.json', ...approvedAssets, ...cases.map(([name]) => 'samples/' + name + '.json')];
+  const publicReplay = JSON.parse(read('web/demo-assets/public-build.json'));
+  const publicEvidence = JSON.parse(read('web/demo-evidence/public-evidence-manifest.json'));
+  const additive = [...publicReplay.assets.map(a=>a.path),'demo-assets/public-build.json',
+    ...publicEvidence.assets.filter(a=>a.path.startsWith('demo-evidence/')).map(a=>a.path),'demo-evidence/public-evidence-manifest.json'];
+  const publicUi = ['index.html','public-demo.css','public-demo.js','public-replay-worker.js'];
+  assert.equal(new Set(additive).size,additive.length,'Additive public assets have unique exact paths');
+  assert.deepEqual(published.sort(), [...legacyPublished,...additive,...publicUi].sort());
+  // Preserve the exact original budget and give reviewed retained data and its
+  // pure replay graph separate limits; no unlisted tree becomes public.
+  const bytes = legacyPublished.reduce((sum, path) => sum + readFileSync(new URL(path, web)).length, 0);
   assert.ok(bytes < 3 * 1024 * 1024, 'Keep both static workflows and complete controlled packages below 3 MiB');
+  assert.ok(additive.filter(p=>p.startsWith('demo-assets/')).reduce((n,p)=>n+readFileSync(new URL(p,web)).length,0)<=256_000);
+  assert.ok(additive.filter(p=>p.startsWith('demo-evidence/')).reduce((n,p)=>n+readFileSync(new URL(p,web)).length,0)<=8*1024*1024);
+  assert.ok(publicUi.reduce((n,p)=>n+readFileSync(new URL(p,web)).length,0)<=100_000,'Separate public presentation budget');
+  for(const entry of [...publicReplay.assets,...publicEvidence.assets]){
+    const data=readFileSync(new URL(entry.path,web));
+    assert.equal(data.length,entry.bytes,entry.path);
+    assert.equal(createHash('sha256').update(data).digest('hex'),entry.sha256,entry.path);
+  }
   for(const[name,fixture]of outcomeCases)assert.deepEqual(readFileSync(new URL('evidence/outcome-'+name+'.json',web)),readFileSync(new URL('examples/outcomes/'+fixture+'/outcome-package.json',root)),'Controlled sample must preserve the exported package exactly');
   assert.ok(readFileSync(new URL('evidence/sepolia.json', web)).length < 256 * 1024);
   for (const asset of manifest.assets) {

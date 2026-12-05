@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "aftercheck.public-replay-build.v1",
+  "sourceDigest": "7a7747c4f75130f74b94c7c612ecd01c9e283bcd00e7accf602aa722f5065a2c",
+  "typescript": "5.9.3",
+  "generatorDigest": "f6628746d0b4fe22f8bb0b0be65479cf18d671faaad5d85904e3aad973683541",
+  "sources": [
+    {
+      "path": "src/capital-contracts.ts",
+      "sha256": "f61136c98126e0e1bbdfdfa8df3e5f12b7b99b5cfcafa38d53ce3213ce1bd28d"
+    },
+    {
+      "path": "src/capital-engine.ts",
+      "sha256": "a717aba2d3b1d57becd17d0da72718070396d51a8fb5686017800acbc83785c5"
+    },
+    {
+      "path": "src/capital-observation.ts",
+      "sha256": "7a971b039ea815aeda09185bc0d45f301f0eadca5a7ec559ec0907f0960d8ce2"
+    },
+    {
+      "path": "src/capital-package.ts",
+      "sha256": "8115a9ce660c39e6686105339b87184f302611225d6864d23642704f4d2e5c93"
+    },
+    {
+      "path": "src/conformance-baseline.ts",
+      "sha256": "5fc114c4ae7cc25572e3150353d4d8d487a6aaee454cae430814875cd0b96b93"
+    },
+    {
+      "path": "src/conformance-compare.ts",
+      "sha256": "d27e19e01b28142a10f72dfcae24e0d3c4bc5ac36e7b00fdfb730a30325380a4"
+    },
+    {
+      "path": "src/conformance-contracts.ts",
+      "sha256": "9ba8470d59b98c8c2888f62b8ec1e87706c4d166308ded0c5035ff41e59f3838"
+    },
+    {
+      "path": "src/conformance-observation.ts",
+      "sha256": "5d33553578d54d09d51aceaef817ce6302d69ff4de69941f2ffb3993cfd08ae7"
+    },
+    {
+      "path": "src/conformance-package.ts",
+      "sha256": "fcf98b74a7ca81568d55f21d0352395a1dfa66852f60eacaf20fcfa560558d9d"
+    },
+    {
+      "path": "src/conformance-presentation.ts",
+      "sha256": "b4396c905f6f6124d60973d1c1a50ed47101a476a4812b1761476feb3af3d41d"
+    },
+    {
+      "path": "src/outcome-action-ports.ts",
+      "sha256": "4049b3586f87c0ae6eaee6bd5ac3c1a64fc4c69bffa43738ad2c3d0bbeb2c120"
+    },
+    {
+      "path": "src/outcome-lineage.ts",
+      "sha256": "c943ee36ef8a470eccd90ac10ed5415139d4cbef385dba4933399e34599adfda"
+    },
+    {
+      "path": "src/public-demo.ts",
+      "sha256": "935ed717bcd8f04aa87df44c544e3ddd52b8be1f7d583580c2b33509fb3ef3aa"
+    }
+  ],
+  "linkedCoreAssets": [
+    {
+      "path": "assets/evidence-core.js",
+      "bytes": 8233,
+      "sha256": "53c20e5ac3bf40678dd7b61758b8f6237d5ed8d2c64d893bd18a0fe25b72da79"
+    },
+    {
+      "path": "assets/json-codec.js",
+      "bytes": 5320,
+      "sha256": "e767ef7410cb7c866a4cb00ac36f557d556e24d9baa1619a1991d1a6af9b586f"
+    },
+    {
+      "path": "assets/outcome-api-json.js",
+      "bytes": 4198,
+      "sha256": "f9c392007f7e211fd56d65f5fa7c1d702f6f03776d60f67b80ba9ee0838501a7"
+    },
+    {
+      "path": "assets/outcome-contracts.js",
+      "bytes": 18283,
+      "sha256": "ff4931dc79121bba23f9fdffb5d2d382cdb9fd35b90600e1b08eb74e9211a6c7"
+    },
+    {
+      "path": "assets/outcome-deployments.js",
+      "bytes": 4876,
+      "sha256": "29261b9ae6ec508ae43105cafc9eaa7194462f7da3b9dc1717638b12a8b63aef"
+    },
+    {
+      "path": "assets/outcome-engine.js",
+      "bytes": 22598,
+      "sha256": "daf49d5b75d4e11b0fcc6620169dfc845091205d7e059a239af2a6954c1806f2"
+    },
+    {
+      "path": "assets/outcome-feedback.js",
+      "bytes": 17200,
+      "sha256": "289312251637cae740ee2e874b674c5aad370e3461913f198d993e887997bf1f"
+    },
+    {
+      "path": "assets/outcome-package.js",
+      "bytes": 8442,
+      "sha256": "7e5c88a85e3912683193228cb103ddad6ea43630aa35b4637a3cff9ef8b3e5c3"
+    },
+    {
+      "path": "assets/outcome-preflight-state.js",
+      "bytes": 16214,
+      "sha256": "61062db225c21e47d03194e611e5b7c6dc4e4a66521878be7e86126d3f6ec3ec"
+    },
+    {
+      "path": "assets/outcome-quote.js",
+      "bytes": 11483,
+      "sha256": "59ef74e85bdc1f07e141f7d0fea39c798f8c6f816d901fa433c3f028678e512f"
+    },
+    {
+      "path": "assets/outcome-router.js",
+      "bytes": 11988,
+      "sha256": "4b1339d3ef0e3010617fe9df48b6f81c68fc9a2c46545c97cdc65a6fc3d267d6"
+    },
+    {
+      "path": "assets/outcome-token-boundary.js",
+      "bytes": 12780,
+      "sha256": "14df093a1efe1cd166aff21ea69f7a234d96a5f81a9b784a9464f4beaec54a15"
+    },
+    {
+      "path": "assets/values.js",
+      "bytes": 1927,
+      "sha256": "0c3cbd1461709ae09a85007c210751015d4553e7a91013b669de430c8b0602c1"
+    }
+  ],
+  "authority": {
+    "network": false,
+    "storage": false,
+    "signing": false,
+    "acquisition": false,
+    "liveCoordination": false
+  },
+  "assets": [
+    {
+      "path": "demo-assets/capital-contracts.js",
+      "bytes": 9052,
+      "sha256": "2266031791282a1fa367f2b3abebc1e8d9d748dbccc409798e00cae3687d0cec"
+    },
+    {
+      "path": "demo-assets/capital-engine.js",
+      "bytes": 37282,
+      "sha256": "42eb0ebb829cd358067f4a3836c5afebd095955bf137ba040afe721e61b63d4d"
+    },
+    {
+      "path": "demo-assets/capital-observation.js",
+      "bytes": 6928,
+      "sha256": "26c559b187e0f7b0859fca48c39194d080a2d422551f1d2e3f404809357af752"
+    },
+    {
+      "path": "demo-assets/capital-package.js",
+      "bytes": 7067,
+      "sha256": "4d839605e65e6de7372ced428add3e6ef6431049c288d0093ada7a347f085039"
+    },
+    {
+      "path": "demo-assets/conformance-baseline.js",
+      "bytes": 4483,
+      "sha256": "82a40cd7e7b6e66e2ad3b727b3736cf1011cee326d17e07058c7a4e8c2819ca3"
+    },
+    {
+      "path": "demo-assets/conformance-compare.js",
+      "bytes": 41117,
+      "sha256": "348d255480ddc8b6679fefe89f6c6dca5f3dad95f75cc2ec519bc6258a5a0cc3"
+    },
+    {
+      "path": "demo-assets/conformance-contracts.js",
+      "bytes": 434,
+      "sha256": "9e44ca05dc346e7b70bd4f4113738392314ae7af25bc25bdeee02ae875610e69"
+    },
+    {
+      "path": "demo-assets/conformance-observation.js",
+      "bytes": 10077,
+      "sha256": "cbee33279f2a58445feed24903a9e5ef296ca62cb331bce26cb7f9c9a328944d"
+    },
+    {
+      "path": "demo-assets/conformance-package.js",
+      "bytes": 5251,
+      "sha256": "4e732fc5d7199a894c196abc51edeb27b8a03485707aec67155a9af53c798784"
+    },
+    {
+      "path": "demo-assets/conformance-presentation.js",
+      "bytes": 12451,
+      "sha256": "d24b70528de209b0a65b17615c5cd1355023d4a1054bfbe6db3399037d5df2f7"
+    },
+    {
+      "path": "demo-assets/outcome-action-ports.js",
+      "bytes": 7689,
+      "sha256": "b3a7471bf03f801fd719f208ed03964f0c89c73f757592ddbd2a63d8c1f9813e"
+    },
+    {
+      "path": "demo-assets/outcome-lineage.js",
+      "bytes": 31816,
+      "sha256": "c35a37e0508a74003618b408fdede09a923baa4c05478430b8a49730f1521249"
+    },
+    {
+      "path": "demo-assets/public-demo.js",
+      "bytes": 8935,
+      "sha256": "555bf16683b39d5ae9fbf87991b457f75472b7a634abfd19f866ae87317b728b"
+    }
+  ]
+}
