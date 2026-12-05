@@ -7,11 +7,14 @@
 **Public retained-evidence application — 5 December 2026:** the new static build
 provides all five Control Tower views, selectable original checkpoints, unchanged
 evidence downloads and complete browser recomputation using the existing shared
-evaluators. [Judge quickstart and scope](docs/control-tower/PUBLIC_DEMO.md) ·
+evaluators. [Open Control Tower](https://aftercheck-control-tower-p5fhe.ondigitalocean.app/) ·
+[Judge quickstart and scope](docs/control-tower/PUBLIC_DEMO.md) ·
 [DigitalOcean release operations](docs/DIGITALOCEAN_DEPLOYMENT.md).
-Building or merging this application does not establish that the public provider
-has deployed it. Its inspectable `release.json` and external acceptance record
-identify an actual release. The local operator application remains available.
+The [original Aftercheck app](https://aftercheck-g4nsb.ondigitalocean.app/) remains
+at its historical submission URL. The two apps have separate provider identities;
+Control Tower delivery never targets the historical app. Inspect the new site's
+`release.json` and the matching external acceptance record for its actual source
+and verified scope. The local operator application remains available.
 
 ## Product entry points
 

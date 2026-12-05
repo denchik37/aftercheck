@@ -9,12 +9,14 @@ F1, F2 and F3 financial evaluators as the full local application. Browser
 verification recomputes complete reports and checks them against the retained
 results. It does not merely display a supplied verdict.
 
-This document describes the build's supported behavior. Deployment and external
-acceptance are separately recorded in the [DigitalOcean operations guide](../DIGITALOCEAN_DEPLOYMENT.md).
-The historical public origin is
-<https://aftercheck-g4nsb.ondigitalocean.app/>. A release must expose the expected
-full source SHA in `release.json` before it is treated as this public application.
-The old inspector alone at that origin does not establish Control Tower deployment.
+[Open public Control Tower](https://aftercheck-control-tower-p5fhe.ondigitalocean.app/).
+The [original Aftercheck app](https://aftercheck-g4nsb.ondigitalocean.app/) stays at
+its historical submission URL. These are separate static applications. This
+document describes the public build's supported behavior; exact deployment and
+external acceptance identities are recorded in the
+[DigitalOcean operations guide](../DIGITALOCEAN_DEPLOYMENT.md). Compare the full
+source SHA in Control Tower's `release.json` with its corresponding acceptance
+record. A successful provider build alone is not complete financial acceptance.
 
 ## A short judge journey
 
@@ -121,7 +123,7 @@ DigitalOcean.
 
 `npm run test:public -- --expected-revision FULL_SHA --out output/public-local`
 serves the completed static build on loopback and exercises it in fresh browser
-contexts. Adding `--url https://aftercheck-g4nsb.ondigitalocean.app/` performs
+contexts. Adding `--url https://aftercheck-control-tower-p5fhe.ondigitalocean.app/` performs
 actual external HTTPS acceptance; local results cannot stand in for that gate.
 
 Public imports have an 8 MB limit, strict shared JSON/schema/integrity validation,
