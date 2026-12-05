@@ -16,6 +16,7 @@ import {collectOutcomeEvidence} from '../../src/outcome-collect.ts';
 import {evaluatePreflight, verifyOutcome} from '../../src/outcome-engine.ts';
 import {expectedRouterImmutables, expectedPermitImmutables, verifyCompiledRuntime, verifyPublishedFactoryRuntime, verifyPublishedPoolRuntime} from './runtime-proof.mjs';
 import {scheduleLocalInclusion} from './local-clock.mjs';
+import {LOCAL_LIQUIDITY_SETUP_GAS_LIMIT} from './local-setup-gas.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = resolve(root, '../..');
@@ -26,7 +27,7 @@ const sha256Hex = hex => '0x' + createHash('sha256').update(Buffer.from(hex.slic
 const now = () => Math.floor(Date.now() / 1000);
 const sourceFiles = [
   ...(await readdir(resolve(repositoryRoot, 'src'))).filter(name => name.endsWith('.ts')).map(name => `src/${name}`),
-  ...['run.mjs','local-clock.mjs','runtime-proof.mjs','compile.mjs','setup.mjs','package.json','package-lock.json','contracts/ControlledAssets.sol'].map(name => `scripts/outcome-local-evm/${name}`)
+  ...['run.mjs','local-clock.mjs','local-setup-gas.mjs','runtime-proof.mjs','compile.mjs','setup.mjs','package.json','package-lock.json','contracts/ControlledAssets.sol'].map(name => `scripts/outcome-local-evm/${name}`)
 ].sort();
 const sourceHashes = async () => Object.fromEntries(await Promise.all(sourceFiles.map(async file => [file, '0x' + createHash('sha256').update(await readFile(resolve(repositoryRoot, file))).digest('hex')])));
 const startingSourceHashes = await sourceHashes();
@@ -108,7 +109,7 @@ try {
   await send('initialize V3 pool at 1:1 raw-unit price', () => pool.initialize(Q96));
   await send('fund liquidity helper token A', () => tokenA.transfer(liquidity.target, 2n * LIQUIDITY));
   await send('fund liquidity helper token B', () => tokenB.transfer(liquidity.target, 2n * LIQUIDITY));
-  await send('mint actual V3 liquidity', () => liquidity.seed(poolAddress, LIQUIDITY));
+  await send('mint actual V3 liquidity', () => liquidity.seed(poolAddress, LIQUIDITY, {gasLimit: LOCAL_LIQUIDITY_SETUP_GAS_LIMIT}));
   await send('test-only ERC20 allowance to Permit2', () => tokenIn.approve(addresses.permit2, 10n * INPUT));
   await send('test-only Permit2 allowance to router', () => permit2.approve(tokenInAddress, routerAddress, 10n * INPUT, now() + 7200));
   const codeAddresses = {router: routerAddress, factory: addresses.factory, permit2: addresses.permit2, tokenIn: tokenInAddress, tokenOut: tokenOutAddress, pool: poolAddress};

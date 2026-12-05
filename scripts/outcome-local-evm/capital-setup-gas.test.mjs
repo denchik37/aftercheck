@@ -12,6 +12,8 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {Contract,ContractFactory,JsonRpcProvider,ZeroAddress,ZeroHash} from 'ethers';
 import {CAPITAL_LOCAL_LIQUIDITY_GAS_LIMIT} from './run-capital.mjs';
+import {LOCAL_LIQUIDITY_SETUP_GAS_LIMIT} from './local-setup-gas.mjs';
+import {PROTECTION_GAP_PARAMETERS} from './run-protection-gap.mjs';
 import {qualifiedOutcomeDeployment} from '../../src/outcome-deployments.ts';
 
 const root=dirname(fileURLToPath(import.meta.url)),repo=resolve(root,'../..');
@@ -19,8 +21,15 @@ const sha256=value=>createHash('sha256').update(value).digest('hex');
 const load=async path=>JSON.parse(await readFile(resolve(root,path),'utf8'));
 const json=value=>JSON.stringify(value,(_k,v)=>typeof v==='bigint'?v.toString():v,2)+'\n';
 
-test('actual first mint crosses the estimate timestamp: retain pool out-of-gas, then prove bounded-gas control', {timeout:60000}, async()=>{
-  const files=['run-capital.mjs','capital-setup-gas.test.mjs','package.json','package-lock.json','contracts/ControlledAssets.sol'];
+const scenarios=[
+  {name:'capital',supply:10n**31n,liquidity:10n**28n,failedGas:344256n},
+  {name:'protection-gap-and-base',supply:10n**27n,liquidity:10n**24n,failedGas:344232n}
+];
+for(const scenario of scenarios)test(`actual ${scenario.name} first mint crosses the estimate timestamp: retain pool out-of-gas, then prove bounded-gas control`, {timeout:60000}, async()=>{
+  assert.equal(CAPITAL_LOCAL_LIQUIDITY_GAS_LIMIT,LOCAL_LIQUIDITY_SETUP_GAS_LIMIT);
+  assert.equal(LOCAL_LIQUIDITY_SETUP_GAS_LIMIT,1_000_000n,'Keep the existing finite setup allowance');
+  if(scenario.name==='protection-gap-and-base')assert.equal(BigInt(PROTECTION_GAP_PARAMETERS.liquidityRaw),scenario.liquidity);
+  const files=['run-capital.mjs','run-protection-gap.mjs','run.mjs','local-setup-gas.mjs','capital-setup-gas.test.mjs','package.json','package-lock.json','contracts/ControlledAssets.sol'];
   const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async name=>[name,sha256(await readFile(resolve(root,name)))])));
   const source={commit:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),
     workingTreeDirty:execFileSync('git',['status','--porcelain','--untracked-files=all'],{cwd:repo,encoding:'utf8'}).trim().length>0,files:await hashes()};
@@ -42,9 +51,9 @@ test('actual first mint crosses the estimate timestamp: retain pool out-of-gas, 
     const artifacts={token:await load('output/compiled/token.json'),router:await load('output/compiled/router.json'),permit:await load('output/compiled/permit2.json'),helper:await load('output/compiled/liquidity.json'),
       factory:await load('node_modules/@uniswap/v3-core/artifacts/contracts/UniswapV3Factory.sol/UniswapV3Factory.json'),pool:await load('node_modules/@uniswap/v3-core/artifacts/contracts/UniswapV3Pool.sol/UniswapV3Pool.json'),quoter:await load('node_modules/@uniswap/v3-periphery/artifacts/contracts/lens/QuoterV2.sol/QuoterV2.json')};
     const deploy=async(artifact,args=[])=>{const c=await new ContractFactory(artifact.abi,artifact.bytecode??'0x'+artifact.evm.bytecode.object,signer).deploy(...args);assert.equal((await c.deploymentTransaction().wait()).status,1);return c;};
-    // Identical order/amounts to the Capital Coordinator demo: helper address
-    // 0x0165... and its initial seed is transaction block 12, as in failed CI.
-    const a=await deploy(artifacts.token,[10n**31n]),b=await deploy(artifacts.token,[10n**31n]);
+    // Both harness scales share this exact deployment/setup order: helper
+    // 0x0165... and initial seed in block 12. Only supply/liquidity differ.
+    const a=await deploy(artifacts.token,[scenario.supply]),b=await deploy(artifacts.token,[scenario.supply]);
     const factory=await deploy(artifacts.factory),permit=await deploy(artifacts.permit);
     const aa=(await a.getAddress()).toLowerCase(),bb=(await b.getAddress()).toLowerCase(),[inputAsset,outputAsset]=[aa,bb].sort();
     const factoryAddress=(await factory.getAddress()).toLowerCase(),permitAddress=(await permit.getAddress()).toLowerCase();
@@ -53,7 +62,7 @@ test('actual first mint crosses the estimate timestamp: retain pool out-of-gas, 
     assert.equal((await helper.getAddress()).toLowerCase(),'0x0165878a594ca255338adfa4d48449f69242eb8f');
     await(await factory.createPool(inputAsset,outputAsset,3000)).wait();
     const poolAddress=(await factory.getPool(inputAsset,outputAsset,3000)).toLowerCase(),pool=new Contract(poolAddress,artifacts.pool.abi,signer);
-    await(await pool.initialize(1n<<96n)).wait();await(await a.transfer(helper.target,2n*10n**28n)).wait();await(await b.transfer(helper.target,2n*10n**28n)).wait();
+    await(await pool.initialize(1n<<96n)).wait();await(await a.transfer(helper.target,2n*scenario.liquidity)).wait();await(await b.transfer(helper.target,2n*scenario.liquidity)).wait();
     const deployment=qualifiedOutcomeDeployment(31337,(await router.getAddress()).toLowerCase());assert(deployment);
     for(const key of ['router','factory','permit2','tokenIn','tokenOut','pool']){
       const code=await rpc('eth_getCode',[deployment[key],'latest']);assert.equal('0x'+sha256(Buffer.from(code.slice(2),'hex')),deployment.runtimeHashes[key]);
@@ -63,14 +72,14 @@ test('actual first mint crosses the estimate timestamp: retain pool out-of-gas, 
     // Anvil snapshot restore does not restore its pending fee defaults. Pin
     // both the next block fee and transaction fee fields across every branch.
     const pending=await rpc('eth_getBlockByNumber',['pending',false]),nextBaseFee=pending.baseFeePerGas;
-    const transaction={from:account,to:(await helper.getAddress()).toLowerCase(),data:helper.interface.encodeFunctionData('seed',[poolAddress,10n**28n]),
+    const transaction={from:account,to:(await helper.getAddress()).toLowerCase(),data:helper.interface.encodeFunctionData('seed',[poolAddress,scenario.liquidity]),
       type:'0x2',maxFeePerGas:'0x'+(BigInt(nextBaseFee)+1_000_000_000n).toString(16),maxPriorityFeePerGas:'0x3b9aca00',value:'0x0'};
     const estimate=BigInt(await rpc('eth_estimateGas',[transaction]));
-    await save('before-experiments.json',{environment:'LOCAL_EVM',source,classification:'CONTROLLED_LOCAL_SNAPSHOT_BRANCHES',parent,nextBaseFee,transaction,estimatedGas:estimate,
-      liquidityBefore:'0',oracleObservation:[...(await pool.observations(0))],fixedGasLimit:CAPITAL_LOCAL_LIQUIDITY_GAS_LIMIT,
+    await save('before-experiments.json',{environment:'LOCAL_EVM',source,scenario,classification:'CONTROLLED_LOCAL_SNAPSHOT_BRANCHES',parent,nextBaseFee,transaction,estimatedGas:estimate,
+      liquidityBefore:'0',oracleObservation:[...(await pool.observations(0))],fixedGasLimit:LOCAL_LIQUIDITY_SETUP_GAS_LIMIT,
       comparison:'Exact same pre-mint state and calldata; timestamp and the stated gas limit are the only interventions.'});
     const results=[];
-    for(const[name,time,gas]of [['same-time-estimate',T,estimate],['later-time-estimate',T+1,estimate],['later-time-bounded',T+1,CAPITAL_LOCAL_LIQUIDITY_GAS_LIMIT]]){
+    for(const[name,time,gas]of [['same-time-estimate',T,estimate],['later-time-estimate',T+1,estimate],['later-time-bounded',T+1,LOCAL_LIQUIDITY_SETUP_GAS_LIMIT]]){
       const snapshot=await rpc('evm_snapshot',[]);await rpc('evm_setNextBlockTimestamp',[time]);await rpc('anvil_setNextBlockBaseFeePerGas',[nextBaseFee]);
       const sent=await signer.sendTransaction({...transaction,gasLimit:gas});let receipt;
       try{receipt=await sent.wait();}catch(error){if(!error.receipt)throw error;receipt=error.receipt;}
@@ -88,9 +97,9 @@ test('actual first mint crosses the estimate timestamp: retain pool out-of-gas, 
       if(name==='later-time-estimate'){
         assert.equal(receipt.status,0);assert.equal(poolCall.error,'out of gas');assert.equal(poolCall.gasUsed,poolCall.gas);
         assert.equal(liquidityAfter,'0');assert.equal(oracleAfter[0],BigInt(T),'Reverted mint cannot modify oracle storage');
-        assert.equal(receipt.gasUsed,344256n,'Controlled regression reproduces the retained CI receipt gas usage');
+        assert.equal(receipt.gasUsed,scenario.failedGas,'Controlled regression reproduces the corresponding retained CI receipt gas usage');
       }else{
-        assert.equal(receipt.status,1);assert.equal(poolCall.error,undefined);assert.equal(liquidityAfter,(10n**28n).toString());
+        assert.equal(receipt.status,1);assert.equal(poolCall.error,undefined);assert.equal(liquidityAfter,scenario.liquidity.toString());
         assert.equal(oracleAfter[0],BigInt(time));
       }
       results.push({name,transactionHash:sent.hash,status:receipt.status,gasLimit:gas.toString(),gasUsed:receipt.gasUsed.toString(),
@@ -101,7 +110,7 @@ test('actual first mint crosses the estimate timestamp: retain pool out-of-gas, 
     assert.equal(BigInt(results[2].gasUsed)-BigInt(results[0].gasUsed),4399n);
     assert.equal(results[0].transactionHash,results[1].transactionHash,'Identical signed transaction; only inclusion timestamp differs');
     assert.deepEqual(await hashes(),source.files);
-    await save('result.json',{schemaVersion:'aftercheck.capital-setup-gas-regression.v1',source,status:'MATCHED_ACTUAL_TIMESTAMP_GAS_REGRESSION',
+    await save('result.json',{schemaVersion:'aftercheck.capital-setup-gas-regression.v1',source,scenario,status:'MATCHED_ACTUAL_TIMESTAMP_GAS_REGRESSION',
       estimatedGas:estimate.toString(),timestampAdditionalGas:'4399',results,publicRpcRequests:0,publicTradingApiRequests:0,
       limitations:['Actual controlled local snapshot branches; no public execution or consensus claim.',
         'The original CI failure retained a receipt but no execution trace. This local mechanism reproduces its exact gas usage and setup position; original CI causality is therefore consistent, not independently traced.',

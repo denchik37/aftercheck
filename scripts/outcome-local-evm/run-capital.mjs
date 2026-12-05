@@ -18,6 +18,7 @@ import {evaluatePreflight, verifyOutcome} from '../../src/outcome-engine.ts';
 import {canonicalJson} from '../../src/json-codec.ts';
 import {expectedRouterImmutables, expectedPermitImmutables, verifyCompiledRuntime, verifyPublishedFactoryRuntime, verifyPublishedPoolRuntime} from './runtime-proof.mjs';
 import {scheduleLocalInclusion} from './local-clock.mjs';
+import {LOCAL_LIQUIDITY_SETUP_GAS_LIMIT} from './local-setup-gas.mjs';
 import {Q96} from './local-amm-oracle.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -30,7 +31,7 @@ const save = async (directory, name, value) => {const target = resolve(directory
 // dependent oracle work when inclusion crosses a second after estimation.
 // A fixed bounded allowance avoids an unpadded stale estimate; no failed
 // transaction is retried and no coordinator/verifier gains gas or send authority.
-export const CAPITAL_LOCAL_LIQUIDITY_GAS_LIMIT = 1_000_000n;
+export const CAPITAL_LOCAL_LIQUIDITY_GAS_LIMIT = LOCAL_LIQUIDITY_SETUP_GAS_LIMIT;
 import {CAPITAL_DEMO_PARAMETERS} from './capital-read.mjs';
 export {CAPITAL_DEMO_UNITS, CAPITAL_DEMO_PARAMETERS} from './capital-read.mjs';
 

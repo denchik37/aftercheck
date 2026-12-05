@@ -2,6 +2,74 @@
 
 Prepared 5 November 2026 from Aftercheck's implementation work. **Submission update (7 November 2026 IST):** The owner submitted the Uniswap Developer Feedback Form and supplied its on-screen success confirmation, “Thanks for sharing your feedback.” No response ID was supplied. This records the form submission, not sponsor qualification.
 
+## Agent Skill ecosystem review — 5 December 2026
+
+This section records a focused review of official public skills and documentation
+for F5. It does not report a new Trading API request, public-chain transaction,
+third-party bot execution or feedback-form submission. Implementation-specific
+findings will be added only when supported by the actual F5 acceptance record.
+The [dated source register](docs/agent-skill/SOURCES.md) contains exact paths,
+versions, licensing and claim boundaries.
+
+### Strategy guidance and financial coordination have different state scopes
+
+At inspected `Uniswap/uniswap-ai` revision
+`989dbafd07009769826f8692fe09b2cb2f686a24`, the official `dca-bot`, `copy-trade`
+and `index-bot` skills describe host-run strategy workflows and persistent
+strategy state. Their common execution model delegates the trade path to the
+Trading API and execution integrations. This is useful composition guidance,
+but its per-strategy cursor/cadence state does not establish atomic commitments
+against several strategies' shared treasury.
+
+**Recommendation:** Document an optional financial-policy/coordinator step
+between eligible strategy intent and external submission. Its response should
+identify the exact preparation, current policy assessment, capital commitment
+and allowed cooperative next actions. The host can then distinguish “prepare
+again,” “wait for capital” and “inspect an uncertain submission” without inventing
+a permissive retry rule. This is an integration suggestion, not a claim that
+the upstream skills promise shared-treasury enforcement.
+
+### Skill discovery does not establish runtime execution
+
+The [official catalog](https://developers.uniswap.org/docs/uniswap-ai/skills)
+clearly lists strategy and swap-integration skills and their installation path.
+Aftercheck already retains the official `swap-integration` skill as engineering
+guidance with its MIT notice and source pin. Our DCA/copy/rebalancing reference
+strategies remain Aftercheck implementations. A local Quoter workflow does not
+exercise the official strategy model's required Trading API path unchanged.
+
+**Recommendation:** Add a composition example that labels instruction loading,
+host scheduling, actual tool calls, signing/broadcast authority and observed
+execution separately. An explicit machine-readable boundary for unsigned exact
+preparation and external financial feedback would help hosts combine skills
+without interpreting a quoted estimate or successful installation as financial
+approval. These are reviewed documentation observations; no upstream defect or
+measured adoption result is asserted.
+
+### Control Tower agent interface implementation observations — 5 December 2026
+
+The new local Agent Skill interface was exercised by an independent deterministic
+consumer, not an upstream Uniswap bot or a qualified external LLM runtime. It
+used the existing actual local Uniswap Quoter/preparation path, F1 evaluator and
+shared Capital Coordinator; this work made no new Trading API request.
+
+Observed: a favorable local quote coexisted with an encoded 388,000-unit minimum
+below the fixed 396,000-unit owner floor. Structured `PROTECTION_GAP` feedback
+let the independent consumer request a fresh compliant preparation without
+changing the owner policy. Its actual reservation competed in the same lane as
+the existing reference clients. Denial and final execution packages were
+retrieved separately and replayed; complete lane evidence remained owner-only.
+
+Composition recommendation: strategy skills should provide an explicit place to
+consult external financial-policy/reservation tools before execution, distinguish
+current and historical idempotent responses, preserve exact preparation identity,
+and treat uncertain submissions as recovery work. These are integration design
+recommendations from the implemented local workflow, not reports of an upstream
+API defect or evidence that official strategy execution was run unchanged.
+
+Implementation, exact qualified source and evidence:
+[Agent Skill release record](docs/agent-skill/RELEASE.md).
+
 ## Integration
 
 Aftercheck implements read-only inspection of an existing Ethereum Sepolia transaction that directly calls Uniswap v3 SwapRouter02 `exactInputSingle`. The adapter decodes calldata, checks the official router and factory, binds the selected pool through historical RPC observations, and reconciles its Swap event with the two ERC-20 Transfer events. It compares those receipt-emitted amounts with a separately supplied retrospective policy.

@@ -106,6 +106,13 @@ export async function openTowerRuntime(directoryInput) {
     // A client may finish between the coherent capital read and this file read.
     // Its newer response belongs to the next state projection, never this one.
     const results = (await agentResults()).filter(result=>result.completedLaneRevision<=data.capitalState.revision);
+    const toolNames = (await readdir(join(directory, 'runs'))).filter(name => /^agent-tool-[a-f0-9-]{36}\.json$/.test(name));
+    if (toolNames.length > 512) throw new Error('TOWER_TOOL_ACTIVITY_LIMIT');
+    const toolActivity = (await Promise.all(toolNames.map(async name => ({id: name.slice(0, -5), ...await readPrivateJson(join(directory, 'runs', name), 4000)}))))
+      .filter(event => event.schemaVersion === 'aftercheck.agent-tool-activity.v1' && event.source === 'ACTUAL_LOCAL_ADAPTER_INVOCATION' &&
+        Number.isSafeInteger(event.completionRevision) && event.completionRevision <= data.capitalState.revision &&
+        data.capitalState.operations.some(o => o.actorId === event.actorId && o.operationId === event.operationId))
+      .sort((a,b) => a.completedAtMs - b.completedAtMs || a.id.localeCompare(b.id));
     const operations = await Promise.all(data.capitalState.operations.map(async operation => {
       const projected = await projectOperationJournal(operation.journal);
       const feedback = await operationFeedback(projected.active.record, {evaluatedAt});
@@ -113,9 +120,13 @@ export async function openTowerRuntime(directoryInput) {
         journal: operation.journal, feedback, hold: data.capitalState.reservations.find(r => r.operationId === operation.operationId && countsAgainstCapacity(r.state)) ?? data.capitalState.reservations.findLast(r => r.operationId === operation.operationId) ?? null};
     }));
     const agents = TOWER_ACTORS.map(actorId => ({actorId, requestedInputRaw: TOWER_AMOUNTS[actorId], ownerMinimumRaw: session.ownerChoices.minimumOutputsRaw[actorId],
+      integration: toolActivity.some(e => e.actorId === actorId) ? {type: 'LOCAL_JSON_CLI', source: 'ACTUAL_ADAPTER_INVOCATIONS',
+        invocationCount: toolActivity.filter(e => e.actorId === actorId).length, latestTool: toolActivity.findLast(e => e.actorId === actorId),
+        latestFinancialActivity: toolActivity.findLast(e => e.actorId === actorId && ['propose_swap', 'assess_and_reserve'].includes(e.tool)) ?? null,
+        latestAssessment: toolActivity.findLast(e => e.actorId === actorId && e.tool === 'assess_and_reserve') ?? null} : null,
       latestResult: results.findLast(value => value.actorId === actorId) ?? null,
       results: results.filter(value => value.actorId === actorId), operationId: data.capitalState.operations.find(o => o.actorId === actorId)?.operationId ?? null}));
-    return {...data, agents, operations, context, evaluatedAt};
+    return {...data, agents, operations, toolActivity, context, evaluatedAt};
   }
   async function runAgent(actorInput, expectedLaneRevision, idempotencyKey, {protectionMode = 'OWNER_FLOOR', trigger: suppliedTrigger, expectedJournalHead} = {}) {
     const actorId = towerActor(actorInput), key = safeIdentifier(idempotencyKey);

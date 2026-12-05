@@ -181,12 +181,27 @@ test('the public sample generator checks committed artifacts with networking dis
 
 test('DigitalOcean launch files build the same bounded static release from the verified branch', () => {
   for (const spec of [appSpec, deployTemplate]) {
-    assert.match(spec, /name: aftercheck/);
+    assert.match(spec, /^\s*name: aftercheck-control-tower$/m);
     assert.match(spec, /static_sites:/);
-    assert.match(spec, /name: inspector/);
+    assert.match(spec, /^\s*- name: control-tower$/m);
+    assert.match(spec, /component:\s+name: control-tower/);
+    assert.doesNotMatch(spec, /name: inspector\b|name: aftercheck\s*$/m);
     assert.match(spec, /branch: release\/digitalocean/);
     assert.match(spec, /source_dir: \//);
-    assert.match(spec, /build_command: node scripts\/build-public-release\.mjs/);
+    const buildCommand = spec.split('build_command: |\n')[1]?.split(/\n\s+output_dir:/)[0];
+    assert.ok(buildCommand, 'The provider builds in a clean worktree, preserving older accepted source compatibility');
+    assert.deepEqual(buildCommand.trim().split('\n').map(line => line.trim()), [
+      'set -eu',
+      'aftercheck_build_dir=$(mktemp -d)',
+      'test "$PUBLIC_RELEASE_SOURCE_SHA" = "$(git rev-parse HEAD)"',
+      'git worktree add --detach "$aftercheck_build_dir" HEAD',
+      'node "$aftercheck_build_dir/scripts/build-public-release.mjs"',
+      'test ! -L build',
+      'test ! -L build/public',
+      'test ! -e build/public',
+      'mkdir -p build',
+      'cp -R "$aftercheck_build_dir/build/public" build/public'
+    ]);
     assert.match(spec, /output_dir: build\/public/);
     assert.match(spec, /index_document: index\.html/);
     assert.match(spec, /key: PUBLIC_RELEASE_SOURCE_SHA\s+scope: BUILD_TIME\s+value: \$\{_self.COMMIT_HASH\}/);

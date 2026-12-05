@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "aftercheck.browser-qualification.v1",
+  "recordedAt": "2026-12-05T13:02:20.863560+00:00",
+  "sourceRevision": "f536b36c2f5622f81e8fe056a1cf683ab930d5e5",
+  "sourceTree": "86881cbba3607d05caecf80fa005eefb6cbb7fdf",
+  "workingTreeDirtyAfterRuns": false,
+  "runtime": {
+    "node": "v24.22.3",
+    "python": "3.12.16",
+    "playwright": "1.62.0",
+    "chromium": "158.0.8127.0",
+    "chromiumDistribution": "@sparticuz/chromium@158.0.0",
+    "chromiumDistributionLicense": "MIT",
+    "chromiumBinarySha256": "1f698044a68e18c1ce0cce74be25413f176806f19f15a44de5bb02cd578996af",
+    "launch": "Standard Playwright launch arguments; no package disable-web-security arguments"
+  },
+  "runs": [
+    {
+      "command": "python3 scripts/agent-skill/browser.py --chromium /tmp/chromium --out output/f5-final/browser",
+      "exitCode": 0,
+      "result": "PASS",
+      "summary": "browser/summary.json",
+      "summarySha256": "998f64a44f57ecf66f7664c1e7f4f3c793c29a093d05c1ddbe5ca05a533cdf83",
+      "checks": 100,
+      "downloads": 0,
+      "screenshots": 6,
+      "pageErrorCount": 0,
+      "blockedRequestCount": 0,
+      "publicRpcRequests": 0,
+      "publicTradingApiRequests": 0,
+      "startedAt": "2026-12-05T12:57:55.860586+00:00",
+      "finishedAt": "2026-12-05T12:58:44.191314+00:00"
+    },
+    {
+      "command": "python3 scripts/test-control-tower.py --chromium /tmp/chromium --out output/f5-final/tower-browser",
+      "exitCode": 0,
+      "result": "PASS",
+      "summary": "tower-browser/summary.json",
+      "summarySha256": "2c491a78acef5295311918aee36d80cb92597b8555bd188aeda2d3a4a085abf2",
+      "checks": 279,
+      "downloads": 11,
+      "screenshots": 22,
+      "pageErrorCount": 0,
+      "blockedRequestCount": 0,
+      "publicRpcRequests": 0,
+      "publicTradingApiRequests": 0,
+      "startedAt": "2026-12-05T12:58:50.464105+00:00",
+      "finishedAt": "2026-12-05T13:01:39.743407+00:00"
+    }
+  ],
+  "scope": {
+    "focusedF5": "Actual independent CLI plus real UI; no state injection",
+    "controlTowerRegression": "Actual local lifecycle and 3 current plus 8 retained downloads, with separately identified synthetic display/import adversity checks"
+  },
+  "preservedDevelopmentFailure": "output/f5-browser-development-01/summary.json",
+  "dependencyFallback": "System Chromium wrapper lacked executable; official Playwright CDN returned HTTP 403; isolated npm browser package succeeded"
+}

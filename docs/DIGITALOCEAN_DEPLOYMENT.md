@@ -2,6 +2,12 @@
 
 ## Control Tower public release implementation — 5 December 2026
 
+Control Tower has a dedicated public origin:
+[aftercheck-control-tower-p5fhe.ondigitalocean.app](https://aftercheck-control-tower-p5fhe.ondigitalocean.app/).
+The historical [Aftercheck app](https://aftercheck-g4nsb.ondigitalocean.app/)
+remains at its original URL and provider deployment. Do not apply the current
+Control Tower specification to that historical app.
+
 The current deployment specification builds the retained-evidence Control Tower
 browser application into an explicit `build/public` allowlist, with the original
 inspector, Outcome Contracts and saved-report entry points preserved. It consumes
@@ -11,11 +17,14 @@ coordinator, database, financial gateway or signer is added.
 
 See [verified delivery and recovery](releases/PUBLIC_DELIVERY.md) for initial
 bootstrap, the reviewed activation switch, automatic CI/public acceptance,
-recovery references, resource limits and operational instructions. The switch is
-initially disabled until the first release has actually been deployed and accepted.
-Implementation alone does not establish a new provider deployment, current cost,
-public acceptance or a successful automatic second release. Record those observed
-identities and results separately in the dated release evidence.
+recovery references, resource limits and operational instructions. The
+[initial acceptance workflow](releases/INITIAL_ACCEPTANCE.md) independently checks
+public bytes and browser behavior before establishing the first accepted source.
+The switch remains disabled until that baseline exists. The
+[provider setup record](releases/CONTROL_TOWER_PROVIDER_2026-12-05.md) preserves the
+actual first deployment, initial failures and source isolation correction.
+Provider deployment, public acceptance and successful automatic delivery have
+separate evidence; a merged change establishes none of them by itself.
 
 The sections below preserve the earlier deployment history and its original
 manual-release instructions. They are historical records, not the current release

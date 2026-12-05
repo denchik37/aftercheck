@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 
 export const REPOSITORY = 'denchik37/aftercheck';
-export const PUBLIC_ORIGIN = 'https://aftercheck-g4nsb.ondigitalocean.app/';
+export const PUBLIC_ORIGIN = 'https://aftercheck-control-tower-p5fhe.ondigitalocean.app/';
 export const RELEASE_REF = 'refs/heads/release/digitalocean';
 export const ACCEPTED_REF = 'refs/heads/release/accepted';
 export const PREVIOUS_REF = 'refs/heads/release/previous';
@@ -37,6 +37,16 @@ export function assertRollbackContext(env, event, checkoutSha) {
   requireValue(/^\d+$/.test(env.GITHUB_RUN_ID ?? '') && /^[1-9]\d*$/.test(env.GITHUB_RUN_ATTEMPT ?? ''), 'Invalid rollback workflow identity');
 }
 
+export function assertBootstrapContext(env, event, checkoutSha, policy) {
+  assertRollbackContext(env, event, checkoutSha);
+  requireValue(readPolicy(policy) === false, 'Initial acceptance requires the reviewed automatic-delivery policy to remain disabled');
+  requireValue(env.AFTERCHECK_AUTO_DEPLOY_PAUSED !== 'true', 'Initial acceptance is blocked by the emergency pause');
+  requireValue(event.inputs && Object.keys(event.inputs).sort().join(',') === 'source_sha,verification_run_id', 'Unexpected initial acceptance inputs');
+  requireValue(SHA.test(event.inputs.source_sha ?? ''), 'Initial acceptance requires an exact source SHA');
+  requireValue(/^[1-9]\d{0,19}$/.test(event.inputs.verification_run_id ?? ''), 'Initial acceptance requires an exact verification run ID');
+  return {sourceSha: event.inputs.source_sha, verificationRunId: event.inputs.verification_run_id};
+}
+
 export function assertVerifiedRun(run, jobs, {sourceSha, runId, runAttempt}) {
   requireValue(String(run.id) === String(runId) && String(run.run_attempt) === String(runAttempt), 'Workflow run identity mismatch');
   requireValue(run.head_sha === sourceSha && run.head_branch === 'main' && run.event === 'push', 'Workflow did not verify this main source');
@@ -48,6 +58,11 @@ export function assertVerifiedRun(run, jobs, {sourceSha, runId, runAttempt}) {
     requireValue(matches.length === 1 && matches[0].status === 'completed' && matches[0].conclusion === 'success', 'Required verification failed or missing: ' + name);
     requireValue(matches[0].head_sha === sourceSha, 'Verification job source mismatch: ' + name);
   }
+}
+
+export function assertCompletedVerifiedRun(run, jobs, context) {
+  assertVerifiedRun(run, jobs, context);
+  requireValue(run.status === 'completed' && run.conclusion === 'success', 'Initial acceptance requires a completed successful verification run');
 }
 
 export function validateManifest(value, sourceSha) {
@@ -98,6 +113,52 @@ export function planPromotion(refs, candidate, isAncestor) {
   if (candidate === refs.accepted) return {status: 'ALREADY_ACCEPTED'};
   requireValue(isAncestor(refs.accepted, candidate), 'Candidate must descend from the last accepted release');
   return {status: 'PROMOTE', from: refs.accepted, to: candidate};
+}
+
+// This only accepts a separately deployed initial source. It never creates or
+// advances the provider's branch and cannot invent a rollback target. The
+// selected source may be an earlier verified main ancestor; the workflow and
+// public source identities remain separate in the retained acceptance record.
+export async function bootstrapInitial({sourceSha, workflowSha, refs, verifyGate, verifyPublic, verifyBrowser, record}) {
+  requireValue(SHA.test(sourceSha) && SHA.test(workflowSha), 'Invalid initial acceptance source');
+  const tag = 'refs/tags/control-tower/' + sourceSha;
+  let acceptanceRefsWriteAttempted = false;
+  function requireInitialState(current) {
+    requireValue(current.main === workflowSha, 'Main changed since initial acceptance was dispatched');
+    requireValue(current.release === sourceSha, 'Initial deployment branch does not match the selected source');
+    requireValue(current.accepted === null && current.previous === null, 'Initial acceptance refs already exist');
+  }
+  try {
+    await verifyGate();
+    const before = await refs.read();
+    requireInitialState(before);
+    requireValue(sourceSha === workflowSha || refs.isAncestor(sourceSha, workflowSha), 'Initial source must be a verified ancestor of current main');
+    requireValue(await refs.readTag(tag) === null, 'Initial source acceptance tag already exists');
+    record({phase: 'INITIAL_ACCEPTANCE_STARTED', sourceSha, workflowSourceSha: workflowSha});
+    const content = await verifyPublic(sourceSha);
+    const browser = await verifyBrowser(sourceSha);
+    requireInitialState(await refs.read());
+    requireValue(await refs.readTag(tag) === null, 'Initial acceptance tag changed during verification');
+    acceptanceRefsWriteAttempted = true;
+    await refs.update([
+      {ref: ACCEPTED_REF, old: null, next: sourceSha},
+      {ref: tag, old: null, next: sourceSha}
+    ]);
+    // The shared workflow lock serializes cooperating release jobs. Manual
+    // repository writers remain a trust boundary, so also inspect post-write
+    // refs and never report acceptance after observing an intervening change.
+    const after = await refs.read();
+    requireValue(after.main === workflowSha && after.release === sourceSha && after.accepted === sourceSha &&
+      after.previous === null && await refs.readTag(tag) === sourceSha, 'Initial acceptance refs changed; reconcile the observed state before delivery');
+    const result = {status: 'INITIAL_RELEASE_ACCEPTED', sourceSha, workflowSourceSha: workflowSha,
+      previousSourceSha: null, content, browser};
+    record(result);
+    return result;
+  } catch (error) {
+    record({status: 'INITIAL_ACCEPTANCE_FAILED', sourceSha, workflowSourceSha: workflowSha,
+      acceptanceRefsWriteAttempted, rollbackAttempted: false, reason: error.message});
+    throw error;
+  }
 }
 
 // Every ref mutation is leased. The adapter implements one atomic Git push for

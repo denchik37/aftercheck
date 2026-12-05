@@ -208,7 +208,12 @@ export async function createTowerServer({app, host = '127.0.0.1', port = 0, acce
     } finally {if (counted) active--;}
   });
   server.maxConnections = 24; server.maxRequestsPerSocket = 100;
-  server.on('clientError', (_error, socket) => {if (socket.writable) socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');});
+  server.on('clientError', (error, socket) => {
+    // An unused preconnection has sent no HTTP request. Do not leave an
+    // unsolicited error response for a browser's later request to consume.
+    if (error.code === 'ERR_HTTP_REQUEST_TIMEOUT' && socket.bytesRead === 0) {socket.destroy(); return;}
+    if (socket.writable) socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');
+  });
   await new Promise((resolve_, reject) => {server.once('error', reject);server.listen(port, host, resolve_);});
   expectedHost = `${host}:${server.address().port}`; origin = `http://${expectedHost}`;
   if(circuitOptions) {

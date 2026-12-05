@@ -7,7 +7,8 @@ import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 import {REPOSITORY, PUBLIC_ORIGIN, RELEASE_REF, ACCEPTED_REF, PREVIOUS_REF,
-  assertSourceContext, assertRollbackContext, assertVerifiedRun, readPolicy, validateManifest, assertAsset, refPushArguments, deliver, rollbackPrevious, recoverAccepted} from './core.mjs';
+  assertSourceContext, assertRollbackContext, assertBootstrapContext, assertVerifiedRun, assertCompletedVerifiedRun,
+  readPolicy, validateManifest, assertAsset, refPushArguments, deliver, bootstrapInitial, rollbackPrevious, recoverAccepted} from './core.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const policy = JSON.parse(readFileSync(join(root, '.do/release-policy.json'), 'utf8'));
@@ -17,7 +18,8 @@ if (process.argv.slice(2).join(' ') === '--check-policy') {
   process.exit(0);
 }
 const rollback = process.argv.slice(2).join(' ') === '--rollback';
-if (process.argv.length !== 2 && !rollback) throw new Error('Unsupported delivery arguments');
+const bootstrap = process.argv.slice(2).join(' ') === '--bootstrap';
+if (process.argv.length !== 2 && !rollback && !bootstrap) throw new Error('Unsupported delivery arguments');
 
 const out = join(root, 'output/release');
 mkdirSync(out, {recursive: true});
@@ -28,7 +30,7 @@ function record(event) {
   writeFileSync(join(out, 'result.json'), JSON.stringify(entry, null, 2) + '\n');
   console.log(JSON.stringify(entry));
 }
-if (!enabled && !rollback) {
+if (!enabled && !rollback && !bootstrap) {
   record({status: 'SKIPPED_DISABLED', reason: 'Reviewed release policy or emergency pause disables automatic delivery'});
   process.exit(0);
 }
@@ -110,19 +112,35 @@ async function verifyGate(sourceSha) {
   record({phase: 'EXACT_SOURCE_CI_VERIFIED', sourceSha, workflowRunId: env.GITHUB_RUN_ID, workflowRunAttempt: env.GITHUB_RUN_ATTEMPT});
 }
 
+async function verifyBootstrapGate(sourceSha, verificationRunId) {
+  const run = await github('/actions/runs/' + verificationRunId);
+  if (!Number.isSafeInteger(run.run_attempt) || run.run_attempt < 1) throw new Error('Invalid initial verification attempt');
+  // Pin the completed attempt rather than mixing a run snapshot with the jobs
+  // of a concurrently requested rerun.
+  const runAttempt = String(run.run_attempt);
+  const result = await github('/actions/runs/' + verificationRunId + '/attempts/' + runAttempt + '/jobs?per_page=100');
+  if (!Number.isSafeInteger(result.total_count) || result.total_count < 0 || result.total_count > 100 ||
+      !Array.isArray(result.jobs) || result.jobs.length !== result.total_count) throw new Error('Invalid bounded initial verification jobs');
+  assertCompletedVerifiedRun(run, result.jobs, {sourceSha, runId: verificationRunId, runAttempt});
+  record({phase: 'INITIAL_SOURCE_CI_VERIFIED', sourceSha, verificationRunId, verificationRunAttempt: runAttempt,
+    acceptanceWorkflowRunId: env.GITHUB_RUN_ID, acceptanceWorkflowRunAttempt: env.GITHUB_RUN_ATTEMPT});
+}
+
 function sourceRoot(sourceSha) {
   if (sourceSha === env.GITHUB_SHA) return root;
   if (worktrees.has(sourceSha)) return worktrees.get(sourceSha);
-  const path = join(scratch, 'rollback-' + sourceSha);
+  const purpose = bootstrap ? 'bootstrap' : 'rollback';
+  const path = join(scratch, purpose + '-' + sourceSha);
   git(['worktree', 'add', '--detach', path, sourceSha]);
   worktrees.set(sourceSha, path);
-  // Only previously accepted source is built. No install hooks, new source,
+  // Rollback builds only previously accepted source; bootstrap builds only its
+  // exact verified main ancestor after the CI and ref checks. No install hooks,
   // downloaded scripts, secrets or provider credentials enter this process.
   const result = spawnSync(process.execPath, ['scripts/build-public-release.mjs'], {
     cwd: path, env: {...publicEnv, PUBLIC_RELEASE_SOURCE_SHA: sourceSha}, encoding: 'utf8', timeout: 60_000, maxBuffer: 1024 * 1024
   });
-  writeFileSync(join(out, 'rollback-build.log'), result.stdout + result.stderr);
-  if (result.status !== 0) throw new Error('Previously accepted source could not be rebuilt for rollback verification');
+  writeFileSync(join(out, purpose + '-build.log'), result.stdout + result.stderr);
+  if (result.status !== 0) throw new Error('Selected source could not be rebuilt for ' + purpose + ' verification');
   return path;
 }
 
@@ -182,12 +200,13 @@ async function verifyBrowser(sourceSha) {
   const checkout = sourceRoot(sourceSha);
   const python = env.AFTERCHECK_PUBLIC_BROWSER_PYTHON;
   if (!python || !python.startsWith('/') || !existsSync(python)) throw new Error('Pinned public browser runtime is unavailable');
-  const directory = join(out, sourceSha === env.GITHUB_SHA ? 'browser' : 'rollback-browser');
+  const label = bootstrap ? 'bootstrap-browser' : sourceSha === env.GITHUB_SHA ? 'browser' : 'rollback-browser';
+  const directory = join(out, label);
   const result = spawnSync(python, ['scripts/test-public-control-tower.py', '--url', PUBLIC_ORIGIN,
     '--expected-revision', sourceSha, '--out', directory], {
     cwd: checkout, env: {...publicEnv, PUBLIC_RELEASE_SOURCE_SHA: sourceSha}, encoding: 'utf8', timeout: 600_000, maxBuffer: 4 * 1024 * 1024
   });
-  writeFileSync(join(out, sourceSha === env.GITHUB_SHA ? 'browser.log' : 'rollback-browser.log'), (result.stdout ?? '') + (result.stderr ?? ''));
+  writeFileSync(join(out, label + '.log'), (result.stdout ?? '') + (result.stderr ?? ''));
   if (result.status !== 0) throw new Error('External public browser acceptance failed (exit ' + result.status + ')');
   if (!existsSync(join(directory, 'summary.json'))) throw new Error('Public browser acceptance summary is missing');
   const summary = JSON.parse(readFileSync(join(directory, 'summary.json'), 'utf8'));
@@ -200,7 +219,11 @@ async function verifyBrowser(sourceSha) {
 try {
   const event = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8'));
   if (!env.GITHUB_TOKEN) throw new Error('Built-in repository token is unavailable');
-  if (rollback) {
+  if (bootstrap) {
+    const {sourceSha, verificationRunId} = assertBootstrapContext(env, event, git(['rev-parse', 'HEAD']), policy);
+    await bootstrapInitial({sourceSha, workflowSha: env.GITHUB_SHA, refs,
+      verifyGate: () => verifyBootstrapGate(sourceSha, verificationRunId), verifyPublic, verifyBrowser, record});
+  } else if (rollback) {
     assertRollbackContext(env, event, git(['rev-parse', 'HEAD']));
     const target = event.inputs?.target ?? 'previous';
     if (target !== 'previous' && target !== 'accepted') throw new Error('Unsupported rollback target');

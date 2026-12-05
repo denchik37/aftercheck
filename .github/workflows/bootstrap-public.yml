@@ -1,0 +1,57 @@
+name: Accept initial public release
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full SHA of the separately deployed verified main source
+        required: true
+        type: string
+      verification_run_id:
+        description: Completed successful Verify main-push run for that exact SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  bootstrap:
+    if: github.ref == 'refs/heads/main' && github.repository == 'denchik37/aftercheck' && vars.AFTERCHECK_AUTO_DEPLOY_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: aftercheck-public-release
+      cancel-in-progress: false
+    env:
+      AFTERCHECK_PUBLIC_BROWSER_PYTHON: /tmp/aftercheck-public-browser-venv/bin/python
+      AFTERCHECK_AUTO_DEPLOY_PAUSED: ${{ vars.AFTERCHECK_AUTO_DEPLOY_PAUSED }}
+      PUBLIC_RELEASE_SOURCE_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - name: Prepare the bounded public acceptance runtime
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/build-public-release.mjs
+          python3 -m venv /tmp/aftercheck-public-browser-venv
+          /tmp/aftercheck-public-browser-venv/bin/pip install --disable-pip-version-check -r test/browser-requirements.txt
+          /tmp/aftercheck-public-browser-venv/bin/python -m playwright install --with-deps chromium
+      - name: Verify the deployed source before establishing its first accepted identity
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/release/deliver.mjs --bootstrap
+      - name: Retain initial acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: public-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/release/
+          if-no-files-found: warn
+          retention-days: 30

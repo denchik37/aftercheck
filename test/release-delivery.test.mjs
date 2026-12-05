@@ -6,8 +6,9 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {REPOSITORY, REQUIRED_JOBS, RELEASE_REF, ACCEPTED_REF, PREVIOUS_REF,
-  readPolicy, assertSourceContext, assertRollbackContext, assertVerifiedRun, validateManifest, assertAsset,
-  planPromotion, refPushArguments, deliver, rollbackPrevious, recoverAccepted} from '../scripts/release/core.mjs';
+  readPolicy, assertSourceContext, assertRollbackContext, assertBootstrapContext, assertVerifiedRun,
+  assertCompletedVerifiedRun, validateManifest, assertAsset,
+  planPromotion, refPushArguments, deliver, bootstrapInitial, rollbackPrevious, recoverAccepted} from '../scripts/release/core.mjs';
 
 const old = '1'.repeat(40), candidate = '2'.repeat(40), newer = '3'.repeat(40);
 const env = {GITHUB_ACTIONS: 'true', GITHUB_EVENT_NAME: 'push', GITHUB_REF: 'refs/heads/main',
@@ -50,6 +51,42 @@ test('delivery policy is explicit and fails closed on malformed or expanded conf
   for (const value of [null, {}, {schemaVersion: 'other', enabled: true},
     {schemaVersion: 'aftercheck.release-policy.v1', enabled: 'true'},
     {schemaVersion: 'aftercheck.release-policy.v1', enabled: true, origin: 'https://other.invalid'}]) assert.throws(() => readPolicy(value));
+});
+
+test('initial acceptance requires a main dispatch, disabled policy, and bounded exact-source inputs', () => {
+  const dispatch = {...env, GITHUB_EVENT_NAME: 'workflow_dispatch'};
+  const request = {...event, inputs: {source_sha: old, verification_run_id: '456'}};
+  const policy = {schemaVersion: 'aftercheck.release-policy.v1', enabled: false};
+  assert.deepEqual(assertBootstrapContext(dispatch, request, candidate, policy), {sourceSha: old, verificationRunId: '456'});
+  for (const [changedEnv, changedEvent, head, changedPolicy] of [
+    [env, request, candidate, policy],
+    [{...dispatch, GITHUB_REF: 'refs/heads/topic'}, request, candidate, policy],
+    [{...dispatch, GITHUB_REPOSITORY: 'someone/aftercheck'}, request, candidate, policy],
+    [{...dispatch, AFTERCHECK_AUTO_DEPLOY_PAUSED: 'true'}, request, candidate, policy],
+    [dispatch, {...request, repository: {...event.repository, fork: true}}, candidate, policy],
+    [dispatch, request, newer, policy],
+    [dispatch, request, candidate, {...policy, enabled: true}],
+    [dispatch, {...request, inputs: {...request.inputs, source_sha: 'main'}}, candidate, policy],
+    [dispatch, {...request, inputs: {...request.inputs, verification_run_id: '456;command'}}, candidate, policy],
+    [dispatch, {...request, inputs: {...request.inputs, verification_run_id: '9'.repeat(21)}}, candidate, policy],
+    [dispatch, {...request, inputs: {...request.inputs, origin: 'https://other.invalid'}}, candidate, policy],
+    [dispatch, {...request, inputs: {source_sha: old}}, candidate, policy]
+  ]) assert.throws(() => assertBootstrapContext(changedEnv, changedEvent, head, changedPolicy));
+});
+
+test('initial acceptance rejects incomplete, unsuccessful, mismatched and unrelated verification runs', () => {
+  const complete = {...gate, status: 'completed', conclusion: 'success'};
+  const context = {sourceSha: candidate, runId: '123', runAttempt: '1'};
+  assertCompletedVerifiedRun(complete, jobs, context);
+  for (const change of [{status: 'in_progress'}, {conclusion: 'failure'}, {conclusion: 'cancelled'},
+    {conclusion: 'skipped'}, {head_sha: old}, {head_branch: 'topic'}, {event: 'pull_request'},
+    {id: 456}, {run_attempt: 2}, {path: '.github/workflows/bootstrap-public.yml'}]) {
+    assert.throws(() => assertCompletedVerifiedRun({...complete, ...change}, jobs, context));
+  }
+  for (const name of REQUIRED_JOBS) {
+    assert.throws(() => assertCompletedVerifiedRun(complete, jobs.filter(job => job.name !== name), context));
+    assert.throws(() => assertCompletedVerifiedRun(complete, jobs.map(job => job.name === name ? {...job, conclusion: 'skipped'} : job), context));
+  }
 });
 
 function manifest() {
@@ -99,6 +136,89 @@ function state(overrides = {}) {
     verifyGate: async () => {}, verifyPublic: async sha => ({sourceSha: sha}),
     verifyBrowser: async sha => ({sourceSha: sha}), record: value => records.push(value)}};
 }
+function initial(overrides = {}) {
+  const s = state({release: old, accepted: null, previous: null, ...overrides});
+  s.options.sourceSha = old;
+  s.options.workflowSha = candidate;
+  return s;
+}
+test('initial external acceptance records only its exact verified source and absence-leased tag atomically', async () => {
+  const s = initial(); const observations = [];
+  s.options.verifyGate = async () => { observations.push(['ci', old]); };
+  s.options.verifyPublic = async sha => { observations.push(['bytes', sha]); return {status: 'PASS'}; };
+  s.options.verifyBrowser = async sha => { observations.push(['browser', sha]); return {status: 'PASS'}; };
+  const result = await bootstrapInitial(s.options);
+  assert.equal(result.status, 'INITIAL_RELEASE_ACCEPTED');
+  assert.equal(result.sourceSha, old);
+  assert.equal(result.workflowSourceSha, candidate, 'Historical source and current workflow identity remain distinct');
+  assert.equal(result.previousSourceSha, null);
+  assert.deepEqual(observations, [['ci', old], ['bytes', old], ['browser', old]]);
+  assert.deepEqual(s.current, {main: candidate, release: old, accepted: old, previous: null});
+  assert.deepEqual(s.writes, [[{ref: ACCEPTED_REF, old: null, next: old},
+    {ref: 'refs/tags/control-tower/' + old, old: null, next: old}]]);
+  assert.equal(s.tags.get('refs/tags/control-tower/' + old), old);
+});
+test('initial acceptance refuses an existing baseline, unknown source branch, stale main or non-ancestor', async () => {
+  for (const overrides of [{accepted: old}, {previous: old}, {release: null}, {release: newer}, {main: newer}]) {
+    const s = initial(overrides);
+    let inspected = false;
+    s.options.verifyPublic = async () => { inspected = true; };
+    await assert.rejects(bootstrapInitial(s.options));
+    assert.equal(inspected, false);
+    assert.equal(s.writes.length, 0);
+  }
+  const tagged = initial(); tagged.tags.set('refs/tags/control-tower/' + old, old);
+  await assert.rejects(bootstrapInitial(tagged.options), /tag already exists/);
+  assert.equal(tagged.writes.length, 0);
+  const unrelated = initial(); unrelated.refs.isAncestor = () => false;
+  await assert.rejects(bootstrapInitial(unrelated.options), /ancestor/);
+  assert.equal(unrelated.writes.length, 0);
+});
+test('initial verification failures never establish refs or pretend an unavailable baseline was restored', async () => {
+  for (const stage of ['verifyGate', 'verifyPublic', 'verifyBrowser']) {
+    const s = initial();
+    s.options[stage] = async () => { throw new Error('Controlled initial verification failure'); };
+    await assert.rejects(bootstrapInitial(s.options), /Controlled initial verification failure/);
+    assert.equal(s.writes.length, 0);
+    assert.equal(s.current.accepted, null);
+    assert.equal(s.tags.size, 0);
+    assert.equal(s.records.at(-1).status, 'INITIAL_ACCEPTANCE_FAILED');
+    assert.equal(s.records.at(-1).acceptanceRefsWriteAttempted, false);
+    assert.equal(s.records.at(-1).rollbackAttempted, false);
+    assert.equal(s.records.some(record => /ROLLBACK|RESTORED/.test(record.phase ?? record.status)), false);
+  }
+});
+test('ref changes during initial public checks cannot create or overwrite accepted identities', async () => {
+  for (const field of ['main', 'release', 'accepted', 'previous', 'tag']) {
+    const s = initial();
+    s.options.verifyBrowser = async () => {
+      if (field === 'tag') s.tags.set('refs/tags/control-tower/' + old, newer);
+      else s.current[field] = newer;
+    };
+    await assert.rejects(bootstrapInitial(s.options));
+    assert.equal(s.writes.length, 0);
+    assert.equal(s.records.at(-1).status, 'INITIAL_ACCEPTANCE_FAILED');
+  }
+});
+test('initial acceptance lease rejection and post-write intervention remain explicit failures', async () => {
+  const raced = initial(); const update = raced.refs.update;
+  raced.refs.update = async updates => {
+    raced.tags.set('refs/tags/control-tower/' + old, newer);
+    return update(updates);
+  };
+  await assert.rejects(bootstrapInitial(raced.options), /conditional write/);
+  assert.equal(raced.current.accepted, null, 'The tag lease rejects the entire acceptance update');
+  assert.equal(raced.writes.length, 0);
+  assert.equal(raced.records.at(-1).acceptanceRefsWriteAttempted, true);
+  const changed = initial(); const write = changed.refs.update;
+  changed.refs.update = async updates => { await write(updates); changed.current.release = newer; };
+  await assert.rejects(bootstrapInitial(changed.options), /refs changed/);
+  assert.equal(changed.records.at(-1).status, 'INITIAL_ACCEPTANCE_FAILED');
+  assert.equal(changed.records.at(-1).acceptanceRefsWriteAttempted, true);
+  assert.equal(changed.records.at(-1).rollbackAttempted, false);
+  assert.equal(changed.writes.length, 1, 'No compensating overwrite of an external writer');
+  assert.equal(changed.current.release, newer);
+});
 test('older successful workflows cannot promote a newer unverified main or overwrite accepted source', async () => {
   const s = state({main: newer});
   const result = await deliver(s.options);
@@ -209,6 +329,18 @@ test('actual Git atomic lease rejects a stale write without partially advancing 
   assert.match(actual, new RegExp(b + '\\s+' + RELEASE_REF));
   assert.doesNotMatch(actual, /refs\/heads\/release\/previous/);
   assert.throws(() => refPushArguments([{ref: 'refs/heads/main', old: a, next: b}], remote));
+  const tag = 'refs/tags/control-tower/' + b;
+  // Bootstrap creates both identities in one push. An intervening tag writer
+  // must reject an otherwise valid new accepted ref without partial mutation.
+  const otherRemote = join(directory, 'initial.git');
+  git(['init', '--bare', otherRemote]);
+  git(refPushArguments([{ref: tag, old: null, next: a}], otherRemote), repository);
+  const raced = git(refPushArguments([{ref: ACCEPTED_REF, old: null, next: b},
+    {ref: tag, old: null, next: b}], otherRemote), repository, false);
+  assert.notEqual(raced.status, 0);
+  const untouched = git(['ls-remote', '--refs', otherRemote], repository).stdout;
+  assert.doesNotMatch(untouched, /refs\/heads\/release\/accepted/);
+  assert.match(untouched, new RegExp(a + '\\s+' + tag));
 });
 
 test('write permission is scoped to the gated main-only release job and financial acquisition remains absent', () => {
@@ -223,5 +355,20 @@ test('write permission is scoped to the gated main-only release job and financia
   assert.match(release, /persist-credentials: false/);
   assert.match(release, /node scripts\/release\/deliver.mjs --check-policy/);
   assert.doesNotMatch(release, /secrets\.|CRE_API_KEY|UNISWAP_API_KEY|RPC_URL|workflow_run/);
+  assert.equal((workflow.match(/contents: write/g) ?? []).length, 1);
+});
+
+test('initial acceptance workflow keeps a fixed repository, main checkout, serialized lock and no input shell interpolation', () => {
+  const workflow = readFileSync(new URL('../.github/workflows/bootstrap-public.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.match(workflow, /github\.ref == 'refs\/heads\/main'/);
+  assert.match(workflow, /github\.repository == 'denchik37\/aftercheck'/);
+  assert.match(workflow, /group: aftercheck-public-release\s+cancel-in-progress: false/);
+  assert.match(workflow, /ref: \$\{\{ github.sha \}\}/);
+  assert.match(workflow, /fetch-depth: 0\s+persist-credentials: false/);
+  assert.match(workflow, /contents: write\s+actions: read/);
+  assert.match(workflow, /run: node scripts\/release\/deliver.mjs --bootstrap/);
+  assert.match(workflow, /GITHUB_TOKEN: \$\{\{ github.token \}\}/);
+  assert.doesNotMatch(workflow, /\$\{\{\s*(?:github\.event\.)?inputs\.|secrets\.|CRE_API_KEY|UNISWAP_API_KEY|RPC_URL|workflow_run/);
   assert.equal((workflow.match(/contents: write/g) ?? []).length, 1);
 });

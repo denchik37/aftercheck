@@ -7,11 +7,14 @@
 **Public retained-evidence application — 5 December 2026:** the new static build
 provides all five Control Tower views, selectable original checkpoints, unchanged
 evidence downloads and complete browser recomputation using the existing shared
-evaluators. [Judge quickstart and scope](docs/control-tower/PUBLIC_DEMO.md) ·
+evaluators. [Open Control Tower](https://aftercheck-control-tower-p5fhe.ondigitalocean.app/) ·
+[Judge quickstart and scope](docs/control-tower/PUBLIC_DEMO.md) ·
 [DigitalOcean release operations](docs/DIGITALOCEAN_DEPLOYMENT.md).
-Building or merging this application does not establish that the public provider
-has deployed it. Its inspectable `release.json` and external acceptance record
-identify an actual release. The local operator application remains available.
+The [original Aftercheck app](https://aftercheck-g4nsb.ondigitalocean.app/) remains
+at its historical submission URL. The two apps have separate provider identities;
+Control Tower delivery never targets the historical app. Inspect the new site's
+`release.json` and the matching external acceptance record for its actual source
+and verified scope. The local operator application remains available.
 
 ## Product entry points
 
@@ -19,6 +22,7 @@ identify an actual release. The local operator application remains available.
 | --- | --- | --- |
 | Control Tower | Author a treasury mandate, coordinate three local strategies, observe external execution and replay downloads | [Install and run](docs/control-tower/README.md) · [Tomorrow Is Payday](docs/control-tower/DEMO.md) |
 | Public Control Tower | Explore retained original decisions and independently recompute complete F1/F2/F3 evidence in a browser | [Judge quickstart](docs/control-tower/PUBLIC_DEMO.md) · `npm run build:public` |
+| Agent Skill | Let an independent consumer use the same mandate, financial feedback and capital lane | [Install and run](docs/agent-skill/README.md) · [Skill](.agents/skills/control-tower/SKILL.md) · `npm run demo:agent-skill` |
 | Outcome Contracts | Follow frozen intent, quote, exact preparation, binding and supported financial outcome | [Guide and CLI](docs/agentic/OUTCOME_CONTRACTS.md) · `/outcomes.html` in the local app |
 | Integration Conformance | Inspect profile compatibility, diagnostic changes and retained evidence | [Guide](docs/conformance/README.md) · `npm run demo:conformance` |
 | Capital Coordinator | Inspect persistent atomic holds, qualified snapshot settlement and historical accounting | [Guide](docs/capital/README.md) · `npm run demo:capital` after isolated setup |
