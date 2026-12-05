@@ -12,7 +12,10 @@ const permit='synthetic-permit-'+randomBytes(32).toString('hex');
 const agentId='11111111-1111-4111-8111-111111111111',sessionId='22222222-2222-4222-8222-222222222222';
 const agent={id:agentId,name:'Controlled paper observer',description:'Synthetic fixture only. Literal <img src=x onerror=alert(1)> is untrusted provider text.',
   official:false,yours:true,people:0,paper:true,returnPercent:null,start:null};
-const control={challenge:null,mode:'normal'},sessions=new Map(),calls=[];
+const control={challenge:null,mode:'normal',clockOffset:0},sessions=new Map(),calls=[];
+// Test-process clock only, controlled through private fixture IPC. The real
+// server/CLI expose no clock override or endpoint for expiring another session.
+const actualNow=Date.now;Date.now=()=>actualNow()+control.clockOffset;
 const response=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','x-circuit-request-id':'synthetic-browser-'+calls.length}});
 const fetchImpl=async(input,init)=>{
   const url=new URL(input);
@@ -58,6 +61,7 @@ try{
     const command=JSON.parse(line);
     if(command.kind==='challenge')control.challenge=command.value;
     else if(command.kind==='mode'&&['normal','revoked','malformed','slow'].includes(command.value))control.mode=command.value;
+    else if(command.kind==='expire-operator'&&control.clockOffset===0)control.clockOffset=9*60*60*1000;
     else if(command.kind==='stop')break;
     else if(command.kind!=='stats')throw new Error('FIXTURE_COMMAND_REJECTED');
     process.stdout.write(JSON.stringify({type:'result',id:command.id,calls:calls.length,tokenExchanges:calls.filter(c=>c.path==='/oauth/token').length,

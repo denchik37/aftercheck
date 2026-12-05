@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {parseJson,canonicalJson} from '../json-codec.ts';
 import {CircuitTransport} from './transport.ts';
 import {circuitRegistration} from './registration.ts';
+import {createCircuitHostedShell} from './hosted-shell.mjs';
 import {createCircuitService} from './service.mjs';
 import {createCircuitRoutes} from './http.mjs';
 
@@ -88,11 +89,11 @@ export async function createCircuitServer({host='127.0.0.1',port=4173,publicOrig
   if(typeof accessCode!=='string'||!/^[a-f0-9]{64}$/.test(accessCode))throw fail('CIRCUIT_ACCESS_CODE');
   if(secure||port!==0)circuitRegistration((publicOrigin??`http://127.0.0.1:${port}`)+'/circuit/linked',clientId,
     {allowControlledLoopback:provenance==='SYNTHETIC_FIXTURE'});
-  const files=await circuitBrowserFiles(),sessions=new Map();
+  const files=await circuitBrowserFiles(),sessions=new Map();let hostedShell=null;
   // An optional complete public release is verified before it is served. There
   // is no directory listing, discovery of private files or arbitrary path read.
   if(publicDirectory!==null){
-    const directory=resolve(publicDirectory),manifest=parseJson((await safeFile(join(directory,'release.json'),100_000)).toString('utf8'));
+    const directory=resolve(publicDirectory),releaseBytes=await safeFile(join(directory,'release.json'),100_000),manifest=parseJson(releaseBytes.toString('utf8'));
     if(manifest.schemaVersion!=='aftercheck.public-release.v1'||manifest.uncommittedCandidate||manifest.sourceSha!==sourceSha||
         !Array.isArray(manifest.files)||manifest.files.length>250)throw fail('CIRCUIT_PUBLIC_RELEASE');
     for(const entry of manifest.files){
@@ -102,6 +103,8 @@ export async function createCircuitServer({host='127.0.0.1',port=4173,publicOrig
       if(!files.has('/'+entry.path))files.set('/'+entry.path,path);
     }
     files.set('/release.json',join(directory,'release.json'));
+    const index=files.get('/index.html');if(!index)throw fail('CIRCUIT_HOSTED_SHELL_REJECTED');
+    hostedShell=createCircuitHostedShell({indexBytes:await safeFile(index,256_000),releaseBytes});
   }
   const client=transport??new CircuitTransport({ledgerPath});
   // Refuse to open an operational listener against a missing, reset, sealed or
@@ -111,7 +114,8 @@ export async function createCircuitServer({host='127.0.0.1',port=4173,publicOrig
   const readiness=async()=>{
     if(closed)throw fail('CIRCUIT_NOT_READY',503);
     await client.summary();
-    return {status:'ready',sourceSha,mode:'PAPER_ONLY',financialAuthority:'NONE',ledgerSchemaVersion:1,linkingEnabled,registration:service.registration};
+    return {status:'ready',sourceSha,mode:'PAPER_ONLY',financialAuthority:'NONE',ledgerSchemaVersion:1,linkingEnabled,
+      registration:service.registration,hostedShell:hostedShell?.manifest??null};
   };
   const closeListener=listener=>new Promise(ok=>{if(!listener?.listening){ok();return;}listener.close(ok);listener.closeAllConnections();});
   const sessionFrom=req=>{
@@ -151,9 +155,13 @@ export async function createCircuitServer({host='127.0.0.1',port=4173,publicOrig
       if(url.pathname==='/livez'&&req.method==='GET'&&!url.search){send(res,200,{status:'alive',financialAuthority:'NONE'});return;}
       if(!url.pathname.startsWith('/api/')){
         if(req.method==='POST'||url.search)throw fail('CIRCUIT_NOT_FOUND',404);
+        if(url.pathname==='/circuit-shell.json'&&hostedShell){
+          if(req.method==='HEAD'){send(res,200,'');return;}
+          send(res,200,hostedShell.manifest);return;
+        }
         const key=url.pathname==='/circuit'?'/circuit.html':url.pathname==='/'?(files.has('/index.html')?'/index.html':'/circuit.html'):url.pathname;
         const file=files.get(key);if(!file)throw fail('CIRCUIT_NOT_FOUND',404);
-        const bytes=await safeFile(file),ext=extname(file),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.ico':'image/x-icon'}[ext];
+        const bytes=url.pathname==='/circuit'&&hostedShell?hostedShell.bytes:await safeFile(file),ext=extname(file),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.ico':'image/x-icon'}[ext];
         if(!mime)throw fail('CIRCUIT_NOT_FOUND',404);
         res.writeHead(200,{'Content-Type':mime+(['.html','.js','.css','.json','.svg'].includes(ext)?'; charset=utf-8':''),
           'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY',
@@ -195,7 +203,7 @@ export async function createCircuitServer({host='127.0.0.1',port=4173,publicOrig
     origin=publicOrigin??`http://127.0.0.1:${server.address().port}`;expectedHost=new URL(origin).host;
     service=createCircuitService({redirectUri:origin+'/circuit/linked',clientId,transport:client,sourceSha,provenance,linkingEnabled,
       sessionAlive:id=>(sessions.get(id)?.expiresAt??0)>Date.now()});
-    routes=createCircuitRoutes({service,secure,returnPath:'/circuit'});
+    routes=createCircuitRoutes({service,secure,returnPath:hostedShell?hostedShell.manifest.callbackReturnPath:'/circuit'});
     if(probePort!==null){
       // A distinct internal listener serves only sanitized probes. It is not an
       // alternate callback, login route or bypass of the production Host check.

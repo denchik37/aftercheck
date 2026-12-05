@@ -11,8 +11,20 @@ const human = value => String(value ?? 'Unavailable').replaceAll('_',' ').toLowe
 const date = value => value == null ? 'Not observed' : new Date(typeof value === 'number' ? value * 1000 : value).toISOString().replace('T',' ').replace(/\.\d+Z$/,' UTC');
 const badge = (text,tone='neutral') => `<span class="badge ${tone}">${escape(text)}</span>`;
 const empty = (title,copy) => `<div class="circuit-empty"><strong>${escape(title)}</strong><p>${escape(copy)}</p></div>`;
-const snapshot = () => state.imported ? (state.replay?.snapshot ?? state.replay?.package?.snapshot ?? null) : state.data?.snapshot;
-const report = () => state.imported ? state.replay?.report : state.data?.report;
+const snapshot = () => state.imported ? (state.replay?.snapshot ?? state.replay?.package?.snapshot ?? null) : state.authenticated ? state.data?.snapshot : null;
+const report = () => state.imported ? state.replay?.report : state.authenticated ? state.data?.report : null;
+function forgetPrivateSession() {
+  // Imported files remain explicitly retained. Private server observations and
+  // their revision belong to one authenticated session and cannot follow login.
+  state.epoch++;state.data=null;state.csrf=null;state.authenticated=false;state.applied=0;
+  state.confirmation=null;state.selectedSession=null;state.lastFailure=false;
+}
+function acceptSession(value) {
+  if(value?.authenticated!==true){forgetPrivateSession();return false;}
+  if(!/^[a-f0-9]{64}$/.test(value.csrfToken??''))throw new Error('CIRCUIT_SESSION_REJECTED');
+  if(state.csrf!==value.csrfToken)forgetPrivateSession();
+  state.csrf=value.csrfToken;state.authenticated=true;return true;
+}
 function observedSessions() {
   const sequence=value=>/^local-request-[1-9][0-9]{0,5}$/.test(value??'')?Number(value.slice(14)):null;
   const s=snapshot(),items=new Map((s?.sessions??[]).map(item=>[item.id,{...item,observationSource:'Provider read',observedAt:s.context.observedAt,requestSequence:sequence(s.context.requestId)}]));
@@ -38,6 +50,7 @@ function errorText(error) {
     CIRCUIT_NOT_CONNECTED:'Link your Circuit account before requesting new observations.',
     CIRCUIT_WALLETS_NOT_ALLOWED:'Circuit returned selected wallets. This connection was refused. Relink and leave every wallet unselected.',
     CIRCUIT_START_UNRESOLVED:'A previous Paper start remains unresolved. Retry that request with its original identity or inspect and stop the session directly in Circuit.',
+    CIRCUIT_PAPER_SESSION_OUTSTANDING:'A prior Paper qualification session has not been confirmed stopped. New starts are held; use its original Control Tower session for cleanup. A new login does not inherit stop authority.',
     CIRCUIT_ACTION_UNCERTAIN:'The previous Paper action remains uncertain. Resolve that request before starting another.',
     CIRCUIT_REQUEST_BUDGET_EXHAUSTED:'The bounded request budget is exhausted. Export your retained evidence and review the qualification record before continuing.',
     CIRCUIT_RATE_LIMITED:'Circuit is rate limiting requests. Wait for the indicated retry time, then refresh manually.',
@@ -60,12 +73,15 @@ async function request(path,method='GET',body) {
     for(;;){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>MAX_BYTES){await reader.cancel();throw new Error('CIRCUIT_RESPONSE_LIMIT');}chunks.push(value);}
     const bytes=new Uint8Array(total);let offset=0;for(const value of chunks){bytes.set(value,offset);offset+=value.byteLength;}
     let data;try{data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{throw new Error('CIRCUIT_RESPONSE_UNAVAILABLE');}
-    if(!response.ok){const error=new Error(safeCode(data.error??data.code));error.code=error.message;error.status=response.status;throw error;}
+    if(!response.ok){
+      if(response.status===401&&path!=='/api/login')forgetPrivateSession();
+      const error=new Error(safeCode(data.error??data.code));error.code=error.message;error.status=response.status;throw error;
+    }
     return data;
   }finally{clearTimeout(timer);}
 }
 function apply(data,ticket,epoch) {
-  if(epoch!==state.epoch||ticket<state.applied)return false;
+  if(epoch!==state.epoch||ticket<state.applied||!state.authenticated)return false;
   if(mode==='local'&&data?.enabled===false&&data.status==='DISABLED'&&data.executionAuthorized===false){
     state.applied=ticket;state.data=data;state.imported=false;state.lastFailure=false;return true;
   }
@@ -76,10 +92,14 @@ function apply(data,ticket,epoch) {
 }
 async function loadStatus() {
   if(!live||state.busy)return;
-  const ticket=++state.ticket,epoch=state.epoch;state.busy=true;
+  const ticket=++state.ticket;let epoch=state.epoch;state.busy=true;
   try {
-    const session=await request('/api/session');state.authenticated=session.authenticated===true;state.csrf=state.authenticated?session.csrfToken:null;
-    if(state.authenticated){const data=await request('/api/circuit/status');if(apply(data,ticket,epoch)&&data.lastError)state.message=errorText(data.lastError);}
+    const session=await request('/api/session');if(epoch!==state.epoch)return;
+    if(!acceptSession(session)){
+      state.message='Sign in to view this workspace’s Circuit connection. Previous private observations have been cleared.';return;
+    }
+    epoch=state.epoch;
+    const data=await request('/api/circuit/status');if(apply(data,ticket,epoch)&&data.lastError)state.message=errorText(data.lastError);
   }catch(error){state.lastFailure=true;state.message=errorText(error);}
   finally{state.busy=false;render();}
 }
@@ -102,7 +122,7 @@ async function command(name,input={}) {
     }
   }catch(error){
     const message=errorText(error);
-    if(error.status===401){state.authenticated=false;state.csrf=null;}
+    if(error.status===401){forgetPrivateSession();}
     else {try {apply(await request('/api/circuit/status'),ticket,epoch);} catch { /* Retain the last observation explicitly as stale. */ }}
     state.lastFailure=true;state.message=message;
   }
@@ -188,6 +208,7 @@ function render() {
   root.innerHTML=`<div class="circuit-heading"><div><div class="circuit-brand"><span class="circuit-monogram" aria-hidden="true">C</span><div><strong>Circuit</strong><small>EXTERNAL AGENT INTEGRATION</small></div></div><h2>Bring external agents into view.</h2><p>Inspect provider activity, keep simulated capital separate, and take a reproducible record with you.</p></div>${badge('PAPER TRADING')}</div>
     <p class="circuit-status-message" role="status" data-circuit-message>${escape(state.message)}</p>
     <div class="circuit-columns"><section class="panel">${connectionHtml()}</section><section class="panel"><div class="panel-heading"><div><p class="eyebrow">WHAT THIS PROFILE SUPPORTS</p><h3>Visibility with clear limits</h3></div></div><ul class="circuit-scope-list"><li><span>01</span><div>Agent discovery<small>Catalog availability and observed sessions are shown separately.</small></div></li><li><span>02</span><div>Paper activity<small>Simulated events and provider estimates retain their provenance.</small></div></li><li><span>03</span><div>Portable evidence<small>Recompute evidence coverage independently, with networking disabled.</small></div></li><li><span>—</span><div>Financial verification unavailable<small>No exact prepared-action check, treasury hold or execution authority.</small></div></li></ul></section></div>
+    ${!state.imported&&state.authenticated&&state.data?.budget?.outstandingPaperSessions>0?`<div class="notice warning"><div><strong>Finish the prior Paper qualification session.</strong><p>A prior start has not been confirmed stopped. New starts are held. Use its original Control Tower session for cleanup; a new login does not inherit stop authority. If that session is unavailable, inspect and stop the agent in Circuit and retain the evidence for qualified reconciliation.</p></div></div>`:''}
     ${!state.imported&&state.data?.pendingAction?`<div class="notice warning"><div><strong>Resolve the existing paper action first.</strong><p>Status: ${escape(human(state.data.pendingAction.status))}. No new start will be sent while its result is uncertain. Check Circuit's actual sessions and retain the original request identity.</p>${state.data.pendingAction.target?'<button class="button compact" type="button" data-circuit-action="retry">Review recovery request</button>':''}</div></div>`:''}
     <section class="circuit-section"><div class="section-heading"><div><p class="eyebrow">OBSERVED EXTERNAL SESSIONS</p><h3>Session status, with its source</h3></div>${badge(sessions.length+' OBSERVED')}</div><p class="circuit-record-label">${escape(observationLabel(s))}</p>${sessions.length?`<div class="circuit-session-grid">${sessions.map(sessionHtml).join('')}</div>`:empty('No sessions observed',hasEvidence?'Circuit returned no current sessions in this reading. Stopped sessions may still have activity; absence from the running list does not prove a stop.':canObserve?'Connect and refresh, or import an evidence package. No agent activity has been generated for this view.':'Import a retained provider package. No live observations or agent controls are available in this view.')}</section>
     <section class="panel circuit-section"><div class="panel-heading"><div><p class="eyebrow">PROVIDER ACTIVITY</p><h3>Inspect the source observations</h3></div>${badge(state.imported?'RETAINED REPLAY':'EXPLICIT READS')}</div>${activityHtml(s)}</section>
@@ -229,7 +250,7 @@ async function exportEvidence() {
 }
 async function logout() {
   if(state.busy)return;state.busy=true;
-  try {await request('/api/logout','POST',{});state.epoch++;state.data=null;state.csrf=null;state.authenticated=false;state.message='Signed out. Circuit agents are not stopped by signing out. Inspect any remaining session directly in Circuit.';}
+  try {await request('/api/logout','POST',{});forgetPrivateSession();state.message='Signed out. Circuit agents are not stopped by signing out. Inspect any remaining session directly in Circuit.';}
   catch(error){state.message=errorText(error);}finally{state.busy=false;render();}
 }
 function compute(task,input) {
@@ -290,12 +311,16 @@ if(root){
     if(event.target.matches('[data-circuit-import]')){event.preventDefault();void importEvidence(root.querySelector('#circuit-package-file').files?.[0]);}
     if(event.target.matches('[data-circuit-login]')){
       event.preventDefault();if(state.busy)return;const input=root.querySelector('#circuit-access-code'),accessCode=input.value;input.value='';state.busy=true;
-      try{const result=await request('/api/login','POST',{accessCode});state.csrf=result.csrfToken;state.authenticated=result.authenticated===true;state.message='';}
+      try{const result=await request('/api/login','POST',{accessCode});acceptSession(result);state.message='';}
       catch(error){state.message=errorText(error);}finally{state.busy=false;await loadStatus();}
     }
   });
-  document.addEventListener('click',event=>{const b=event.target.closest('[data-view="integrations"]');if(b&&live)void loadStatus();});
-  window.addEventListener('hashchange',()=>{if(location.hash==='#integrations'&&live)void loadStatus();});
+  const connectedViews=new Set(['overview','agents','operations','integrations']);
+  // Navigation rechecks only this server's session and cached observations.
+  // It never invokes a provider synchronization or runs a polling timer.
+  document.addEventListener('click',event=>{const b=event.target.closest('[data-view]');if(b&&live&&connectedViews.has(b.dataset.view))void loadStatus();});
+  window.addEventListener('hashchange',()=>{if(connectedViews.has(location.hash.slice(1))&&live)void loadStatus();});
+  window.addEventListener('pageshow',event=>{if(event.persisted&&live){forgetPrivateSession();render();void loadStatus();}});
   if(mode==='service'||live&&location.hash==='#integrations')void loadStatus();
   // Load the pure graph once while online. Later replay can run with network disabled.
   void compute('ready').catch(()=>notify('Offline replay could not initialize. Reload from the verified application origin.'));
