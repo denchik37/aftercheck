@@ -17,6 +17,8 @@ Every primary local record identifies the exact complete implementation source a
 
 Publication used the existing authorized GitHub connector because the local git client had no GitHub credentials. Created trees were compared to the reviewed local Git tree before moving the feature branch. No credential was requested or added.
 
+The initial main merge's browser run exposed a non-JSON HTTP transport failure after 111 checks. The [post-merge follow-up](TRANSPORT_FOLLOWUP.md) retains that failure, the limits of its diagnosis, an independently reproduced unused-connection defect and its narrowly tested correction. Current exact-source CI and merge results remain separate from the original financial qualification below.
+
 ## Actual executed acceptance
 
 | Verification | Observed result |

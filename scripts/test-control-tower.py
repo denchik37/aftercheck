@@ -149,10 +149,31 @@ def main() -> int:
     def command(selector: str, success: bool = True):
         nonlocal stage
         stage = "command:" + selector
-        with page.expect_response(lambda r: urlsplit(r.url).path == "/api/command", timeout=150000) as awaited:
+        expected_kind = {"#pause-mandate": "PAUSE", "#resume-mandate": "RESUME"}.get(selector)
+
+        def matches_response(response):
+            if response.request.method != "POST" or urlsplit(response.url).path != "/api/command":
+                return False
+            request_body = response.request.post_data_json
+            return expected_kind is None or (isinstance(request_body, dict) and request_body.get("kind") == expected_kind)
+
+        with page.expect_response(matches_response, timeout=150000) as awaited:
             page.locator(selector).click()
         response = awaited.value
-        body = response.json()
+        request_body = response.request.post_data_json
+        kind = request_body.get("kind") if isinstance(request_body, dict) else None
+        key = request_body.get("idempotencyKey") if isinstance(request_body, dict) else None
+        # Record bounded transport facts before decoding. A bare HTTP error must
+        # remain a failed check, with enough evidence to distinguish it from an
+        # application rejection. Never retain cookies, CSRF or response text.
+        transport = {"control": selector, "status": response.status, "method": response.request.method,
+            "requestKind": kind if isinstance(kind, str) and re.fullmatch(r"[A-Z_]{1,48}", kind) else "UNRECOGNIZED",
+            "requestKeyDigest": hashlib.sha256(key.encode()).hexdigest() if isinstance(key, str) else None,
+            "contentType": "JSON" if response.headers.get("content-type", "").split(";")[0] == "application/json" else "NON_JSON"}
+        summary["lastCommandTransport"] = transport
+        response_bytes = response.body()
+        transport.update({"bodyBytes": len(response_bytes), "bodySha256": hashlib.sha256(response_bytes).hexdigest()})
+        body = json.loads(response_bytes)
         wait_idle()
         summary["lastCommandResponse"] = {"control": selector, "status": response.status,
             "error": body.get("error"), "reasonCode": body.get("result", body).get("reasonCode")}
