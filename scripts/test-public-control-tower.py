@@ -143,6 +143,7 @@ def main() -> int:
         "checks": [], "downloads": [], "replays": [], "screenshots": [],
         "requests": [], "blockedRequests": [], "pageErrors": [], "resourceFailures": [],
         "financialExpectations": [], "negativeImports": [], "boundaryProbes": [],
+        "controlledDeliveryFaults": [],
         "publicFinancialAcquisition": "NOT_PERFORMED",
         "replayIsolation": "SEPARATE_PROCESS_LINUX_SECCOMP_AND_READ_ONLY_NODE_PERMISSIONS",
         "browserImportIsolation": "BROWSER_OFFLINE_AFTER_MODULE_BOOTSTRAP",
@@ -444,9 +445,83 @@ def main() -> int:
         summary["independentRawCapacityComparisons"] = comparisons
         checkpoint("independent_financial_findings")
 
+        # Compare the actual rendered raw financial fields with the complete
+        # independent process result, including unavailable output after denial.
+        view(page, "operations")
+        for identifier, sequence in (("clock-denied", "7"), ("clock-settled", "16"), ("adverse", None)):
+            if sequence is not None:
+                page.locator('button[data-stage="' + sequence + '"]').click()
+                expect(page.locator('button[data-stage="' + sequence + '"]')).to_have_attribute("aria-current", "step", timeout=60000)
+            else:
+                page.locator("#operation-select").select_option("pkg:adverse")
+            outcome = results[identifier]["result"]["outcome"]
+            expect(page.locator('#operation-detail [data-dimension="policy-verdict"] .badge')).to_have_text(
+                re.compile("^" + outcome["verdict"] + "$", re.I), timeout=60000)
+            comparison = results[identifier]["result"]["feedback"]["comparison"]
+            for key in ("quotedOutput", "ownerMinimum", "effectiveEncodedMinimum", "observedOutput", "protectionGap", "observedShortfall"):
+                expected_raw = comparison[key]["amountRaw"] if comparison[key]["status"] == "ESTABLISHED" else ""
+                field = page.locator('#operation-detail [data-comparison="' + key + '"]')
+                expect(field).to_have_attribute("data-raw", expected_raw)
+                check("rendered_financial_value:" + identifier + ":" + key,
+                      field.get_attribute("data-raw") == expected_raw)
+        checkpoint("displayed_financial_fields_match_independent_replay")
+
+        # A controlled response fault in a fresh, isolated context exercises
+        # the operation selector's failure path. The provider and originals
+        # remain untouched; only this browser request receives altered bytes.
+        fault_context = attach_context(browser.new_context(viewport={"width": 1280, "height": 900},
+            accept_downloads=True, service_workers="block", timezone_id="Europe/Bucharest"))
+        fault_page = fault_context.new_page()
+        fault_page.goto(origin + "/?acceptance=" + args.expected_revision, wait_until="networkidle")
+        expect(fault_page.locator("#release-sha")).to_have_text(args.expected_revision)
+        view(fault_page, "operations")
+        picker = fault_page.locator("#operation-select")
+        picker.select_option("pkg:clock-settled")
+        verdict_badge = fault_page.locator('#operation-detail [data-dimension="policy-verdict"] .badge')
+        expect(verdict_badge).to_have_text(re.compile(r"^PASS$", re.I), timeout=60000)
+        fault_entry = next(item for item in entries if item["id"] == "adverse")
+        fault_url = origin + "/" + fault_entry["path"]
+        fault_package = copy.deepcopy(package_inputs["adverse"])
+        fault_package["outcome"]["verdict"] = "PASS"
+        fault_body = canonical(fault_package).encode()
+
+        def altered_package_response(route):
+            check("controlled_fault_targets_only_expected_get",
+                  route.request.url == fault_url and route.request.method == "GET")
+            summary["requests"].append({"method": "GET", "path": "/" + fault_entry["path"],
+                                        "phase": "online", "hasQuery": False,
+                                        "responseSource": "CONTROLLED_LOCAL_HASH_MISMATCH"})
+            summary["controlledDeliveryFaults"].append({"id": "adverse", "kind": "HASH_MISMATCH",
+                "scope": "ONE_BROWSER_RESPONSE_ONLY", "originalSha256": fault_entry["sha256"],
+                "suppliedSha256": sha256(fault_body)})
+            route.fulfill(status=200, content_type="application/json", body=fault_body)
+
+        fault_context.route(fault_url, altered_package_response)
+        picker.select_option("pkg:adverse")
+        expect(fault_page.locator("#replay-status")).to_have_attribute("data-state", "rejected", timeout=60000)
+        expect(fault_page.locator("#replay-status")).to_contain_text("PUBLIC_PACKAGE_HASH_MISMATCH")
+        expect(picker).to_have_value("pkg:adverse")
+        expect(fault_page.locator("#operation-detail")).to_contain_text(re.compile("unavailable", re.I))
+        check("failed_operation_selection_clears_previous_financial_result",
+              fault_page.locator("#operation-detail [data-comparison], #operation-detail [data-dimension]").count() == 0)
+        check("controlled_delivery_fault_was_exercised", len(summary["controlledDeliveryFaults"]) == 1)
+        fault_capture = out / "operation-hash-rejection.png"
+        fault_page.screenshot(path=str(fault_capture), full_page=True, animations="disabled")
+        summary["screenshots"].append({"file": fault_capture.name, "sha256": sha256(fault_capture.read_bytes())})
+        fault_context.unroute(fault_url, altered_package_response)
+        picker.select_option("pkg:clock-settled")
+        expect(verdict_badge).to_have_text(re.compile(r"^PASS$", re.I), timeout=60000)
+        picker.select_option("pkg:adverse")
+        expect(verdict_badge).to_have_text(re.compile(r"^VIOLATION$", re.I), timeout=60000)
+        expect(fault_page.locator("#replay-status")).to_have_attribute("data-state", "reproduced")
+        check("operation_selection_recovers_after_delivery_fault", True)
+        fault_context.close()
+        checkpoint("operation_selector_fails_closed_and_recovers")
+
         # The healthy pure replay worker remains available after bootstrap.
         # Browser reimport must work with all browser networking disabled;
         # separate Node replay has the stronger OS syscall-denial boundary.
+        view(page, "evidence")
         phase = "offline"
         context.set_offline(True)
         page.locator("#replay-file").set_input_files(downloads / "clock-settled.json")
@@ -502,6 +577,10 @@ def main() -> int:
         check("reload_retains_release_and_initial_history", metrics(page) == initial_metrics)
         checkpoint("isolated_visitor_contexts_and_repeat_use")
 
+        # Responsive Operations screenshots must contain real prepared and
+        # observed values, rather than only the empty pre-preparation state.
+        page.locator('button[data-stage="16"]').click()
+        expect(page.locator('button[data-stage="16"]')).to_have_attribute("aria-current", "step", timeout=60000)
         for width, label in ((1440, "desktop"), (390, "mobile"), (320, "narrow")):
             page.set_viewport_size({"width": width, "height": 1000 if width == 1440 else 844})
             for name in VIEWS:
