@@ -1,6 +1,6 @@
 # F5 contribution and Tomorrow Is Payday recording handoff
 
-**Prepared: 5 December 2026.** The CLI and independent consumer have completed local development acceptance. Use the linked release record to distinguish the final qualified source from intermediate runs. This document is a submission handoff, not an external submission, deployment report or proof of a named LLM runtime integration.
+**Prepared: 5 December 2026.** The CLI and independent consumer have completed clean committed-source acceptance and CI. Use the linked release record for the exact qualified source and original evidence. This document is a submission handoff, not an external submission, deployment report or proof of a named LLM runtime integration.
 
 ## Release evidence and permitted claims
 
@@ -181,7 +181,7 @@ qualified deterministic consumer proves interoperability, not reasoning quality
 or a working third-party hosted bot. Further Circuit, Condor, AgentKit, OpenClaw,
 Base or other integrations require their own actual execution evidence.
 
-F5 can provide an adoption path independent of partner API approval once the
-core release gates pass. Additional framework branding is useful only if it
+F5 can provide an adoption path independent of partner API approval within the
+qualified local release scope. Additional framework branding is useful only if it
 adds a new exercised user path or execution boundary; it is not a substitute for
 the existing financial story and evidence.

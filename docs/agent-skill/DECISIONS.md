@@ -38,7 +38,7 @@ No new Base/public-chain profile, live Trading API acquisition, partner framewor
 
 ## Reproduction limits and development failures
 
-Node 24's permission model does not itself block networking. Replay uses the existing explicit guards for common JavaScript network entry points, with filesystem/child restrictions as separate controls. OS network namespace creation was attempted and unavailable; no kernel-level isolation claim is made.
+Node 24's permission model does not itself block networking. Replay uses the existing explicit guards for common JavaScript network entry points, with filesystem/child restrictions as separate controls. OS network namespace creation was attempted and unavailable. A separate qualification then reused the existing public-browser test's Linux seccomp launcher, verified IPv4/IPv6/Unix socket denial, and successfully replayed the four primary F5 packages. That additional kernel prohibition is recorded separately from the ordinary guarded replay command.
 
 The initial browser attempt failed because the available Chromium wrapper had no binary. The standard Playwright browser download then returned HTTP 403. An isolated MIT-licensed `@sparticuz/chromium@158.0.0` dependency supplied Chromium 158.0.8127.0 for local acceptance, with ordinary Playwright flags. CI retains its existing pinned Playwright installation. These prerequisite failures are retained and are not passed browser tests.
 

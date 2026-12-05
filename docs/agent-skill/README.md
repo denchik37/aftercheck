@@ -120,7 +120,7 @@ npm run verify
 npm run test:agent-skill
 ```
 
-The replay entry point disables common network entry points, uses the retained evidence and recomputes findings. Replay does not open the live coordinator or acquire current data. Node filesystem/child-process permission restrictions are additional controls, not OS-level network isolation; network namespace creation was unavailable in the qualification environment. Preflight DENY with outcome UNKNOWN is the expected reproduced denial package, not an unsuccessful replay.
+The replay entry point disables common network entry points, uses the retained evidence and recomputes findings. Replay does not open the live coordinator or acquire current data. Node filesystem/child-process permission restrictions are additional controls, not OS-level network isolation; network namespace creation was unavailable in the qualification environment. A separate [Linux seccomp qualification](evidence/2026-12-05/README.md#independently-verified-kernel-network-prohibition) successfully prohibited networking syscalls and reproduced all four primary packages. Preflight DENY with outcome UNKNOWN is the expected reproduced denial package, not an unsuccessful replay.
 
 The optional real browser test uses the same pinned Playwright setup as existing Control Tower acceptance:
 
@@ -138,3 +138,18 @@ The public static application remains retained evidence. This release adds local
 The skill describes cooperation; strict CLI validation and the authenticated application enforce this adapter's scope. The operator bootstrap alone loads owner credentials. Each tool process authenticates an AGENT principal and its assigned operation, reuses the established F1 evaluator/F3 store, and projects only own-operation evidence plus shared-capacity facts. The coordinator's lane identity and SQLite transaction are unchanged.
 
 The same-OS private-filesystem model assumes cooperative local processes. It does not isolate a malicious process with access to every file under that OS account. Advisory reservations are neither custody nor onchain spending enforcement. This is experimental software without audit or production protection claims.
+
+## Uniswap implementation references
+
+These immutable source links distinguish the new adoption interface from reused financial/Uniswap implementation:
+
+| Responsibility | Exact implementation |
+| --- | --- |
+| Actual local Uniswap Quoter acquisition and preparation | [`prepareCapitalOperation`](https://github.com/denchik37/aftercheck/blob/f536b36c2f5622f81e8fe056a1cf683ab930d5e5/scripts/outcome-local-evm/capital-read.mjs#L57) |
+| Independent integer output expectation | [`constantLiquidityExactInput`](https://github.com/denchik37/aftercheck/blob/f536b36c2f5622f81e8fe056a1cf683ab930d5e5/scripts/outcome-local-evm/local-amm-oracle.mjs#L12) |
+| Existing complete supported calldata decoder | [`decodeOutcomeRouter`](https://github.com/denchik37/aftercheck/blob/f536b36c2f5622f81e8fe056a1cf683ab930d5e5/src/outcome-router.ts#L180) |
+| Existing deterministic financial preflight | [`evaluatePreflight`](https://github.com/denchik37/aftercheck/blob/f536b36c2f5622f81e8fe056a1cf683ab930d5e5/src/outcome-engine.ts#L24) |
+| Existing atomic coordinator transaction | [`CapitalStore.execute`](https://github.com/denchik37/aftercheck/blob/f536b36c2f5622f81e8fe056a1cf683ab930d5e5/src/capital-store.ts#L230) |
+| New agent adoption interface | [`invokeAgentTool`](https://github.com/denchik37/aftercheck/blob/f536b36c2f5622f81e8fe056a1cf683ab930d5e5/src/agent-tools/runtime.mjs#L61) |
+
+Pinned official contract sources, compiler settings and licenses are documented in the existing isolated harness and the [source register](SOURCES.md). The [release record](RELEASE.md) links actual execution and financial evidence.

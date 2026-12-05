@@ -1,0 +1,316 @@
+{
+  "schemaVersion": "aftercheck.agent-skill-ci.v1",
+  "sourceRevision": "f536b36c2f5622f81e8fe056a1cf683ab930d5e5",
+  "sourceTree": "86881cbba3607d05caecf80fa005eefb6cbb7fdf",
+  "runId": 47522329186,
+  "url": "https://github.com/denchik37/aftercheck/actions/runs/47522329186",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 145681209937,
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47522329186/job/145681209937",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record revision",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install from lockfile",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate DigitalOcean app-spec schema without credentials",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Replay the retained Sepolia case without networking",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate persisted public example output",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Recompute controlled Outcome Contracts with networking disabled",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Replay retained optional corroboration without networking or CRE packages",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Recompute retained and synthetic compatibility observations offline",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain verification evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 145682381137,
+      "name": "outcome-evm",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47522329186/job/145682381137",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install isolated pinned execution tooling",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compile pinned official contracts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify public source comparisons without blockchain requests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reproduce local clock skew and verify explicit block scheduling",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reproduce timestamp-dependent liquidity setup gas and bounded control",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute four real disposable loopback-only operations",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute favorable-quote protection gap and replay both complete packages offline",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute complete API metadata format on the disposable local EVM",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Coordinate independent local agents, execute and reconcile actual capital",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the actual Control Tower runtime and operator authority",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the external agent skill, strict adapter and actual competing consumers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install isolated Control Tower browser test runtime",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Operate the complete Control Tower and replay its actual downloads offline",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Inspect actual agent tool participation in the operator UI",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain controlled execution evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 145682381147,
+      "name": "browser",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47522329186/job/145682381147",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install isolated browser test runtime",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify reproducible native browser assets",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prove complete browser and Node verifier parity",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exercise transaction workspace and replay its actual exported packages offline",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exercise Outcome Contracts and replay downloaded packages offline",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Inspect reports in an offline disposable browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exercise local compatibility reports and replay actual downloads offline",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify HTTP delivery and local report privacy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Qualify the exact public Control Tower distribution before promotion",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain browser results and screenshots",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 145684655453,
+      "name": "Verified public delivery",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47522329186/job/145684655453"
+    }
+  ],
+  "deploymentEstablished": false,
+  "notes": [
+    "The public delivery job is skipped on this feature branch; no deployment is inferred.",
+    "Local financial evidence remains bound to this exact source and its clean recorded tree."
+  ]
+}

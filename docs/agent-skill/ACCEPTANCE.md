@@ -19,7 +19,7 @@ This matrix adds transport/adoption requirements. It reuses the established [OB 
 | AS-11 | Completed duplicates are historical; changed requests conflict; actual failed acquisition leaves STARTED across a new process; independent restart cannot duplicate a hold | CR-04/09/16 |
 | AS-12 | Strict tool input cannot import arbitrary calldata/routes/verdicts; missing evidence remains UNKNOWN; inherited decoder/evidence adverse cases stay unchanged | OB-03/04/12, CF-04/05/08/12 |
 | AS-13 | Separate executor follows durable handoff; actual matching transaction/receipt yields scoped result; observation retains hold until qualified snapshot reconciliation | OB-05/06/07, CR-09/10/11/12, CT-08 |
-| AS-14 | Retrieved denied/final F1 and separately exported F3 packages recompute in independent guarded processes; no live store or current acquisition | OB-09, CF-10, CR-18, CT-09 |
+| AS-14 | Retrieved denied/final F1 and separately exported F3 packages recompute in independent guarded processes and a separately verified Linux seccomp network prohibition; no live store or current acquisition | OB-09, CF-10, CR-18, CT-09 |
 | AS-15 | Seven tools contain no signing, approvals, custody, handoff, broadcast, recovery or arbitrary command passthrough | OB-11, CT-11 |
 | AS-16 | Bounded strict JSON/UTF-8, unknown fields, malicious imported instructions, unsafe private paths, sanitized errors and credential/output isolation | CR-17, CT-11 |
 | AS-17 | Actual browser sees denial before hold, current commitment, observed CLI identity, exact call/process/time/revision mapping and separate tool/capital activity; desktop/mobile checks | CT-05/06/10 |

@@ -229,6 +229,7 @@ function renderObligations() {
   $('reserve-summary').innerHTML = `<div><span>${authoring.activeDraft ? 'Active mandate reserve' : 'Draft reserve to review'}</span><p>${authoring.activeDraft ? 'From the exact activated obligation record.' : 'Draft inputs do not activate a mandate.'}</p></div><strong data-raw="${html(summary?.reserveFloorRaw ?? '')}">${amountHtml(summary?.reserveFloorRaw)} <span class="small-label">${html(units().symbol)}</span></strong>`;
 }
 function renderActivity() {
+  $('activity-stream').closest('section').querySelector('.eyebrow').textContent = 'ACTUAL ACTIVITY';
   const activity = state.data.activity ?? [];
   $('activity-count').textContent = `${activity.length} recorded event${activity.length === 1 ? '' : 's'}`;
   $('activity-stream').innerHTML = activity.length ? [...activity].reverse().slice(0, 18).map(event => {

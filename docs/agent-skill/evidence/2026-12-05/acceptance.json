@@ -1,0 +1,534 @@
+{
+  "schemaVersion": "aftercheck.agent-skill-acceptance.v1",
+  "status": "VERIFIED_CONTROLLED",
+  "sourceRevision": "f536b36c2f5622f81e8fe056a1cf683ab930d5e5",
+  "sourceDirty": false,
+  "startedAt": 1796475522,
+  "runtime": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "consumer": "DETERMINISTIC_STANDALONE_CONSUMER"
+  },
+  "environment": {
+    "schemaVersion": "aftercheck.environment.v1",
+    "kind": "LOCAL_EVM",
+    "chainId": 31337,
+    "genesisHash": "0x499b23b86cdc427560b16fc1ef027e22ed34b1a7fc0514343b0b1c798981b3ff",
+    "instanceId": "capital-e16694e7-0b4c-4d25-99a6-9e4d2151df0f",
+    "forkOrigin": null
+  },
+  "laneId": "0x2a402c0e588c6bdd59a7d988b1f9c5ef4fadaa595e31066eded2ea063d82da80",
+  "ownerPolicyDigest": "0xe0d880158e9779d306d7063ddb4d65214d462a487d18e6aebca17178b686da5b",
+  "gap": {
+    "action": "REQUEST_FRESH_OWNER_FLOOR_PREPARATION",
+    "reasonCode": "PROTECTION_GAP",
+    "ownerMinimumRaw": "396000000000000000000000",
+    "encodedMinimumRaw": "388000000000000000000000",
+    "protectionGapRaw": "8000000000000000000000",
+    "feedbackDigest": "0x90b34c62c835fc73340b7643818975c15c62042ff70dd9eb3f4cadf347e5c72d",
+    "quotedOutputRaw": "398784096490231969549054",
+    "denialReason": "F1_PROTECTION_GAP",
+    "observedLossEstablished": false
+  },
+  "distinctProposalDemandRaw": "950000000000000000000000",
+  "availableCapacityRaw": "600000000000000000000000",
+  "reservationResults": [
+    {
+      "capacityAfter": {
+        "advisoryAvailableRaw": "200000000000000000000000",
+        "balanceRaw": "1000000000000000000000000",
+        "conservativeDoubleCountingPossible": false,
+        "deficitRaw": "0",
+        "outstandingRaw": "400000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "signedCapacityRaw": "200000000000000000000000"
+      },
+      "capacityBefore": {
+        "advisoryAvailableRaw": "600000000000000000000000",
+        "balanceRaw": "1000000000000000000000000",
+        "conservativeDoubleCountingPossible": false,
+        "deficitRaw": "0",
+        "outstandingRaw": "0",
+        "reserveFloorRaw": "400000000000000000000000",
+        "signedCapacityRaw": "600000000000000000000000"
+      },
+      "current": {
+        "reservationState": "HELD_UNHANDED",
+        "revision": 9
+      },
+      "decision": "ACCEPTED",
+      "executionAuthorized": false,
+      "historicalResult": null,
+      "idempotentReplay": false,
+      "laneId": "0x2a402c0e588c6bdd59a7d988b1f9c5ef4fadaa595e31066eded2ea063d82da80",
+      "operationId": "tower-49d2aec5-662e-4026-ae94-a0a240f9fa9b-clock",
+      "reasonCode": "CAPITAL_HELD",
+      "references": {
+        "assessmentRef": "0x083e30829396499e0c66722d3860c05b3fe13adf27d513228584884d634d8dfd",
+        "intentDigest": "0xb9fb88df8a6c409a516e37aa156d69e09657faf8bda8c981addf6f130c768cfa",
+        "journalHead": "0x350031d4e11e676467fc2bcf9925dcc024ecf277999e44cac3b3e93b67e26950",
+        "preparedRef": "0xccba362dbf763561c7cf7d6d05e6443c225ba5f685f3c4db0a8bfb5bcbdf3cc2",
+        "sharedPolicyId": "0x1a000c3f54e27ffd70e0ceaed739fdefa5e9da45fcb609401d049e4631678ce0",
+        "snapshotId": "0xd3cb6f257eada66ac50b2c963d9c7c32f6968354720e4fc90fe948cc48ea22f2"
+      },
+      "requestedDebitRaw": "400000000000000000000000",
+      "reservationId": "0x157f3ed21d7944c27e401fcc44347b1f9e7073acced76a347eef35e6845e90b0",
+      "reservationState": "HELD_UNHANDED",
+      "revision": 9,
+      "schemaVersion": "aftercheck.capital-result.v1"
+    },
+    {
+      "capacityAfter": {
+        "advisoryAvailableRaw": "200000000000000000000000",
+        "balanceRaw": "1000000000000000000000000",
+        "conservativeDoubleCountingPossible": false,
+        "deficitRaw": "0",
+        "outstandingRaw": "400000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "signedCapacityRaw": "200000000000000000000000"
+      },
+      "capacityBefore": {
+        "advisoryAvailableRaw": "200000000000000000000000",
+        "balanceRaw": "1000000000000000000000000",
+        "conservativeDoubleCountingPossible": false,
+        "deficitRaw": "0",
+        "outstandingRaw": "400000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "signedCapacityRaw": "200000000000000000000000"
+      },
+      "current": {
+        "reservationState": null,
+        "revision": 11
+      },
+      "decision": "DENIED",
+      "executionAuthorized": false,
+      "historicalResult": null,
+      "idempotentReplay": false,
+      "laneId": "0x2a402c0e588c6bdd59a7d988b1f9c5ef4fadaa595e31066eded2ea063d82da80",
+      "operationId": "tower-49d2aec5-662e-4026-ae94-a0a240f9fa9b-echo",
+      "reasonCode": "INSUFFICIENT_CAPITAL",
+      "references": {
+        "assessmentRef": "0xb5234a76dc20a26b7585206a1be4d378ed26a5910d0d355464d974e8f527041c",
+        "intentDigest": "0x6c3852a24050a717221b8b2ffc17fb17cc1530f690db274bdc0b24033e984b43",
+        "journalHead": "0x826c850a9ba25dd9c8c93d0f99c4df081b1d5dc655fcfedb6406843ac7228e77",
+        "preparedRef": null,
+        "sharedPolicyId": "0x1a000c3f54e27ffd70e0ceaed739fdefa5e9da45fcb609401d049e4631678ce0",
+        "snapshotId": "0xd3cb6f257eada66ac50b2c963d9c7c32f6968354720e4fc90fe948cc48ea22f2"
+      },
+      "requestedDebitRaw": "350000000000000000000000",
+      "reservationId": null,
+      "reservationState": null,
+      "revision": 11,
+      "schemaVersion": "aftercheck.capital-result.v1"
+    },
+    {
+      "capacityAfter": {
+        "advisoryAvailableRaw": "0",
+        "balanceRaw": "1000000000000000000000000",
+        "conservativeDoubleCountingPossible": false,
+        "deficitRaw": "0",
+        "outstandingRaw": "600000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "signedCapacityRaw": "0"
+      },
+      "capacityBefore": {
+        "advisoryAvailableRaw": "200000000000000000000000",
+        "balanceRaw": "1000000000000000000000000",
+        "conservativeDoubleCountingPossible": false,
+        "deficitRaw": "0",
+        "outstandingRaw": "400000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "signedCapacityRaw": "200000000000000000000000"
+      },
+      "current": {
+        "reservationState": "HELD_UNHANDED",
+        "revision": 13
+      },
+      "decision": "ACCEPTED",
+      "executionAuthorized": false,
+      "historicalResult": null,
+      "idempotentReplay": false,
+      "laneId": "0x2a402c0e588c6bdd59a7d988b1f9c5ef4fadaa595e31066eded2ea063d82da80",
+      "operationId": "tower-49d2aec5-662e-4026-ae94-a0a240f9fa9b-tide",
+      "reasonCode": "CAPITAL_HELD",
+      "references": {
+        "assessmentRef": "0x55eeb38fed78072c8ca50405807052621f279a02dc420efb303c5f0540a1b7d8",
+        "intentDigest": "0xb951acc3e5dfaf8c1450775ef3582282abfaac73b2eaac4fc1ee913076f55953",
+        "journalHead": "0x3b0525db9c1f1f89715012a1a393dacb960eb0c9689f5c6cdad9dab42e3a5d28",
+        "preparedRef": "0xf5c58ca06c4cdf4a39f1f30d71b3faed6813945c1353d9e62bcd6aa36fb8071e",
+        "sharedPolicyId": "0x1a000c3f54e27ffd70e0ceaed739fdefa5e9da45fcb609401d049e4631678ce0",
+        "snapshotId": "0xd3cb6f257eada66ac50b2c963d9c7c32f6968354720e4fc90fe948cc48ea22f2"
+      },
+      "requestedDebitRaw": "200000000000000000000000",
+      "reservationId": "0x69e29c1e2a694aa111636aa9a5cee504b2c9a61e453a4ce3269529c1122e239e",
+      "reservationState": "HELD_UNHANDED",
+      "revision": 13,
+      "schemaVersion": "aftercheck.capital-result.v1"
+    }
+  ],
+  "execution": {
+    "transactionHash": "0x1e273387bb7d24d2a19f79607429e51278de778dd1a2472ee1fad9ba79d1e62f",
+    "actualInputDebitRaw": "400000000000000000000000",
+    "actualOutputCreditRaw": "398784096490231969549054",
+    "preparedDigest": "0xe12085e56e6eb5d72861536baca26fb226e3ca46b0899a03f46c6a1994841c9b",
+    "outcomeBinding": "MATCH",
+    "verdict": "PASS"
+  },
+  "actualFinalCapacity": {
+    "advisoryAvailableRaw": "0",
+    "balanceRaw": "600000000000000000000000",
+    "conservativeDoubleCountingPossible": false,
+    "deficitRaw": "0",
+    "outstandingRaw": "200000000000000000000000",
+    "reserveFloorRaw": "400000000000000000000000",
+    "signedCapacityRaw": "0"
+  },
+  "reservations": [
+    {
+      "actorId": "clock",
+      "state": "CLOSED_SETTLED",
+      "requestedDebitRaw": "400000000000000000000000"
+    },
+    {
+      "actorId": "tide",
+      "state": "HELD_UNHANDED",
+      "requestedDebitRaw": "200000000000000000000000"
+    }
+  ],
+  "consumerProcessId": 567,
+  "inspectorProcessId": 781,
+  "existingProcessIds": [
+    731,
+    744
+  ],
+  "historicalRetry": "HISTORICAL_ONLY",
+  "replays": {
+    "gap": {
+      "status": "REPRODUCED",
+      "kind": "operation",
+      "networking": "COMMON_NETWORK_ENTRYPOINTS_DISABLED_BY_REPLAY_GUARD",
+      "processPermissions": "NODE_PERMISSION_MODEL_FILESYSTEM_READ_ONLY_NO_CHILDREN",
+      "exitCode": 0,
+      "historicalOnly": true,
+      "executionAuthorized": false,
+      "preflightDecision": "DENY",
+      "outcomeVerdict": "UNKNOWN",
+      "outcomeBinding": "UNAVAILABLE",
+      "feedbackDigest": "0xb7e3dcc39ae2cd39c689c4701bc4e8eb1f3dad751d412def7f199a517fcda090",
+      "inputSha256": "0xb3178c73edcbf417bfbedf6df5b10c9f5de02514c9125ecc92d5250f2699ec05"
+    },
+    "outcome": {
+      "status": "REPRODUCED",
+      "kind": "operation",
+      "networking": "COMMON_NETWORK_ENTRYPOINTS_DISABLED_BY_REPLAY_GUARD",
+      "processPermissions": "NODE_PERMISSION_MODEL_FILESYSTEM_READ_ONLY_NO_CHILDREN",
+      "exitCode": 0,
+      "historicalOnly": true,
+      "executionAuthorized": false,
+      "preflightDecision": "ALLOW_ADVISORY",
+      "outcomeVerdict": "PASS",
+      "outcomeBinding": "MATCH",
+      "feedbackDigest": "0x92b92d966f7cb1c72b82008a9902ae85bf51aa1e1dd82bd25960bb97cebdbf82",
+      "inputSha256": "0xbdf97a2391fc9a53341caac2720eef76ccba30965966444b9ba6f05e4ff4cd4f"
+    },
+    "capital": {
+      "status": "REPRODUCED",
+      "kind": "capital",
+      "networking": "COMMON_NETWORK_ENTRYPOINTS_DISABLED_BY_REPLAY_GUARD",
+      "processPermissions": "NODE_PERMISSION_MODEL_FILESYSTEM_READ_ONLY_NO_CHILDREN",
+      "exitCode": 0,
+      "historicalOnly": true,
+      "executionAuthorized": false,
+      "inputSha256": "0xc8f562fbb5fe957844725743f1ceb6846d7034562a4d3e66ae56c0c852969451"
+    }
+  },
+  "publicRpcRequests": 0,
+  "publicTradingApiRequests": 0,
+  "operatorIntegration": {
+    "type": "LOCAL_JSON_CLI",
+    "invocationCount": 18,
+    "source": "ACTUAL_ADAPTER_INVOCATIONS",
+    "latestTool": "get_evidence"
+  },
+  "externalLlmRuntimeQualified": false,
+  "executionAuthorizedBySkill": false,
+  "race": {
+    "laneId": "0x90afbd35f0ae7f3a400cbbf304ae71714f6d7baafa809e548dfb6932afc2da65",
+    "aggregateDemandRaw": "950000000000000000000000",
+    "acceptedRaw": "550000000000000000000000",
+    "acceptedActors": [
+      "echo",
+      "tide"
+    ],
+    "processIds": [
+      903,
+      915,
+      927
+    ],
+    "actualReservationEvents": [
+      {
+        "sequence": 9,
+        "actorId": "echo",
+        "command": "ASSESS_AND_HOLD",
+        "operationId": "tower-a44106c0-d678-42eb-be8e-f1b1b9d206a8-echo",
+        "result": {
+          "capacityAfter": {
+            "advisoryAvailableRaw": "250000000000000000000000",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "350000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "250000000000000000000000"
+          },
+          "capacityBefore": {
+            "advisoryAvailableRaw": "600000000000000000000000",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "0",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "600000000000000000000000"
+          },
+          "current": {
+            "reservationState": "HELD_UNHANDED",
+            "revision": 9
+          },
+          "decision": "ACCEPTED",
+          "executionAuthorized": false,
+          "historicalResult": null,
+          "idempotentReplay": false,
+          "laneId": "0x90afbd35f0ae7f3a400cbbf304ae71714f6d7baafa809e548dfb6932afc2da65",
+          "operationId": "tower-a44106c0-d678-42eb-be8e-f1b1b9d206a8-echo",
+          "reasonCode": "CAPITAL_HELD",
+          "references": {
+            "assessmentRef": "0xe508a5387683fc04b36270aa8af8bafdb1107b4d9049cf500434c3dc8d81fe32",
+            "intentDigest": "0x98e9559ceb35aa3659dbabf8e22f544f529e3e5846e6ea6e64f8f53b9abd72e4",
+            "journalHead": "0x8c45c2e4f43a883d52ceb315da33c81dd2a91f02681cb0292b9fa74fef8697b6",
+            "preparedRef": "0x87bb802e1d886b39236bf1caab8fe7f96809895793e88e428275e8b9b1c61c81",
+            "sharedPolicyId": "0xc7ceb91c5a0b1c891a786025d2aef7ac06155ab220e1b084613dac66e57ec802",
+            "snapshotId": "0xd5b47d4148f0a02d09e5075c544b6def7419b89a76d876cb9756468b863104b9"
+          },
+          "requestedDebitRaw": "350000000000000000000000",
+          "reservationId": "0xa1189038324da5be78dad07c964e02b6a2d8abd68a6a263d1a5aadf441886c97",
+          "reservationState": "HELD_UNHANDED",
+          "revision": 9,
+          "schemaVersion": "aftercheck.capital-result.v1"
+        }
+      },
+      {
+        "sequence": 10,
+        "actorId": "tide",
+        "command": "ASSESS_AND_HOLD",
+        "operationId": "tower-a44106c0-d678-42eb-be8e-f1b1b9d206a8-tide",
+        "result": {
+          "capacityAfter": {
+            "advisoryAvailableRaw": "250000000000000000000000",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "350000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "250000000000000000000000"
+          },
+          "capacityBefore": {
+            "advisoryAvailableRaw": "250000000000000000000000",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "350000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "250000000000000000000000"
+          },
+          "current": {
+            "reservationState": null,
+            "revision": 9
+          },
+          "decision": "UNAVAILABLE",
+          "executionAuthorized": false,
+          "historicalResult": null,
+          "idempotentReplay": false,
+          "laneId": "0x90afbd35f0ae7f3a400cbbf304ae71714f6d7baafa809e548dfb6932afc2da65",
+          "operationId": null,
+          "reasonCode": "STALE_LANE_REVISION",
+          "references": {
+            "assessmentRef": null,
+            "intentDigest": null,
+            "journalHead": null,
+            "preparedRef": null,
+            "sharedPolicyId": "0xc7ceb91c5a0b1c891a786025d2aef7ac06155ab220e1b084613dac66e57ec802",
+            "snapshotId": "0xd5b47d4148f0a02d09e5075c544b6def7419b89a76d876cb9756468b863104b9"
+          },
+          "requestedDebitRaw": null,
+          "reservationId": null,
+          "reservationState": null,
+          "revision": 9,
+          "schemaVersion": "aftercheck.capital-result.v1"
+        }
+      },
+      {
+        "sequence": 11,
+        "actorId": "tide",
+        "command": "ASSESS_AND_HOLD",
+        "operationId": "tower-a44106c0-d678-42eb-be8e-f1b1b9d206a8-tide",
+        "result": {
+          "capacityAfter": {
+            "advisoryAvailableRaw": "50000000000000000000000",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "550000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "50000000000000000000000"
+          },
+          "capacityBefore": {
+            "advisoryAvailableRaw": "250000000000000000000000",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "350000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "250000000000000000000000"
+          },
+          "current": {
+            "reservationState": "HELD_UNHANDED",
+            "revision": 10
+          },
+          "decision": "ACCEPTED",
+          "executionAuthorized": false,
+          "historicalResult": null,
+          "idempotentReplay": false,
+          "laneId": "0x90afbd35f0ae7f3a400cbbf304ae71714f6d7baafa809e548dfb6932afc2da65",
+          "operationId": "tower-a44106c0-d678-42eb-be8e-f1b1b9d206a8-tide",
+          "reasonCode": "CAPITAL_HELD",
+          "references": {
+            "assessmentRef": "0x407b38050e5a8c00347cd8b1a17a122144c67f2721cbf4ab0c1f01832e4ef677",
+            "intentDigest": "0xed785353140dcb34072ed7af3501aac07b879643710d526b4efa90895df07976",
+            "journalHead": "0x99c9b637732595142fcf94226e35e9bbf56a8ec6f4a427380e44f109900583d5",
+            "preparedRef": "0x7cde4f972325008841661cdc232affc13bb7f06aa53e793e76b779376a476841",
+            "sharedPolicyId": "0xc7ceb91c5a0b1c891a786025d2aef7ac06155ab220e1b084613dac66e57ec802",
+            "snapshotId": "0xd5b47d4148f0a02d09e5075c544b6def7419b89a76d876cb9756468b863104b9"
+          },
+          "requestedDebitRaw": "200000000000000000000000",
+          "reservationId": "0x80f69b41bd2218daa26876027ce1e463c88419ceb24c7ac01a610fdfdc81df6e",
+          "reservationState": "HELD_UNHANDED",
+          "revision": 10,
+          "schemaVersion": "aftercheck.capital-result.v1"
+        }
+      },
+      {
+        "sequence": 12,
+        "actorId": "clock",
+        "command": "ASSESS_AND_HOLD",
+        "operationId": "tower-a44106c0-d678-42eb-be8e-f1b1b9d206a8-clock",
+        "result": {
+          "capacityAfter": {
+            "advisoryAvailableRaw": "50000000000000000000000",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "550000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "50000000000000000000000"
+          },
+          "capacityBefore": {
+            "advisoryAvailableRaw": "50000000000000000000000",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "550000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "50000000000000000000000"
+          },
+          "current": {
+            "reservationState": null,
+            "revision": 10
+          },
+          "decision": "UNAVAILABLE",
+          "executionAuthorized": false,
+          "historicalResult": null,
+          "idempotentReplay": false,
+          "laneId": "0x90afbd35f0ae7f3a400cbbf304ae71714f6d7baafa809e548dfb6932afc2da65",
+          "operationId": null,
+          "reasonCode": "STALE_LANE_REVISION",
+          "references": {
+            "assessmentRef": null,
+            "intentDigest": null,
+            "journalHead": null,
+            "preparedRef": null,
+            "sharedPolicyId": "0xc7ceb91c5a0b1c891a786025d2aef7ac06155ab220e1b084613dac66e57ec802",
+            "snapshotId": "0xd5b47d4148f0a02d09e5075c544b6def7419b89a76d876cb9756468b863104b9"
+          },
+          "requestedDebitRaw": null,
+          "reservationId": null,
+          "reservationState": null,
+          "revision": 10,
+          "schemaVersion": "aftercheck.capital-result.v1"
+        }
+      },
+      {
+        "sequence": 13,
+        "actorId": "clock",
+        "command": "ASSESS_AND_HOLD",
+        "operationId": "tower-a44106c0-d678-42eb-be8e-f1b1b9d206a8-clock",
+        "result": {
+          "capacityAfter": {
+            "advisoryAvailableRaw": "50000000000000000000000",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "550000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "50000000000000000000000"
+          },
+          "capacityBefore": {
+            "advisoryAvailableRaw": "50000000000000000000000",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "550000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "50000000000000000000000"
+          },
+          "current": {
+            "reservationState": null,
+            "revision": 11
+          },
+          "decision": "DENIED",
+          "executionAuthorized": false,
+          "historicalResult": null,
+          "idempotentReplay": false,
+          "laneId": "0x90afbd35f0ae7f3a400cbbf304ae71714f6d7baafa809e548dfb6932afc2da65",
+          "operationId": "tower-a44106c0-d678-42eb-be8e-f1b1b9d206a8-clock",
+          "reasonCode": "INSUFFICIENT_CAPITAL",
+          "references": {
+            "assessmentRef": "0x56e022b73e7774715d4948f5ce1bf225468d6aac7fa55e10d6ad2ce93fc12461",
+            "intentDigest": "0xce12b7c236912cf08b362c80fc593a80f96de08479acc7b98b9d0d0cc9861358",
+            "journalHead": "0x5763f2f39bc549d6ef1221bfffab92618b31f3c47b6951124a0bfe064e60fef2",
+            "preparedRef": null,
+            "sharedPolicyId": "0xc7ceb91c5a0b1c891a786025d2aef7ac06155ab220e1b084613dac66e57ec802",
+            "snapshotId": "0xd5b47d4148f0a02d09e5075c544b6def7419b89a76d876cb9756468b863104b9"
+          },
+          "requestedDebitRaw": "400000000000000000000000",
+          "reservationId": null,
+          "reservationState": null,
+          "revision": 11,
+          "schemaVersion": "aftercheck.capital-result.v1"
+        }
+      }
+    ],
+    "restartPreserved": true,
+    "replay": {
+      "status": "REPRODUCED",
+      "kind": "capital",
+      "networking": "COMMON_NETWORK_ENTRYPOINTS_DISABLED_BY_REPLAY_GUARD",
+      "processPermissions": "NODE_PERMISSION_MODEL_FILESYSTEM_READ_ONLY_NO_CHILDREN",
+      "exitCode": 0,
+      "historicalOnly": true,
+      "executionAuthorized": false,
+      "inputSha256": "0xe99d43a005ac394cd568e7a42dfbc822286c09c0f30a02af11af4ae5fdc5c846"
+    }
+  },
+  "completedAt": 1796475626
+}
