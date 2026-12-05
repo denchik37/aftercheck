@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "aftercheck.circuit-sdk-typecheck.v1",
+  "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+  "sourceTree": "6b5c2f4897c8a19569f830f4bbce475655494073",
+  "sdkUrl": "https://api.circuit.org/dev/sdk.d.ts",
+  "sdkSha256": "285819115d665434675209fc0d48f1623f689baeda97c5ddd3b752216e3678de",
+  "sdkBytes": 115224,
+  "compilerVersion": "5.9.3",
+  "scope": "ENTRY_AND_CLIENT_TYPES_AGAINST_PINNED_OFFICIAL_DECLARATIONS",
+  "sdkInternalsChecked": false,
+  "circuitCliCheckExecuted": false,
+  "agentExecuted": false,
+  "uploaded": false,
+  "authenticatedRequests": 0,
+  "publicRequests": 1,
+  "status": "PASSED",
+  "files": [
+    {
+      "source": "src/json-codec.ts",
+      "target": "shared/json-codec.ts",
+      "sourceSha256": "c385f8024f444fe9af1a32463fe886c809d5aad63dc8c170b69608dc0f322638",
+      "sha256": "c385f8024f444fe9af1a32463fe886c809d5aad63dc8c170b69608dc0f322638"
+    },
+    {
+      "source": "src/values.ts",
+      "target": "shared/values.ts",
+      "sourceSha256": "b45927d058520466b80879727cd119878ea3e4be7e7f3e9f60d59e696fb6fd0a",
+      "sha256": "b45927d058520466b80879727cd119878ea3e4be7e7f3e9f60d59e696fb6fd0a"
+    },
+    {
+      "source": "src/outcome-router.ts",
+      "target": "shared/outcome-router.ts",
+      "sourceSha256": "025792b254084be3b486152f5a4b2c3114e62ded068f724af8c42e2e35deea6e",
+      "sha256": "025792b254084be3b486152f5a4b2c3114e62ded068f724af8c42e2e35deea6e"
+    },
+    {
+      "source": "src/outcome-contracts.ts",
+      "target": "shared/outcome-contracts.ts",
+      "sourceSha256": "cd4bc21a2e5dfe66851398ff5eee412f6a82db4f534639875961f16849760bd2",
+      "sha256": "cd4bc21a2e5dfe66851398ff5eee412f6a82db4f534639875961f16849760bd2"
+    },
+    {
+      "source": "src/circuit-contracts.ts",
+      "target": "shared/circuit-contracts.ts",
+      "sourceSha256": "4fa583bc5f8a4dfd56a7c6b19752b2e35ad5897265cd4ff15463f21c057ecf50",
+      "sha256": "4fa583bc5f8a4dfd56a7c6b19752b2e35ad5897265cd4ff15463f21c057ecf50"
+    },
+    {
+      "source": "src/circuit-package.ts",
+      "target": "shared/circuit-package.ts",
+      "sourceSha256": "227db0466be8aba09d31495a2b3afce12d34e9ccb6379b89f46ec251a100b246",
+      "sha256": "227db0466be8aba09d31495a2b3afce12d34e9ccb6379b89f46ec251a100b246"
+    },
+    {
+      "source": "src/circuit-advisory-contracts.ts",
+      "target": "shared/circuit-advisory-contracts.ts",
+      "sourceSha256": "ce1f89591ba168283311c6f0528c802e3b443ce731b24ec08fe1be3c862bf4a5",
+      "sha256": "ce1f89591ba168283311c6f0528c802e3b443ce731b24ec08fe1be3c862bf4a5"
+    },
+    {
+      "source": "integrations/circuit-advisory-agent/client.ts",
+      "target": "client.ts",
+      "sourceSha256": "5e744512391af4da03f48bd94b012c047831fc5b8c2a0bdd427aafe96f8ba42e",
+      "sha256": "21b0d0c5cacd23578eb1e904dd210e9ee14152d7e29f5effb96d913ac8a7584b"
+    },
+    {
+      "source": "integrations/circuit-advisory-agent/index.ts",
+      "target": "index.ts",
+      "sourceSha256": "dfb5a4780bf8ff8ee454ccb0287bf0d41ce4dd7d5ffe7c733939dacdafbbd7cc",
+      "sha256": "dfb5a4780bf8ff8ee454ccb0287bf0d41ce4dd7d5ffe7c733939dacdafbbd7cc"
+    }
+  ],
+  "reportPath": "output/circuit-sdk-check-vCXIcZ/typecheck.json"
+}

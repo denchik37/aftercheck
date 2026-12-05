@@ -10,12 +10,34 @@ point**. No redirect was followed, no code was exchanged and no authenticated
 partner request or genuine Paper start was made. It does not close CI-02 or the
 hosted portion of CI-01.
 
-The intended production origin is now the dedicated
-`https://aftercheck-control-tower-p5fhe.ondigitalocean.app`; its exact callback
-remains separately unqualified. The [continuation record](CONTINUATION_2026-12-05.md)
+The production registration is separately **`control-tower-prod1`**, display
+name **Control Tower Production-1**, with the exact callback
+`https://aftercheck-control-tower-p5fhe.ondigitalocean.app/circuit/linked`.
+The [source-bound public probe](evidence/2026-12-05-continuation/production-registration.json)
+at 18:44 UTC returned HTTP 302 for that production pair and for the unchanged
+development pair. Both crossed app-ID/return-URL pairs returned HTTP 400
+`invalid_request`; the invalid-client control returned HTTP 400 `invalid_client`.
+The earlier production rejection concerned the development ID paired with the
+production URL. It is preserved as an earlier observation, not a current
+production-registration failure. No approval or token exchange was performed.
+The public OpenAPI remained byte-identical at version 0.1. The prepared SDK entry/client
+also passed type qualification against the pinned official declarations in
+[run 47552547078](https://github.com/denchik37/aftercheck/actions/runs/47552547078),
+without a provider upload, account call or agent run.
+The [continuation record](CONTINUATION_2026-12-05.md)
 contains the executed evidence and the current baseline. The initial source
 review below is preserved as an earlier checkpoint; its pending-registration
 and historical-host assumptions are superseded by this update.
+
+| Current addition | Classification | Limit |
+| --- | --- | --- |
+| Exact development and production registration pairs | Observed live, scoped | Public authorization entry only; completed account linking remains unexecuted |
+| Split registration implementation | Fixture-tested | Exact pair selection, immutable OAuth identity, token exchange and browser URL validation; same original 60-request/two-start grant |
+| Actual DigitalOcean application | Observed live, scoped | Healthy static component on accepted `084cc9f`; no operational Circuit component or reusable database observed |
+
+See [the production-registration and hosting addendum](REGISTRATION_AND_HOSTING_2026-12-05.md)
+for the current source, exact probe and remaining hosted boundary. The original
+matrix below is explicitly historical and does not override this update.
 
 ## Original implementation source review
 

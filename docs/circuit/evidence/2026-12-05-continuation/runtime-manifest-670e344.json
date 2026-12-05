@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "aftercheck.circuit-runtime.v1",
+  "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+  "ledgerSchemaVersion": 1,
+  "apiVersion": "0.1",
+  "minimumNodeMajor": 24,
+  "entrypoint": "bin/circuit.mjs",
+  "mode": "PAPER_ONLY",
+  "financialAuthority": "NONE",
+  "includesTreasuryRuntime": false,
+  "includesSigner": false,
+  "includesLedgerState": false,
+  "includesProviderCredentials": false,
+  "defaultHostedLinking": "HELD",
+  "sourcePackageSha256": "9cc226dc97436947ef8246b53e6c059870f11f30f430a963838fbeea558068ba",
+  "sourceLockSha256": "1ac61609a620ea4376e72993451d027f33dc3ab2050d35160f7a2066bbc8d1bd",
+  "builderSha256": "6b5353dee378b121178d55598a18596a6e7b0c02e583fb95c3f809d8541ac3c1",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1080,
+      "sha256": "717694d4dbef3fdbec8bfd4573326a38e7b1ee87fbf48e3d054b462706cd8e6d"
+    },
+    {
+      "path": "bin/circuit.mjs",
+      "bytes": 2770,
+      "sha256": "96cae2c4a0c3ce421d2c9def60411a381cf4a322321493be81b8d5fb2bd8738d"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 5713,
+      "sha256": "df79a5aa42c61d99c94f802713358711317c5e917469ba52c63a86f25042dd15"
+    },
+    {
+      "path": "package.json",
+      "bytes": 187,
+      "sha256": "26407622e4a3b721e945177425daa75e5271cc29cb05fb475be8f06a780d4117"
+    },
+    {
+      "path": "src/circuit-contracts.ts",
+      "bytes": 22747,
+      "sha256": "4fa583bc5f8a4dfd56a7c6b19752b2e35ad5897265cd4ff15463f21c057ecf50"
+    },
+    {
+      "path": "src/circuit-package.ts",
+      "bytes": 18320,
+      "sha256": "227db0466be8aba09d31495a2b3afce12d34e9ccb6379b89f46ec251a100b246"
+    },
+    {
+      "path": "src/circuit/http.mjs",
+      "bytes": 3333,
+      "sha256": "96d53892922328a9d9c273956d6baacf43ab23a020e839cf269042342cb8cbea"
+    },
+    {
+      "path": "src/circuit/ledger-transfer.ts",
+      "bytes": 4834,
+      "sha256": "4bfdd86e928188c9869a5c30883e418bc01bd3c4b968ffec1c842baa04ed83c5"
+    },
+    {
+      "path": "src/circuit/ledger.ts",
+      "bytes": 1988,
+      "sha256": "ceb2bcc1f26ad1b8cc11773a574541f3dacd98dd96041c57e390b45fe0c670b5"
+    },
+    {
+      "path": "src/circuit/oauth.ts",
+      "bytes": 5774,
+      "sha256": "1bd8b38cd62bb58d13345e34307ee9ecca479c0731fd4407ecc13af2f78019bc"
+    },
+    {
+      "path": "src/circuit/postgres-ledger.ts",
+      "bytes": 13794,
+      "sha256": "589643ffd2a8623f7345cc08f9ce649ed62a2e3e69cccf5aceb22d28bf6e28ee"
+    },
+    {
+      "path": "src/circuit/server.mjs",
+      "bytes": 17332,
+      "sha256": "65c9d24c6cb19c653f8a0c55033c468a0283e2e3b8b4353a518ed71cd0fce1a3"
+    },
+    {
+      "path": "src/circuit/service.mjs",
+      "bytes": 15980,
+      "sha256": "526410af0e714e91b955bf27aabebcdee7e458c50d50f7a1b94517b1ae17f60d"
+    },
+    {
+      "path": "src/circuit/sqlite-ledger.ts",
+      "bytes": 11710,
+      "sha256": "556e45c3bcdcdb0bcb0d1f6c1dcd338a75375590268211a67179107a3c2139e6"
+    },
+    {
+      "path": "src/circuit/transport.ts",
+      "bytes": 14366,
+      "sha256": "17c8f71dd026beb9d2ef490f1e3b6029451690957814817fb269483e0b1a2713"
+    },
+    {
+      "path": "src/json-codec.ts",
+      "bytes": 4331,
+      "sha256": "c385f8024f444fe9af1a32463fe886c809d5aad63dc8c170b69608dc0f322638"
+    },
+    {
+      "path": "src/outcome-contracts.ts",
+      "bytes": 21634,
+      "sha256": "cd4bc21a2e5dfe66851398ff5eee412f6a82db4f534639875961f16849760bd2"
+    },
+    {
+      "path": "src/outcome-router.ts",
+      "bytes": 13792,
+      "sha256": "025792b254084be3b486152f5a4b2c3114e62ded068f724af8c42e2e35deea6e"
+    },
+    {
+      "path": "src/values.ts",
+      "bytes": 1960,
+      "sha256": "b45927d058520466b80879727cd119878ea3e4be7e7f3e9f60d59e696fb6fd0a"
+    },
+    {
+      "path": "web/assets/amounts.js",
+      "bytes": 2990,
+      "sha256": "46bab14aaf901bc099893a3d497fcceea4a7738148ec32959d1d4bd7bf5cd21f"
+    },
+    {
+      "path": "web/assets/browser-build.json",
+      "bytes": 7343,
+      "sha256": "558ff649ebc41a6fbe8612dbafd24e9d6246cb8a7602cdeed80b8a3f62d7995b"
+    },
+    {
+      "path": "web/assets/browser-engine.js",
+      "bytes": 2725,
+      "sha256": "658084991dc4afe05658582ef4efc82bc4379676820d32e248d225f5ccdff09d"
+    },
+    {
+      "path": "web/assets/browser-export.js",
+      "bytes": 8612,
+      "sha256": "c228df9bc7503645c669f8b02e3c0d1beea72ac24a4c9e79891c8e365699d227"
+    },
+    {
+      "path": "web/assets/browser-workspace.js",
+      "bytes": 37481,
+      "sha256": "19dd9fdd76e512e43ea05e156d5fff26c2144090a1c3b74c582742b271eb90d3"
+    },
+    {
+      "path": "web/assets/evidence-core.js",
+      "bytes": 8233,
+      "sha256": "53c20e5ac3bf40678dd7b61758b8f6237d5ed8d2c64d893bd18a0fe25b72da79"
+    },
+    {
+      "path": "web/assets/json-codec.js",
+      "bytes": 5320,
+      "sha256": "e767ef7410cb7c866a4cb00ac36f557d556e24d9baa1619a1991d1a6af9b586f"
+    },
+    {
+      "path": "web/assets/outcome-api-json.js",
+      "bytes": 4198,
+      "sha256": "f9c392007f7e211fd56d65f5fa7c1d702f6f03776d60f67b80ba9ee0838501a7"
+    },
+    {
+      "path": "web/assets/outcome-contracts.js",
+      "bytes": 18283,
+      "sha256": "ff4931dc79121bba23f9fdffb5d2d382cdb9fd35b90600e1b08eb74e9211a6c7"
+    },
+    {
+      "path": "web/assets/outcome-deployments.js",
+      "bytes": 4876,
+      "sha256": "29261b9ae6ec508ae43105cafc9eaa7194462f7da3b9dc1717638b12a8b63aef"
+    },
+    {
+      "path": "web/assets/outcome-engine.js",
+      "bytes": 22598,
+      "sha256": "daf49d5b75d4e11b0fcc6620169dfc845091205d7e059a239af2a6954c1806f2"
+    },
+    {
+      "path": "web/assets/outcome-feedback.js",
+      "bytes": 17200,
+      "sha256": "289312251637cae740ee2e874b674c5aad370e3461913f198d993e887997bf1f"
+    },
+    {
+      "path": "web/assets/outcome-package.js",
+      "bytes": 8442,
+      "sha256": "7e5c88a85e3912683193228cb103ddad6ea43630aa35b4637a3cff9ef8b3e5c3"
+    },
+    {
+      "path": "web/assets/outcome-preflight-state.js",
+      "bytes": 16214,
+      "sha256": "61062db225c21e47d03194e611e5b7c6dc4e4a66521878be7e86126d3f6ec3ec"
+    },
+    {
+      "path": "web/assets/outcome-quote.js",
+      "bytes": 11483,
+      "sha256": "59ef74e85bdc1f07e141f7d0fea39c798f8c6f816d901fa433c3f028678e512f"
+    },
+    {
+      "path": "web/assets/outcome-reconcile.js",
+      "bytes": 34367,
+      "sha256": "b936ceda32a54e1ab2fc0aac2ae76524def21e8c7119048d98e6b27621ce5090"
+    },
+    {
+      "path": "web/assets/outcome-router.js",
+      "bytes": 11988,
+      "sha256": "4b1339d3ef0e3010617fe9df48b6f81c68fc9a2c46545c97cdc65a6fc3d267d6"
+    },
+    {
+      "path": "web/assets/outcome-token-boundary.js",
+      "bytes": 12780,
+      "sha256": "14df093a1efe1cd166aff21ea69f7a234d96a5f81a9b784a9464f4beaec54a15"
+    },
+    {
+      "path": "web/assets/outcome-workspace.js",
+      "bytes": 48862,
+      "sha256": "cb75b6edfacfd538d47b20b91baf4f085469123180c8b9d780a2f338c82b80a2"
+    },
+    {
+      "path": "web/assets/policy.js",
+      "bytes": 1535,
+      "sha256": "fc2f78db18b5d7a360e76fed564ac52ca92386e2a912970e43eb3041f88137ef"
+    },
+    {
+      "path": "web/assets/report.js",
+      "bytes": 2219,
+      "sha256": "82f0e84baa3eab1fc4e37e5ba339a259538dac0b011cb4850eeac7a297239f3c"
+    },
+    {
+      "path": "web/assets/token-precision.js",
+      "bytes": 3832,
+      "sha256": "c098fe802696455c0ef706bf9039b7e76ca29488c8837793856c471d1e3e2a91"
+    },
+    {
+      "path": "web/assets/uniswap.js",
+      "bytes": 24508,
+      "sha256": "0badd982e187b6d76145a95bc016f3b16c9cc7beca9a82dd6de9a69c3e7dd9ff"
+    },
+    {
+      "path": "web/assets/values.js",
+      "bytes": 1927,
+      "sha256": "0c3cbd1461709ae09a85007c210751015d4553e7a91013b669de430c8b0602c1"
+    },
+    {
+      "path": "web/assets/verify-core.js",
+      "bytes": 1347,
+      "sha256": "5bd2da68f62e32447b4a3aef6918b84b33ea70b5c6d15845abfd5d508b91a0bc"
+    },
+    {
+      "path": "web/circuit-assets/circuit-build.json",
+      "bytes": 1582,
+      "sha256": "b4e601f3d107bfa629716cfd4615cd8e974fe9606a28509723ba8271dab2d2a8"
+    },
+    {
+      "path": "web/circuit-assets/circuit-contracts.js",
+      "bytes": 21552,
+      "sha256": "652d5e0055d3774824e6b15aa22dfb7bba3197522e588c3501cb190777eeb7bc"
+    },
+    {
+      "path": "web/circuit-assets/circuit-package.js",
+      "bytes": 16309,
+      "sha256": "f814df0ae57c96f8a7d84736e7ea1548cd59c107fae5de5b0e06ced3a0ea2f5a"
+    },
+    {
+      "path": "web/circuit-panel.css",
+      "bytes": 7269,
+      "sha256": "2a2a2c7a699f706a665aa4b833db3efd4c26626bc696c3186ff6b4c28a2d1b37"
+    },
+    {
+      "path": "web/circuit-panel.js",
+      "bytes": 36322,
+      "sha256": "e80e6ce1596ce7d14277142cb1713ed3a92c64a9bd8e9e453a673ab8c7efb5c9"
+    },
+    {
+      "path": "web/circuit-replay-worker.js",
+      "bytes": 785,
+      "sha256": "f4517451bd1ddc05c63ccabef980ac29c7c2cb05bad2dce9348edd51d19e1bd3"
+    },
+    {
+      "path": "web/circuit.html",
+      "bytes": 3361,
+      "sha256": "ebcf58cd5cae2ca85ee58f45db4684169e48ec31d102eed7ee03db2db73e007e"
+    },
+    {
+      "path": "web/control-tower.css",
+      "bytes": 35862,
+      "sha256": "f6f60636d5c9b27e24b2f3878c68213653407145c8e279e6081f26551faeea60"
+    },
+    {
+      "path": "web/public-demo.css",
+      "bytes": 6776,
+      "sha256": "b467e8d63641e25aef0d7623c115bf825b89c588b7bb3b068dd73e19d252cd4c"
+    }
+  ],
+  "artifactDigest": "02b5eeb7a5f5a0e89d8d04ffa836cb99071c3121fe7debd7649f9503524c2943"
+}

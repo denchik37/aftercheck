@@ -137,7 +137,7 @@ An existing **disposable local** PostgreSQL instance can run the same suite usin
 npm run test:circuit:postgres
 ```
 
-The test database role must be able to create and drop disposable test databases. This is intentionally different from the production runtime role. The native PostgreSQL 17.12 qualification executed all 11 tests with the CA file supplied and no skips. Tests include independent OS-process contention, preserved cleanup allowance, restart and uncertain starts, corrupted authority, real lock timeout, transactional failure, result-recording failure, and TLS validation. They make zero Circuit requests. The container wrapper still needs its own successful CI execution for the final source revision; a native pass does not establish that wrapper or a hosted deployment passed.
+The test database role must be able to create and drop disposable test databases. This is intentionally different from the production runtime role. The native PostgreSQL 17.12 qualification executed all 11 tests with the CA file supplied and no skips. Tests include independent OS-process contention, preserved cleanup allowance, restart and uncertain starts, corrupted authority, real lock timeout, transactional failure, result-recording failure, and TLS validation. They make zero Circuit requests. The pinned Docker wrapper subsequently passed all 11 tests in both complete Verify runs at exact implementation `670e3445ab77a5e06d02264daef8adcdab397515`; see the [executed CI record](evidence/2026-12-05-continuation/ci-verification-670e344.json). A later source revision still needs its applicable CI, and neither controlled result establishes hosted deployment acceptance.
 
 Run the local transfer/transport qualification separately:
 

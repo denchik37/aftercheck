@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "aftercheck.public-delivery-observation.v1",
+  "reviewRole": "AI_ENGINEERING_REVIEW_NOT_AUDIT",
+  "repository": "denchik37/aftercheck",
+  "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+  "status": "ACCEPTED_STATIC_PUBLIC_DELIVERY",
+  "scope": "READ_ONLY_REVIEW_OF_COMPLETED_EXACT_SOURCE_CI_ARTIFACT_AND_RELEASE_REFS",
+  "origin": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app/",
+  "workflow": {
+    "runId": 47550757185,
+    "attempt": 1,
+    "url": "https://github.com/denchik37/aftercheck/actions/runs/47550757185",
+    "name": "Verify",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 145769667484,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/denchik37/aftercheck/actions/runs/47550757185/job/145769667484"
+      },
+      {
+        "id": 145771082597,
+        "name": "outcome-evm",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/denchik37/aftercheck/actions/runs/47550757185/job/145771082597"
+      },
+      {
+        "id": 145771082689,
+        "name": "browser",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/denchik37/aftercheck/actions/runs/47550757185/job/145771082689"
+      },
+      {
+        "id": 145773681692,
+        "name": "Verified public delivery",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/denchik37/aftercheck/actions/runs/47550757185/job/145773681692"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "observedAt": "2026-12-05T18:10:17.436Z",
+      "phase": "EXACT_SOURCE_CI_VERIFIED",
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "workflowRunId": "47550757185",
+      "workflowRunAttempt": "1"
+    },
+    {
+      "observedAt": "2026-12-05T18:10:17.600Z",
+      "phase": "PLAN",
+      "status": "PROMOTE",
+      "from": "b32c7a0fbd583b1fe3678808f4dad1e326ac5453",
+      "to": "084cc9fa06682788384629e79c72d19c5449b3b2"
+    },
+    {
+      "observedAt": "2026-12-05T18:10:19.264Z",
+      "phase": "PROMOTED",
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "rollbackSourceSha": "b32c7a0fbd583b1fe3678808f4dad1e326ac5453"
+    },
+    {
+      "observedAt": "2026-12-05T18:10:19.732Z",
+      "phase": "WAITING_FOR_RELEASE",
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "attempt": 1,
+      "reason": "Expected release manifest is not yet served"
+    },
+    {
+      "observedAt": "2026-12-05T18:10:34.770Z",
+      "phase": "WAITING_FOR_RELEASE",
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "attempt": 2,
+      "reason": "Expected release manifest is not yet served"
+    },
+    {
+      "observedAt": "2026-12-05T18:10:49.809Z",
+      "phase": "WAITING_FOR_RELEASE",
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "attempt": 3,
+      "reason": "Expected release manifest is not yet served"
+    },
+    {
+      "observedAt": "2026-12-05T18:11:04.842Z",
+      "phase": "WAITING_FOR_RELEASE",
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "attempt": 4,
+      "reason": "Expected release manifest is not yet served"
+    },
+    {
+      "observedAt": "2026-12-05T18:11:32.991Z",
+      "phase": "PUBLIC_BYTES_VERIFIED",
+      "status": "PASS",
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "origin": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app/",
+      "files": 89,
+      "totalBytes": 10870976
+    },
+    {
+      "observedAt": "2026-12-05T18:13:29.568Z",
+      "phase": "PUBLIC_BROWSER_VERIFIED",
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "status": "PASS"
+    },
+    {
+      "observedAt": "2026-12-05T18:13:31.443Z",
+      "status": "ACCEPTED",
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "previousSourceSha": "b32c7a0fbd583b1fe3678808f4dad1e326ac5453",
+      "content": {
+        "status": "PASS",
+        "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+        "origin": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app/",
+        "files": 89,
+        "totalBytes": 10870976
+      },
+      "browser": {
+        "status": "PASS",
+        "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2"
+      }
+    }
+  ],
+  "deliveryArtifact": {
+    "id": 15946790487,
+    "name": "public-delivery-47550757185-1",
+    "archiveBytes": 8829658,
+    "archiveSha256": "ce9ed6e8c1f70af5c6e60a6347a5662158fcbe70ea7f2ac58df761e639217ae0",
+    "archiveEntries": 98,
+    "downloaded": true,
+    "sha256MatchedGitHubArtifactMetadataAndJobLog": true,
+    "allZipEntryCrcsVerified": true,
+    "rawArchivePersisted": false,
+    "rawJobLogsPersisted": false,
+    "inspectedEntries": [
+      {
+        "path": "result.json",
+        "sha256": "f13a5b631f69eb31627eb3cf933ef8b14ed099d435f7e180a80a22eba945426f"
+      },
+      {
+        "path": "assets-084cc9fa06682788384629e79c72d19c5449b3b2.json",
+        "sha256": "e76798b100e21039b3a368d77047b2997e6a45f8acec1ae18de756be235be575"
+      },
+      {
+        "path": "browser/summary.json",
+        "sha256": "be10e7eb335980d090ac7eeb90e057876b5bba8e261b0f819e496be8ad141e96"
+      }
+    ]
+  },
+  "workflowArtifacts": [
+    {
+      "id": 15946790487,
+      "name": "public-delivery-47550757185-1",
+      "bytes": 8829658,
+      "sha256": "ce9ed6e8c1f70af5c6e60a6347a5662158fcbe70ea7f2ac58df761e639217ae0",
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "createdAt": "2026-12-05T18:13:33Z",
+      "expiresAt": "2027-01-04T18:13:31Z",
+      "expired": false,
+      "downloadedForThisReview": true
+    },
+    {
+      "id": 15946465760,
+      "name": "outcome-evm-47550757185-1",
+      "bytes": 16720346,
+      "sha256": "93e371a14fb37f7917121f36b5850ee33e97c0efcd45d3ab319fd1bfd94a0893",
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "createdAt": "2026-12-05T18:09:39Z",
+      "expiresAt": "2027-01-04T18:09:37Z",
+      "expired": false,
+      "downloadedForThisReview": false
+    },
+    {
+      "id": 15945827465,
+      "name": "verification-47550757185-1",
+      "bytes": 1693938,
+      "sha256": "9af55e26ab8b23f1ccd6c74225ffea7ab718f4028145a7dc23e2f5e780eb43ff",
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "createdAt": "2026-12-05T18:01:18Z",
+      "expiresAt": "2027-01-04T18:01:17Z",
+      "expired": false,
+      "downloadedForThisReview": false
+    },
+    {
+      "id": 15945329644,
+      "name": "browser-47550757185-1",
+      "bytes": 42481086,
+      "sha256": "dab9ce98ea2bdf91fd6fd30bf54f0a30a2e0e3bb7e5e4dc6857241437bcc00ef",
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "createdAt": "2026-12-05T18:04:14Z",
+      "expiresAt": "2027-01-04T18:04:11Z",
+      "expired": false,
+      "downloadedForThisReview": false
+    }
+  ],
+  "servedAssetAcceptance": {
+    "status": "PASS",
+    "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+    "manifestListedAssetCount": 89,
+    "distributionFileCountIncludingManifest": 90,
+    "totalListedAssetBytes": 10870976,
+    "byteComparisonSource": "INDEPENDENT_EXPECTED_BUILD_VS_ACTUAL_PUBLIC_HTTPS_RESPONSES",
+    "evidence": "assets-084cc9fa06682788384629e79c72d19c5449b3b2.json"
+  },
+  "publicBrowserAcceptance": {
+    "status": "PASS",
+    "sourceRevision": "084cc9fa06682788384629e79c72d19c5449b3b2",
+    "expectedReleaseRevision": "084cc9fa06682788384629e79c72d19c5449b3b2",
+    "workingTreeDirty": false,
+    "acceptanceScope": "PUBLIC_HTTPS",
+    "mode": "RETAINED_EVIDENCE_BROWSER_VERIFICATION",
+    "startedAt": "2026-12-05T18:11:33.111677+00:00",
+    "finishedAt": "2026-12-05T18:13:29.521199+00:00",
+    "checks": 366,
+    "downloads": 14,
+    "replays": 14,
+    "screenshots": 17,
+    "recordedRequests": 240,
+    "blockedRequests": 0,
+    "pageErrors": 0,
+    "resourceFailures": 0,
+    "negativeImports": 5,
+    "boundaryProbes": 7,
+    "controlledDeliveryFaults": 1,
+    "independentRawCapacityComparisons": 29,
+    "playwrightVersion": "1.62.0",
+    "browserVersion": "151.0.7922.34",
+    "tlsProtocol": "TLS 1.3",
+    "replayIsolation": "SEPARATE_PROCESS_LINUX_SECCOMP_AND_READ_ONLY_NODE_PERMISSIONS",
+    "browserImportIsolation": "BROWSER_OFFLINE_AFTER_MODULE_BOOTSTRAP",
+    "publicFinancialAcquisition": "NOT_PERFORMED",
+    "runtimeApplicability": {
+      "hostedCoordinator": "NOT_APPLICABLE_STATIC_RETAINED_MODE",
+      "crossTenantDatabaseMutation": "NOT_APPLICABLE_NO_PUBLIC_DATABASE",
+      "sessionAuthenticationAndCSRF": "NOT_APPLICABLE_NO_MUTABLE_SERVER_SESSION",
+      "executorAndRpcExposure": "NO_PUBLIC_RUNTIME_COMPONENT",
+      "serverSessionRestartAndExpiry": "NOT_APPLICABLE_NO_SERVER_SESSION",
+      "browserContextIsolation": "TWO_FRESH_CONTEXTS_SELECTION_AND_RESET_INDEPENDENT",
+      "importSizeLimit": "EXERCISED_8000001_BYTES_REJECTED"
+    }
+  },
+  "remoteRefObservation": {
+    "command": "git ls-remote origin refs/heads/main refs/heads/release/accepted refs/heads/release/digitalocean refs/heads/release/previous refs/heads/release/production-evidence",
+    "readOnly": true,
+    "refs": {
+      "refs/heads/main": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "refs/heads/release/accepted": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "refs/heads/release/digitalocean": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "refs/heads/release/previous": "b32c7a0fbd583b1fe3678808f4dad1e326ac5453",
+      "refs/heads/release/production-evidence": "e6c330acff323dc028223162a56bd4c992cfadd7"
+    }
+  },
+  "deploymentAcceptance": {
+    "status": "ACCEPTED",
+    "acceptedAt": "2026-12-05T18:13:31.443Z",
+    "acceptedAtEuropeBucharest": "2026-12-05T20:13:31.443+02:00",
+    "deployedSourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+    "previousAcceptedSourceSha": "b32c7a0fbd583b1fe3678808f4dad1e326ac5453",
+    "rollbackPerformed": false,
+    "digitalOceanControlPlaneInspected": false,
+    "digitalOceanDeploymentId": null
+  },
+  "limitations": [
+    "This is the public static retained-evidence release. It does not establish hosted Circuit OAuth callbacks, server credential storage, genuine Circuit observation, hosted Paper controls, cooperative feedback, or a PostgreSQL deployment.",
+    "Actual DigitalOcean deployment object and infrastructure configuration were not inspected by this review; served source identity, public byte integrity and actual HTTPS browser acceptance were inspected.",
+    "No new tests, provider authentication, Paper sessions, infrastructure changes or release mutations were performed in this review.",
+    "Other workflow artifact identities were inspected through GitHub metadata; only the public-delivery archive was downloaded and content-reviewed here."
+  ],
+  "independentPublicManifestObservation": {
+    "observedAt": "2026-12-05T18:16:39.643345+00:00",
+    "statusCode": 200,
+    "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+    "schemaVersion": "aftercheck.public-release.v1",
+    "mode": "RETAINED_EVIDENCE_BROWSER_VERIFICATION",
+    "uncommittedCandidate": false,
+    "listedFiles": 89,
+    "bodySha256": "6d4fea423fd9e33dd4b969a50174712e7b7c11f4e11b144a26dde88cfd7acc24",
+    "bytes": 19761
+  },
+  "reviewedAt": "2026-12-05T18:16:39.643406+00:00"
+}

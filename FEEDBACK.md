@@ -489,14 +489,17 @@ cannot prove that a missing session stopped. The [dated acceptance record](docs/
 preserves the source, failed development checks and corrections, final CI and
 the distinction between synthetic qualification and still-unperformed genuine
 provider/hosted qualification.
+
 # Circuit continuation: 5 December 2026
 
-The current public authorization entry accepts `control-tower` with the exact
-numeric-loopback callback. The dedicated production callback returned HTTP 400
-`invalid_request` in a separate fixed, unauthenticated probe. That result does
-not identify the provider's reason; completed linking and hosted acceptance
-remain separate from registration entry. The current partner OpenAPI is still
-API 0.1 with the previously reviewed byte digest.
+The initial public authorization probe accepted `control-tower` with the exact
+numeric-loopback callback and returned HTTP 400 `invalid_request` when that same
+development ID was paired with the dedicated production callback. A later
+source-bound probe established the separate production registration:
+`control-tower-prod1` with the exact current hosted callback returned HTTP 302.
+Development remains accepted, while both crossed ID/URL pairs are rejected.
+Completed linking and hosted acceptance remain separate from registration entry.
+The current partner OpenAPI is still API 0.1 with the previously reviewed digest.
 
 The official SDK describes outbound HTTPS, process/event identities and a stop
 operation. A bounded, no-money-action evidence-feedback agent is prepared for
@@ -516,3 +519,14 @@ remain explicit gates.
 At this checkpoint there have been zero authenticated provider qualification
 requests and zero genuine Paper starts in this continuation. Controlled tests
 remain labeled synthetic. Final demo integration is deferred.
+
+The published preparation at `670e3445ab77a5e06d02264daef8adcdab397515`
+subsequently passed the actual official-declaration entry/client typecheck,
+955 root tests and 11 PostgreSQL 17.12 container tests with verified TLS. Its
+controlled Circuit browser passed 33 checks; the public distribution passed
+389 checks, including actual Circuit evidence import/download/replay across
+the native views without changing treasury balances. These results do not
+establish a provider account or Paper process. The SDK experiment also exposed
+an unresolved ordering dependency between a running process identity and
+delivery of its scoped credential. The controller remains unmounted until a
+supported bootstrap and the private admission adapters are qualified.
