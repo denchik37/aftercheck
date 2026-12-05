@@ -1,7 +1,7 @@
 name: Circuit public interface observation
 on:
   push:
-    branches: [feat/circuit-integration]
+    branches: [feat/circuit-integration, feat/circuit-runtime-preparation]
     paths:
       - scripts/circuit-public-probe.py
       - .github/workflows/circuit-public-interface.yml

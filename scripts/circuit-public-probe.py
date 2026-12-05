@@ -7,6 +7,8 @@ logging. The output is a sanitized observation, not completed linking evidence.
 import base64
 import hashlib
 import json
+import os
+import re
 import secrets
 import urllib.error
 import urllib.parse
@@ -44,7 +46,8 @@ def authorize(client_id, redirect, label):
     query = urllib.parse.urlencode({"response_type": "code", "client_id": client_id, "redirect_uri": redirect,
                                    "scope": "", "state": secrets.token_urlsafe(32), "code_challenge": challenge,
                                    "code_challenge_method": "S256"})
-    result = {"case": label, "redirectUri": redirect, "redirectFollowed": False, "tokenExchange": False}
+    result = {"case": label, "clientId": client_id, "redirectUri": redirect,
+              "redirectFollowed": False, "tokenExchange": False}
     try:
         status, location, body, truncated = get("https://api.circuit.org/oauth/authorize?" + query)
         result.update(httpStatus=status, bodyTruncated=truncated)
@@ -92,15 +95,19 @@ def public_source(url):
 
 
 if __name__ == "__main__":
+    source_sha = os.environ.get("GITHUB_SHA", "")
     result = {"schemaVersion": "aftercheck.circuit-public-probe.v1",
+              "sourceSha": source_sha if re.fullmatch(r"[0-9a-f]{40}", source_sha) else None,
               "observedAt": datetime.now(timezone.utc).isoformat(),
               "authorization": [authorize("control-tower", development, "registered_development"),
-                                authorize("control-tower", production, "intended_production"),
+                                authorize("control-tower-prod1", production, "registered_production"),
+                                authorize("control-tower", production, "development_client_production_return_control"),
+                                authorize("control-tower-prod1", development, "production_client_development_return_control"),
                                 authorize("invalid-check-" + secrets.token_hex(8), production, "invalid_client_control")],
               "publicSources": [public_source(url) for url in [
                   "https://docs.circuit.org/partner-openapi.gen.json", "https://api.circuit.org/dev/sdk.d.ts",
                   "https://api.circuit.org/dev/capabilities.json", "https://circuit.org/partners/circuit.ts"]],
-              "unauthenticatedRequestLimit": 7, "authenticatedRequests": 0, "paperStarts": 0,
+              "unauthenticatedRequestLimit": 9, "authenticatedRequests": 0, "paperStarts": 0,
               "limitations": ["Entry acceptance is not completed authorization or code exchange.",
                               "Source availability and symbol presence do not qualify SDK behavior."]}
     output = Path("output/circuit-public-probe")
