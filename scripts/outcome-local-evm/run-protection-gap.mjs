@@ -19,6 +19,7 @@ import {parseOutcomeRecord, outcomePackageFiles, evaluateRecord} from '../../src
 import {canonicalJson} from '../../src/json-codec.ts';
 import {expectedRouterImmutables, expectedPermitImmutables, verifyCompiledRuntime, verifyPublishedFactoryRuntime, verifyPublishedPoolRuntime} from './runtime-proof.mjs';
 import {scheduleLocalInclusion} from './local-clock.mjs';
+import {LOCAL_LIQUIDITY_SETUP_GAS_LIMIT} from './local-setup-gas.mjs';
 import {constantLiquidityExactInput, Q96} from './local-amm-oracle.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url)), repo = resolve(root, '../..');
@@ -37,7 +38,7 @@ export async function runProtectionGapExperiment() {
   const p = PROTECTION_GAP_PARAMETERS, input = BigInt(p.inputRaw), liquidityRaw = BigInt(p.liquidityRaw);
   const ownerFloor = BigInt(p.ownerMinimumRaw), weakerFloor = BigInt(p.weakerMinimumRaw), moveInput = BigInt(p.marketMoveInputRaw);
   const sourceFiles = [...(await readdir(resolve(repo, 'src'))).filter(n => n.endsWith('.ts')).map(n => 'src/' + n),
-    ...['run-protection-gap.mjs', 'local-amm-oracle.mjs', 'protection-gap.test.mjs', 'local-clock.mjs', 'runtime-proof.mjs', 'compile.mjs', 'setup.mjs', 'package.json', 'package-lock.json', 'contracts/ControlledAssets.sol'].map(n => 'scripts/outcome-local-evm/' + n)].sort();
+    ...['run-protection-gap.mjs', 'local-amm-oracle.mjs', 'protection-gap.test.mjs', 'local-clock.mjs', 'local-setup-gas.mjs', 'runtime-proof.mjs', 'compile.mjs', 'setup.mjs', 'package.json', 'package-lock.json', 'contracts/ControlledAssets.sol'].map(n => 'scripts/outcome-local-evm/' + n)].sort();
   const sourceHashes = async () => Object.fromEntries(await Promise.all(sourceFiles.map(async file => [file, sha256(await readFile(resolve(repo, file)))])));
   const initialHashes = await sourceHashes();
   const source = {commit: execFileSync('git', ['rev-parse', 'HEAD'], {cwd: repo, encoding: 'utf8'}).trim(),
@@ -101,7 +102,7 @@ export async function runProtectionGapExperiment() {
     await sendSetup('initialize pool at one-to-one raw price', () => pool.initialize(Q96));
     await sendSetup('fund helper token A', () => tokenA.transfer(helper.target, 2n * liquidityRaw));
     await sendSetup('fund helper token B', () => tokenB.transfer(helper.target, 2n * liquidityRaw));
-    await sendSetup('seed constant actual V3 liquidity', () => helper.seed(poolAddress, liquidityRaw));
+    await sendSetup('seed constant actual V3 liquidity', () => helper.seed(poolAddress, liquidityRaw, {gasLimit: LOCAL_LIQUIDITY_SETUP_GAS_LIMIT}));
     await sendSetup('fund separate local market-moving account', () => tokenIn.transfer(moverAccount, moveInput));
     await sendSetup('owner local allowance to Permit2', () => tokenIn.approve(permitAddress, 2n * input));
     await sendSetup('owner local allowance to router', () => permit2.approve(tokenInAddress, routerAddress, 2n * input, now() + 7200));
