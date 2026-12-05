@@ -567,3 +567,24 @@ the authenticated flow, while leaving the exact callback unchanged. Registration
 both exact app-ID/callback pairs, while genuine linking and Paper qualification
 still require the operational environment and owner approval. Final demo work is
 deferred.
+
+## Circuit session recovery — retained CI failure and correction
+
+The combined push CI at `37a57eba90a02f92227e9bec7eed3d09474045ab`
+passed 980 root checks, 13 PostgreSQL checks, actual restricted-container checks,
+33 controlled Circuit browser checks and 389 public-distribution checks. Its
+native hosted-browser step then failed after 16 successful checks: a delayed
+cached session read could leave the sign-in form visibly usable while its submit
+handler declined the busy request. No second login POST was sent. The parallel
+PR run passed, confirming that a timing-dependent pass could miss this defect.
+The failed push and original acceptance bytes remain retained.
+
+A test-only source deterministically held the cached session response and
+reproduced the enabled-control failure. The product now renders its busy state
+immediately, disables password entry and submission until the session check
+settles, and renders submission progress immediately. The same controlled
+browser run passed 28 checks, including one successful recovery login after
+release. No assertion timeout, retry, authorization, provider request or financial
+semantics were relaxed. Exact source identities and original red/green captures
+are in the [session recovery record](docs/circuit/evidence/2026-12-05-continuation/session-recovery/retention.json).
+Final combined CI and hosted provider qualification remain separate gates.

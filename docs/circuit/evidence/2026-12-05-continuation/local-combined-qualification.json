@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "aftercheck.circuit-local-qualification.v1",
+  "recordedDate": "2026-12-05",
+  "environment": "LOCAL_CONTROLLED_SYNTHETIC_UPSTREAM",
+  "genuineCircuitAuthenticatedRequests": 0,
+  "genuinePaperSessions": 0,
+  "fullVerification": {
+    "sourceSha": "a75e3e13f27eda1a6d2bf64c1d5475c100c0b38a",
+    "equivalentPublishedSource": "4cff5f8f4c21d2ce11a79b1a6d8620bec7cc1511",
+    "treeSha": "35d27fbd77ced28c52a7de2f8a41add12f387be1",
+    "command": "npm run verify",
+    "exitCode": 0,
+    "tests": 979,
+    "passed": 979,
+    "failed": 0,
+    "skipped": 0,
+    "logSha256": "e32acf49e63eff9776505f051f5541444ca1d2872e3c8d9dcd82c2c5ba07fcae"
+  },
+  "finalCircuitVerification": {
+    "sourceSha": "0f15c25621e9e3939cf919fbdbba14647cb771a6",
+    "equivalentPublishedSource": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+    "treeSha": "cfb9e02de1a512121955b6f81ae8b2f2287f2309",
+    "command": "npm run test:circuit",
+    "exitCode": 0,
+    "tests": 134,
+    "passed": 134,
+    "failed": 0,
+    "skipped": 0,
+    "logSha256": "04ee293035a2fa4fbc45be41c7fde66ffb0ad00b89eb5716aaf46d0cc97d5acc",
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exitCode": 0
+    }
+  },
+  "productionDependencyAdvisoryCheck": {
+    "sourceSha": "0f15c25621e9e3939cf919fbdbba14647cb771a6",
+    "command": "npm audit --omit=dev --ignore-scripts --json",
+    "exitCode": 0,
+    "reportSha256": "6c657c5a385d079e4ddec2132cc075f8b87659b038b4373786797d5bb7402927",
+    "packageLockSha256": "1ac61609a620ea4376e72993451d027f33dc3ab2050d35160f7a2066bbc8d1bd",
+    "auditReportVersion": 2,
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 14,
+        "dev": 4,
+        "optional": 1,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 18
+      }
+    },
+    "limitations": "No advisories reported by the queried npm audit service for the production dependency selection on this date; this is not a security audit or an assurance that vulnerabilities are absent."
+  },
+  "limitations": [
+    "Local browser and provider fixtures do not establish genuine Circuit authorization or account activity.",
+    "Docker image and live released-source acceptance are recorded separately by their actual CI/deployment identities.",
+    "Full private test logs and runtime inputs are not included."
+  ],
+  "finalDemo": "DEFERRED"
+}

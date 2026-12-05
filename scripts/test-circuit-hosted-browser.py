@@ -73,6 +73,7 @@ def main():
         root_assets = {"/" + entry["path"] for entry in release["files"]} | {"/release.json"}
         root_mismatch = {"enabled": True, "paths": []}
         incompatible_asset = 'throw new Error("CONTROLLED_ROOT_RELEASE_MISMATCH");\n'
+        session_gate = {"armed": False, "pending": None}
         with sync_playwright() as pw:
             browser = pw.chromium.launch(headless=True, **({"executable_path": args.chromium} if args.chromium else {}))
             context = browser.new_context(viewport={"width": 1440, "height": 1100})
@@ -83,7 +84,10 @@ def main():
                 parsed = urlsplit(request_route.request.url)
                 if parsed.scheme + "://" + parsed.netloc == origin:
                     result["requests"].append({"path": parsed.path, "method": request_route.request.method})
-                    if root_mismatch["enabled"] and parsed.path in root_assets:
+                    if session_gate["armed"] and parsed.path == "/api/session":
+                        session_gate["armed"] = False
+                        session_gate["pending"] = request_route
+                    elif root_mismatch["enabled"] and parsed.path in root_assets:
                         root_mismatch["paths"].append(parsed.path)
                         request_route.fulfill(status=200, content_type="text/javascript", body=incompatible_asset)
                     else:
@@ -189,11 +193,28 @@ def main():
             expect(page.locator("[data-circuit-activity]")).to_be_empty()
             expect(page.locator("[data-circuit-activity]")).to_be_hidden()
             check("expiry_clears_all_private_native_slots", True)
+            stage = "operator_session_recovery_controls"
+            session_gate["armed"] = True
             navigate("integrations")
+            try:
+                expect(page.locator("[data-circuit-panel]")).to_have_attribute("aria-busy", "true")
+                expect(page.locator("#circuit-access-code")).to_be_disabled()
+                expect(page.get_by_role("button", name="Open integration", exact=True)).to_be_disabled()
+                check("recovery_login_waits_for_pending_session_read", session_gate["pending"] is not None and
+                      sum(r["path"] == "/api/login" and r["method"] == "POST" for r in result["requests"]) == 1)
+            finally:
+                if session_gate["pending"] is not None:
+                    session_gate["pending"].continue_()
+                    session_gate["pending"] = None
+            expect(page.locator("#circuit-access-code")).to_be_enabled()
+            expect(page.get_by_role("button", name="Open integration", exact=True)).to_be_enabled()
+            check("recovery_login_becomes_usable_after_session_read", True)
             expect(page.locator("#circuit-access-code")).to_be_visible()
             expect(page.locator(".circuit-session")).to_have_count(0)
             check("expired_private_activity_not_retained_as_current", "Synthetic Paper fill" not in page.locator("[data-circuit-panel]").inner_text())
+            stage = "operator_session_recovery_login"
             login()
+            check("recovery_login_submitted_exactly_once", sum(r["path"] == "/api/login" and r["method"] == "POST" for r in result["requests"]) == 2)
             new_state = page.request.get(origin + "/api/circuit/status").json()
             check("fresh_session_revision_zero_accepted", new_state["revision"] == 0 and new_state["status"] == "DISCONNECTED" and new_state["snapshot"] is None)
             check("session_recovery_acquires_no_provider_data", fixture.command("stats")["calls"] == count)
@@ -225,6 +246,9 @@ def main():
         result["errorType"] = type(error).__name__
         result["failureFrames"] = [{"file": Path(frame.filename).name, "line": frame.lineno}
                                     for frame in traceback.extract_tb(error.__traceback__)[-4:]]
+        result["testFailureFrames"] = [{"file": Path(frame.filename).name, "line": frame.lineno}
+                                      for frame in traceback.extract_tb(error.__traceback__)
+                                      if Path(frame.filename).resolve() == Path(__file__).resolve()]
         print("CIRCUIT_HOSTED_BROWSER_FAILED:" + stage, file=sys.stderr)
     finally:
         if browser:

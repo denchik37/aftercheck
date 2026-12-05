@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "aftercheck.circuit-container-qualification.v1",
+  "status": "VERIFIED_CONTROLLED_NOT_DEPLOYED",
+  "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+  "baseImage": "node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530",
+  "imageId": "sha256:5a81ff16d26c655e076a5ad5f836d9fab4c38e8f5a7439ff18ce1bba7d88a6b2",
+  "imageIdKind": "LOCAL_IMAGE_CONFIGURATION_DIGEST_NOT_REGISTRY_MANIFEST",
+  "contextDigest": "145908e72e5085c2f106ade316e52305e7937d6ed29fe1a20ba05053867b7d90",
+  "runtimeArtifactDigest": "414e20961aab4f10dcd1da5b5321a81651b0a3400a09cb1e66bbca2594b02e1f",
+  "publicReleaseSha256": "98cace60820d026c7e265d34e0175791bd7088840b2b1db2194531ba0a41c345",
+  "hostedShellArtifactDigest": "65c4430360d93684515e96697f21afd704bb8f52691b85bd1ab286a6292929e8",
+  "imagePlatform": {
+    "os": "linux",
+    "architecture": "amd64"
+  },
+  "runtimeUid": 1000,
+  "checks": {
+    "imageBuilt": true,
+    "artifactHashes": true,
+    "sourceLabels": true,
+    "nonRoot": true,
+    "readOnly": true,
+    "networkDenied": true,
+    "missingConfigurationFailsClosed": true,
+    "restrictedProductionDependencies": true,
+    "noTreasuryOrSignerRuntime": true
+  },
+  "defaultHostedLinking": "HELD",
+  "providerRequests": 0,
+  "providerSessions": 0,
+  "registryPushes": 0,
+  "deployments": 0,
+  "candidateSha256": "0fdad08f351fd906a243177652801a933675d946d7c4137d19cf7afea2054a61",
+  "limitations": [
+    "No PostgreSQL resource, hosted ingress or account linking is qualified by this image smoke test.",
+    "The existing mandatory real PostgreSQL/TLS suite qualifies ledger semantics separately.",
+    "The image remains local to this disposable CI runner and was not published."
+  ]
+}

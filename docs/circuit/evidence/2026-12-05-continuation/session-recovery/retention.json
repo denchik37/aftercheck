@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "aftercheck.circuit-evidence-retention.v1",
+  "recordedDate": "2026-12-05",
+  "environment": "CONTROLLED_SYNTHETIC_UPSTREAM",
+  "originalFiles": [
+    {
+      "path": "red-292b43e.json",
+      "sha256": "b03dbf4d60726de77c91729fae860d1dcb3574bdd959f35574d5b81b77412cfb",
+      "bytes": 12558,
+      "sourceSha": "292b43ece8b65c3573fcc29709fb2104a933d886",
+      "result": "FAIL",
+      "checksCompleted": 15
+    },
+    {
+      "path": "fixed-181c28a.json",
+      "sha256": "afa9769654afe31446547bb2436f6e8ad32ff24ee93f58988ae930c617f26eab",
+      "bytes": 17495,
+      "sourceSha": "181c28a1c1df488d92f7f8bac7bcd4a26eecca15",
+      "result": "PASS",
+      "checksCompleted": 28
+    }
+  ],
+  "commands": [
+    "npm run check:circuit",
+    "npm run build:public",
+    "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --chromium /tmp/chromium --out output/circuit-recovery-delayed-red",
+    "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --chromium /tmp/chromium --out output/circuit-recovery-delayed-fixed"
+  ],
+  "independentExpectedResult": "While a cached operator-session read is pending, login controls must be visibly busy and disabled. Releasing it must restore login and permit exactly one recovery login; expired private observations must remain cleared.",
+  "actualResult": "The test-only source preserves product behavior and fails with enabled login controls. The fix passes all 28 checks, including delayed response, exactly one recovery login and prior native view and namespace checks.",
+  "earlierFailure": {
+    "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+    "runUrl": "https://github.com/denchik37/aftercheck/actions/runs/47558494326",
+    "jobId": 145795399110,
+    "artifactPath": "../browser-37a57eb/circuit-hosted-browser/acceptance.json",
+    "interpretation": "Sixteen prior checks passed; no recovery POST/login was sent. The old failedStage labels the previous successful check. The next assertion call site is inferred from exact source/error type/trace, not present in the old retained frames."
+  },
+  "screenshots": "Referenced screenshot hashes remain in original acceptance bytes; images are retained in local capture directories, not copied into this repository record.",
+  "providerAuthenticatedRequests": 0,
+  "genuinePaperSessions": 0,
+  "limitations": [
+    "Controlled synthetic upstream only; no genuine provider authorization or hosted acceptance.",
+    "This isolated source predates the root presentation followup and final combined qualification.",
+    "Failure history is retained; the successful parallel PR run does not override the failed push or deterministic reproduction."
+  ]
+}

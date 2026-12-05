@@ -92,7 +92,7 @@ function apply(data,ticket,epoch) {
 }
 async function loadStatus() {
   if(!live||state.busy)return;
-  const ticket=++state.ticket;let epoch=state.epoch;state.busy=true;
+  const ticket=++state.ticket;let epoch=state.epoch;state.busy=true;render();
   try {
     const session=await request('/api/session');if(epoch!==state.epoch)return;
     if(!acceptSession(session)){
@@ -166,7 +166,7 @@ function providerLink(value,registration=state.data?.registration){
 }
 function connectionHtml() {
   if(!live)return `<div class="circuit-connection-top"><h3>Independent provider evidence</h3>${badge('OFFLINE REPLAY')}</div><p class="circuit-connection-copy">Import a Circuit observation package to inspect retained activity and recompute its evidence coverage. Its original live or synthetic provenance stays visible. This public viewer does not link accounts or request a permit.</p>${empty('No live account connection in this view','The authenticated Control Tower runtime provides account linking. Your imported file stays in this browser.')}`;
-  if(!state.authenticated)return `<div class="circuit-connection-top"><h3>Private operator access</h3>${badge('SIGN IN REQUIRED')}</div><p class="circuit-connection-copy">Connect your Circuit account from an authenticated Control Tower session. Paper trading uses a separate simulated account.</p>${mode==='service'?`<form class="circuit-login" data-circuit-login><label for="circuit-access-code">Operator access code</label><input id="circuit-access-code" name="accessCode" type="password" autocomplete="off" required maxlength="160" placeholder="Code from the application operator"><div class="circuit-actions"><button class="button primary" type="submit" ${state.busy?'disabled':''}>Open integration</button></div><p class="help">The code is sent only to this Control Tower service.</p></form>`:empty('Sign in to your local workspace','Use the access code displayed by the Control Tower startup command, then open Integrations.')}`;
+  if(!state.authenticated)return `<div class="circuit-connection-top"><h3>Private operator access</h3>${badge(state.busy?'WORKING':'SIGN IN REQUIRED')}</div><p class="circuit-connection-copy">Connect your Circuit account from an authenticated Control Tower session. Paper trading uses a separate simulated account.</p>${mode==='service'?`<form class="circuit-login" data-circuit-login><label for="circuit-access-code">Operator access code</label><input id="circuit-access-code" name="accessCode" type="password" autocomplete="off" required maxlength="160" placeholder="Code from the application operator" ${state.busy?'disabled':''}><div class="circuit-actions"><button class="button primary" type="submit" ${state.busy?'disabled':''}>Open integration</button></div><p class="help">${state.busy?'Checking operator access. Please wait.':'The code is sent only to this Control Tower service.'}</p></form>`:empty('Sign in to your local workspace','Use the access code displayed by the Control Tower startup command, then open Integrations.')}`;
   const d=state.data,status=d?.status??'DISCONNECTED',connected=status==='CONNECTED',expired=status==='EXPIRED';
   if(d?.enabled===false)return `<div class="circuit-connection-top"><h3>Enable the local Circuit adapter</h3>${badge('NOT ENABLED')}</div><p class="circuit-connection-copy">Circuit is optional. Start the local Control Tower with its documented <code>--circuit-ledger</code> option to enable a private, bounded provider connection.</p>${empty('Independent replay remains available','You can inspect a retained Circuit package below. No provider request has been made.')}`;
   if(d?.capabilities?.accountLinking===false)return `<div class="circuit-connection-top"><h3>Hosted linking is awaiting qualification</h3>${badge('CONNECTION HELD')}</div><p class="circuit-connection-copy">The operator must qualify this origin, provider registration and private runtime before account linking is enabled. No Circuit authorization is requested in this state.</p>${empty('Independent replay remains available','Import a retained provider package below to inspect its evidence coverage.')}<button class="text-button" type="button" data-circuit-action="logout">Sign out of this workspace</button>`;
@@ -210,6 +210,7 @@ function projectionHtml(s) {
 }
 function render() {
   if(!root)return;
+  root.setAttribute('aria-busy',String(state.busy));
   const s=snapshot(),sessions=observedSessions(),agents=s?.agents??[],hasEvidence=Boolean(s);
   const canExport=live&&!state.imported&&hasEvidence&&state.authenticated;
   const canObserve=live&&!state.imported&&state.data?.capabilities?.accountLinking!==false;
@@ -318,7 +319,7 @@ if(root){
   root.addEventListener('submit',async event=>{
     if(event.target.matches('[data-circuit-import]')){event.preventDefault();void importEvidence(root.querySelector('#circuit-package-file').files?.[0]);}
     if(event.target.matches('[data-circuit-login]')){
-      event.preventDefault();if(state.busy)return;const input=root.querySelector('#circuit-access-code'),accessCode=input.value;input.value='';state.busy=true;
+      event.preventDefault();if(state.busy)return;const input=root.querySelector('#circuit-access-code'),accessCode=input.value;input.value='';state.busy=true;render();
       try{const result=await request('/api/login','POST',{accessCode});acceptSession(result);state.message='';}
       catch(error){state.message=errorText(error);}finally{state.busy=false;await loadStatus();}
     }

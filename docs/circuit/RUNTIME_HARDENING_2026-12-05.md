@@ -188,3 +188,33 @@ log privacy, protected secrets, database authority, rollback, owner approval of
 additional cost, genuine linking and bounded Paper qualification remain separate
 operational gates. No L4–L6 financial or cooperative claim is added, and no demo
 storyboard, recording, partner message or submission was changed.
+
+### Combined CI exposed a session-recovery race
+
+At published source `37a57eba90a02f92227e9bec7eed3d09474045ab`,
+[push run 47558494326](https://github.com/denchik37/aftercheck/actions/runs/47558494326)
+passed its test and local-EVM jobs. The test job executed 980 root tests,
+13 PostgreSQL/TLS checks and nine actual container checks. The browser job
+passed 33 controlled Circuit checks and 389 public-distribution checks, but
+failed its native hosted step after 16 previously successful checks. The
+[original failed acceptance](evidence/2026-12-05-continuation/browser-37a57eb/circuit-hosted-browser/acceptance.json)
+is retained unchanged. A successful parallel PR run does not supersede that
+failure.
+
+`loadStatus()` set an internal busy flag before awaiting the cached session
+response without rendering that state. The visible login form could still
+accept an attempt that its submit handler silently declined. The original trace
+contains no second login POST. Its recorded failed stage names the previous
+successful check; the next assertion location is inferred from the exact source,
+error type and trace. The new harness retains its own source call-site frames.
+
+| Source | Independent expectation and actual result |
+| --- | --- |
+| `292b43ece8b65c3573fcc29709fb2104a933d886` | Test-only change holds the cached session read. Login must be visibly busy and disabled. It failed as expected after 15 prior checks, at the explicit recovery-control assertion. |
+| `181c28a1c1df488d92f7f8bac7bcd4a26eecca15` | Product renders busy state immediately before awaiting session checks or login. The same delayed-response browser suite passed all 28 checks; release restores editability and exactly one recovery login is submitted. `npm run check:circuit` also passed. |
+
+The [retention record](evidence/2026-12-05-continuation/session-recovery/retention.json)
+includes original capture digests and commands. The fix changes no timeout,
+retry, authority, budget, epoch or financial semantics. These isolated results
+remain controlled synthetic evidence and do not establish later combined CI,
+DigitalOcean routing or genuine Circuit authorization.
