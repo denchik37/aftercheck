@@ -195,6 +195,8 @@ export class CapitalStore {
     if (!actor) throw new CapitalStorageError('CAPITAL_UNAUTHORIZED');
     return {actorId: actor.actor_id, role: actor.role};
   }
+  /** Authenticated identity only; credentials and lane data are never returned. */
+  principal(token: string): CapitalActor {return this.#authenticate(token);}
   #row(): CoordinatorRow {
     const row = this.#db.prepare('SELECT * FROM coordinator WHERE singleton=1').get() as unknown as CoordinatorRow | undefined;
     if (!row) throw new CapitalStorageError('CAPITAL_STORAGE_INTEGRITY');
