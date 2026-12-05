@@ -7,6 +7,8 @@ import {resolve,join,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseJson,canonicalJson} from '../json-codec.ts';
 import {CircuitTransport} from './transport.ts';
+import {circuitRegistration} from './registration.ts';
+import {createCircuitHostedShell} from './hosted-shell.mjs';
 import {createCircuitService} from './service.mjs';
 import {createCircuitRoutes} from './http.mjs';
 
@@ -72,33 +74,53 @@ export async function circuitBrowserFiles() {
 
 export async function createCircuitServer({host='127.0.0.1',port=4173,publicOrigin=null,trustedProxyAddresses=[],
   accessCode=null,ledgerPath,transport=null,sourceSha=null,
-  provenance='LIVE_PROVIDER_OBSERVATION',publicDirectory=null}={}) {
+  provenance='LIVE_PROVIDER_OBSERVATION',publicDirectory=null,probePort=null,probeHost='127.0.0.1',linkingEnabled=publicOrigin===null,clientId}={}) {
   if(!['127.0.0.1','0.0.0.0'].includes(host)||!Number.isInteger(port)||port<0||port>65535)throw fail('CIRCUIT_BIND_ADDRESS');
+  if(probePort!==null&&(!Number.isInteger(probePort)||probePort<0||probePort>65535||!['127.0.0.1','0.0.0.0'].includes(probeHost)))throw fail('CIRCUIT_PROBE_CONFIGURATION');
   const secure=publicOrigin!==null;
   if(secure){
     let url;try{url=new URL(publicOrigin);}catch{throw fail('CIRCUIT_PUBLIC_ORIGIN');}
     if(url.protocol!=='https:'||url.origin!==publicOrigin||url.username||url.password)throw fail('CIRCUIT_PUBLIC_ORIGIN');
     if(!Array.isArray(trustedProxyAddresses)||trustedProxyAddresses.length<1||trustedProxyAddresses.length>16||
       trustedProxyAddresses.some(ip=>isIP(ip)===0))throw fail('CIRCUIT_TRUSTED_PROXY_REQUIRED');
-  }else if(host!=='127.0.0.1'||trustedProxyAddresses.length)throw fail('CIRCUIT_LOOPBACK_REQUIRED');
+  }else if(host!=='127.0.0.1'||trustedProxyAddresses.length||probePort!==null&&probeHost!=='127.0.0.1')throw fail('CIRCUIT_LOOPBACK_REQUIRED');
+  if(typeof linkingEnabled!=='boolean')throw fail('CIRCUIT_LINKING_CONFIGURATION');
   if(!secure&&accessCode===null)accessCode=randomBytes(32).toString('hex');
   if(typeof accessCode!=='string'||!/^[a-f0-9]{64}$/.test(accessCode))throw fail('CIRCUIT_ACCESS_CODE');
-  const files=await circuitBrowserFiles(),sessions=new Map();
+  if(secure||port!==0)circuitRegistration((publicOrigin??`http://127.0.0.1:${port}`)+'/circuit/linked',clientId,
+    {allowControlledLoopback:provenance==='SYNTHETIC_FIXTURE'});
+  const files=await circuitBrowserFiles(),publicFiles=new Map(),sessions=new Map();let hostedShell=null;
   // An optional complete public release is verified before it is served. There
   // is no directory listing, discovery of private files or arbitrary path read.
   if(publicDirectory!==null){
-    const directory=resolve(publicDirectory),manifest=parseJson((await safeFile(join(directory,'release.json'),100_000)).toString('utf8'));
+    const directory=resolve(publicDirectory),releaseBytes=await safeFile(join(directory,'release.json'),100_000),manifest=parseJson(releaseBytes.toString('utf8'));
     if(manifest.schemaVersion!=='aftercheck.public-release.v1'||manifest.uncommittedCandidate||manifest.sourceSha!==sourceSha||
         !Array.isArray(manifest.files)||manifest.files.length>250)throw fail('CIRCUIT_PUBLIC_RELEASE');
     for(const entry of manifest.files){
-      if(!cleanPath(entry.path)||!/^[a-f0-9]{64}$/.test(entry.sha256))throw fail('CIRCUIT_PUBLIC_RELEASE');
+      if(!cleanPath(entry.path)||!/^[a-f0-9]{64}$/.test(entry.sha256)||publicFiles.has('/'+entry.path)||
+        ['linked','circuit-shell.json','release.json'].includes(entry.path))throw fail('CIRCUIT_PUBLIC_RELEASE');
       const path=join(directory,entry.path),bytes=await safeFile(path);
       if(bytes.length!==entry.bytes||createHash('sha256').update(bytes).digest('hex')!==entry.sha256)throw fail('CIRCUIT_PUBLIC_RELEASE_INTEGRITY');
+      publicFiles.set('/'+entry.path,path);
       if(!files.has('/'+entry.path))files.set('/'+entry.path,path);
     }
     files.set('/release.json',join(directory,'release.json'));
+    publicFiles.set('/release.json',join(directory,'release.json'));
+    const index=publicFiles.get('/index.html');if(!index)throw fail('CIRCUIT_HOSTED_SHELL_REJECTED');
+    hostedShell=createCircuitHostedShell({indexBytes:await safeFile(index,256_000),releaseBytes});
   }
-  let origin='',expectedHost='',active=0,failures=[],routes,service,closed=false;
+  const client=transport??new CircuitTransport({ledgerPath});
+  // Refuse to open an operational listener against a missing, reset, sealed or
+  // incompatible authority store. Startup never initializes a PostgreSQL grant.
+  try{await client.summary();}catch(error){await client.close();throw error;}
+  let origin='',expectedHost='',active=0,failures=[],routes,service,closed=false,probeServer=null;
+  const readiness=async()=>{
+    if(closed)throw fail('CIRCUIT_NOT_READY',503);
+    await client.summary();
+    return {status:'ready',sourceSha,mode:'PAPER_ONLY',financialAuthority:'NONE',ledgerSchemaVersion:1,linkingEnabled,
+      registration:service.registration,hostedShell:hostedShell?.manifest??null};
+  };
+  const closeListener=listener=>new Promise(ok=>{if(!listener?.listening){ok();return;}listener.close(ok);listener.closeAllConnections();});
   const sessionFrom=req=>{
     const raw=req.headers.cookie??'';if(raw.length>2048)return null;
     const parts=raw.split(';').map(v=>v.trim()).filter(v=>v.startsWith('tower-session='));
@@ -112,6 +134,7 @@ export async function createCircuitServer({host='127.0.0.1',port=4173,publicOrig
     keepAliveTimeout:5000,requireHostHeader:true},async(req,res)=>{
     let counted=false;
     try{
+      if(secure)res.setHeader('Strict-Transport-Security','max-age=31536000');
       const hosts=req.rawHeaders.filter((_,i)=>i%2===0&&req.rawHeaders[i].toLowerCase()==='host');
       if(hosts.length!==1||req.headers.host!==expectedHost||req.headers.forwarded||req.headers['x-forwarded-host'])throw fail('CIRCUIT_HOST_REJECTED',403);
       if(secure){
@@ -128,12 +151,27 @@ export async function createCircuitServer({host='127.0.0.1',port=4173,publicOrig
         if(req.headers['sec-fetch-site']&&!['same-origin','none'].includes(req.headers['sec-fetch-site']))throw fail('CIRCUIT_ORIGIN_REJECTED',403);
       }
       if(callback){if(active>=4)throw fail('CIRCUIT_BUSY',503);active++;counted=true;await routes.callback(req,res,url);return;}
-      if(url.pathname==='/healthz'&&req.method==='GET'&&!url.search){send(res,200,{status:'ready',sourceSha,mode:'PAPER_ONLY',financialAuthority:'NONE'});return;}
+      if(['/healthz','/readyz'].includes(url.pathname)&&req.method==='GET'&&!url.search){
+        if(active>=4)throw fail('CIRCUIT_BUSY',503);active++;counted=true;
+        try{send(res,200,await readiness());}catch{send(res,503,{status:'not_ready',financialAuthority:'NONE'});}return;
+      }
+      if(url.pathname==='/livez'&&req.method==='GET'&&!url.search){send(res,200,{status:'alive',financialAuthority:'NONE'});return;}
       if(!url.pathname.startsWith('/api/')){
         if(req.method==='POST'||url.search)throw fail('CIRCUIT_NOT_FOUND',404);
-        const key=url.pathname==='/circuit'?'/circuit.html':url.pathname==='/'?(files.has('/index.html')?'/index.html':'/circuit.html'):url.pathname;
-        const file=files.get(key);if(!file)throw fail('CIRCUIT_NOT_FOUND',404);
-        const bytes=await safeFile(file),ext=extname(file),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.ico':'image/x-icon'}[ext];
+        if(url.pathname==='/circuit'&&hostedShell){
+          send(res,308,'',{'Location':'/circuit/'});return;
+        }
+        if(url.pathname==='/circuit/circuit-shell.json'&&hostedShell){
+          if(req.method==='HEAD'){send(res,200,'');return;}
+          send(res,200,hostedShell.manifest);return;
+        }
+        // The authenticated shell and every relative asset it loads share one
+        // pinned release namespace. Public-root assets may evolve separately.
+        const namespaced=hostedShell&&url.pathname.startsWith('/circuit/');
+        const key=namespaced?(url.pathname==='/circuit/'?'/index.html':url.pathname.slice('/circuit'.length)):
+          url.pathname==='/circuit'?'/circuit.html':url.pathname==='/'?(files.has('/index.html')?'/index.html':'/circuit.html'):url.pathname;
+        const file=(namespaced?publicFiles:files).get(key);if(!file)throw fail('CIRCUIT_NOT_FOUND',404);
+        const bytes=url.pathname==='/circuit/'&&hostedShell?hostedShell.bytes:await safeFile(file),ext=extname(file),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.ico':'image/x-icon'}[ext];
         if(!mime)throw fail('CIRCUIT_NOT_FOUND',404);
         res.writeHead(200,{'Content-Type':mime+(['.html','.js','.css','.json','.svg'].includes(ext)?'; charset=utf-8':''),
           'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY',
@@ -170,13 +208,29 @@ export async function createCircuitServer({host='127.0.0.1',port=4173,publicOrig
   });
   server.maxConnections=24;server.maxRequestsPerSocket=100;
   server.on('clientError',(_error,socket)=>{if(socket.writable)socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');});
-  await new Promise((ok,reject)=>{server.once('error',reject);server.listen(port,host,ok);});
-  origin=publicOrigin??`http://127.0.0.1:${server.address().port}`;expectedHost=new URL(origin).host;
   try{
-    const client=transport??new CircuitTransport({ledgerPath});
-    service=createCircuitService({redirectUri:origin+'/circuit/linked',transport:client,sourceSha,provenance,
+    await new Promise((ok,reject)=>{server.once('error',reject);server.listen(port,host,ok);});
+    origin=publicOrigin??`http://127.0.0.1:${server.address().port}`;expectedHost=new URL(origin).host;
+    service=createCircuitService({redirectUri:origin+'/circuit/linked',clientId,transport:client,sourceSha,provenance,linkingEnabled,
       sessionAlive:id=>(sessions.get(id)?.expiresAt??0)>Date.now()});
-    routes=createCircuitRoutes({service,secure,returnPath:'/circuit'});
-  }catch(error){await new Promise(ok=>server.close(ok));throw error;}
-  return {server,url:origin,accessCode,async close(){if(closed)return;closed=true;sessions.clear();try{routes.close();}finally{await new Promise(ok=>{server.close(ok);server.closeAllConnections();});}}};
+    routes=createCircuitRoutes({service,secure,returnPath:hostedShell?hostedShell.manifest.callbackReturnPath:'/circuit'});
+    if(probePort!==null){
+      // A distinct internal listener serves only sanitized probes. It is not an
+      // alternate callback, login route or bypass of the production Host check.
+      let checking=false;
+      probeServer=http.createServer({maxHeaderSize:1024,requestTimeout:5000,headersTimeout:3000},async(req,res)=>{
+        if(req.method!=='GET'||!['/livez','/readyz'].includes(req.url)){send(res,404,{error:'CIRCUIT_NOT_FOUND'});return;}
+        if(req.url==='/livez'){send(res,closed?503:200,{status:closed?'not_ready':'alive'});return;}
+        if(checking){send(res,503,{status:'not_ready'});return;}checking=true;
+        try{send(res,200,await readiness());}catch{send(res,503,{status:'not_ready',financialAuthority:'NONE'});}finally{checking=false;}
+      });
+      probeServer.maxConnections=4;probeServer.maxRequestsPerSocket=10;
+      probeServer.on('clientError',(_error,socket)=>{if(socket.writable)socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');});
+      await new Promise((ok,reject)=>{probeServer.once('error',reject);probeServer.listen(probePort,probeHost,ok);});
+    }
+  }catch(error){await closeListener(server);await closeListener(probeServer);await client.close();throw error;}
+  return {server,probeServer,url:origin,accessCode,async close(){
+    if(closed)return;closed=true;sessions.clear();
+    await Promise.all([closeListener(server),closeListener(probeServer)]);await routes.close();
+  }};
 }

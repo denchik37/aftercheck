@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "aftercheck.circuit-browser-acceptance.v1",
+  "result": "PASS",
+  "sourceRevision": "670e3445ab77a5e06d02264daef8adcdab397515",
+  "workingTreeDirty": false,
+  "environment": "CONTROLLED_SYNTHETIC_UPSTREAM",
+  "providerAuthenticatedRequests": 0,
+  "genuinePaperSessions": 0,
+  "startedAt": "2026-12-05T18:21:47.670811+00:00",
+  "checks": [
+    {
+      "name": "no_provider_requests_before_login"
+    },
+    {
+      "name": "authorization_code_pkce_s256"
+    },
+    {
+      "name": "callback_clean_visible_url"
+    },
+    {
+      "name": "one_token_exchange_and_one_initial_read"
+    },
+    {
+      "name": "session_http_only_strict_path"
+    },
+    {
+      "name": "callback_cookie_consumed"
+    },
+    {
+      "name": "no_browser_credential_storage"
+    },
+    {
+      "name": "catalog_is_not_running_sessions"
+    },
+    {
+      "name": "untrusted_provider_html_is_text"
+    },
+    {
+      "name": "no_automatic_paper_start"
+    },
+    {
+      "name": "opening_confirmation_does_not_start"
+    },
+    {
+      "name": "one_explicit_paper_start"
+    },
+    {
+      "name": "four_values_unavailable"
+    },
+    {
+      "name": "success_remains_unknown_policy"
+    },
+    {
+      "name": "mobile_no_horizontal_overflow"
+    },
+    {
+      "name": "explicit_terminal_response"
+    },
+    {
+      "name": "download_provenance"
+    },
+    {
+      "name": "separate_start_and_stop_receipts"
+    },
+    {
+      "name": "no_reusable_material_in_export"
+    },
+    {
+      "name": "kernel_network_denied:circuit-browser-package.json"
+    },
+    {
+      "name": "independent_replay:circuit-browser-package.json"
+    },
+    {
+      "name": "download_matches_independent_replay"
+    },
+    {
+      "name": "kernel_network_denied:tampered-circuit-package.json"
+    },
+    {
+      "name": "independent_replay:tampered-circuit-package.json"
+    },
+    {
+      "name": "slow_response_blocks_duplicate_controls"
+    },
+    {
+      "name": "malformed_response_is_stale"
+    },
+    {
+      "name": "revocation_removes_start_controls"
+    },
+    {
+      "name": "offline_replay_does_not_request_network"
+    },
+    {
+      "name": "offline_replay_preserves_synthetic_scope"
+    },
+    {
+      "name": "tampered_package_not_displayed"
+    },
+    {
+      "name": "second_browser_has_no_provider_state"
+    },
+    {
+      "name": "no_script_errors"
+    },
+    {
+      "name": "no_unexpected_external_requests"
+    }
+  ],
+  "pageErrors": [],
+  "requests": [
+    {
+      "path": "/circuit",
+      "method": "GET"
+    },
+    {
+      "path": "/control-tower.css",
+      "method": "GET"
+    },
+    {
+      "path": "/public-demo.css",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-panel.css",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-panel.js",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-replay-worker.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-assets/circuit-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-assets/circuit-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "path": "/api/login",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/connect",
+      "method": "POST"
+    },
+    {
+      "path": "/circuit/linked",
+      "method": "GET"
+    },
+    {
+      "path": "/control-tower.css",
+      "method": "GET"
+    },
+    {
+      "path": "/public-demo.css",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-panel.css",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-panel.js",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-replay-worker.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-assets/circuit-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/status",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-assets/circuit-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/start",
+      "method": "POST"
+    },
+    {
+      "path": "/api/circuit/sync",
+      "method": "POST"
+    },
+    {
+      "path": "/api/circuit/stop",
+      "method": "POST"
+    },
+    {
+      "path": "/api/circuit/export",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/sync",
+      "method": "POST"
+    },
+    {
+      "path": "/api/circuit/sync",
+      "method": "POST"
+    },
+    {
+      "path": "/api/circuit/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/sync",
+      "method": "POST"
+    },
+    {
+      "path": "/api/circuit/status",
+      "method": "GET"
+    }
+  ],
+  "blockedOrigins": [],
+  "screenshots": [
+    {
+      "path": "desktop-disconnected.png",
+      "sha256": "fcce979e9dd24e841a834d5d9b8498fd5a84b55a116550f78a55c1a7760c5e2f"
+    },
+    {
+      "path": "desktop-activity.png",
+      "sha256": "c7a558841e8ab22490bdabaaf96f80e2f8718e1d56dbeea8256fed6931408376"
+    },
+    {
+      "path": "mobile-activity.png",
+      "sha256": "9bad9603a0b87697a72ef061a5d476189d0a19cdf03a9419a8185248597c0b67"
+    },
+    {
+      "path": "expired-connection.png",
+      "sha256": "b7f7fbf7319ab9fe05782754cf3179f9bf273c50a8be1e0b043cc6d817cd7296"
+    }
+  ],
+  "replays": [
+    {
+      "input": "circuit-browser-package.json",
+      "exitCode": 0,
+      "inputSha256": "fdcab8d66302632fdb2f00865482858332d567ded938b657cd01787571e4f943",
+      "kernelNetworkDenied": true,
+      "readOnlyProcess": true
+    },
+    {
+      "input": "tampered-circuit-package.json",
+      "exitCode": 1,
+      "inputSha256": "aae80bae8ac60f875ea0889d0cd455a59c6e535cd5bdd651af5d7c9455dae314",
+      "kernelNetworkDenied": true,
+      "readOnlyProcess": true
+    }
+  ],
+  "controlledBudget": {
+    "requestLimit": 60,
+    "requestsUsed": 9,
+    "requestsRemaining": 51,
+    "startLimit": 2,
+    "startAttempts": 1,
+    "cleanupReserve": 2,
+    "startedSessionIds": [
+      "22222222-2222-4222-8222-222222222222"
+    ],
+    "stoppedSessionIds": [
+      "22222222-2222-4222-8222-222222222222"
+    ],
+    "unresolvedStartAttempts": 0,
+    "retryAfterMs": null
+  },
+  "finishedAt": "2026-12-05T18:21:51.835798+00:00"
+}

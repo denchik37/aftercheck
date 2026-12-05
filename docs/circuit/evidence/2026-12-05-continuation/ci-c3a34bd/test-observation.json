@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "aftercheck.circuit-ci-test-observation.v1",
+  "recordedDate": "2026-12-05",
+  "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+  "sourceTree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+  "environment": "GITHUB_ACTIONS_CONTROLLED_NO_PROVIDER_ACCOUNT",
+  "runUrl": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+  "jobId": 145799422928,
+  "jobConclusion": "SUCCESS",
+  "scope": "Test job only. The complete workflow, browser and local-EVM jobs retain separate conclusions.",
+  "artifact": {
+    "id": 15949457650,
+    "name": "verification-47560187822-1",
+    "sha256": "5639702cbc36e0e1a010586fcdfc482fddb0c051bcf400bb83ec0a4341b82cf3",
+    "bytes": 1711462,
+    "entries": 142,
+    "crcVerified": true
+  },
+  "retainedOriginalFiles": [
+    {
+      "archivePath": "circuit-container/context.json",
+      "path": "container-context.json",
+      "sha256": "cac190089b3349cc0f2871ee5bfd28cc82fe71a97676ee8d7ca641dcfdccf247",
+      "bytes": 30723
+    },
+    {
+      "archivePath": "circuit-container/qualification.json",
+      "path": "container-qualification.json",
+      "sha256": "15fb451fbca92d621021c7331aaf7de8dfb417d56113674a1b4f62d7d72f98e2",
+      "bytes": 1744
+    },
+    {
+      "archivePath": "circuit-container/digitalocean-candidate.json",
+      "path": "digitalocean-candidate.json",
+      "sha256": "5d4956aeceebacfd127c0bedf507f3e33ecafd173323fa4a85d7fabb64e5df69",
+      "bytes": 5973
+    }
+  ],
+  "originalLogSummaries": {
+    "verification.log": {
+      "sha256": "b96a362038fdb64ce5c0ab6ae3ca0721b2de699edc52922a8dd407bea50edbcb",
+      "bytes": 106874,
+      "counts": {
+        "tests": 980,
+        "pass": 980,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "circuit-postgres.log": {
+      "sha256": "c471460c213061458828bb189ecc48e7f2a108f7b8c2399b11c1cd43df1d368e",
+      "bytes": 3514,
+      "counts": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "commands": [
+    "node scripts/circuit/container-ci.mjs",
+    "node scripts/circuit/postgres-ci.mjs",
+    "npm run verify",
+    "npm run demo",
+    "node scripts/check-public-example-inspection.mjs output/demo/pass",
+    "npm run demo:outcomes",
+    "npm run cre:demo",
+    "npm run demo:conformance"
+  ],
+  "independentExpectedResults": [
+    "The restricted image runs as UID1000 with a read-only filesystem and networking denied, validates exact manifests and rejects missing configuration.",
+    "Actual PostgreSQL independently preserves atomic admission, global limits and outstanding cleanup through process concurrency/restart; untrusted TLS fails.",
+    "Existing financial, inspector, replay and Circuit regressions complete without failed or skipped checks."
+  ],
+  "providerAuthenticatedRequests": 0,
+  "genuinePaperSessions": 0,
+  "registryPushes": 0,
+  "operationalDeployments": 0,
+  "limitations": [
+    "Controlled synthetic and disposable container/database evidence only.",
+    "Local image configuration digest is not a published registry manifest digest.",
+    "Original full logs remain in the CI archive; no secret-bearing configuration is copied to this record."
+  ]
+}

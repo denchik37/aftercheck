@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "aftercheck.circuit-ci-observation.v1",
+  "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+  "sourceTree": "6b5c2f4897c8a19569f830f4bbce475655494073",
+  "runId": 47552547117,
+  "jobId": 145775306253,
+  "jobConclusion": "success",
+  "overallWorkflowConclusion": null,
+  "commandResults": [
+    {
+      "command": "node scripts/circuit/postgres-ci.mjs",
+      "result": "PASS",
+      "tests": 11,
+      "failures": 0,
+      "skips": 0,
+      "image": "postgres:17.12@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "serverVersionNumber": 170012,
+      "environment": "CONTROLLED_LOOPBACK_DOCKER_POSTGRESQL_WITH_VERIFIED_TLS"
+    },
+    {
+      "command": "npm run verify",
+      "result": "PASS",
+      "tests": 955,
+      "failures": 0,
+      "skips": 0,
+      "environment": "CONTROLLED_UNIT_INTEGRATION_AND_OFFLINE_REPLAY"
+    }
+  ],
+  "artifact": {
+    "id": 15946776380,
+    "name": "verification-47552547117-1",
+    "zipSha256": "bfcd2dc3d2dbb87c0d82a7fb949c64d9cae5867dda50356b6ac71f3c74d7e920",
+    "scope": "Job log identity; artifact contents not separately downloaded for this record"
+  },
+  "providerAuthenticatedRequests": 0,
+  "genuinePaperStarts": 0,
+  "limitations": [
+    "No genuine Circuit account or Paper process was used.",
+    "Browser, local-EVM and final workflow conclusions are recorded separately after completion."
+  ]
+}

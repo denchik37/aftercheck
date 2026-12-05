@@ -1,0 +1,47 @@
+{
+  "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+  "environment": "CONTROLLED_NODE_PREFIX_COST_ONLY",
+  "qualification": "TIMING_ONLY_NOT_FULL_PACKAGE_VERIFICATION",
+  "prefixReconstructionMs": 192.482081,
+  "events": [
+    {
+      "sequence": 1,
+      "kind": "ACTIVATE_POLICY",
+      "elapsedMs": 7.359838000000025
+    },
+    {
+      "sequence": 2,
+      "kind": "RECONCILE_SNAPSHOT",
+      "elapsedMs": 25.03452500000003
+    },
+    {
+      "sequence": 3,
+      "kind": "REGISTER_OPERATION",
+      "elapsedMs": 67.03461800000002
+    },
+    {
+      "sequence": 4,
+      "kind": "REGISTER_OPERATION",
+      "elapsedMs": 44.15459999999996
+    },
+    {
+      "sequence": 5,
+      "kind": "REGISTER_OPERATION",
+      "elapsedMs": 40.62757300000004
+    }
+  ],
+  "operationSnapshots": [
+    {
+      "count": 1,
+      "prepared": 0
+    },
+    {
+      "count": 1,
+      "prepared": 0
+    },
+    {
+      "count": 1,
+      "prepared": 0
+    }
+  ]
+}

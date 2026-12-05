@@ -2,12 +2,23 @@
 
 ## Continuation update
 
-The [F5.1–F5.4 continuation record](CONTINUATION_2026-12-05.md) supersedes this
-earlier record's pending-registration and historical-host assumptions. The
-registered development authorization entry point has been observed live with
-a negative control; genuine approval, callback exchange and Paper activity
-remain unexecuted. Current-main reconciliation is recorded separately from
-the original controlled implementation and its retained evidence.
+Current controlled acceptance is recorded in the
+[F5.1–F5.4 readiness and 18-gate matrix](F5_1_4_READINESS_2026-12-05.md).
+Exact source `c3a34bd406a87af398b80a7ef1719781afc7182a` passed complete push
+and PR verification, including the corrected session-recovery regression.
+That acceptance does not establish genuine provider linking or operational
+DigitalOcean deployment.
+
+The [F5.1–F5.4 continuation record](CONTINUATION_2026-12-05.md) and
+[production registration record](REGISTRATION_AND_HOSTING_2026-12-05.md)
+supersede this earlier record's pending-registration and historical-host
+assumptions. Both exact development and production authorization entry points
+have been observed live, with crossed-pair and invalid-client controls. Genuine
+approval, callback exchange and Paper activity remain unexecuted. The later
+[runtime hardening record](RUNTIME_HARDENING_2026-12-05.md) records native hosted
+views, session cleanup, durable admission and the isolated operational asset
+namespace. Current-main reconciliation is separate from the original controlled
+implementation and its retained evidence.
 
 The dedicated public origin is
 `https://aftercheck-control-tower-p5fhe.ondigitalocean.app/`. Static publication

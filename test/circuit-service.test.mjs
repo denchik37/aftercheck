@@ -20,20 +20,20 @@ async function fixture(t,options={}){
   return {...provider,active,service,link};
 }
 test('CI-03/04 controlled OAuth link stores permit server-side and isolates operator sessions',async t=>{
-  const f=await fixture(t);assert.equal(f.service.status(first).status,'DISCONNECTED');
+  const f=await fixture(t);assert.equal((await f.service.status(first)).status,'DISCONNECTED');
   const state=await f.link();assert.equal(state.status,'CONNECTED');assert.equal(state.mode,'PAPER_ONLY');
   assert.equal(state.snapshot.agents[0].id,agentId);assert.equal(state.budget.requestsUsed,2);
   assert.equal(state.report.financial.policyVerdict,'UNKNOWN');assert.equal(state.report.financial.decision,'UNSUPPORTED');
-  assert.equal(JSON.stringify(state).includes(f.permit),false);assert.equal(f.service.status(second).snapshot,null);
+  assert.equal(JSON.stringify(state).includes(f.permit),false);assert.equal((await f.service.status(second)).snapshot,null);
   await assert.rejects(f.service.sync(second,{}),/CIRCUIT_NOT_CONNECTED/);
   assert.throws(()=>f.service.export(second),/CIRCUIT_EVIDENCE_UNAVAILABLE/);
   const ledger=await readFile(join(f.directory,'qualification.sqlite'));assert.equal(ledger.includes(Buffer.from(f.permit)),false);
 });
 test('CI-03/06 nonempty wallets and reflected credentials cannot become a connection',async t=>{
   const f=await fixture(t);f.control.wallets=[{id:1}];
-  await assert.rejects(f.link(),/CIRCUIT_/);assert.equal(f.service.status(first).status,'ERROR');
+  await assert.rejects(f.link(),/CIRCUIT_/);assert.equal((await f.service.status(first)).status,'ERROR');
   f.control.wallets=[];f.control.echoPermit=true;
-  await assert.rejects(f.link(),/CIRCUIT_SECRET_ECHO_REJECTED/);assert.equal(f.service.status(first).snapshot,null);
+  await assert.rejects(f.link(),/CIRCUIT_SECRET_ECHO_REJECTED/);assert.equal((await f.service.status(first)).snapshot,null);
 });
 test('CI-05 controlled explicit paper start, activity, stop and portable POST evidence remain distinct from GET',async t=>{
   const f=await fixture(t);await f.link();
@@ -44,7 +44,7 @@ test('CI-05 controlled explicit paper start, activity, stop and portable POST ev
   assert.equal(state.ownedSessions[0].valueUsd,'10000.000000000000000001');
   const afterStart=f.calls.length;await f.service.start(first,{agentId,confirmed:true,idempotencyKey:startId});
   assert.equal(f.calls.length,afterStart,'Identical browser retry does not execute again');
-  await f.service.sync(first,{sessionId});assert.equal(f.service.status(first).snapshot.activity.length,1);
+  await f.service.sync(first,{sessionId});assert.equal((await f.service.status(first)).snapshot.activity.length,1);
   state=await f.service.stop(first,{sessionId,confirmed:true,idempotencyKey:randomUUID()});
   assert.equal(state.ownedSessions[0].status,'stopped');assert.equal(state.capabilities.paperStop,false);
   const artifact=f.service.export(first);assert.equal(artifact.actions.length,2);
@@ -58,26 +58,26 @@ test('CI-06 stop and activity controls cannot affect another operator session or
   await f.link(second);
   await assert.rejects(f.service.stop(second,{sessionId,confirmed:true,idempotencyKey:randomUUID()}),/OWNED_PAPER_SESSION_REQUIRED/);
   await assert.rejects(f.service.sync(first,{sessionId:randomUUID()}),/PAPER_SESSION_REQUIRED/);
-  assert.equal(f.service.status(second).ownedSessionIds.length,0);
+  assert.equal((await f.service.status(second)).ownedSessionIds.length,0);
 });
 test('CI-14 revoked permit retains stale observation, requires relinking and never returns cached green access',async t=>{
   const f=await fixture(t);await f.link();f.control.throwRead=true;
   await assert.rejects(f.service.sync(first,{}),/CIRCUIT_UNAUTHORIZED/);
-  const state=f.service.status(first);assert.equal(state.status,'EXPIRED');assert.equal(state.observationStatus,'STALE');
+  const state=(await f.service.status(first));assert.equal(state.status,'EXPIRED');assert.equal(state.observationStatus,'STALE');
   assert.equal(state.capabilities.paperStart,false);assert.notEqual(state.snapshot,null);
   await assert.rejects(f.service.start(first,{agentId,confirmed:true,idempotencyKey:randomUUID()}),/NOT_CONNECTED/);
 });
 test('CI-14 submission uncertainty blocks another start and survives disconnect as explicit state',async t=>{
   const f=await fixture(t);await f.link();f.control.startFailure=new Error('controlled transport lost');
   const id=randomUUID();await assert.rejects(f.service.start(first,{agentId,confirmed:true,idempotencyKey:id}),/CIRCUIT_/);
-  let state=f.service.status(first);assert.equal(state.pendingAction.status,'SUBMISSION_UNCERTAIN');assert.equal(state.capabilities.paperStart,false);
+  let state=(await f.service.status(first));assert.equal(state.pendingAction.status,'SUBMISSION_UNCERTAIN');assert.equal(state.capabilities.paperStart,false);
   await assert.rejects(f.service.start(first,{agentId,confirmed:true,idempotencyKey:randomUUID()}),/ACTION_UNCERTAIN/);
-  state=f.service.disconnect(first);assert.equal(state.status,'DISCONNECTED');assert.equal(state.pendingAction.idempotencyKey,id);
+  state=await f.service.disconnect(first);assert.equal(state.status,'DISCONNECTED');assert.equal(state.pendingAction.idempotencyKey,id);
   assert.equal(state.budget.sessionStarts,1);
 });
 test('CI-03 disconnect is local forgetting, not provider revocation or agent termination',async t=>{
   const f=await fixture(t);await f.link();await f.service.start(first,{agentId,confirmed:true,idempotencyKey:randomUUID()});
-  const count=f.calls.length,state=f.service.disconnect(first);
+  const count=f.calls.length,state=await f.service.disconnect(first);
   assert.equal(state.status,'DISCONNECTED');assert.equal(f.calls.length,count);assert.equal(f.sessions.get(sessionId).status,'running');
   assert.equal(new URL(state.connectionsUrl).origin,'https://app.circuit.org');
   assert.equal(state.observationStatus,'STALE');assert.equal(state.capabilities.paperStart,false);
@@ -99,7 +99,7 @@ test('CI-14 explicit same-key stop retry preserves the earlier nonterminal obser
 test('CI-15 opaque permits with JSON escape characters cannot be reflected through provider display strings',async t=>{
   const f=await fixture(t,{permitOverride:'synthetic-quoted-"-and-backslash-\\-permit'});f.control.echoPermit=true;
   await assert.rejects(f.link(),/CIRCUIT_SECRET_ECHO_REJECTED/);
-  assert.equal(f.service.status(first).snapshot,null);assert.equal(f.service.status(first).status,'ERROR');
+  assert.equal((await f.service.status(first)).snapshot,null);assert.equal((await f.service.status(first)).status,'ERROR');
   const bytes=await readFile(join(f.directory,'qualification.sqlite'));assert.equal(bytes.includes(Buffer.from(f.permit)),false);
 });
 test('CI-14 stopped plus provider error remains unresolved until explicit error-free same-key recovery',async t=>{
@@ -116,8 +116,8 @@ test('CI-06 stop response cannot replace the original agent identity while prese
   const f=await fixture(t);await f.link();await f.service.start(first,{agentId,confirmed:true,idempotencyKey:randomUUID()});
   f.control.stopAgentId='33333333-3333-4333-8333-333333333333';
   await assert.rejects(f.service.stop(first,{sessionId,confirmed:true,idempotencyKey:randomUUID()}),/CIRCUIT_PAPER_SESSION_IDENTITY/);
-  const state=f.service.status(first);assert.equal(state.pendingAction.status,'SUBMISSION_UNCERTAIN');
+  const state=(await f.service.status(first));assert.equal(state.pendingAction.status,'SUBMISSION_UNCERTAIN');
   assert.equal(state.ownedSessions[0].agentId,agentId);assert.equal(state.ownedSessions[0].status,'running');
   assert.equal(state.actionHistory.length,1);assert.equal(f.service.export(first).actions.length,1);
-  assert.deepEqual(f.transport.summary().stoppedSessionIds,[]);
+  assert.deepEqual((await f.transport.summary()).stoppedSessionIds,[]);
 });

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "aftercheck.circuit-combined-ci-acceptance.v1",
+  "observedAtUtc": "2026-12-05T19:46:08.550841+00:00",
+  "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+  "treeSha": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+  "result": "VERIFIED_CONTROLLED",
+  "push": {
+    "runId": 47560187822,
+    "url": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 145799422928,
+        "name": "test",
+        "conclusion": "success"
+      },
+      {
+        "id": 145800782332,
+        "name": "browser",
+        "conclusion": "success"
+      },
+      {
+        "id": 145800782390,
+        "name": "outcome-evm",
+        "conclusion": "success"
+      },
+      {
+        "id": 145803208115,
+        "name": "Verified public delivery",
+        "conclusion": "skipped",
+        "reason": "Feature-branch workflow; public release is only eligible after main qualification."
+      }
+    ]
+  },
+  "pullRequest": {
+    "runId": 47560191535,
+    "url": "https://github.com/denchik37/aftercheck/actions/runs/47560191535",
+    "headSourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "PR head context; retained execution artifacts in this record are from the exact push checkout."
+  },
+  "sdk": {
+    "runId": 47560187781,
+    "jobId": 145799422623,
+    "url": "https://github.com/denchik37/aftercheck/actions/runs/47560187781",
+    "conclusion": "success",
+    "scope": "Public declarations only; no upload or provider process."
+  },
+  "optionalCre": {
+    "runId": 47560191806,
+    "url": "https://github.com/denchik37/aftercheck/actions/runs/47560191806",
+    "conclusion": "success",
+    "scope": "Existing optional controlled integration; no new authenticated simulation."
+  },
+  "evidence": [
+    {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/test-observation.json",
+      "sha256": "869c0543b2a7daa97d6a0b728d156efdfa1ac9998728b4ca9119b4a63760a22a",
+      "bytes": 3187
+    },
+    {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+      "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+      "bytes": 4793
+    },
+    {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/regression-observation.json",
+      "sha256": "893fbe8d33bfaf174cee0cf0651edc4c0533b8206ec8fb061dd6a3fe4209ef87",
+      "bytes": 2748
+    }
+  ],
+  "totalsBySuite": {
+    "rootTests": 980,
+    "postgresTests": 13,
+    "containerChecks": 9,
+    "standaloneCircuitBrowserChecks": 33,
+    "nativeHostedBrowserChecks": 28,
+    "publicBuildBrowserChecks": 389,
+    "publicBuildDownloads": 14,
+    "publicBuildReplays": 14,
+    "localEvmControlTowerBrowserChecks": 279,
+    "localEvmControlTowerDownloads": 11,
+    "localEvmAgentBrowserChecks": 100
+  },
+  "independentExpectedResult": "Current source closes the delayed-session recovery failure and preserves existing F1-F4 financial, local execution, operator, inspector and portable replay behavior. No synthetic provider observation becomes genuine activity or a favorable financial-policy verdict.",
+  "earlierFailurePreserved": "docs/circuit/evidence/2026-12-05-continuation/browser-37a57eb/observation.json",
+  "providerAuthenticatedRequests": 0,
+  "genuinePaperSessions": 0,
+  "publicChainTransactions": 0,
+  "newPaidResources": 0,
+  "operationalCircuitDeployment": null,
+  "limitations": [
+    "Controlled synthetic Circuit upstream; genuine linking and Paper qualification remain unexecuted.",
+    "Current-source controlled acceptance does not predict a later merge, public HTTPS release or operational backend.",
+    "The actual image remains disposable CI output, not a pushed registry manifest.",
+    "Final demo integration remains deferred."
+  ]
+}

@@ -5,7 +5,7 @@ import { canonicalJson } from "../assets/json-codec.js";
 import { detach, identifier, immutable, outcomeDigest, timestamp } from "../assets/outcome-contracts.js";
 import { positiveAmount, rawAmount } from "../assets/values.js";
 import { normalizedOutcomeAction } from "./outcome-action-ports.js";
-import { parseOperationJournal, projectOperationJournal, recordExternalHandoff, recordSubmissionUncertain, invalidateOperationObservation, settlementFacingFacts } from "./outcome-lineage.js";
+import { projectOperationJournal, inspectOperationJournal, recordExternalHandoff, recordSubmissionUncertain, invalidateOperationObservation, settlementFacingFacts } from "./outcome-lineage.js";
 import { validateLocalCapitalObservation, normalizeCapitalBlock } from "./capital-observation.js";
 import { CAPITAL_VERSION, MAX_CAPITAL_EVENTS, parseCapitalConfig, parseCapitalCommand, parseCapitalSnapshot, parseSharedPolicy, capitalLaneIdentity, capitalCapacity, countsAgainstCapacity, capitalRevision } from "./capital-contracts.js";
 const same = (a, b) => canonicalJson(a) === canonicalJson(b);
@@ -68,16 +68,16 @@ function assertPrefix(old, next) {
         throw new TypeError('CAPITAL_JOURNAL_PREFIX_CONFLICT');
 }
 async function journalInScope(state, input, now) {
-    const j = await parseOperationJournal(input);
+    const inspected = await inspectOperationJournal(input), j = inspected.journal;
     if (j.coordinationDomain !== state.config.coordinationDomain || !same(j.environment, state.config.environment))
         throw new TypeError('CAPITAL_JOURNAL_SCOPE');
     if (j.events.at(-1).recordedAt > now)
         throw new TypeError('CAPITAL_JOURNAL_FUTURE');
-    const p = await projectOperationJournal(j), r = p.active.record;
+    const p = inspected.projection, r = p.active.record;
     if (p.active.references.accountKey !== state.lane.accountKey || p.active.references.inputAssetKey !== state.lane.inputAssetKey ||
         r.operation.policy.account !== state.config.account || r.operation.policy.tokenIn !== state.config.inputAsset)
         throw new TypeError('CAPITAL_OPERATION_LANE_MISMATCH');
-    return j;
+    return inspected;
 }
 function assertApproved(o, j) {
     // Every retained revision must keep the owner's exact approved operation.
@@ -226,7 +226,7 @@ export async function applyCapitalCommand(stateInput, commandInput, contextInput
             }
             break;
         case 'REGISTER_OPERATION': {
-            const j = await journalInScope(state, command.journal, context.now), projection = await projectOperationJournal(j), record = projection.active.record;
+            const { journal: j, projection } = await journalInScope(state, command.journal, context.now), record = projection.active.record;
             if (!p)
                 refuse('SHARED_POLICY_UNAVAILABLE');
             else if (j.events.length !== 1 || j.events[0].kind !== 'INTENT_RECORDED' || record.quote || record.prepared || record.executionEvidence || record.registrations.length)
@@ -248,11 +248,10 @@ export async function applyCapitalCommand(stateInput, commandInput, contextInput
             break;
         }
         case 'UPDATE_OPERATION': {
-            const j = await journalInScope(state, command.journal, context.now);
+            const { journal: j, projection } = await journalInScope(state, command.journal, context.now);
             op = operation(state, j.operationId);
             assertApproved(op, j);
             assertPrefix(op.journal, j);
-            const projection = await projectOperationJournal(j);
             if (projection.attempt || projection.active.record.registrations.length || projection.active.record.executionEvidence || projection.observationInvalidated)
                 refuse('ATTEMPTS_REQUIRE_COORDINATOR_PROTOCOL', true);
             else if (state.reservations.some(r => r.operationId === op.operationId && countsAgainstCapacity(r.state) && r.state !== 'HELD_UNHANDED'))
@@ -392,10 +391,10 @@ export async function applyCapitalCommand(stateInput, commandInput, contextInput
                 refuse('OBSERVATION_REQUIRES_DURABLE_HANDOFF', true);
                 break;
             }
-            const j = await journalInScope(state, command.journal, context.now);
+            const { journal: j, projection } = await journalInScope(state, command.journal, context.now);
             assertApproved(op, j);
             assertPrefix(op.journal, j);
-            const projection = await projectOperationJournal(j), facts = await settlementFacingFacts(j), refs = projection.active.references;
+            const facts = await settlementFacingFacts(j), refs = projection.active.references;
             const newInvalidation = j.events.slice(op.journal.events.length).some(e => e.kind === 'OBSERVATION_INVALIDATED');
             const changedClosedTerminal = r.state === 'CLOSED_SETTLED' && r.settlement !== null &&
                 (facts.transactionHash !== r.settlement.transactionHash || facts.blockHash !== r.settlement.blockHash || facts.blockNumber !== r.settlement.blockNumber);

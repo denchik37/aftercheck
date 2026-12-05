@@ -47,10 +47,16 @@
     "circuit:replay": "node --disable-warning=ExperimentalWarning --experimental-strip-types bin/circuit-replay.mjs",
     "build:circuit": "node scripts/build-circuit-replay.mjs",
     "check:circuit": "node scripts/build-circuit-replay.mjs --check && node scripts/check-circuit.mjs",
-    "test:circuit": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/circuit-*.test.mjs"
+    "test:circuit": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/circuit-*.test.mjs",
+    "circuit:ledger": "node --disable-warning=ExperimentalWarning --experimental-strip-types bin/circuit-ledger.mjs",
+    "test:circuit:postgres": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-concurrency=1 scripts/circuit/postgres.test.mjs"
   },
   "devDependencies": {
     "@types/node": "24.19.2",
+    "@types/pg": "8.23.1",
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
   }
 }

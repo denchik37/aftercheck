@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "aftercheck.digitalocean-control-plane-observation.v1",
+  "recordedDate": "2026-12-05",
+  "observationScope": "Read-only inspection of the existing dedicated Control Tower application and its containing project's displayed resource inventory.",
+  "provenance": {
+    "method": "OWNER_BROWSER_CONTROL_PLANE_INSPECTION",
+    "observer": "root implementation agent",
+    "observedAtApproximateUtc": "2026-12-05T18:46:00Z",
+    "timePrecision": "Approximate minute supplied by the observing agent; not an API timestamp.",
+    "evidenceHandling": "Sanitized transcription of observed fields. No screenshot, private account or team labels, unrelated application identity, session data, or credentials retained in this record."
+  },
+  "application": {
+    "name": "aftercheck-control-tower",
+    "publicOrigin": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app",
+    "status": "Healthy",
+    "region": "FRA1",
+    "componentCount": 1,
+    "components": [
+      {
+        "name": "control-tower",
+        "type": "STATIC_SITE",
+        "sourceRepository": "denchik37/aftercheck",
+        "sourceBranch": "release/digitalocean",
+        "displayedSourceRevision": "084cc9f",
+        "resolvedSourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+        "sourceResolution": "Full SHA read from the live deployment commit link; it agrees with the separately retained accepted release record.",
+        "autoDeploy": true,
+        "outputDirectory": "build/public"
+      }
+    ],
+    "activeDeployment": {
+      "id": "5367f91e-2ba9-4996-b5eb-185dd13d5a88",
+      "displayedActivityTime": "Today 20:10:21",
+      "activityDate": "2026-12-05",
+      "displayTimezone": "Europe/Bucharest",
+      "normalizedActivityTimeUtc": "2026-12-05T18:10:21Z"
+    },
+    "displayedEstimatedMonthlyCost": {
+      "currency": "USD",
+      "amount": "0.00",
+      "scope": "This application, as displayed at inspection; not an invoice or total account spend.",
+      "displayedBasis": "Within the allowance for three free static applications."
+    }
+  },
+  "inspectedProjectResourceInventory": {
+    "listedAppCount": 2,
+    "databaseListed": false,
+    "dropletListed": false,
+    "scopeLimitation": "Only the inspected project's displayed resource inventory. This does not establish that no database or Droplet exists elsewhere in the account. Other application identity and details are intentionally excluded."
+  },
+  "actions": {
+    "inspectionOnly": true,
+    "resourcesCreated": 0,
+    "resourcesModified": 0,
+    "resourcesDeleted": 0
+  },
+  "conclusions": [
+    "The existing accepted Control Tower deployment is a static application; the inspected application has no Circuit backend component.",
+    "The currently observed application cost estimate is USD 0.00 per month. A previously discussed USD 3 allowance is not evidence of actual application spend.",
+    "A new service and database would be additional resources and require their actual account-specific quotation and explicit cost authorization before provisioning.",
+    "Browser access is available at this observation. Earlier access failures remain historical observations rather than the current access state.",
+    "This later control-plane observation does not revise the capture identity of implementation qualification at 670e3445ab77a5e06d02264daef8adcdab397515."
+  ],
+  "limitations": [
+    "No backend ingress peer addresses, forwarded-header behavior, direct-backend exposure, internal probe isolation, callback query-log handling, or managed-database connectivity were qualified by this static-app inspection.",
+    "No genuine Circuit account linking, authenticated partner API call, Paper session, or hosted Circuit service deployment was performed as part of this observation.",
+    "Registration entry-point observations are retained separately; static hosting health does not qualify Circuit registration or linking."
+  ],
+  "existingDatabaseAttachment": {
+    "observedDate": "2026-12-05",
+    "available": false,
+    "displayedResult": "No existing DigitalOcean databases available to attach.",
+    "databaseAttached": false
+  },
+  "unsubmittedDatabaseQuote": {
+    "observedDate": "2026-12-05",
+    "proposedName": "aftercheck-circuit-ledger",
+    "engine": "PostgreSQL",
+    "majorVersion": "17",
+    "edition": "Standard",
+    "region": "FRA1",
+    "plan": "Basic shared Regular CPU",
+    "vcpus": 1,
+    "ramGb": 1,
+    "storageGiB": 10,
+    "connectionLimit": 22,
+    "storageAutoscaling": false,
+    "currency": "USD",
+    "primaryNodeMonthly": "13.00",
+    "storageMonthly": "2.15",
+    "totalMonthly": "15.15",
+    "project": "Aftercheck",
+    "creationSubmitted": false,
+    "termsAccepted": false,
+    "costApprovalReceived": false
+  },
+  "localBrowserCheck": {
+    "observedDate": "2026-12-05",
+    "url": "http://127.0.0.1:4173/circuit",
+    "result": "ERR_CONNECTION_REFUSED",
+    "scope": "Owner browser loopback; separate from controlled execution-host browser tests."
+  }
+}

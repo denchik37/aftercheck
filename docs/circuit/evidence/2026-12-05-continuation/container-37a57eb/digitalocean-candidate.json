@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "aftercheck.circuit-do-candidate.v1",
+  "deployable": false,
+  "status": "HELD_INCOMPLETE_PROVIDER_CANDIDATE",
+  "target": {
+    "applicationId": "39307ee1-94c3-4507-b085-f0919302bcbc",
+    "applicationName": "aftercheck-control-tower",
+    "publicOrigin": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app",
+    "productionAppId": "control-tower-prod1"
+  },
+  "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+  "containerContextDigest": "145908e72e5085c2f106ade316e52305e7937d6ed29fe1a20ba05053867b7d90",
+  "runtimeArtifactDigest": "414e20961aab4f10dcd1da5b5321a81651b0a3400a09cb1e66bbca2594b02e1f",
+  "publicReleaseSha256": "98cace60820d026c7e265d34e0175791bd7088840b2b1db2194531ba0a41c345",
+  "hostedShellArtifactDigest": "65c4430360d93684515e96697f21afd704bb8f52691b85bd1ab286a6292929e8",
+  "preserve": {
+    "repositoryStaticSpecSha256": "e6cb486f2e6d8eac095591378c09a7dbf71febdf61396baf0121841f919a7ad7",
+    "staticComponent": "control-tower",
+    "staticReleaseBranch": "release/digitalocean",
+    "staticReleasePolicyUnchanged": true,
+    "existingDatabaseAllowance": "NEVER_RESET_OR_RESTORE_FOR_CODE_ROLLBACK"
+  },
+  "proposedAddition": {
+    "service": {
+      "name": "circuit",
+      "instance_count": 1,
+      "instance_size_slug": "apps-s-1vcpu-0.5gb",
+      "http_port": 8080,
+      "internal_ports": [
+        8081
+      ],
+      "health_check": {
+        "http_path": "/readyz",
+        "port": 8081,
+        "initial_delay_seconds": 10,
+        "period_seconds": 10,
+        "timeout_seconds": 3,
+        "success_threshold": 1,
+        "failure_threshold": 3
+      },
+      "liveness_health_check": {
+        "http_path": "/livez",
+        "port": 8081,
+        "initial_delay_seconds": 10,
+        "period_seconds": 10,
+        "timeout_seconds": 3,
+        "success_threshold": 1,
+        "failure_threshold": 3
+      },
+      "envs": [
+        {
+          "key": "CIRCUIT_HOSTED_LINKING_ENABLED",
+          "scope": "RUN_TIME",
+          "type": "GENERAL",
+          "value": "false"
+        },
+        {
+          "key": "CIRCUIT_SOURCE_SHA",
+          "scope": "RUN_TIME",
+          "type": "GENERAL",
+          "value": "37a57eba90a02f92227e9bec7eed3d09474045ab"
+        },
+        {
+          "key": "CIRCUIT_APP_ID",
+          "scope": "RUN_TIME",
+          "type": "GENERAL",
+          "value": "control-tower-prod1"
+        }
+      ]
+    },
+    "prependIngressRules": [
+      {
+        "match": {
+          "path": {
+            "exact": "/circuit"
+          }
+        },
+        "component": {
+          "name": "circuit",
+          "preserve_path_prefix": true
+        }
+      },
+      {
+        "match": {
+          "path": {
+            "exact": "/circuit/linked"
+          }
+        },
+        "component": {
+          "name": "circuit",
+          "preserve_path_prefix": true
+        }
+      },
+      {
+        "match": {
+          "path": {
+            "exact": "/api/login"
+          }
+        },
+        "component": {
+          "name": "circuit",
+          "preserve_path_prefix": true
+        }
+      },
+      {
+        "match": {
+          "path": {
+            "exact": "/api/session"
+          }
+        },
+        "component": {
+          "name": "circuit",
+          "preserve_path_prefix": true
+        }
+      },
+      {
+        "match": {
+          "path": {
+            "exact": "/api/logout"
+          }
+        },
+        "component": {
+          "name": "circuit",
+          "preserve_path_prefix": true
+        }
+      },
+      {
+        "match": {
+          "path": {
+            "prefix": "/circuit/"
+          }
+        },
+        "component": {
+          "name": "circuit",
+          "preserve_path_prefix": true
+        }
+      },
+      {
+        "match": {
+          "path": {
+            "prefix": "/api/circuit"
+          }
+        },
+        "component": {
+          "name": "circuit",
+          "preserve_path_prefix": true
+        }
+      }
+    ],
+    "retainedCatchall": {
+      "match": {
+        "path": {
+          "prefix": "/"
+        }
+      },
+      "component": {
+        "name": "control-tower"
+      }
+    }
+  },
+  "unresolved": {
+    "ownerCostApproval": null,
+    "currentApplicationSpecAndRevision": null,
+    "containerRegistryAndImmutablePublishedImageDigest": null,
+    "existingOrApprovedPostgresResourceAndInitializedGrant": null,
+    "runtimeSecretBindings": [
+      "CIRCUIT_OPERATOR_ACCESS_CODE",
+      "CIRCUIT_DATABASE_URL",
+      "CIRCUIT_DATABASE_CA"
+    ],
+    "trustedProxyAddresses": null,
+    "forwardedHeaderOverwriteAndDirectIngressIsolation": null,
+    "callbackQueryBodyAndAuthorizationLogExclusion": null,
+    "internalProbeIsolation": null,
+    "pinnedOperationalNamespaceAndEmbeddedAssetAcceptance": null,
+    "sourceBoundHostedRuntimeAndRollbackAcceptance": null
+  },
+  "enablement": {
+    "default": "HELD",
+    "runtimeFlag": "CIRCUIT_HOSTED_LINKING_ENABLED",
+    "allowedOnlyAfter": "Reviewed actual ingress, callback privacy, database authority, release/rollback and operator acceptance evidence; then explicitly set the existing flag to true.",
+    "registrationAcceptanceAloneEnablesLinking": false
+  },
+  "officialReferences": [
+    "https://docs.digitalocean.com/products/app-platform/reference/app-spec/",
+    "https://docs.digitalocean.com/products/app-platform/how-to/manage-internal-routing/",
+    "https://docs.digitalocean.com/products/app-platform/how-to/manage-health-checks/"
+  ],
+  "limitations": [
+    "This is a nondeployable review wrapper, not a DigitalOcean app spec or resource creation request.",
+    "The proposed component size has not been purchased or approved by generating this file.",
+    "No proxy IP, database identity, secret value, registry location or upstream privacy evidence is fabricated.",
+    "The existing static site and its release mechanism are not changed.",
+    "Container verification is controlled engineering evidence, not hosted account linking or provider qualification."
+  ]
+}

@@ -1,0 +1,674 @@
+{
+  "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+  "environment": "CONTROLLED_LOCAL_PUBLIC_ARTIFACT",
+  "sourceModified": false,
+  "errors": [],
+  "resources": [
+    {
+      "path": "/",
+      "timing": {
+        "startTime": 1796500650900.528,
+        "domainLookupStart": 0.559,
+        "domainLookupEnd": 0.661,
+        "connectStart": 0.661,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.83,
+        "requestStart": 1.052,
+        "responseStart": 6.802,
+        "responseEnd": 19.455
+      }
+    },
+    {
+      "path": "/control-tower.css",
+      "timing": {
+        "startTime": 1796500650924.117,
+        "domainLookupStart": 0.554,
+        "domainLookupEnd": 0.565,
+        "connectStart": 0.565,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.702,
+        "requestStart": 0.762,
+        "responseStart": 2.927,
+        "responseEnd": 10.425
+      }
+    },
+    {
+      "path": "/circuit-panel.css",
+      "timing": {
+        "startTime": 1796500650926.281,
+        "domainLookupStart": 0.19,
+        "domainLookupEnd": 0.195,
+        "connectStart": 0.195,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.251,
+        "requestStart": 0.288,
+        "responseStart": 2.412,
+        "responseEnd": 10.24
+      }
+    },
+    {
+      "path": "/public-demo.css",
+      "timing": {
+        "startTime": 1796500650930.0198,
+        "domainLookupStart": 0.239,
+        "domainLookupEnd": 0.243,
+        "connectStart": 0.243,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.287,
+        "requestStart": 0.32,
+        "responseStart": 1.619,
+        "responseEnd": 12.277
+      }
+    },
+    {
+      "path": "/circuit-panel.js",
+      "timing": {
+        "startTime": 1796500650929.498,
+        "domainLookupStart": 0.349,
+        "domainLookupEnd": 0.355,
+        "connectStart": 0.355,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.577,
+        "requestStart": 0.65,
+        "responseStart": 2.62,
+        "responseEnd": 13.397
+      }
+    },
+    {
+      "path": "/public-demo.js",
+      "timing": {
+        "startTime": 1796500650932.3987,
+        "domainLookupStart": 0.193,
+        "domainLookupEnd": 0.197,
+        "connectStart": 0.197,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.328,
+        "requestStart": 0.366,
+        "responseStart": 1.819,
+        "responseEnd": 15.897
+      }
+    },
+    {
+      "path": "/circuit-replay-worker.js",
+      "timing": {
+        "startTime": 1796500650939.806,
+        "domainLookupStart": -1,
+        "domainLookupEnd": -1,
+        "connectStart": -1,
+        "secureConnectionStart": -1,
+        "connectEnd": -1,
+        "requestStart": -1,
+        "responseStart": 108.008,
+        "responseEnd": 108.008
+      }
+    },
+    {
+      "path": "/release.json",
+      "timing": {
+        "startTime": 1796500650961.052,
+        "domainLookupStart": 3.597,
+        "domainLookupEnd": 3.608,
+        "connectStart": 3.608,
+        "secureConnectionStart": -1,
+        "connectEnd": 3.739,
+        "requestStart": 3.872,
+        "responseStart": 4.663,
+        "responseEnd": 25.011
+      }
+    },
+    {
+      "path": "/demo-evidence/catalog.json",
+      "timing": {
+        "startTime": 1796500651053.658,
+        "domainLookupStart": 0.332,
+        "domainLookupEnd": 0.344,
+        "connectStart": 0.344,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.54,
+        "requestStart": 0.662,
+        "responseStart": 1.75,
+        "responseEnd": 6.63
+      }
+    },
+    {
+      "path": "/circuit-assets/circuit-package.js",
+      "timing": {
+        "startTime": 1796500651056.2,
+        "domainLookupStart": 0.389,
+        "domainLookupEnd": 0.394,
+        "connectStart": 0.394,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.476,
+        "requestStart": 0.523,
+        "responseStart": 1.242,
+        "responseEnd": 9.887
+      }
+    },
+    {
+      "path": "/assets/values.js",
+      "timing": {
+        "startTime": 1796500651064.717,
+        "domainLookupStart": 0.437,
+        "domainLookupEnd": 0.439,
+        "connectStart": 0.439,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.481,
+        "requestStart": 0.685,
+        "responseStart": 11.542,
+        "responseEnd": 25.959
+      }
+    },
+    {
+      "path": "/assets/json-codec.js",
+      "timing": {
+        "startTime": 1796500651063.107,
+        "domainLookupStart": 0.658,
+        "domainLookupEnd": 0.663,
+        "connectStart": 0.663,
+        "secureConnectionStart": -1,
+        "connectEnd": 1.721,
+        "requestStart": 1.766,
+        "responseStart": 13.025,
+        "responseEnd": 26.534
+      }
+    },
+    {
+      "path": "/assets/outcome-contracts.js",
+      "timing": {
+        "startTime": 1796500651063.9438,
+        "domainLookupStart": 1.099,
+        "domainLookupEnd": 1.104,
+        "connectStart": 1.104,
+        "secureConnectionStart": -1,
+        "connectEnd": 1.253,
+        "requestStart": 1.323,
+        "responseStart": 12.225,
+        "responseEnd": 26.549
+      }
+    },
+    {
+      "path": "/circuit-assets/circuit-contracts.js",
+      "timing": {
+        "startTime": 1796500651075.763,
+        "domainLookupStart": 8.731,
+        "domainLookupEnd": 8.752,
+        "connectStart": 8.752,
+        "secureConnectionStart": -1,
+        "connectEnd": 22.877,
+        "requestStart": 22.973,
+        "responseStart": 23.84,
+        "responseEnd": 40.175
+      }
+    },
+    {
+      "path": "/assets/outcome-router.js",
+      "timing": {
+        "startTime": 1796500651103.631,
+        "domainLookupStart": 0.198,
+        "domainLookupEnd": 0.211,
+        "connectStart": 0.211,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.335,
+        "requestStart": 0.402,
+        "responseStart": 1.126,
+        "responseEnd": 3.456
+      }
+    },
+    {
+      "path": "/demo-evidence/evidence/current-capital-package.json",
+      "timing": {
+        "startTime": 1796500651060.216,
+        "domainLookupStart": 0.401,
+        "domainLookupEnd": 0.407,
+        "connectStart": 0.407,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.575,
+        "requestStart": 0.629,
+        "responseStart": 1.15,
+        "responseEnd": 32.768
+      }
+    },
+    {
+      "path": "/public-replay-worker.js",
+      "timing": {
+        "startTime": 1796500651119.7568,
+        "domainLookupStart": -1,
+        "domainLookupEnd": -1,
+        "connectStart": -1,
+        "secureConnectionStart": -1,
+        "connectEnd": -1,
+        "requestStart": -1,
+        "responseStart": 37.574,
+        "responseEnd": 37.574
+      }
+    },
+    {
+      "path": "/demo-assets/public-demo.js",
+      "timing": {
+        "startTime": 1796500651160.8079,
+        "domainLookupStart": 0.275,
+        "domainLookupEnd": 0.288,
+        "connectStart": 0.288,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.587,
+        "requestStart": 0.664,
+        "responseStart": 1.893,
+        "responseEnd": 7.761
+      }
+    },
+    {
+      "path": "/assets/values.js",
+      "timing": {
+        "startTime": 1796500651171.499,
+        "domainLookupStart": 0.451,
+        "domainLookupEnd": 0.454,
+        "connectStart": 0.454,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.758,
+        "requestStart": 0.882,
+        "responseStart": 3.263,
+        "responseEnd": 7.894
+      }
+    },
+    {
+      "path": "/assets/json-codec.js",
+      "timing": {
+        "startTime": 1796500651171.1929,
+        "domainLookupStart": 0.481,
+        "domainLookupEnd": 0.489,
+        "connectStart": 0.489,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.809,
+        "requestStart": 0.848,
+        "responseStart": 2.701,
+        "responseEnd": 8.84
+      }
+    },
+    {
+      "path": "/assets/outcome-contracts.js",
+      "timing": {
+        "startTime": 1796500651171.3682,
+        "domainLookupStart": 0.483,
+        "domainLookupEnd": 0.489,
+        "connectStart": 0.489,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.884,
+        "requestStart": 0.943,
+        "responseStart": 4.585,
+        "responseEnd": 9.872
+      }
+    },
+    {
+      "path": "/assets/outcome-package.js",
+      "timing": {
+        "startTime": 1796500651172.1619,
+        "domainLookupStart": 0.473,
+        "domainLookupEnd": 0.478,
+        "connectStart": 0.478,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.551,
+        "requestStart": 0.607,
+        "responseStart": 3.452,
+        "responseEnd": 9.73
+      }
+    },
+    {
+      "path": "/demo-assets/capital-package.js",
+      "timing": {
+        "startTime": 1796500651178.752,
+        "domainLookupStart": 0.205,
+        "domainLookupEnd": 0.209,
+        "connectStart": 0.209,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.407,
+        "requestStart": 0.436,
+        "responseStart": 3.144,
+        "responseEnd": 14.589
+      }
+    },
+    {
+      "path": "/assets/outcome-feedback.js",
+      "timing": {
+        "startTime": 1796500651177.6008,
+        "domainLookupStart": 0.347,
+        "domainLookupEnd": 0.353,
+        "connectStart": 0.353,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.451,
+        "requestStart": 0.544,
+        "responseStart": 3.931,
+        "responseEnd": 14.88
+      }
+    },
+    {
+      "path": "/demo-assets/capital-engine.js",
+      "timing": {
+        "startTime": 1796500651181.197,
+        "domainLookupStart": 0.248,
+        "domainLookupEnd": 0.252,
+        "connectStart": 0.252,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.368,
+        "requestStart": 0.406,
+        "responseStart": 3.599,
+        "responseEnd": 18.668
+      }
+    },
+    {
+      "path": "/demo-assets/capital-contracts.js",
+      "timing": {
+        "startTime": 1796500651183.011,
+        "domainLookupStart": 0.192,
+        "domainLookupEnd": 0.196,
+        "connectStart": 0.196,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.282,
+        "requestStart": 0.31,
+        "responseStart": 2.99,
+        "responseEnd": 19.387
+      }
+    },
+    {
+      "path": "/demo-assets/capital-observation.js",
+      "timing": {
+        "startTime": 1796500651184.742,
+        "domainLookupStart": 0.135,
+        "domainLookupEnd": 0.139,
+        "connectStart": 0.139,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.443,
+        "requestStart": 0.472,
+        "responseStart": 2.395,
+        "responseEnd": 19.519
+      }
+    },
+    {
+      "path": "/demo-assets/outcome-lineage.js",
+      "timing": {
+        "startTime": 1796500651186.771,
+        "domainLookupStart": 0.246,
+        "domainLookupEnd": 0.251,
+        "connectStart": 0.251,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.321,
+        "requestStart": 0.392,
+        "responseStart": 1.478,
+        "responseEnd": 21.7
+      }
+    },
+    {
+      "path": "/demo-assets/conformance-package.js",
+      "timing": {
+        "startTime": 1796500651189.132,
+        "domainLookupStart": 0.257,
+        "domainLookupEnd": 0.261,
+        "connectStart": 0.261,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.344,
+        "requestStart": 0.37,
+        "responseStart": 4.77,
+        "responseEnd": 25.953
+      }
+    },
+    {
+      "path": "/demo-assets/conformance-presentation.js",
+      "timing": {
+        "startTime": 1796500651190.6562,
+        "domainLookupStart": 0.25,
+        "domainLookupEnd": 0.254,
+        "connectStart": 0.254,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.307,
+        "requestStart": 0.342,
+        "responseStart": 3.844,
+        "responseEnd": 26.229
+      }
+    },
+    {
+      "path": "/assets/outcome-router.js",
+      "timing": {
+        "startTime": 1796500651195.3088,
+        "domainLookupStart": 0.432,
+        "domainLookupEnd": 0.438,
+        "connectStart": 0.438,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.507,
+        "requestStart": 0.55,
+        "responseStart": 4.117,
+        "responseEnd": 21.33
+      }
+    },
+    {
+      "path": "/assets/outcome-preflight-state.js",
+      "timing": {
+        "startTime": 1796500651196.1812,
+        "domainLookupStart": 0.941,
+        "domainLookupEnd": 0.945,
+        "connectStart": 0.945,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.999,
+        "requestStart": 1.024,
+        "responseStart": 7.448,
+        "responseEnd": 25.422
+      }
+    },
+    {
+      "path": "/assets/outcome-quote.js",
+      "timing": {
+        "startTime": 1796500651199.986,
+        "domainLookupStart": 0.33,
+        "domainLookupEnd": 0.334,
+        "connectStart": 0.334,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.448,
+        "requestStart": 0.47,
+        "responseStart": 8.348,
+        "responseEnd": 30.228
+      }
+    },
+    {
+      "path": "/assets/outcome-reconcile.js",
+      "timing": {
+        "startTime": 1796500651196.7368,
+        "domainLookupStart": 2.435,
+        "domainLookupEnd": 2.44,
+        "connectStart": 2.44,
+        "secureConnectionStart": -1,
+        "connectEnd": 2.714,
+        "requestStart": 2.778,
+        "responseStart": 10.084,
+        "responseEnd": 31.456
+      }
+    },
+    {
+      "path": "/assets/evidence-core.js",
+      "timing": {
+        "startTime": 1796500651200.407,
+        "domainLookupStart": 0.575,
+        "domainLookupEnd": 0.579,
+        "connectStart": 0.579,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.718,
+        "requestStart": 0.752,
+        "responseStart": 9.995,
+        "responseEnd": 28.211
+      }
+    },
+    {
+      "path": "/assets/outcome-engine.js",
+      "timing": {
+        "startTime": 1796500651199.333,
+        "domainLookupStart": 0.267,
+        "domainLookupEnd": 0.271,
+        "connectStart": 0.271,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.768,
+        "requestStart": 0.805,
+        "responseStart": 11.102,
+        "responseEnd": 32.469
+      }
+    },
+    {
+      "path": "/assets/outcome-deployments.js",
+      "timing": {
+        "startTime": 1796500651200.765,
+        "domainLookupStart": 0.325,
+        "domainLookupEnd": 0.327,
+        "connectStart": 0.327,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.436,
+        "requestStart": 0.485,
+        "responseStart": 12.032,
+        "responseEnd": 29.665
+      }
+    },
+    {
+      "path": "/assets/outcome-token-boundary.js",
+      "timing": {
+        "startTime": 1796500651202.605,
+        "domainLookupStart": 1.51,
+        "domainLookupEnd": 1.515,
+        "connectStart": 1.515,
+        "secureConnectionStart": -1,
+        "connectEnd": 1.641,
+        "requestStart": 1.671,
+        "responseStart": 14.24,
+        "responseEnd": 33.876
+      }
+    },
+    {
+      "path": "/demo-assets/conformance-baseline.js",
+      "timing": {
+        "startTime": 1796500651208.643,
+        "domainLookupStart": 1.569,
+        "domainLookupEnd": 1.574,
+        "connectStart": 1.574,
+        "secureConnectionStart": -1,
+        "connectEnd": 1.85,
+        "requestStart": 1.877,
+        "responseStart": 9.492,
+        "responseEnd": 22.948
+      }
+    },
+    {
+      "path": "/demo-assets/outcome-action-ports.js",
+      "timing": {
+        "startTime": 1796500651204.9658,
+        "domainLookupStart": 4.21,
+        "domainLookupEnd": 4.215,
+        "connectStart": 4.215,
+        "secureConnectionStart": -1,
+        "connectEnd": 4.423,
+        "requestStart": 4.461,
+        "responseStart": 13.543,
+        "responseEnd": 31.375
+      }
+    },
+    {
+      "path": "/demo-assets/conformance-compare.js",
+      "timing": {
+        "startTime": 1796500651212.711,
+        "domainLookupStart": 0.685,
+        "domainLookupEnd": 0.689,
+        "connectStart": 0.689,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.816,
+        "requestStart": 0.842,
+        "responseStart": 10.734,
+        "responseEnd": 28.457
+      }
+    },
+    {
+      "path": "/demo-assets/conformance-observation.js",
+      "timing": {
+        "startTime": 1796500651212.114,
+        "domainLookupStart": 0.403,
+        "domainLookupEnd": 0.44,
+        "connectStart": 0.44,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.702,
+        "requestStart": 0.734,
+        "responseStart": 11.375,
+        "responseEnd": 29.561
+      }
+    },
+    {
+      "path": "/assets/outcome-api-json.js",
+      "timing": {
+        "startTime": 1796500651219.507,
+        "domainLookupStart": 0.682,
+        "domainLookupEnd": 0.687,
+        "connectStart": 0.687,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.818,
+        "requestStart": 0.861,
+        "responseStart": 5.486,
+        "responseEnd": 16.288
+      }
+    },
+    {
+      "path": "/demo-assets/conformance-contracts.js",
+      "timing": {
+        "startTime": 1796500651214.0652,
+        "domainLookupStart": 0.243,
+        "domainLookupEnd": 0.247,
+        "connectStart": 0.247,
+        "secureConnectionStart": -1,
+        "connectEnd": 0.398,
+        "requestStart": 0.432,
+        "responseStart": 11.656,
+        "responseEnd": 30.603
+      }
+    }
+  ],
+  "wallSeconds": 10.316885252999782,
+  "state": "Recomputed in this browser",
+  "message": "",
+  "workers": [
+    {
+      "path": "/circuit-replay-worker.js",
+      "createdAt": 51.5,
+      "posts": [
+        {
+          "at": 51.599999997764826,
+          "id": 1,
+          "task": "ready",
+          "inputBytes": null
+        }
+      ],
+      "messages": [
+        {
+          "at": 259.19999999925494,
+          "id": 1,
+          "ok": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "path": "./public-replay-worker.js",
+      "createdAt": 231.29999999701977,
+      "posts": [
+        {
+          "at": 231.29999999701977,
+          "id": 1,
+          "task": "checkpoint",
+          "inputBytes": 1894412
+        }
+      ],
+      "messages": [
+        {
+          "at": 10292.599999997765,
+          "id": 1,
+          "ok": true,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "visibility": {
+    "hidden": false,
+    "state": "visible"
+  },
+  "browserVersion": "158.0.8127.0"
+}

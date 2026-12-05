@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "aftercheck.circuit-ci-qualification.v1",
+  "observedAtUtc": "2026-12-05 18:30:25 UTC",
+  "repository": "denchik37/aftercheck",
+  "implementationSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+  "implementationTree": "6b5c2f4897c8a19569f830f4bbce475655494073",
+  "pullRequest": "https://github.com/denchik37/aftercheck/pull/57",
+  "status": "PASSED_CONTROLLED_SCOPE_GENUINE_PROVIDER_GATES_BLOCKED",
+  "push": {
+    "id": 47552547117,
+    "url": "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 145775306253,
+        "name": "test",
+        "conclusion": "success",
+        "startedAt": "2026-12-05T18:14:56Z",
+        "completedAt": "2026-12-05T18:19:40Z"
+      },
+      {
+        "id": 145776805009,
+        "name": "outcome-evm",
+        "conclusion": "success",
+        "startedAt": "2026-12-05T18:19:43Z",
+        "completedAt": "2026-12-05T18:29:06Z"
+      },
+      {
+        "id": 145776805037,
+        "name": "browser",
+        "conclusion": "success",
+        "startedAt": "2026-12-05T18:19:43Z",
+        "completedAt": "2026-12-05T18:23:44Z"
+      },
+      {
+        "id": 145779823989,
+        "name": "Verified public delivery",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-05T18:29:07Z",
+        "completedAt": "2026-12-05T18:29:06Z"
+      }
+    ]
+  },
+  "pullRequestVerification": {
+    "id": 47552607737,
+    "url": "https://github.com/denchik37/aftercheck/actions/runs/47552607737",
+    "conclusion": "success",
+    "testedMergeSha": "70952deeda55fd133ca5630be04980c3e981a979",
+    "testedTree": "6b5c2f4897c8a19569f830f4bbce475655494073",
+    "treeMatchesImplementation": true
+  },
+  "checks": [
+    {
+      "command": "npm run verify",
+      "tests": 955,
+      "result": "PASS",
+      "environment": "CONTROLLED_UNIT_INTEGRATION_AND_OFFLINE_REPLAY"
+    },
+    {
+      "command": "node scripts/circuit/postgres-ci.mjs",
+      "tests": 11,
+      "result": "PASS",
+      "environment": "ACTUAL_LOOPBACK_POSTGRESQL_17.12_DOCKER_WITH_VERIFIED_TLS"
+    },
+    {
+      "command": "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+      "checks": 33,
+      "result": "PASS",
+      "environment": "CONTROLLED_SYNTHETIC_CIRCUIT_UPSTREAM"
+    },
+    {
+      "command": "python3 scripts/test-public-control-tower.py --expected-revision 670e3445ab77a5e06d02264daef8adcdab397515 --out output/public-control-tower",
+      "checks": 389,
+      "nativeDownloads": 14,
+      "nativeIndependentReplays": 14,
+      "additionalCircuitDownloadAndReplay": true,
+      "result": "PASS",
+      "environment": "LOCAL_STATIC_BUILD"
+    },
+    {
+      "command": "python3 scripts/test-control-tower.py --out output/control-tower-browser",
+      "checks": 279,
+      "downloads": 11,
+      "result": "PASS",
+      "environment": "DISPOSABLE_LOOPBACK_EVM"
+    },
+    {
+      "command": "python3 scripts/agent-skill/browser.py --out output/agent-skill-browser",
+      "checks": 100,
+      "result": "PASS",
+      "environment": "DISPOSABLE_LOOPBACK_EVM"
+    },
+    {
+      "command": "node scripts/check-circuit-advisory-sdk.mjs --fetch-public",
+      "result": "PASS",
+      "runId": 47552547078,
+      "jobId": 145775305594,
+      "environment": "PINNED_OFFICIAL_PUBLIC_DECLARATIONS",
+      "unauthenticatedRequests": 1,
+      "providerCliExecuted": false,
+      "agentExecuted": false,
+      "uploaded": false
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15946776380,
+      "name": "verification-47552547117-1",
+      "bytes": 1697235,
+      "sha256": "bfcd2dc3d2dbb87c0d82a7fb949c64d9cae5867dda50356b6ac71f3c74d7e920",
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "expiresAt": "2027-01-04T18:19:37Z"
+    },
+    {
+      "id": 15946118451,
+      "name": "browser-47552547117-1",
+      "bytes": 43520980,
+      "sha256": "1544ff41a106a2a54f99d750021d40925017e07eba6940710b27cb64b7e39aee",
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "expiresAt": "2027-01-04T18:23:37Z"
+    },
+    {
+      "id": 15946054572,
+      "name": "outcome-evm-47552547117-1",
+      "bytes": 16711628,
+      "sha256": "cb30bacb178c9bb3cd1c537bb5734c88592cea2434166edb094255d717f14573",
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "expiresAt": "2027-01-04T18:29:01Z"
+    }
+  ],
+  "qualificationBudget": {
+    "authenticatedRequests": 0,
+    "requestLimit": 60,
+    "paperStarts": 0,
+    "startLimit": 2
+  },
+  "boundaries": {
+    "publicChainTransactions": 0,
+    "realMoneyActions": 0,
+    "automaticProposalApprovals": 0,
+    "advisoryControllerMounted": false,
+    "newPaidResources": 0,
+    "operationalCircuitBackendDeployed": false,
+    "finalDemoIntegration": "DEFERRED"
+  },
+  "limitations": [
+    "Counts belong to their named suites and are not additive quality or coverage scores.",
+    "All Circuit account/session/activity tests used explicit synthetic provider data; no genuine linking or Paper activity is established.",
+    "The feature/PR delivery jobs were correctly skipped. Static source084 acceptance is retained separately; later releases must be read from their own delivery evidence.",
+    "Actual SDK entry/client types passed; official Circuit CLI validation, upload, hosted runtime behavior and secure bootstrap remain unqualified.",
+    "Source and evidence digests establish reproducibility and integrity bindings, not provider honesty or a security audit."
+  ],
+  "commandPresentation": "Repository-relative test commands; CI uses its pinned AFTERCHECK_BROWSER_VENV or AFTERCHECK_TOWER_VENV interpreter for Python. The exact shell invocations and artifact retention are in .github/workflows/ci.yml at the recorded implementation source."
+}

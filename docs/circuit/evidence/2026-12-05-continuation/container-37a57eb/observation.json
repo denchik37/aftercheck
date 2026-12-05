@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "aftercheck.circuit-artifact-observation.v1",
+  "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+  "runId": 47558494326,
+  "jobId": 145794104020,
+  "artifactId": 15949575373,
+  "artifactName": "verification-47558494326-1",
+  "artifactZipSha256": "1310d82726683bfce587c80e86b06a009b5ad6fdab729d662224a924b56f78b4",
+  "artifactZipBytes": 1711480,
+  "artifactEntries": 142,
+  "allZipEntriesCrcVerified": true,
+  "retainedFiles": [
+    {
+      "path": "context.json",
+      "bytes": 30723,
+      "sha256": "c01bbdcbc1ab4ddf05f0585997a9ffd12174e90905f90ef4fa3c19bb2362cfff"
+    },
+    {
+      "path": "qualification.json",
+      "bytes": 1744,
+      "sha256": "8cb8862ad7b1a82b7eb34da467c85fbdfb170f50964e0947126091f142f776e6"
+    },
+    {
+      "path": "digitalocean-candidate.json",
+      "bytes": 5973,
+      "sha256": "0fdad08f351fd906a243177652801a933675d946d7c4137d19cf7afea2054a61"
+    }
+  ],
+  "scope": "Original container context manifest, held candidate and actual Docker qualification; no registry publication, DigitalOcean deployment or genuine provider operation."
+}

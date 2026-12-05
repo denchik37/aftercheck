@@ -16,14 +16,14 @@ async function fixture(t,{tower=false,hosted=false}={}){
   const options={host:'127.0.0.1',port:0,accessCode};
   const running=tower?await createTowerServer({...options,app,circuitOptions:{transport:provider.transport,provenance:'SYNTHETIC_FIXTURE'}}):
     await createCircuitServer({...options,transport:provider.transport,provenance:'SYNTHETIC_FIXTURE',
-      ...(hosted?{publicOrigin:'https://aftercheck.example',trustedProxyAddresses:['127.0.0.1']}:{})});
+      ...(hosted?{publicOrigin:'https://aftercheck-control-tower-p5fhe.ondigitalocean.app',trustedProxyAddresses:['127.0.0.1'],linkingEnabled:true}:{})});
   t.after(()=>running.close());
   const origin=running.url;
   // Node's fetch normalizes Host. Raw HTTP is required to exercise the exact
   // virtual-host and trusted-proxy boundary, including intentionally bad hosts.
   const send=(path,options={})=>new Promise((resolve_,reject)=>{
     const req=request({hostname:'127.0.0.1',port:running.server.address().port,path,method:options.method??'GET',
-      headers:{...(hosted?{Host:'aftercheck.example','X-Forwarded-Proto':'https'}:{}),...options.headers}},res=>{
+      headers:{...(hosted?{Host:'aftercheck-control-tower-p5fhe.ondigitalocean.app','X-Forwarded-Proto':'https'}:{}),...options.headers}},res=>{
       const chunks=[];res.on('data',data=>chunks.push(data));res.on('end',()=>{
         const headers=new Headers();for(let i=0;i<res.rawHeaders.length;i+=2)headers.append(res.rawHeaders[i],res.rawHeaders[i+1]);
         const text=Buffer.concat(chunks).toString('utf8');resolve_({status:res.statusCode,headers,text:async()=>text,json:async()=>JSON.parse(text)});
@@ -127,7 +127,7 @@ test('CI-15 standalone dependency graph contains no treasury runtime, coordinato
     const dependencies=[];function inspect(node){
       if(ts.isImportDeclaration(node)||ts.isExportDeclaration(node)){
         const spec=node.moduleSpecifier;if(spec){assert(ts.isStringLiteral(spec));if(spec.text.startsWith('.'))dependencies.push(resolve(dirname(path),spec.text));
-          else assert(spec.text.startsWith('node:'),'Only Node runtime dependencies are admitted');}
+          else assert(spec.text.startsWith('node:')||spec.text==='pg'&&path===join(root,'src/circuit/postgres-ledger.ts'),'Only Node and the exact reviewed PostgreSQL adapter dependency are admitted');}
       }
       ts.forEachChild(node,inspect);
     }inspect(tree);for(const next of dependencies)await visit(next);

@@ -21,7 +21,7 @@ function fixture(t,implementation,extra={}) {
   const calls=[];
   const fetchImpl=async(url,init)=>{calls.push({url,init});return implementation?implementation(url,init):reply(LINK);};
   const transport=new CircuitTransport({ledgerPath,fetchImpl,now:()=>NOW,...extra});
-  t.after(()=>{try{transport.close();}catch{}rmSync(directory,{recursive:true,force:true});});
+  t.after(async()=>{try{await transport.close();}catch{}rmSync(directory,{recursive:true,force:true});});
   return {directory,ledgerPath,calls,transport,fetchImpl};
 }
 const expectCode = (code) => error => {assert.ok(error instanceof CircuitTransportError);assert.equal(error.code,code);return true;};
@@ -36,11 +36,11 @@ test('CI-04/14 transport fixes official origin and encodes bounded read selector
   for(const [key,value] of Object.entries({method:'GET',redirect:'error',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})) assert.equal(f.calls[0].init[key],value);
   assert.equal(result.observedAt,NOW/1000);assert.equal(result.requestId,'controlled-provider-request');assert.equal(result.requestNumber,1);
   assert.equal(result.data.wallets.length,0);
-  assert.equal(JSON.stringify(f.transport.summary()).includes(PERMIT),false);
+  assert.equal(JSON.stringify((await f.transport.summary())).includes(PERMIT),false);
   assert.equal(readFileSync(f.ledgerPath).includes(Buffer.from(PERMIT)),false);
   assert.equal(f.calls[0].url.includes(PERMIT),false);
   for(const query of [{sessionId:'not-a-uuid'},{cursor:'orphan'},{sessionId:SESSION,cursor:'x'.repeat(1025)},{includeAgents:'true'}]) await assert.rejects(f.transport.read(PERMIT,query),/CIRCUIT_INVALID_/);
-  assert.equal(f.transport.summary().requestsUsed,1,'Local rejections consume no provider requests');
+  assert.equal((await f.transport.summary()).requestsUsed,1,'Local rejections consume no provider requests');
 });
 
 test('CI-03 authorization code exchange is exact form data and retains no code, verifier or permit in its ledger',async t=>{
@@ -55,7 +55,7 @@ test('CI-03 authorization code exchange is exact form data and retains no code, 
   assert.equal(result.data.access_token,PERMIT);assert.equal(result.data.token_type,'Bearer');assert.equal('refresh_token' in result.data,false);
   for(const value of [PERMIT,input.code,input.codeVerifier,'discarded-unrequested-field']) assert.equal(readFileSync(f.ledgerPath).includes(Buffer.from(value)),false);
   for(const change of [{clientId:'different-app'},{codeVerifier:'short'},{redirectUri:'https://example.test/other'},{redirectUri:'http://public.example/circuit/linked'},{redirectUri:'https://user:pass@example.test/circuit/linked'}]) await assert.rejects(f.transport.exchangeCode({...input,...change}),/CIRCUIT_/);
-  assert.equal(f.transport.summary().requestsUsed,1);
+  assert.equal((await f.transport.summary()).requestsUsed,1);
 });
 
 test('CI-14 upstream errors are sanitized, report Retry-After, and never retry automatically',async t=>{
@@ -64,7 +64,7 @@ test('CI-14 upstream errors are sanitized, report Retry-After, and never retry a
     assert.equal(error.code,'CIRCUIT_RATE_LIMITED');assert.equal(error.httpStatus,429);assert.equal(error.retryAfterMs,17000);
     assert.equal(error.requestId,'safe-request-429');assert.equal(String(error).includes(PERMIT),false);return true;
   });
-  assert.equal(f.calls.length,1);assert.equal(f.transport.summary().requestsUsed,1);
+  assert.equal(f.calls.length,1);assert.equal((await f.transport.summary()).requestsUsed,1);
   const badHeader=fixture(t,()=>reply({},401,{'x-circuit-request-id':PERMIT}));
   await assert.rejects(badHeader.transport.read(PERMIT),error=>{assert.equal(error.code,'CIRCUIT_UNAUTHORIZED');assert.equal(error.requestId,null);return true;});
   const network=fixture(t,()=>{throw new Error('network body '+PERMIT);});
@@ -88,7 +88,7 @@ test('CI-03/15 token exchange never persists an echoed returned permit in a resp
     });
     else assert.equal((await f.transport.exchangeCode(input)).requestId,null);
     assert.equal(readFileSync(f.ledgerPath).includes(Buffer.from(PERMIT)),false);
-    assert.equal(JSON.stringify(f.transport.summary()).includes(PERMIT),false);
+    assert.equal(JSON.stringify((await f.transport.summary())).includes(PERMIT),false);
   }
 });
 
@@ -110,11 +110,11 @@ test('CI-14 provider Retry-After blocks all callers and persists across restart 
   const f=fixture(t,()=>reply({},429,{'retry-after':'17'}));
   await assert.rejects(f.transport.read(PERMIT),expectCode('CIRCUIT_RATE_LIMITED'));
   await assert.rejects(f.transport.read(PERMIT),error=>{assert.equal(error.code,'CIRCUIT_RATE_LIMITED');assert.equal(error.retryAfterMs,17000);return true;});
-  assert.equal(f.calls.length,1);assert.equal(f.transport.summary().requestsUsed,1);
+  assert.equal(f.calls.length,1);assert.equal((await f.transport.summary()).requestsUsed,1);
   const second=new CircuitTransport({ledgerPath:f.ledgerPath,fetchImpl:async()=>reply(LINK),now:()=>NOW+5000});
-  await assert.rejects(second.read(PERMIT),error=>{assert.equal(error.retryAfterMs,12000);return true;});second.close();
+  await assert.rejects(second.read(PERMIT),error=>{assert.equal(error.retryAfterMs,12000);return true;});await second.close();
   const resumed=new CircuitTransport({ledgerPath:f.ledgerPath,fetchImpl:async()=>reply(LINK),now:()=>NOW+17000});
-  await resumed.read(PERMIT);assert.equal(resumed.summary().requestsUsed,2);resumed.close();
+  await resumed.read(PERMIT);assert.equal((await resumed.summary()).requestsUsed,2);await resumed.close();
 });
 
 test('CI-14 deadline bounds both connection and stalled body reading',async t=>{
@@ -123,7 +123,7 @@ test('CI-14 deadline bounds both connection and stalled body reading',async t=>{
   assert.ok(Date.now()-started<500);
   const stream=fixture(t,()=>new Response(new ReadableStream({start(controller){controller.enqueue(new TextEncoder().encode('{'));}}),{headers:{'content-type':'application/json'}}),{timeoutMs:20});
   await assert.rejects(stream.transport.read(PERMIT),expectCode('CIRCUIT_TIMEOUT'));
-  assert.equal(stream.transport.summary().requestsUsed,1);
+  assert.equal((await stream.transport.summary()).requestsUsed,1);
 });
 
 test('CI-05/14 two-session and sixty-request grants survive restarts and preserve two cleanup calls',async t=>{
@@ -136,17 +136,19 @@ test('CI-05/14 two-session and sixty-request grants survive restarts and preserv
     return reply({kind:'session',id,agentId:AGENT,walletId:null,status:body.kind==='start'?'running':'stopped',name:'Controlled fixture',startedAt:'2026-12-05T12:00:00Z'});
   });
   await assert.rejects(f.transport.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:randomUUID()}),expectCode('CIRCUIT_SESSION_NOT_OWNED'));
-  for(let i=0;i<2;i++) await f.transport.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()});
+  await f.transport.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()});
+  await f.transport.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:randomUUID()});
+  await f.transport.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()});
   assert.deepEqual(JSON.parse(f.calls[0].init.body),{kind:'start',agentId:AGENT,walletId:null,amount:null});
   await assert.rejects(f.transport.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()}),expectCode('CIRCUIT_SESSION_BUDGET_EXHAUSTED'));
-  for(let i=0;i<56;i++) await f.transport.read(PERMIT);
+  for(let i=0;i<55;i++) await f.transport.read(PERMIT);
   await assert.rejects(f.transport.read(PERMIT),expectCode('CIRCUIT_REQUEST_BUDGET_EXHAUSTED'));
-  f.transport.close();
-  const restarted=new CircuitTransport({ledgerPath:f.ledgerPath,fetchImpl:f.fetchImpl,now:()=>NOW});t.after(()=>restarted.close());
-  assert.equal(restarted.summary().requestsUsed,58);assert.equal(restarted.summary().startAttempts,2);
+  await f.transport.close();
+  const restarted=new CircuitTransport({ledgerPath:f.ledgerPath,fetchImpl:f.fetchImpl,now:()=>NOW});t.after(async()=>restarted.close());
+  assert.equal((await restarted.summary()).requestsUsed,58);assert.equal((await restarted.summary()).startAttempts,2);
   await restarted.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:randomUUID()});
   await restarted.stopPaper(PERMIT,{sessionId:SESSION2,idempotencyKey:randomUUID()});
-  assert.equal(restarted.summary().requestsUsed,60);assert.deepEqual(restarted.summary().stoppedSessionIds,[SESSION,SESSION2]);
+  assert.equal((await restarted.summary()).requestsUsed,60);assert.deepEqual((await restarted.summary()).stoppedSessionIds,[SESSION,SESSION2]);
   await assert.rejects(restarted.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:randomUUID()}),expectCode('CIRCUIT_REQUEST_BUDGET_EXHAUSTED'));
   assert.equal(f.calls.length,60);
 });
@@ -154,7 +156,7 @@ test('CI-05/14 two-session and sixty-request grants survive restarts and preserv
 test('CI-05 failed and ambiguous starts consume their grant and never adopt real-money session authority',async t=>{
   const f=fixture(t,()=>reply({kind:'session',id:SESSION,agentId:AGENT,walletId:123,status:'running'}));
   await assert.rejects(f.transport.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()}),expectCode('CIRCUIT_PAPER_SESSION_IDENTITY'));
-  assert.equal(f.transport.summary().startAttempts,1);assert.equal(f.transport.summary().unresolvedStartAttempts,1);assert.deepEqual(f.transport.summary().startedSessionIds,[]);
+  assert.equal((await f.transport.summary()).startAttempts,1);assert.equal((await f.transport.summary()).unresolvedStartAttempts,1);assert.deepEqual((await f.transport.summary()).startedSessionIds,[]);
   await assert.rejects(f.transport.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:randomUUID()}),expectCode('CIRCUIT_SESSION_NOT_OWNED'));
   const missing=fixture(t,()=>reply({kind:'session',id:SESSION,agentId:AGENT,status:'running'}));
   await assert.rejects(missing.transport.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()}),expectCode('CIRCUIT_PAPER_SESSION_IDENTITY'));
@@ -171,28 +173,28 @@ test('CI-14 a reused idempotency key cannot silently change target or action',as
 test('CI-14 a new provider status preserves confirmed Paper identity for cleanup without claiming a stopped session',async t=>{
   const f=fixture(t,()=>reply({kind:'session',id:SESSION,agentId:AGENT,walletId:null,status:'futureProviderStatus'}));
   const started=await f.transport.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()});
-  assert.equal(started.data.status,'futureProviderStatus');assert.deepEqual(f.transport.summary().startedSessionIds,[SESSION]);
+  assert.equal(started.data.status,'futureProviderStatus');assert.deepEqual((await f.transport.summary()).startedSessionIds,[SESSION]);
   await f.transport.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:randomUUID()});
-  assert.deepEqual(f.transport.summary().stoppedSessionIds,[],'Unknown provider status cannot establish stop completion');
-  f.transport.close();assert.doesNotThrow(()=>f.transport.close());
+  assert.deepEqual((await f.transport.summary()).stoppedSessionIds,[],'Unknown provider status cannot establish stop completion');
+  await f.transport.close();await assert.doesNotReject(f.transport.close());
 });
 
 test('CI-05/14 stopped status with an error never establishes durable cleanup completion',async t=>{
   let providerError='controlled provider stop error';
   const f=fixture(t,()=>reply({kind:'session',id:SESSION,agentId:AGENT,walletId:null,status:'stopped',error:providerError}));
   await f.transport.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()});
-  assert.deepEqual(f.transport.summary().startedSessionIds,[SESSION]);
-  assert.deepEqual(f.transport.summary().stoppedSessionIds,[],'Start may retain Paper identity but cannot discard a conflicting error');
+  assert.deepEqual((await f.transport.summary()).startedSessionIds,[SESSION]);
+  assert.deepEqual((await f.transport.summary()).stoppedSessionIds,[],'Start may retain Paper identity but cannot discard a conflicting error');
   const stopKey=randomUUID();
   await f.transport.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:stopKey});
-  assert.deepEqual(f.transport.summary().stoppedSessionIds,[],'An unresolved stop must remain unresolved');
-  f.transport.close();
+  assert.deepEqual((await f.transport.summary()).stoppedSessionIds,[],'An unresolved stop must remain unresolved');
+  await f.transport.close();
   const restarted=new CircuitTransport({ledgerPath:f.ledgerPath,fetchImpl:f.fetchImpl,now:()=>NOW});
-  assert.deepEqual(restarted.summary().stoppedSessionIds,[],'Restart must preserve the unresolved cleanup');
+  assert.deepEqual((await restarted.summary()).stoppedSessionIds,[],'Restart must preserve the unresolved cleanup');
   providerError='';
   await restarted.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:stopKey});
-  assert.deepEqual(restarted.summary().stoppedSessionIds,[SESSION]);
-  restarted.close();
+  assert.deepEqual((await restarted.summary()).stoppedSessionIds,[SESSION]);
+  await restarted.close();
 });
 
 test('CI-06/14 a stop response cannot change the original agent identity or mark durable cleanup complete',async t=>{
@@ -203,27 +205,27 @@ test('CI-06/14 a stop response cannot change the original agent identity or mark
   const stopKey=randomUUID();
   responseAgent=SESSION2;
   await assert.rejects(f.transport.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:stopKey}),expectCode('CIRCUIT_PAPER_SESSION_IDENTITY'));
-  assert.deepEqual(f.transport.summary().stoppedSessionIds,[]);
-  f.transport.close();
+  assert.deepEqual((await f.transport.summary()).stoppedSessionIds,[]);
+  await f.transport.close();
   const restarted=new CircuitTransport({ledgerPath:f.ledgerPath,fetchImpl:f.fetchImpl,now:()=>NOW});
-  assert.deepEqual(restarted.summary().stoppedSessionIds,[],'Identity conflicts remain unresolved after restart');
+  assert.deepEqual((await restarted.summary()).stoppedSessionIds,[],'Identity conflicts remain unresolved after restart');
   responseAgent=AGENT;
   await restarted.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:stopKey});
-  assert.deepEqual(restarted.summary().stoppedSessionIds,[SESSION]);
-  restarted.close();
+  assert.deepEqual((await restarted.summary()).stoppedSessionIds,[SESSION]);
+  await restarted.close();
 });
 
 test('CI-14 unresolved start survives relinking and restart; only an explicit identical retry can resolve it',async t=>{
   const f=fixture(t,()=>{throw new Error('lost response');});const key=randomUUID();
   await assert.rejects(f.transport.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:key}),expectCode('CIRCUIT_TRANSPORT_ERROR'));
-  assert.equal(f.transport.summary().unresolvedStartAttempts,1);
-  f.transport.close();
+  assert.equal((await f.transport.summary()).unresolvedStartAttempts,1);
+  await f.transport.close();
   const restarted=new CircuitTransport({ledgerPath:f.ledgerPath,now:()=>NOW,fetchImpl:async()=>reply({kind:'session',id:SESSION,agentId:AGENT,walletId:null,status:'running'})});
   await assert.rejects(restarted.startPaper('new-test-permit',{agentId:AGENT,idempotencyKey:randomUUID()}),expectCode('CIRCUIT_START_UNRESOLVED'));
-  assert.equal(restarted.summary().requestsUsed,1);
+  assert.equal((await restarted.summary()).requestsUsed,1);
   await restarted.startPaper('new-test-permit',{agentId:AGENT,idempotencyKey:key});
-  assert.equal(restarted.summary().requestsUsed,2);assert.equal(restarted.summary().unresolvedStartAttempts,0);
-  assert.deepEqual(restarted.summary().startedSessionIds,[SESSION]);restarted.close();
+  assert.equal((await restarted.summary()).requestsUsed,2);assert.equal((await restarted.summary()).unresolvedStartAttempts,0);
+  assert.deepEqual((await restarted.summary()).startedSessionIds,[SESSION]);await restarted.close();
 });
 
 test('CI-14 independent processes cannot overrun the durable provider request grant',async t=>{
@@ -231,14 +233,14 @@ test('CI-14 independent processes cannot overrun the durable provider request gr
   const moduleUrl=new URL('../src/circuit/transport.ts',import.meta.url).href;
   const code=`import {CircuitTransport} from ${JSON.stringify(moduleUrl)};
     const t=new CircuitTransport({ledgerPath:process.argv[1],fetchImpl:async()=>new Response('{"wallets":[],"sessions":[]}',{headers:{'content-type':'application/json'}})});
-    try {await t.read('controlled-child-credential');process.stdout.write('accepted');} catch(e) {process.stdout.write(e.code);} finally {t.close();}`;
+    try {await t.read('controlled-child-credential');process.stdout.write('accepted');} catch(e) {process.stdout.write(e.code);} finally {await t.close();}`;
   const run=()=>new Promise((resolve,reject)=>{
     const child=spawn(process.execPath,['--disable-warning=ExperimentalWarning','--experimental-strip-types','--input-type=module','-e',code,f.ledgerPath],{stdio:['ignore','pipe','pipe']});
     let output='',errors='';child.stdout.on('data',x=>output+=x);child.stderr.on('data',x=>errors+=x);child.on('error',reject);child.on('exit',status=>status===0?resolve(output):reject(new Error(errors)));
   });
   const results=await Promise.all([run(),run(),run(),run()]);
   assert.equal(results.filter(x=>x==='accepted').length,1);assert.equal(results.filter(x=>x==='CIRCUIT_REQUEST_BUDGET_EXHAUSTED').length,3);
-  assert.equal(f.transport.summary().requestsUsed,58);
+  assert.equal((await f.transport.summary()).requestsUsed,58);
 });
 
 test('CI-15 ledger refuses symlinks and permissive directory access',t=>{

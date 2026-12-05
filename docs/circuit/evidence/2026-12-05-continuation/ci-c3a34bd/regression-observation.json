@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "aftercheck.circuit-regression-observation.v1",
+  "recordedDate": "2026-12-05",
+  "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+  "environment": "GITHUB_ACTIONS_DISPOSABLE_LOOPBACK_EVM",
+  "runUrl": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+  "jobId": 145800782390,
+  "jobConclusion": "SUCCESS",
+  "artifact": {
+    "id": 15949763993,
+    "name": "outcome-evm-47560187822-1",
+    "sha256": "55f6f306255c5beb1cb24d3108cb7c2bd58bb2f6f001a851a020e21a53921d0c",
+    "bytes": 16727263,
+    "entries": 359,
+    "crcVerified": true
+  },
+  "retainedOriginalFiles": [
+    {
+      "archivePath": "output/control-tower-browser/summary.json",
+      "path": "local-evm-control-tower.json",
+      "sha256": "06263dedc3d21cf8531773f87d6bf45dfbedd83b5ad539ca621eb3f67050b51f",
+      "bytes": 41804
+    },
+    {
+      "archivePath": "output/agent-skill-browser/summary.json",
+      "path": "local-evm-agent-skill.json",
+      "sha256": "98babe24a6b545a9e9e4cc1ee991030960c9c56130726b014cf0f097cc37d2f9",
+      "bytes": 9018
+    }
+  ],
+  "results": {
+    "local-evm-control-tower.json": {
+      "result": "PASS",
+      "sourceRevision": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "checks": 279,
+      "downloads": 11,
+      "failure": null
+    },
+    "local-evm-agent-skill.json": {
+      "result": "PASS",
+      "sourceRevision": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "checks": 100,
+      "downloads": null,
+      "failure": null
+    }
+  },
+  "commands": [
+    "npm run demo --prefix scripts/outcome-local-evm",
+    "npm run demo:capital -- --output output/capital-demo",
+    "npm run test:tower",
+    "npm run test:agent-skill",
+    "python3 scripts/test-control-tower.py --out output/control-tower-browser",
+    "python3 scripts/agent-skill/browser.py --out output/agent-skill-browser"
+  ],
+  "independentExpectedResults": [
+    "Existing immutable financial policy, exact prepared-action checks, actual local execution bindings and settlement preserve independently expected raw quantities and negative cases.",
+    "Independent native reference agents consume actual preflight and atomic shared-capital responses in the separate local-EVM context.",
+    "Actual Control Tower browser interactions and downloaded evidence replay retain expected financial results and operator boundaries."
+  ],
+  "providerAuthenticatedRequests": 0,
+  "genuinePaperSessions": 0,
+  "publicChainTransactions": 0,
+  "limitations": [
+    "These are the existing F1-F4 regression mechanisms on a disposable loopback EVM, not Circuit execution or a shared Circuit Paper lane.",
+    "Referenced images/downloads remain in the original CI archive; this repository subset retains original summaries only."
+  ]
+}

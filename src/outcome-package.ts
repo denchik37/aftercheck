@@ -43,7 +43,11 @@ export async function parseOutcomeRecord(input:unknown):Promise<OutcomeRecord>{
   return immutable({operation,quote,prepared,preflightState,evaluatedAt:timestamp(record.evaluatedAt),registrations,executionEvidence});
 }
 export async function evaluateRecord(input:unknown):Promise<{preflight:PreflightAssessment;outcome:AgentOutcomeReport}>{
-  const record=await parseOutcomeRecord(input);
+  return evaluateParsedRecord(await parseOutcomeRecord(input));
+}
+// Only this module's complete parser supplies the owned, immutable record.
+// Unknown-input exports never accept a caller's assertion that it is validated.
+async function evaluateParsedRecord(record:OutcomeRecord):Promise<{preflight:PreflightAssessment;outcome:AgentOutcomeReport}>{
   const preflight=await evaluatePreflight(record.operation,record.quote,record.prepared,{evaluatedAt:record.evaluatedAt,state:record.preflightState});
   const outcome=await verifyOutcome(record.operation,record.quote,record.prepared,record.registrations.at(-1)??null,record.executionEvidence);
   return immutable({preflight,outcome});
@@ -59,7 +63,7 @@ async function manifestFor(record:OutcomeRecord,preflight:PreflightAssessment,ou
   ]};
 }
 export async function exportOutcomePackage(input:unknown):Promise<OutcomePackage>{
-  const record=await parseOutcomeRecord(input),{preflight,outcome}=await evaluateRecord(record);
+  const record=await parseOutcomeRecord(input),{preflight,outcome}=await evaluateParsedRecord(record);
   const manifest=await manifestFor(record,preflight,outcome);
   const payload:Omit<OutcomePackage,'digest'>={schemaVersion:'aftercheck.outcome-package.v1',evaluatorVersion:OUTCOME_EVALUATOR,record,preflight,outcome,manifest};
   return immutable({...payload,digest:await outcomeDigest(payload)});

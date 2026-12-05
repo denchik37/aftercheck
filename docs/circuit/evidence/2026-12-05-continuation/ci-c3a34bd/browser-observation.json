@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "aftercheck.circuit-ci-browser-observation.v1",
+  "recordedDate": "2026-12-05",
+  "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+  "sourceTree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+  "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+  "runUrl": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+  "jobId": 145800782332,
+  "jobConclusion": "SUCCESS",
+  "artifact": {
+    "id": 15949808744,
+    "name": "browser-47560187822-1",
+    "sha256": "a8013fdba10acd879b0319252c996b050113db6015b382f65dd70eba1d2175b0",
+    "bytes": 44597754,
+    "entries": 841,
+    "crcVerified": true
+  },
+  "retainedOriginalFiles": [
+    {
+      "path": "circuit-browser/acceptance.json",
+      "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+      "bytes": 6941
+    },
+    {
+      "path": "circuit-hosted-browser/acceptance.json",
+      "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+      "bytes": 17495
+    },
+    {
+      "path": "public-control-tower/summary.json",
+      "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+      "bytes": 73709
+    },
+    {
+      "path": "circuit-browser/circuit-browser-package.json",
+      "sha256": "cef13b07b09ca3ac31665e35c52c78516873f930da405f1123f91aeeb3ea179a",
+      "bytes": 12225
+    },
+    {
+      "path": "circuit-browser/circuit-browser-package.replay.json",
+      "sha256": "05bb97a01ab111ee5fd3064cff3dfdbce8b4528fc86c61a9e6386a93b4f01ee1",
+      "bytes": 9483
+    },
+    {
+      "path": "circuit-browser/circuit-browser-package.replay.stderr.txt",
+      "sha256": "4b39e646e4338079cdf5aca058efc62eec078f6391afbec2e9a106486fe55c8f",
+      "bytes": 24
+    },
+    {
+      "path": "circuit-browser/tampered-circuit-package.json",
+      "sha256": "7a4ecae9a9f6a0a520bcf2d197a29a1ce14a7b52ba1ea0c9f5425d533f531345",
+      "bytes": 9965
+    },
+    {
+      "path": "circuit-browser/tampered-circuit-package.replay.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "circuit-browser/tampered-circuit-package.replay.stderr.txt",
+      "sha256": "4ecc1f73eb25c5821fedc63a7a588fcf6922306a07545d30adad4b19a7ff0d36",
+      "bytes": 56
+    }
+  ],
+  "results": {
+    "circuit-browser/acceptance.json": {
+      "result": "PASS",
+      "sourceRevision": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "checks": 33,
+      "downloads": null,
+      "replays": 2,
+      "pageErrors": [],
+      "failure": null
+    },
+    "circuit-hosted-browser/acceptance.json": {
+      "result": "PASS",
+      "sourceRevision": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "checks": 28,
+      "downloads": null,
+      "replays": null,
+      "pageErrors": [],
+      "failure": null
+    },
+    "public-control-tower/summary.json": {
+      "result": "PASS",
+      "sourceRevision": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "checks": 389,
+      "downloads": 14,
+      "replays": 14,
+      "pageErrors": [],
+      "failure": null
+    }
+  },
+  "commands": [
+    "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+    "node scripts/build-public-release.mjs",
+    "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+    "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser"
+  ],
+  "independentExpectedResults": [
+    "No credentials in browser storage, unauthorized sessions cannot acquire provider state, Paper controls require confirmation and the original owner.",
+    "Native views consume authenticated cached observations and preserve private-session/asset isolation; deliberately held session reads must prevent lost login submission.",
+    "All provider-projected financial comparison values remain unavailable with UNKNOWN/UNSUPPORTED findings.",
+    "Actual browser downloads replay deterministically with kernel networking denied; tampered packages are rejected.",
+    "Public retained-evidence financial balances, inspector and desktop/mobile controls retain their independently expected results."
+  ],
+  "providerAuthenticatedRequests": 0,
+  "genuinePaperSessions": 0,
+  "screenshots": "Referenced screenshots remain in the original CI archive and reviewed local captures, not in this repository subset.",
+  "limitations": [
+    "All provider observations are controlled synthetic fixtures; no genuine provider or hosted Circuit acceptance.",
+    "This is a local public-build browser run, not the subsequent DigitalOcean HTTPS release.",
+    "The original 37a failed hosted result remains retained separately and is not rewritten."
+  ]
+}

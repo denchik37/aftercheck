@@ -1,0 +1,792 @@
+{
+  "schemaVersion": "aftercheck.circuit-hosted-browser-acceptance.v1",
+  "result": "PASS",
+  "sourceRevision": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+  "workingTreeDirty": false,
+  "environment": "CONTROLLED_SYNTHETIC_UPSTREAM",
+  "providerAuthenticatedRequests": 0,
+  "genuinePaperSessions": 0,
+  "publicReleaseSha256": "08ada1238e73f2b7717dbe7347e5733e8e13abd383072a2ab4db06b982e90334",
+  "startedAt": "2026-12-05T19:40:26.467864+00:00",
+  "checks": [
+    {
+      "name": "separately_bound_hosted_shell"
+    },
+    {
+      "name": "incompatible_root_asset_control_is_active"
+    },
+    {
+      "name": "no_provider_requests_before_login"
+    },
+    {
+      "name": "controlled_pkce_empty_scope"
+    },
+    {
+      "name": "clean_callback_and_two_controlled_upstream_requests"
+    },
+    {
+      "name": "four_values_remain_unavailable"
+    },
+    {
+      "name": "unknown_financial_projection"
+    },
+    {
+      "name": "native_agents_without_file_import"
+    },
+    {
+      "name": "native_operation_keeps_financial_boundary"
+    },
+    {
+      "name": "recorded_treasury_preserved"
+    },
+    {
+      "name": "native_navigation_acquires_no_provider_data"
+    },
+    {
+      "name": "no_download_import_bridge"
+    },
+    {
+      "name": "mobile_no_horizontal_overflow"
+    },
+    {
+      "name": "controlled_terminal_stop"
+    },
+    {
+      "name": "expiry_clears_all_private_native_slots"
+    },
+    {
+      "name": "recovery_login_waits_for_pending_session_read"
+    },
+    {
+      "name": "recovery_login_becomes_usable_after_session_read"
+    },
+    {
+      "name": "expired_private_activity_not_retained_as_current"
+    },
+    {
+      "name": "recovery_login_submitted_exactly_once"
+    },
+    {
+      "name": "fresh_session_revision_zero_accepted"
+    },
+    {
+      "name": "session_recovery_acquires_no_provider_data"
+    },
+    {
+      "name": "no_browser_credential_storage"
+    },
+    {
+      "name": "hosted_graph_ignores_different_root_assets"
+    },
+    {
+      "name": "public_root_remains_replay_only"
+    },
+    {
+      "name": "public_index_digest_unchanged"
+    },
+    {
+      "name": "no_mutable_financial_endpoint"
+    },
+    {
+      "name": "no_unexpected_browser_origins"
+    },
+    {
+      "name": "no_browser_script_errors"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/circuit",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/control-tower.css",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/circuit-panel.css",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/circuit-panel.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/public-demo.css",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/public-demo.js",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/release.json",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/circuit-replay-worker.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/circuit-assets/circuit-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/circuit-assets/circuit-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-evidence/catalog.json",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-evidence/evidence/current-capital-package.json",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/public-replay-worker.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/public-demo.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-feedback.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/capital-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/capital-engine.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/capital-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/capital-observation.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/outcome-lineage.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/conformance-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/conformance-presentation.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-preflight-state.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-reconcile.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-engine.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-quote.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/evidence-core.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-deployments.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-token-boundary.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/outcome-action-ports.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/conformance-baseline.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/conformance-observation.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/conformance-compare.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/conformance-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-api-json.js",
+      "method": "GET"
+    },
+    {
+      "path": "/public-demo.js",
+      "method": "GET"
+    },
+    {
+      "path": "/api/login",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/connect",
+      "method": "POST"
+    },
+    {
+      "path": "/circuit/linked",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/control-tower.css",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/circuit-panel.css",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/circuit-panel.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/public-demo.css",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/public-demo.js",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/circuit-replay-worker.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/release.json",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/circuit-assets/circuit-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/status",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/circuit-assets/circuit-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-evidence/catalog.json",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-evidence/evidence/current-capital-package.json",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/public-replay-worker.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/public-demo.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-feedback.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/capital-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/capital-engine.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/capital-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/capital-observation.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/outcome-lineage.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/conformance-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/conformance-presentation.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/evidence-core.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-engine.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-quote.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-deployments.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-token-boundary.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-preflight-state.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-reconcile.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/outcome-action-ports.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/conformance-baseline.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/conformance-observation.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/conformance-compare.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/demo-assets/conformance-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit/assets/outcome-api-json.js",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/start",
+      "method": "POST"
+    },
+    {
+      "path": "/api/circuit/sync",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/stop",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/login",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/circuit/status",
+      "method": "GET"
+    },
+    {
+      "path": "/",
+      "method": "GET"
+    },
+    {
+      "path": "/control-tower.css",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-panel.css",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-panel.js",
+      "method": "GET"
+    },
+    {
+      "path": "/public-demo.css",
+      "method": "GET"
+    },
+    {
+      "path": "/public-demo.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-replay-worker.js",
+      "method": "GET"
+    },
+    {
+      "path": "/release.json",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-evidence/catalog.json",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-assets/circuit-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "path": "/circuit-assets/circuit-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-evidence/evidence/current-capital-package.json",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "path": "/public-replay-worker.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-assets/public-demo.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-feedback.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-assets/capital-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-assets/capital-engine.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-assets/capital-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-assets/capital-observation.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-assets/outcome-lineage.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-assets/conformance-package.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-assets/conformance-presentation.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-preflight-state.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-reconcile.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-engine.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-quote.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/evidence-core.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-deployments.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-token-boundary.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-assets/outcome-action-ports.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-assets/conformance-baseline.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-assets/conformance-observation.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-assets/conformance-compare.js",
+      "method": "GET"
+    },
+    {
+      "path": "/demo-assets/conformance-contracts.js",
+      "method": "GET"
+    },
+    {
+      "path": "/assets/outcome-api-json.js",
+      "method": "GET"
+    }
+  ],
+  "pageErrors": [],
+  "blockedOrigins": [],
+  "screenshots": [
+    {
+      "path": "connected-native-agents.png",
+      "sha256": "9fd5261e1ac1dc31c645f10eeb11d7b78ab2004c6d0483ca9c6387fa474d1964"
+    },
+    {
+      "path": "connected-native-activity.png",
+      "sha256": "b4caeb1a370b75165b182744760f285855b2d5ad03499075306d51b181a3ed4c"
+    },
+    {
+      "path": "mobile-native-agents.png",
+      "sha256": "aacf4b93c53076092da547add0c282f5ab00548e68d9f7b4573439107cedf8f6"
+    },
+    {
+      "path": "native-session-recovered.png",
+      "sha256": "fab1c604413d1da7ae1ee80926802ac8b92591ed79baaf4688fdc7f195f2f57f"
+    }
+  ],
+  "hostedShell": {
+    "artifactDigest": "2269f07758b9a914d2dbac9361b6a4125c16f029349652fd940a452b7aab5537",
+    "bytes": 13704,
+    "callbackReturnPath": "/circuit/#integrations",
+    "financialAuthority": "NONE",
+    "mode": "AUTHENTICATED_CIRCUIT_WITH_RETAINED_TREASURY",
+    "route": "/circuit/",
+    "schemaVersion": "aftercheck.circuit-hosted-shell.v1",
+    "sha256": "81c988a761373e71e24da20053df0c92605d806480b73bbdd4a7b81b98f7e050",
+    "sourceIndex": {
+      "bytes": 13703,
+      "path": "index.html",
+      "sha256": "8fcfef9bd4e6f602d5f8ff98d5d731abf764c8fb17fae532305245c7abb8992a"
+    },
+    "sourceReleaseSha256": "08ada1238e73f2b7717dbe7347e5733e8e13abd383072a2ab4db06b982e90334",
+    "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a"
+  },
+  "rootAssetIsolation": {
+    "environment": "CONTROLLED_DIFFERENT_ROOT_ASSETS",
+    "probePath": "/public-demo.js",
+    "probeSha256": "73f9fb9690f72babf8b82bd8b6d53057c9fe2636c807ea3f0581b47ba4d656d9",
+    "unexpectedRootAssetRequests": 0
+  },
+  "controlledBudget": {
+    "requestLimit": 60,
+    "requestsUsed": 6,
+    "requestsRemaining": 54,
+    "startLimit": 2,
+    "startAttempts": 1,
+    "cleanupReserve": 2,
+    "startedSessionIds": [
+      "22222222-2222-4222-8222-222222222222"
+    ],
+    "stoppedSessionIds": [
+      "22222222-2222-4222-8222-222222222222"
+    ],
+    "unresolvedStartAttempts": 0,
+    "outstandingPaperSessions": 0,
+    "retryAfterMs": null
+  },
+  "finishedAt": "2026-12-05T19:40:51.754470+00:00"
+}

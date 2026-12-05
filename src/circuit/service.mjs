@@ -14,12 +14,14 @@ const errorView = error => ({code:/^CIRCUIT_[A-Z0-9_]{1,100}$/.test(error?.code?
   requestId:typeof error?.requestId==='string'&&/^[A-Za-z0-9_.:-]{1,160}$/.test(error.requestId)?error.requestId:null,
   retryAfterMs:Number.isSafeInteger(error?.retryAfterMs)&&error.retryAfterMs>=0?Math.min(error.retryAfterMs,3_600_000):null});
 
-export function createCircuitService({redirectUri, transport, sourceSha=null, now=Date.now,
-  provenance='LIVE_PROVIDER_OBSERVATION', sessionAlive=()=>false}={}) {
+export function createCircuitService({redirectUri,clientId, transport, sourceSha=null, now=Date.now,
+  provenance='LIVE_PROVIDER_OBSERVATION', sessionAlive=()=>false,linkingEnabled=true}={}) {
+  if(typeof linkingEnabled!=='boolean')fail('CIRCUIT_LINKING_CONFIGURATION');
   if(!transport || typeof transport.read!=='function' || typeof transport.summary!=='function') fail('CIRCUIT_TRANSPORT_REQUIRED');
   if(sourceSha!==null&&!/^[a-f0-9]{40}$/.test(sourceSha)) fail('CIRCUIT_SOURCE_SHA');
   if(!['LIVE_PROVIDER_OBSERVATION','SYNTHETIC_FIXTURE'].includes(provenance)) fail('CIRCUIT_PROVENANCE');
-  const oauth = new CircuitOAuth({redirectUri, now}), records = new Map();
+  const allowControlledLoopback=provenance==='SYNTHETIC_FIXTURE';
+  const oauth = new CircuitOAuth({redirectUri,clientId,now,allowControlledLoopback}), records = new Map();
   let closed=false;
   function record(sessionId) {
     if(closed || !/^[a-f0-9]{64}$/.test(sessionId) || !sessionAlive(sessionId)) fail('CIRCUIT_SESSION_REQUIRED');
@@ -38,21 +40,27 @@ export function createCircuitService({redirectUri, transport, sourceSha=null, no
     }
     if(r.snapshot && Math.floor(now()/1000)-r.snapshot.context.observedAt>300)r.observationStatus='STALE';
   }
-  function summary() {
-    const b=transport.summary();
+  function summary(b) {
     return {requestsUsed:b.requestsUsed,maxRequests:b.requestLimit,sessionStarts:b.startAttempts,maxSessions:b.startLimit,
-      retryAfterMs:b.retryAfterMs??null,unresolvedStartAttempts:b.unresolvedStartAttempts??0};
+      retryAfterMs:b.retryAfterMs??null,unresolvedStartAttempts:b.unresolvedStartAttempts??0,
+      outstandingPaperSessions:b.outstandingPaperSessions};
   }
-  function state(sessionId) {
+  async function state(sessionId) {
+    const b=await transport.summary();
     const r=record(sessionId);expire(r);
+    // Operational controls disclose only this original operator's current-
+    // generation ownership. The global outstanding warning remains count-only.
+    const cleanupSessionIds=r.status==='CONNECTED'?[...r.ownedSessions.values()].filter(s=>
+      (s.status!=='stopped'||s.hasProviderError||!b.stoppedSessionIds.includes(s.id))&&r.ownedEpochs.get(s.id)===r.generation).map(s=>s.id):[];
     return {schemaVersion:'aftercheck.circuit-state.v1',enabled:true,status:r.status,revision:r.revision,mode:'PAPER_ONLY',
       permitExpiresAt:r.permitExpiresAt,snapshot:r.snapshot,report:r.report,observationStatus:r.observationStatus,
-      lastSyncedAt:r.lastSyncedAt,lastError:r.lastError,budget:summary(),connectionsUrl:circuitConnectionsUrl(redirectUri),
-      capabilities:{paperStart:r.status==='CONNECTED'&&!r.busy&&!r.pendingAction&&!transport.summary().retryAfterMs&&
-        !transport.summary().unresolvedStartAttempts&&transport.summary().startAttempts<2&&transport.summary().requestsRemaining>=4,
-        paperStop:r.status==='CONNECTED'&&!r.busy&&!transport.summary().retryAfterMs&&[...r.ownedSessions.values()].some(s=>(s.status!=='stopped'||s.hasProviderError)&&r.ownedEpochs.get(s.id)===r.generation),
+      lastSyncedAt:r.lastSyncedAt,lastError:r.lastError,budget:summary(b),registration:oauth.registration,
+      connectionsUrl:circuitConnectionsUrl(redirectUri,oauth.clientId,{allowControlledLoopback}),
+      capabilities:{accountLinking:linkingEnabled,paperStart:r.status==='CONNECTED'&&!r.busy&&!r.pendingAction&&!b.retryAfterMs&&
+        !b.unresolvedStartAttempts&&b.outstandingPaperSessions===0&&b.startAttempts<2&&b.requestsRemaining>=4,
+        paperStop:r.status==='CONNECTED'&&!r.busy&&!b.retryAfterMs&&cleanupSessionIds.length>0,
         liveTrading:false,cooperativeFeedback:false,capitalCoordination:false,exactPreparedActions:false},
-      ownedSessionIds:[...r.ownedSessions.keys()],ownedSessions:[...r.ownedSessions.values()],
+      ownedSessionIds:[...r.ownedSessions.keys()],ownedSessions:[...r.ownedSessions.values()],cleanupSessionIds,
       pendingAction:r.pendingAction?{kind:r.pendingAction.kind,target:r.pendingAction.target,idempotencyKey:r.pendingAction.idempotencyKey,status:r.pendingAction.status}:null,
       actionHistory:r.actionHistory};
   }
@@ -60,6 +68,13 @@ export function createCircuitService({redirectUri, transport, sourceSha=null, no
     const r=record(sessionId);expire(r);
     if(!r.permit || r.status!=='CONNECTED')fail('CIRCUIT_NOT_CONNECTED');
     return r;
+  }
+  function dispatchGuard(r,sessionId,generation,permit=null,connecting=false) {
+    return ()=>{
+      if(closed||records.get(sessionId)!==r||!sessionAlive(sessionId)||r.generation!==generation||
+        r.status!==(connecting?'CONNECTING':'CONNECTED')||(permit!==null&&r.permit!==permit))fail('CIRCUIT_CONNECTION_CHANGED');
+      if(permit!==null&&r.permitExpiresAt!==null&&Date.parse(r.permitExpiresAt)<=now())fail('CIRCUIT_PERMIT_EXPIRED');
+    };
   }
   function safeResponse(response, permit) {
     // Unknown fields are dropped by the normalizer. Never let a provider echo a
@@ -101,11 +116,12 @@ export function createCircuitService({redirectUri, transport, sourceSha=null, no
   }
   function acquire(r){if(r.busy)fail('CIRCUIT_OPERATION_BUSY');r.busy=true;}
   async function syncInternal(sessionId,query={}) {
-    const r=credential(sessionId),generation=r.generation;
-    const response=await transport.read(r.permit,query);
+    const r=credential(sessionId),generation=r.generation,permit=r.permit,guard=dispatchGuard(r,sessionId,generation,permit);
+    const response=await transport.read(permit,query,guard);guard();
     return await acceptSnapshot(r,response,query,generation);
   }
   async function begin(sessionId,sessionExpiresAt) {
+    if(!linkingEnabled)fail('CIRCUIT_LINKING_NOT_QUALIFIED');
     const r=record(sessionId);if(r.busy||r.pendingAction)fail('CIRCUIT_OPERATION_BUSY');
     // Approval of another link invalidates the old permit at the provider. Never
     // restore an older credential after a failed callback or cancelled relink.
@@ -122,10 +138,11 @@ export function createCircuitService({redirectUri, transport, sourceSha=null, no
     if(pending.denied){r.status='DISCONNECTED';r.lastError={code:'CIRCUIT_LINK_DENIED',requestId:null,retryAfterMs:null};r.revision++;return;}
     acquire(r);const generation=r.generation;
     try{
-      const exchanged=await transport.exchangeCode({code:pending.code,codeVerifier:pending.codeVerifier,redirectUri:pending.redirectUri,clientId:pending.clientId});
+      const exchanged=await transport.exchangeCode({code:pending.code,codeVerifier:pending.codeVerifier,redirectUri:pending.redirectUri,clientId:pending.clientId},dispatchGuard(r,pending.sessionId,generation,null,true));
       if(r.generation!==generation||!sessionAlive(pending.sessionId))fail('CIRCUIT_CONNECTION_CHANGED');
       r.permit=exchanged.data.access_token;
-      const response=await transport.read(r.permit,{includeAgents:true});
+      const guard=dispatchGuard(r,pending.sessionId,generation,r.permit,true);
+      const response=await transport.read(r.permit,{includeAgents:true},guard);guard();
       await acceptSnapshot(r,response,{includeAgents:true},generation);
       r.status='CONNECTED';r.revision++;
     }catch(error){r.permit=null;r.status='ERROR';failed(r,error);throw new Error(errorView(error).code);}
@@ -161,22 +178,31 @@ export function createCircuitService({redirectUri, transport, sourceSha=null, no
         if(!(kind==='stop'&&r.pendingAction?.status==='STOP_CLEANUP_UNRESOLVED')){r.busy=false;return state(sessionId);}
       }
       if(kind==='start'){
-        if(transport.summary().requestsRemaining<4)fail('CIRCUIT_CLEANUP_BUDGET_REQUIRED');
+        const budget=await transport.summary();
+        if(budget.outstandingPaperSessions!==0)fail('CIRCUIT_PAPER_SESSION_OUTSTANDING');
+        if(budget.requestsRemaining<4)fail('CIRCUIT_CLEANUP_BUDGET_REQUIRED');
         const fresh=await syncInternal(sessionId,{includeAgents:true});
         const agent=fresh.agents?.find(a=>a.id===input.agentId);
         if(!agent||agent.paper!==true)fail('CIRCUIT_PAPER_AGENT_REQUIRED');
       }else{
         const owned=r.ownedSessions.get(input.sessionId);
         if(!owned||owned.environment!=='PAPER'||r.ownedEpochs.get(input.sessionId)!==generation)fail('CIRCUIT_OWNED_PAPER_SESSION_REQUIRED');
-        if(owned.status==='stopped'&&!owned.hasProviderError){r.busy=false;return state(sessionId);}
+        // A terminal GET can update the display without completing durable
+        // cleanup. Keep the original owner's explicit stop available until the
+        // transport has retained an error-free terminal stop response.
+        if(owned.status==='stopped'&&!owned.hasProviderError&&(await transport.summary()).stoppedSessionIds.includes(input.sessionId)){
+          r.busy=false;return state(sessionId);
+        }
         // The authenticated connection was already checked as wallet-free, and
         // this exact session was observed as Paper when created by this session.
       }
       r.pendingAction={kind,target:input.agentId??input.sessionId,idempotencyKey:input.idempotencyKey,status:'SUBMISSION_UNCERTAIN'};
       r.revision++;
-      dispatchBudget=transport.summary().requestsUsed;
-      const response=kind==='start'?await transport.startPaper(r.permit,{agentId:input.agentId,idempotencyKey:input.idempotencyKey}):
-        await transport.stopPaper(r.permit,{sessionId:input.sessionId,idempotencyKey:input.idempotencyKey});
+      dispatchBudget=(await transport.summary()).requestsUsed;
+      const guard=dispatchGuard(r,sessionId,generation,r.permit);guard();
+      const response=kind==='start'?await transport.startPaper(r.permit,{agentId:input.agentId,idempotencyKey:input.idempotencyKey},guard):
+        await transport.stopPaper(r.permit,{sessionId:input.sessionId,idempotencyKey:input.idempotencyKey},guard);
+      guard();
       safeResponse(response,r.permit);
       const observation=normalizeCircuitAction(response.data,{requestId:'local-request-'+response.requestNumber,
         observedAt:response.observedAt,sourceSha,provenance,kind,targetId:input.agentId??input.sessionId,idempotencyKey:input.idempotencyKey});
@@ -200,18 +226,21 @@ export function createCircuitService({redirectUri, transport, sourceSha=null, no
       // Local budget/cooldown rejection occurs before dispatch. Preserve a prior
       // unresolved action, but do not manufacture submission uncertainty for a
       // new request the durable transport ledger proves was never sent.
-      if(dispatchBudget!==null&&transport.summary().requestsUsed===dispatchBudget)r.pendingAction=previousPending;
+      if(dispatchBudget!==null){
+        try{if((await transport.summary()).requestsUsed===dispatchBudget)r.pendingAction=previousPending;}
+        catch{/* Unavailable accounting cannot prove non-dispatch. Preserve uncertainty. */}
+      }
       failed(r,error);throw error;
     }
     finally{r.busy=false;}
   }
-  function disconnect(sessionId) {
+  async function disconnect(sessionId) {
     const r=record(sessionId);r.generation++;oauth.forget(sessionId);r.permit=null;r.status='DISCONNECTED';r.permitExpiresAt=null;
     r.observationStatus=r.snapshot?'STALE':'NONE';r.lastError=null;r.revision++;
     return state(sessionId);
   }
-  return {begin,callback,status:state,sync,start:(id,input)=>action(id,input,'start'),stop:(id,input)=>action(id,input,'stop'),disconnect,
+  return {registration:oauth.registration,begin,callback,status:state,sync,start:(id,input)=>action(id,input,'start'),stop:(id,input)=>action(id,input,'stop'),disconnect,
     export(sessionId){const r=record(sessionId);if(!r.package)fail('CIRCUIT_EVIDENCE_UNAVAILABLE');return r.package;},
     forget(sessionId){oauth.forget(sessionId);const r=records.get(sessionId);if(r){r.permit=null;r.generation++;}records.delete(sessionId);},
-    close(){if(closed)return;closed=true;oauth.close();for(const r of records.values()){r.permit=null;r.generation++;}records.clear();transport.close?.();}};
+    async close(){if(closed)return;closed=true;oauth.close();for(const r of records.values()){r.permit=null;r.generation++;}records.clear();await transport.close?.();}};
 }

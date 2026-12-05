@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "aftercheck.circuit-browser-artifact-observation.v1",
+  "reviewRole": "AI_ENGINEERING_REVIEW_NOT_AUDIT",
+  "status": "PASS",
+  "reviewedAt": "2026-12-05T18:26:20.062149+00:00",
+  "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+  "sourceCleanInBothAcceptanceRuns": true,
+  "workflow": {
+    "id": 145776805037,
+    "name": "browser",
+    "status": "completed",
+    "conclusion": "success",
+    "runId": 47552547117,
+    "url": "https://github.com/denchik37/aftercheck/actions/runs/47552547117/job/145776805037"
+  },
+  "artifact": {
+    "id": 15946118451,
+    "name": "browser-47552547117-1",
+    "bytes": 43520980,
+    "sha256": "1544ff41a106a2a54f99d750021d40925017e07eba6940710b27cb64b7e39aee",
+    "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+    "headBranch": "feat/circuit-runtime-preparation",
+    "createdAt": "2026-12-05T18:23:41Z",
+    "expiresAt": "2027-01-04T18:23:37Z"
+  },
+  "archiveVerification": {
+    "sha256MatchedGitHubMetadataAndJobLog": true,
+    "allEntryCrcsPassed": true,
+    "totalEntries": 836,
+    "retainedAllowlistedFiles": 8,
+    "archiveRetained": false,
+    "signedDownloadUrlRetained": false,
+    "rawJobLogsRetained": false
+  },
+  "circuitAcceptance": {
+    "status": "PASS",
+    "checks": 33,
+    "environment": "CONTROLLED_SYNTHETIC_UPSTREAM",
+    "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+    "startedAt": "2026-12-05T18:21:47.670811+00:00",
+    "finishedAt": "2026-12-05T18:21:51.835798+00:00",
+    "providerAuthenticatedRequests": 0,
+    "genuinePaperSessions": 0,
+    "pageErrors": 0,
+    "blockedOrigins": 0,
+    "replays": [
+      {
+        "input": "circuit-browser-package.json",
+        "exitCode": 0,
+        "inputSha256": "fdcab8d66302632fdb2f00865482858332d567ded938b657cd01787571e4f943",
+        "kernelNetworkDenied": true,
+        "readOnlyProcess": true
+      },
+      {
+        "input": "tampered-circuit-package.json",
+        "exitCode": 1,
+        "inputSha256": "aae80bae8ac60f875ea0889d0cd455a59c6e535cd5bdd651af5d7c9455dae314",
+        "kernelNetworkDenied": true,
+        "readOnlyProcess": true
+      }
+    ],
+    "validPackageMatchesCompleteRetainedCiReplay": true,
+    "packageDigest": "0xa5dc66e7a46dd881ec7d8e3ae94e026a063275152f6ce3173072da89342ceea3",
+    "reportDigest": "0x2b5673f0ac91d978a95fc28b550bc5a349804cbd6491a4125c9804df7fdcc0b7",
+    "tamperMutation": "FINANCIAL_POLICY_UNKNOWN_CHANGED_TO_PASS_WITHOUT_UPDATING_INTEGRITY_DIGEST",
+    "tamperResult": "CIRCUIT_PACKAGE_DIGEST_MISMATCH",
+    "tamperStdoutBytes": 0,
+    "isolation": "CI_LINUX_SECCOMP_NETWORK_DENIAL_AND_READ_ONLY_NODE_PERMISSIONS"
+  },
+  "publicAcceptance": {
+    "status": "PASS",
+    "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+    "expectedReleaseSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+    "scope": "LOCAL_STATIC_BUILD",
+    "mode": "RETAINED_EVIDENCE_BROWSER_VERIFICATION",
+    "originClass": "LOOPBACK_STATIC_SERVER",
+    "startedAt": "2026-12-05T18:21:57.768160+00:00",
+    "finishedAt": "2026-12-05T18:23:37.345941+00:00",
+    "checks": 389,
+    "nativeDownloads": 14,
+    "nativeReplays": 14,
+    "screenshots": 20,
+    "pageErrors": 0,
+    "resourceFailures": 0,
+    "blockedRequests": 0,
+    "replayIsolation": "SEPARATE_PROCESS_LINUX_SECCOMP_AND_READ_ONLY_NODE_PERMISSIONS",
+    "browserImportIsolation": "BROWSER_OFFLINE_AFTER_MODULE_BOOTSTRAP",
+    "circuitNamedChecks": [
+      "circuit_public_connection_unavailable",
+      "circuit_public_empty_state_has_no_live_invitation",
+      "circuit_import_keeps_synthetic_provenance",
+      "circuit_import_has_no_live_controls",
+      "circuit_import_keeps_unknown_policy",
+      "actual_browser_download:circuit-retained.json",
+      "circuit_download_preserves_complete_package",
+      "circuit_public_download_replays_with_kernel_network_denial",
+      "circuit_public_complete_independent_result_equal",
+      "circuit_agents_view_preserves_reference_agents",
+      "circuit_agent_provenance_in_integrated_view",
+      "circuit_operations_keep_distinct_evidence_scope",
+      "circuit_import_cannot_change_treasury_capital",
+      "circuit_activity_keeps_source_label",
+      "no_horizontal_overflow:desktop-circuit-retained",
+      "no_horizontal_overflow:mobile-circuit-retained",
+      "no_horizontal_overflow:narrow-circuit-retained",
+      "circuit_public_tamper_clears_previous_result",
+      "circuit_public_import_and_navigation_make_no_requests"
+    ],
+    "circuitEvidenceSeparateFromNativeDownloadCount": {
+      "provenance": "SYNTHETIC_FIXTURE",
+      "liveProviderRequests": 0,
+      "inputSha256": "e2020aedf86f4b68b3807eaf61c8be3290d1a1ba855b006c684b257aa3154994",
+      "downloadSha256": "e2020aedf86f4b68b3807eaf61c8be3290d1a1ba855b006c684b257aa3154994",
+      "independentResultSha256": "31aff986943a23fdb85c5930726e8b8d9f1165ac49a109bc94ff1dcb0cb9178f",
+      "kernelNetworkDenied": true,
+      "completeResultEqual": true,
+      "treasuryUnchanged": true,
+      "tamperedPackageRejected": true
+    },
+    "publicFinancialAcquisition": "NOT_PERFORMED"
+  },
+  "privacyAndFinancialReview": {
+    "sensitiveCredentialFieldFindings": 0,
+    "bearerPrivateKeyCallbackUrlPatternFindings": 0,
+    "rawResponseRetained": false,
+    "wallets": 0,
+    "sourceProvenance": "SYNTHETIC_FIXTURE",
+    "policyVerdict": "UNKNOWN",
+    "decision": "UNSUPPORTED",
+    "fourValues": "ALL_UNAVAILABLE_WITH_NULL_RAW_AMOUNTS",
+    "executionAuthorized": false,
+    "createsReservation": false,
+    "sourceLabelsMatch": true,
+    "existingReferenceAgentsPreservedInPublicCheck": true,
+    "treasuryUnchangedInPublicCheck": true
+  },
+  "retainedFiles": [
+    {
+      "path": "circuit-browser/acceptance.json",
+      "sha256": "7cdb22bc907a07cef56c5c431db1be358695cdc484c0bf1f747a15cf2fd98c6e",
+      "bytes": 6906
+    },
+    {
+      "path": "circuit-browser/circuit-browser-package.json",
+      "sha256": "fdcab8d66302632fdb2f00865482858332d567ded938b657cd01787571e4f943",
+      "bytes": 12225
+    },
+    {
+      "path": "circuit-browser/circuit-browser-package.replay.json",
+      "sha256": "7a0dc570238a7c120fdaae48d48b6640811305396a24ae7fba52aa4125b36434",
+      "bytes": 9483
+    },
+    {
+      "path": "circuit-browser/circuit-browser-package.replay.stderr.txt",
+      "sha256": "4b39e646e4338079cdf5aca058efc62eec078f6391afbec2e9a106486fe55c8f",
+      "bytes": 24
+    },
+    {
+      "path": "circuit-browser/tampered-circuit-package.json",
+      "sha256": "aae80bae8ac60f875ea0889d0cd455a59c6e535cd5bdd651af5d7c9455dae314",
+      "bytes": 9965
+    },
+    {
+      "path": "circuit-browser/tampered-circuit-package.replay.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "circuit-browser/tampered-circuit-package.replay.stderr.txt",
+      "sha256": "4ecc1f73eb25c5821fedc63a7a588fcf6922306a07545d30adad4b19a7ff0d36",
+      "bytes": 56
+    },
+    {
+      "path": "public-control-tower/summary.json",
+      "sha256": "3fc37d37faed5df5193daf315f0729c66abfab29394d9ce3dc43a488073446ae",
+      "bytes": 73710
+    }
+  ],
+  "newBrowserTestsPerformed": false,
+  "newReplayExecutionsPerformed": false,
+  "newProviderRequests": 0,
+  "limitations": [
+    "This is the completed browser CI job for the published feature-branch source. It is not a hosted production acceptance for this SHA.",
+    "The public browser suite exercised a local static build, explicitly LOCAL_STATIC_BUILD / LOOPBACK_STATIC_SERVER; it does not establish hosted account linking or an operational Circuit server.",
+    "All Circuit observations in this artifact are SYNTHETIC_FIXTURE. No genuine Circuit account or Paper session was used.",
+    "This review verified the downloaded artifact hash/CRCs, source labels, complete retained JSON equality, safe retained fields and actual CI replay results. It did not repeat the browser tests or execute a new replay.",
+    "Only the allowlisted Circuit acceptance/package/replay/tamper files and public summary are retained here; screenshots and other suites were not extracted."
+  ]
+}

@@ -1,0 +1,3239 @@
+{
+  "schemaVersion": "aftercheck.circuit-f5-1-4-acceptance.v1",
+  "recordedDate": "2026-12-05",
+  "recordStatus": "VERIFIED_CONTROLLED_SOURCE_BOUND; GENUINE_PROVIDER_AND_OPERATIONAL_DEPLOYMENT_BLOCKED",
+  "recordingScope": "This record definitively qualifies the controlled implementation at c3a34bd406a87af398b80a7ef1719781afc7182a and tree 18a104a3a59cb5d209c42338152ad199b20cfbd7. Every historical capture keeps its original source, environment and result, including failures. A later documentation-only publication must pass its own required CI; it does not change these capture identities. Actual merge, subsequent static HTTPS delivery and operational deployment are recorded separately when observed and are not predicted here.",
+  "repository": "https://github.com/denchik37/aftercheck",
+  "implementationSourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+  "implementationTree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+  "implementationPullRequest": "https://github.com/denchik37/aftercheck/pull/57",
+  "implementationCommit": "https://github.com/denchik37/aftercheck/commit/c3a34bd406a87af398b80a7ef1719781afc7182a",
+  "finalQualification": {
+    "acceptedSourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+    "acceptedTree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+    "ciConclusion": "SUCCESS",
+    "ciEvidence": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+      "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+      "bytes": 3914,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "mergedSourceSha": null,
+    "staticDeliverySourceSha": null,
+    "operationalDeploymentSourceSha": null,
+    "status": "CONTROLLED_IMPLEMENTATION_ACCEPTED; GENUINE_PROVIDER_AND_OPERATIONAL_DEPLOYMENT_NOT_ACCEPTED",
+    "deliveryFieldScope": "Null merge and delivery fields are subsequent observations outside this pre-merge engineering acceptance. The separately recorded existing static 084cc9f checkpoint remains accepted."
+  },
+  "profile": "CIRCUIT_PARTNER_0_1_PAPER_OBSERVATION",
+  "apiVersion": "0.1",
+  "contractSha256": "16f238551bb96d0fc807f589f7103c7f28cce4058199346dcd3478e74b3c1746",
+  "knownSources": {
+    "verifiedPr52Head": "febfb1c0eec20875771cfb04f8ef5a4dac9af532",
+    "mergedPr52": "084cc9fa06682788384629e79c72d19c5449b3b2",
+    "preparedHostedCandidate": "2e6fa1512dd1b41a2faaa07cf88d81e7e1a91933",
+    "reviewedCombinedCandidate": "965442d5bbee409f82b730cb1c3175c025b66775",
+    "expandedPublicBrowserCandidate": "e61949caf5cbc8da09b1ae8ecce9da4efef7d790",
+    "publishedPr57Head": "670e3445ab77a5e06d02264daef8adcdab397515",
+    "verifiedPr52MergeCheckout": "b82e137bf394bde2707d127936f7dc7409a502bb",
+    "verifiedPr52Tree": "e8373f764123fc5b8da651ee0ff84497d2cfc149",
+    "verifiedPr57MergeCheckout": "70952deeda55fd133ca5630be04980c3e981a979",
+    "published": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+    "publishedTree": "cfb9e02de1a512121955b6f81ae8b2f2287f2309",
+    "equivalentLocal": "0f15c25621e9e3939cf919fbdbba14647cb771a6",
+    "previousPublished": "4cff5f8f4c21d2ce11a79b1a6d8620bec7cc1511",
+    "previousTree": "35d27fbd77ced28c52a7de2f8a41add12f387be1",
+    "previousLocal": "a75e3e13f27eda1a6d2bf64c1d5475c100c0b38a",
+    "namespace": "e58d6b52e694a801eff48378af83fd64ed3fec7d",
+    "registration": "f05becbfaac99698d019630c87701fd2f0bbd9b3",
+    "hold": "8e202f8d409290fbb0e6b6dece9325e49d1aac05",
+    "holdPg": "a5daef5f765d3c0e76d82f11d8b2df6ee230e38d",
+    "container": "822eb13492da91d7d74bd10cfcd937ec351090cd",
+    "historical": "670e3445ab77a5e06d02264daef8adcdab397515",
+    "static": "084cc9fa06682788384629e79c72d19c5449b3b2",
+    "sessionRecoveryRed": "292b43ece8b65c3573fcc29709fb2104a933d886",
+    "sessionRecoveryFixed": "181c28a1c1df488d92f7f8bac7bcd4a26eecca15",
+    "integratedRecoveryCandidate": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+    "publishedRecoveryCandidate": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+    "publishedRecoveryTree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+    "equivalentLocalRecoveryCandidate": "6b1756b9b4ef0f6bd4faae829515fd13c1000fbc"
+  },
+  "evidenceCatalog": {
+    "historicalAcceptance": {
+      "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+      "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+      "bytes": 78462,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "scope": "Immutable prior 670e344 engineering qualification. Its historical gate states remain unchanged.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "historicalCi": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+      "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+      "bytes": 5759,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "scope": "Completed historical push and PR verification, including controlled browser and local-EVM regressions.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "historicalBrowser": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/observation.json",
+      "sha256": "75f10a8c8cd57da4f6bc9e25528ba98d43d853c661ac0cd86525f020601dd59b",
+      "bytes": 8067,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "scope": "Controlled provider and local public-browser downloads, offline replay and tampered-package rejection.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "registration": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/production-registration.json",
+      "sha256": "40ab8c376661be6ca8f97e6fd717cf93b4f9dc02a6554622bef02047368d54e5",
+      "bytes": 3610,
+      "sourceSha": "f05becbfaac99698d019630c87701fd2f0bbd9b3",
+      "scope": "Nine unauthenticated public GETs; both correct client/redirect pairs accepted at the entry point, crossed pairs rejected. No authorization completion.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "hosting": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/do-control-plane-2026-12-05.json",
+      "sha256": "465d2c8da11d07061e94ad7012418fd802da2824e6d8ff3d8fddfcb46c59f5e8",
+      "bytes": 4986,
+      "sourceSha": null,
+      "scope": "Read-only control-plane observation and unsubmitted account-specific database quote; not a source-code execution.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "staticDelivery": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/main-084-public-delivery.json",
+      "sha256": "55179f06a9c50a8ce4c9e0d9bd8f993fb8da6eede1e481029be3ba4b00fcaeaf",
+      "bytes": 11324,
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "scope": "Accepted 084cc9f static HTTPS delivery; does not establish a deployed Circuit service.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "hold": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/outstanding-paper-hold-finding.json",
+      "sha256": "9256dae18a67a423591fee920d358673fcf84ec082384ce5a81215962419e1fa",
+      "bytes": 8327,
+      "sourceSha": "8e202f8d409290fbb0e6b6dece9325e49d1aac05",
+      "scope": "Sanitized exact-source failing and passing admission, cleanup, concurrency and PostgreSQL observations.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "namespaceBrowser": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/hosted-namespace-browser-e58d6b5.json",
+      "sha256": "9153355cf63afe43224c3318ef3f9ce7c6f65c80d3d54c531c2b49d58a8d48ed",
+      "bytes": 17275,
+      "sourceSha": "e58d6b52e694a801eff48378af83fd64ed3fec7d",
+      "scope": "Clean-source 25-check controlled browser capture with incompatible root assets. Referenced screenshot identities describe the original local capture; screenshot files are not included in this repository record.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "localQualification": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/local-combined-qualification.json",
+      "sha256": "e83a679879432e39a4a0cf95a13b66a8296e908af664b1552c1f6e30f0034b30",
+      "bytes": 2493,
+      "sourceSha": null,
+      "scope": "Sanitized local 979-check combined run, 134-check final Circuit run, type check and production dependency audit; each nested result preserves its source identity.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "containerObservation": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/container-37a57eb/observation.json",
+      "sha256": "e35e19d797b4b333fad07827e1c97c5ccb03f4971cd6a3d35dc648fba337dd18",
+      "bytes": 1104,
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "scope": "Actual CI archive identity, verified CRC/hash inventory and retained container artifacts; no registry push or deployment.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "containerQualification": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/container-37a57eb/qualification.json",
+      "sha256": "8cb8862ad7b1a82b7eb34da467c85fbdfb170f50964e0947126091f142f776e6",
+      "bytes": 1744,
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "scope": "Actual nine-check restricted image qualification. Local image configuration digest is explicitly not a registry manifest digest.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "containerContext": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/container-37a57eb/context.json",
+      "sha256": "c01bbdcbc1ab4ddf05f0585997a9ffd12174e90905f90ef4fa3c19bb2362cfff",
+      "bytes": 30723,
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "scope": "Pinned source-bound runtime, public asset and hosted-shell context manifest.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "heldCandidate": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/container-37a57eb/digitalocean-candidate.json",
+      "sha256": "0fdad08f351fd906a243177652801a933675d946d7c4137d19cf7afea2054a61",
+      "bytes": 5973,
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "scope": "Held additive DigitalOcean candidate. Unqualified deployment inputs remain unresolved; no resource was created.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "combinedBrowser": {
+      "path": null,
+      "sha256": "899e18f3dee43526fa0a2664fcd09d5765237dfabb361eeebcd73958ed2a7edd",
+      "bytes": 16128,
+      "sourceSha": "a75e3e13f27eda1a6d2bf64c1d5475c100c0b38a",
+      "scope": "Clean-source 23-check controlled hosted-browser capture before the asset namespace fix.",
+      "retention": "LOCAL_PRIVATE_ONLY_NOT_A_PUBLIC_REPOSITORY_FILE"
+    },
+    "containerTests": {
+      "path": null,
+      "sha256": "269cc394bcedb033b99f4d4e9d926598b65e6db42d66504fa0ccc24537ede727",
+      "bytes": 2319,
+      "sourceSha": "822eb13492da91d7d74bd10cfcd937ec351090cd",
+      "scope": "17 focused preparation/runtime/shell checks; no Docker execution in this local capture.",
+      "retention": "LOCAL_PRIVATE_ONLY_NOT_A_PUBLIC_REPOSITORY_FILE"
+    },
+    "audit": {
+      "path": null,
+      "sha256": "6c657c5a385d079e4ddec2132cc075f8b87659b038b4373786797d5bb7402927",
+      "bytes": null,
+      "sourceSha": "0f15c25621e9e3939cf919fbdbba14647cb771a6",
+      "scope": "Root-observed npm production dependency audit; 14 production dependencies and zero advisories. Not a comprehensive security audit.",
+      "retention": "LOCAL_PRIVATE_ONLY_NOT_A_PUBLIC_REPOSITORY_FILE"
+    },
+    "publishedBrowserObservation": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/browser-37a57eb/observation.json",
+      "sha256": "477001f7e7ae41d85f53a40f1b8b8c7b809748afedc34ff82d3a65df812b5524",
+      "bytes": 3147,
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "scope": "Actual failed published-source browser job, preserving preceding successful suites and the original archive identity. Screenshot files are not included in the repository subset.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "publishedNativeFailure": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/browser-37a57eb/circuit-hosted-browser/acceptance.json",
+      "sha256": "e1b3e93212da50363fbd96568c5657c28425b44b5f04b0a35f1afa1d3f26ff80",
+      "bytes": 12542,
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "scope": "Actual native browser FAIL after 16 completed checks. Recorded stage is the last completed check; the following recovery login never dispatched a second POST /api/login.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "publishedStandaloneBrowser": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/browser-37a57eb/circuit-browser/acceptance.json",
+      "sha256": "b6a54d27d1371ef458bb180c91a7bb50975409ebfb0d00a01f713f75c9cb1839",
+      "bytes": 6941,
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "scope": "33 standalone Circuit checks passed in the same failed combined browser job, including genuine browser download, kernel-network-denied replay and tampered-package rejection against synthetic observations.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "publishedPublicBrowser": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/browser-37a57eb/public-control-tower/summary.json",
+      "sha256": "ba587e4d6f39bff3ccbb49e1612cd46e5a1e4b9b3c07ae4eeb5824acc63a71d3",
+      "bytes": 73710,
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "scope": "389 local public-build checks and 14 native downloads/replays passed before the separate native Circuit failure. This is not a new public HTTPS release.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "sessionRecoveryRed": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/session-recovery/red-292b43e.json",
+      "sha256": "b03dbf4d60726de77c91729fae860d1dcb3574bdd959f35574d5b81b77412cfb",
+      "bytes": 12558,
+      "sourceSha": "292b43ece8b65c3573fcc29709fb2104a933d886",
+      "scope": "Clean test-only delayed-session regression FAIL after 15 completed checks against unchanged 37a57e product code. Busy state was not rendered while the session GET was held.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "sessionRecoveryFixed": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/session-recovery/fixed-181c28a.json",
+      "sha256": "afa9769654afe31446547bb2436f6e8ad32ff24ee93f58988ae930c617f26eab",
+      "bytes": 17495,
+      "sourceSha": "181c28a1c1df488d92f7f8bac7bcd4a26eecca15",
+      "scope": "Clean isolated fixed-source controlled browser PASS with 28 checks. No genuine provider activity. Referenced screenshots describe the original capture and are not included in this repository record.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "sessionRecoveryRetention": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/session-recovery/retention.json",
+      "sha256": "43507836be671962afe718e314d54df55dd88a578162e1882040ab7ee6d428d2",
+      "bytes": 2725,
+      "sourceSha": null,
+      "scope": "Sanitized source-specific red/fixed capture retention, exact invocation commands and scope limits. Original screenshot images remain outside the repository.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "c3TestObservation": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/test-observation.json",
+      "sha256": "869c0543b2a7daa97d6a0b728d156efdfa1ac9998728b4ca9119b4a63760a22a",
+      "bytes": 3187,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "Actual c3a34bd test job and verified original archive; root and real PostgreSQL result counts and exact commands. Complete workflow and browser/EVM jobs are separate.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "c3ContainerQualification": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-qualification.json",
+      "sha256": "15fb451fbca92d621021c7331aaf7de8dfb417d56113674a1b4f62d7d72f98e2",
+      "bytes": 1744,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "Actual restricted Docker image qualification: all nine checks true, UID 1000, read-only and network denied. Local configuration digest is not a registry manifest digest.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "c3ContainerContext": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-context.json",
+      "sha256": "cac190089b3349cc0f2871ee5bfd28cc82fe71a97676ee8d7ca641dcfdccf247",
+      "bytes": 30723,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "Exact c3a34bd source-bound runtime, static asset and hosted-shell manifest; actual built artifact identity.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "c3HeldCandidate": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/digitalocean-candidate.json",
+      "sha256": "5d4956aeceebacfd127c0bedf507f3e33ecafd173323fa4a85d7fabb64e5df69",
+      "bytes": 5973,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "Held additive resource candidate. No registry publication, resource creation or operational deployment.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "c3BrowserObservation": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+      "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+      "bytes": 4793,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "c3StandaloneBrowser": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/acceptance.json",
+      "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+      "bytes": 6941,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "33 controlled standalone Circuit checks including actual browser export, network-denied replay and tampered-package rejection.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "c3NativeBrowser": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-hosted-browser/acceptance.json",
+      "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+      "bytes": 17495,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "28 native hosted-shell checks including deterministic held-read recovery, pinned asset isolation and private session cleanup. Screenshot identities refer to the original archive; images are not included here.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "c3PublicBrowser": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/public-control-tower/summary.json",
+      "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+      "bytes": 73709,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "389 local public-build checks with 14 downloads/replays. This is not a DigitalOcean HTTPS release.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "c3PortablePackage": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/circuit-browser-package.json",
+      "sha256": "cef13b07b09ca3ac31665e35c52c78516873f930da405f1123f91aeeb3ea179a",
+      "bytes": 12225,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "Actual controlled browser export with explicit SYNTHETIC_FIXTURE provenance, no linked wallets, financial-policy UNKNOWN and no execution or capital reservation.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "c3CombinedAcceptance": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+      "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+      "bytes": 3914,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "c3RegressionObservation": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/regression-observation.json",
+      "sha256": "893fbe8d33bfaf174cee0cf0651edc4c0533b8206ec8fb061dd6a3fe4209ef87",
+      "bytes": 2748,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "Actual current-source disposable local-EVM regression with original archive identity and independent financial expectations; not Circuit execution.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "c3LocalEvmTower": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/local-evm-control-tower.json",
+      "sha256": "06263dedc3d21cf8531773f87d6bf45dfbedd83b5ad539ca621eb3f67050b51f",
+      "bytes": 41804,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "279 actual local-EVM Control Tower browser checks and 11 downloads; original summary retained.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "c3LocalEvmAgents": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/local-evm-agent-skill.json",
+      "sha256": "98babe24a6b545a9e9e4cc1ee991030960c9c56130726b014cf0f097cc37d2f9",
+      "bytes": 9018,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "100 actual native reference-agent tool browser checks on disposable local EVM; no genuine Circuit agent compliance.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    }
+  },
+  "executions": {
+    "registration": {
+      "sourceSha": "f05becbfaac99698d019630c87701fd2f0bbd9b3",
+      "commands": [
+        "python3 scripts/circuit-public-probe.py"
+      ],
+      "actualExecutionResult": "Correct development and production client/redirect pairs returned 302 to Circuit; both crossed pairs returned 400 invalid_request; invalid client returned 400 invalid_client. Four official interface sources also returned 200. Nine unauthenticated GETs, no redirect following, authorization code exchange or Paper session.",
+      "independentExpectedResult": "Accept only the registered client/redirect pairs at the public entry point and reject cross-pair and invalid-client controls.",
+      "environment": "LIVE_UNAUTHENTICATED_OFFICIAL_ENDPOINTS",
+      "evidenceRefs": [
+        "registration"
+      ],
+      "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47555508912",
+      "ciJobId": 145784717982,
+      "conclusion": "SUCCESS"
+    },
+    "namespaceBrowser": {
+      "sourceSha": "e58d6b52e694a801eff48378af83fd64ed3fec7d",
+      "commands": [
+        "npm run build:public",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --chromium /tmp/chromium --out output/circuit-hosted-browser-isolated-e58d6b5"
+      ],
+      "actualExecutionResult": "25 browser checks passed on a clean source with deliberately incompatible public-root assets active throughout. Callback, native Agents/Operations/Activity, private-state expiry, fresh session revision zero, cleanup, mobile layout and root-asset isolation passed; zero browser script errors or unexpected origins.",
+      "independentExpectedResult": "The authenticated native UI must use only its pinned /circuit/ asset graph and session-owned observations while preserving the separately retained treasury and public replay boundary.",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM",
+      "evidenceRefs": [
+        "namespaceBrowser"
+      ],
+      "commandScope": "Actual invocation confirmed by the executing reviewer: npm run build:public followed by the stated python3 command using /tmp/chromium.",
+      "conclusion": "SUCCESS",
+      "counts": {
+        "pass": 25,
+        "fail": 0
+      },
+      "providerAuthenticatedRequests": 0,
+      "genuinePaperSessions": 0
+    },
+    "combinedBrowser": {
+      "sourceSha": "a75e3e13f27eda1a6d2bf64c1d5475c100c0b38a",
+      "commands": [
+        "npm run build:public",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --chromium /tmp/chromium --out output/circuit-hosted-browser-a75e3e1"
+      ],
+      "actualExecutionResult": "23 browser checks passed on a clean combined source before the namespace fix; source tree equals published 4cff5f8. This does not qualify the later namespace by itself.",
+      "independentExpectedResult": "Native provider views, session loss, owner cleanup and retained treasury boundaries work together.",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM",
+      "evidenceRefs": [
+        "combinedBrowser"
+      ],
+      "commandScope": "Actual invocation confirmed by the executing reviewer: npm run build:public followed by the stated python3 command using /tmp/chromium.",
+      "conclusion": "SUCCESS",
+      "counts": {
+        "pass": 23,
+        "fail": 0
+      }
+    },
+    "paperHold": {
+      "sourceSha": "8e202f8d409290fbb0e6b6dece9325e49d1aac05",
+      "commands": [
+        "npm run test:circuit",
+        "npm run typecheck"
+      ],
+      "actualExecutionResult": "122 Circuit tests and type checking passed. Earlier five new admission tests failed before the fix; a separate original-owner terminal-GET cleanup regression also failed before its fix. The sanitized finding retains their exact source and overlay identities.",
+      "independentExpectedResult": "No new Paper start while a durable prior start lacks confirmed cleanup; admission is atomic and persistent, and a fresh operator receives no prior stop authority.",
+      "environment": "CONTROLLED_SQLITE_AND_SYNTHETIC_UPSTREAM",
+      "evidenceRefs": [
+        "hold"
+      ],
+      "conclusion": "SUCCESS",
+      "counts": {
+        "pass": 122,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "paperHoldPg": {
+      "sourceSha": "a5daef5f765d3c0e76d82f11d8b2df6ee230e38d",
+      "commands": [
+        "node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-concurrency=1 scripts/circuit/postgres.test.mjs"
+      ],
+      "actualExecutionResult": "13 PostgreSQL 17.12 checks passed using a verified local test CA; untrusted TLS was rejected. The tested ledger and PostgreSQL test files were unchanged at the final isolated hold commit.",
+      "independentExpectedResult": "Concurrent transactions cannot admit another start while outstanding exposure remains; durable authority and TLS checks fail closed.",
+      "environment": "DISPOSABLE_NATIVE_POSTGRESQL_17_12_LOOPBACK",
+      "evidenceRefs": [
+        "hold"
+      ],
+      "conclusion": "SUCCESS",
+      "counts": {
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "containerPreparation": {
+      "sourceSha": "822eb13492da91d7d74bd10cfcd937ec351090cd",
+      "commands": [
+        "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/circuit-container.test.mjs test/circuit-hosted-build.test.mjs test/circuit-hosted-shell.test.mjs"
+      ],
+      "actualExecutionResult": "17 focused checks passed. The allowlisted context was generated and verified, but this local execution did not build or run Docker. A mistyped source-SHA invocation was rejected before output and corrected without a code change.",
+      "independentExpectedResult": "Reject dirty or mismatched source, unreviewed runtime files, dependency overlays and deploy-ready claims; preserve a held, nondeployable resource candidate.",
+      "environment": "LOCAL_PREPARATION_ONLY",
+      "evidenceRefs": [
+        "containerTests"
+      ],
+      "conclusion": "SUCCESS",
+      "counts": {
+        "pass": 17,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "priorPublishedCiTest": {
+      "sourceSha": "4cff5f8f4c21d2ce11a79b1a6d8620bec7cc1511",
+      "commands": [
+        "node scripts/circuit/container-ci.mjs",
+        "node scripts/circuit/postgres-ci.mjs",
+        "npm run verify"
+      ],
+      "actualExecutionResult": "Test job 145792445839 succeeded: actual Docker image verification, 13 PostgreSQL checks and 979 root checks passed. Other jobs and the complete workflow were still pending at this observation.",
+      "independentExpectedResult": "The container must actually build and run with its restricted runtime; real disposable PostgreSQL and the complete root suite must pass at the published source.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_DOCKER_POSTGRESQL_AND_TESTS",
+      "evidenceRefs": [],
+      "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47557962886",
+      "ciJobId": 145792445839,
+      "conclusion": "SUCCESS",
+      "conclusionScope": "TEST_JOB_ONLY",
+      "evidencePending": {
+        "sanitizedJobRecord": null,
+        "artifactId": null,
+        "artifactSha256": null
+      }
+    },
+    "currentLocal": {
+      "sourceSha": "0f15c25621e9e3939cf919fbdbba14647cb771a6",
+      "commands": [
+        "npm run test:circuit",
+        "npm run typecheck"
+      ],
+      "actualExecutionResult": "134 Circuit checks and type checking passed on clean 0f15c25, whose Git tree equals the published 37a57e tree. This does not establish completion of all final CI jobs.",
+      "independentExpectedResult": "The combined namespace, session, ledger, container and narrow adapter changes pass the applicable Circuit suite and type checks.",
+      "environment": "LOCAL_CONTROLLED",
+      "evidenceRefs": [
+        "localQualification"
+      ],
+      "conclusion": "SUCCESS",
+      "counts": {
+        "pass": 134,
+        "fail": 0,
+        "skipped": 0
+      },
+      "logSha256": "04ee293035a2fa4fbc45be41c7fde66ffb0ad00b89eb5716aaf46d0cc97d5acc"
+    },
+    "productionAudit": {
+      "sourceSha": "0f15c25621e9e3939cf919fbdbba14647cb771a6",
+      "commands": [
+        "npm audit --omit=dev --ignore-scripts --json"
+      ],
+      "actualExecutionResult": "Audit completed with zero advisories for the 14 production dependencies. Source tree equals published 37a57e.",
+      "independentExpectedResult": "Inspect the actual locked production dependency graph and retain the result without extending it into an audit or protection claim.",
+      "environment": "LOCAL_PACKAGE_AUDIT",
+      "evidenceRefs": [
+        "audit",
+        "localQualification"
+      ],
+      "conclusion": "SUCCESS"
+    },
+    "historicalRegression": {
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "commands": [
+        "npm run verify",
+        "npm run demo --prefix scripts/outcome-local-evm",
+        "npm run demo:capital -- --output output/capital-demo",
+        "npm run test:tower",
+        "npm run test:agent-skill",
+        "python3 scripts/test-control-tower.py --out output/control-tower-browser",
+        "python3 scripts/agent-skill/browser.py --out output/agent-skill-browser",
+        "python3 scripts/test-public-control-tower.py --expected-revision 670e3445ab77a5e06d02264daef8adcdab397515 --out output/public-control-tower"
+      ],
+      "actualExecutionResult": "Historical completed CI passed 955 root checks, 11 Docker PostgreSQL checks, 33 Circuit browser checks, 389 local public-browser checks with 14 downloads/replays, 279 local-EVM browser checks with 11 downloads and 100 agent-tool browser checks. Original source identities and evidence remain unchanged.",
+      "independentExpectedResult": "Existing F1-F4 mechanisms, deterministic replay and the historical inspector retain their independent regression gates.",
+      "environment": "HISTORICAL_GITHUB_ACTIONS_CONTROLLED_AND_LOCAL_EVM",
+      "evidenceRefs": [
+        "historicalCi",
+        "historicalBrowser"
+      ],
+      "conclusion": "SUCCESS",
+      "ciRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ]
+    },
+    "publishedBrowserFailure": {
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "commands": [
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser"
+      ],
+      "commandScope": "CI invoked the workflow-selected Python interpreter; python3 denotes the equivalent invocation.",
+      "actualExecutionResult": "Native browser FAIL after 16 completed checks. Its stage field names expired_private_activity_not_retained_as_current, the last completed check. The next recovery login did not dispatch a second POST /api/login. No script error or unexpected origin was observed. Standalone Circuit and public-build browser suites had passed before this failure.",
+      "independentExpectedResult": "An enabled recovery login must submit exactly once; a pending session read must visibly disable controls until it settles. A busy guard may not silently discard a user action offered by the UI.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM",
+      "evidenceRefs": [
+        "publishedBrowserObservation",
+        "publishedNativeFailure"
+      ],
+      "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47558494326",
+      "ciJobId": 145795399110,
+      "conclusion": "FAILURE",
+      "completedChecksBeforeFailure": 16,
+      "providerAuthenticatedRequests": 0,
+      "genuinePaperSessions": 0
+    },
+    "publishedPassingBrowserSuites": {
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "commands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "python3 scripts/test-public-control-tower.py --expected-revision 37a57eba90a02f92227e9bec7eed3d09474045ab --out output/public-control-tower"
+      ],
+      "commandScope": "CI used the workflow-selected Python interpreter and exact checked-out revision.",
+      "actualExecutionResult": "33 standalone Circuit browser checks and 389 local public-build checks passed, with 14 native downloads/replays plus separate Circuit export/replay and tamper rejection. The later native Circuit suite failed; these successful preceding suites do not turn the browser job into a pass.",
+      "independentExpectedResult": "Standalone provider evidence and public retained replay must pass independently and remain distinct from authenticated native session behavior.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+      "evidenceRefs": [
+        "publishedBrowserObservation",
+        "publishedStandaloneBrowser",
+        "publishedPublicBrowser"
+      ],
+      "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47558494326",
+      "ciJobId": 145795399110,
+      "conclusion": "SUCCESS",
+      "conclusionScope": "TWO_PRECEDING_SUITES_ONLY; OVERALL_BROWSER_JOB_FAILED"
+    },
+    "sessionRecoveryRed": {
+      "sourceSha": "292b43ece8b65c3573fcc29709fb2104a933d886",
+      "productionBaselineSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "commands": [
+        "npm run build:public",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --chromium /tmp/chromium --out output/circuit-recovery-delayed-red"
+      ],
+      "commandScope": "Actual invocation commands recorded by the executing reviewer in the retained recovery evidence note.",
+      "actualExecutionResult": "FAIL after 15 completed checks at operator_session_recovery_controls. A deliberately held GET /api/session left the visible login enabled and aria-busy unset. This commit changes only the test harness; product code remains the 37a57e baseline.",
+      "independentExpectedResult": "While the exact next session read is held, aria-busy is true and both login input and submit are disabled; after explicit response release they become usable.",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM_WITH_DETERMINISTIC_HELD_SESSION_GET",
+      "evidenceRefs": [
+        "sessionRecoveryRed",
+        "sessionRecoveryRetention"
+      ],
+      "conclusion": "FAILURE",
+      "completedChecksBeforeFailure": 15,
+      "providerAuthenticatedRequests": 0,
+      "genuinePaperSessions": 0
+    },
+    "sessionRecoveryFixed": {
+      "sourceSha": "181c28a1c1df488d92f7f8bac7bcd4a26eecca15",
+      "parentRedSourceSha": "292b43ece8b65c3573fcc29709fb2104a933d886",
+      "commands": [
+        "npm run build:public",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --chromium /tmp/chromium --out output/circuit-recovery-delayed-fixed",
+        "npm run check:circuit"
+      ],
+      "commandScope": "Actual invocation commands recorded by the executing reviewer in the retained recovery evidence note.",
+      "actualExecutionResult": "28 controlled browser checks passed on the clean fixed source; check:circuit also passed. The deliberately held session GET visibly disables login; explicit release re-enables it and the subsequent recovery submits exactly once. Existing session-epoch cleanup, revision-zero, asset isolation, no-provider-read, financial boundaries and mobile checks remain. No timeout or retry was relaxed.",
+      "independentExpectedResult": "Render the existing busy state before awaiting session reads or login, prevent offered-but-ignored input, and retain all existing ownership, request-budget, evidence and financial constraints.",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM_WITH_DETERMINISTIC_HELD_SESSION_GET",
+      "evidenceRefs": [
+        "sessionRecoveryFixed",
+        "sessionRecoveryRetention"
+      ],
+      "conclusion": "SUCCESS",
+      "counts": {
+        "pass": 28,
+        "fail": 0
+      },
+      "providerAuthenticatedRequests": 0,
+      "genuinePaperSessions": 0,
+      "scopeLimitation": "This isolated capture qualifies only 181c28a. Integrated-source CI had not yet run at that capture; its later successful c3a34bd qualification is recorded separately. Neither capture establishes a release or genuine provider operation."
+    },
+    "published37CiTest": {
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "commands": [
+        "node scripts/circuit/container-ci.mjs",
+        "node scripts/circuit/postgres-ci.mjs",
+        "npm run verify"
+      ],
+      "actualExecutionResult": "Test job 145794104020 succeeded: 980 root checks and 13 real PostgreSQL checks passed with zero failures or skips; the actual Docker image passed all nine verification checks. The complete push workflow subsequently failed its separate native browser gate; this successful test job does not override that failure.",
+      "independentExpectedResult": "The published source must build and verify its actual restricted image and pass real disposable PostgreSQL and the complete root suite.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_DOCKER_POSTGRESQL_AND_TESTS",
+      "evidenceRefs": [
+        "containerObservation",
+        "containerQualification",
+        "containerContext",
+        "heldCandidate"
+      ],
+      "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47558494326",
+      "ciJobId": 145794104020,
+      "conclusion": "SUCCESS",
+      "conclusionScope": "TEST_JOB_ONLY",
+      "verificationArtifact": {
+        "id": 15949575373,
+        "name": "verification-47558494326-1",
+        "bytes": 1711480,
+        "sha256": "1310d82726683bfce587c80e86b06a009b5ad6fdab729d662224a924b56f78b4",
+        "retainedSanitizedEvidence": "docs/circuit/evidence/2026-12-05-continuation/container-37a57eb/observation.json"
+      }
+    },
+    "currentPublishedCiTest": {
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "commands": [
+        "node scripts/circuit/container-ci.mjs",
+        "node scripts/circuit/postgres-ci.mjs",
+        "npm run verify",
+        "npm run demo",
+        "node scripts/check-public-example-inspection.mjs output/demo/pass",
+        "npm run demo:outcomes",
+        "npm run cre:demo",
+        "npm run demo:conformance"
+      ],
+      "actualExecutionResult": "Actual c3a34bd test job passed 980 root checks and 13 real PostgreSQL checks with zero failures or skips; the actual Docker image passed all nine verification checks. Browser, local-EVM and both push/PR workflows subsequently completed successfully at this source context.",
+      "independentExpectedResult": "The exact published source builds and verifies the restricted image, rejects missing configuration and untrusted TLS, preserves atomic ledger admission and passes financial, inspector, replay and Circuit regressions.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_NO_PROVIDER_ACCOUNT",
+      "evidenceRefs": [
+        "c3TestObservation",
+        "c3ContainerQualification",
+        "c3ContainerContext",
+        "c3HeldCandidate"
+      ],
+      "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+      "ciJobId": 145799422928,
+      "conclusion": "SUCCESS",
+      "conclusionScope": "RECORDED_JOB_SUCCESS; COMPLETE_CURRENT_WORKFLOW_SUCCESS",
+      "verificationArtifact": {
+        "id": 15949457650,
+        "name": "verification-47560187822-1",
+        "sha256": "5639702cbc36e0e1a010586fcdfc482fddb0c051bcf400bb83ec0a4341b82cf3",
+        "bytes": 1711462,
+        "entries": 142,
+        "crcVerified": true
+      }
+    },
+    "published37Sdk": {
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "commands": [
+        "node scripts/check-circuit-advisory-sdk.mjs --fetch-public"
+      ],
+      "actualExecutionResult": "Public SDK type-check workflow 47558494341 succeeded. This checks documented types, not a deployed agent, provider runtime behavior, callback delivery or live decision consumption.",
+      "independentExpectedResult": "The bounded advisory sample remains compatible with the fetched and pinned public SDK types.",
+      "environment": "PUBLIC_SDK_TYPECHECK_ONLY",
+      "evidenceRefs": [],
+      "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47558494341",
+      "conclusion": "SUCCESS",
+      "evidencePending": {
+        "sanitizedJobRecord": null,
+        "artifactId": null,
+        "artifactSha256": null
+      }
+    },
+    "currentSdk": {
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "commands": [
+        "node scripts/check-circuit-advisory-sdk.mjs --fetch-public"
+      ],
+      "actualExecutionResult": "SDK workflow 47560187781, job 145799422623, succeeded at the published c3a34bd source. No provider runtime, deployed agent or live decision consumption is established.",
+      "independentExpectedResult": "The bounded advisory sample remains compatible with current fetched public SDK types.",
+      "environment": "PUBLIC_SDK_TYPECHECK_ONLY",
+      "evidenceRefs": [
+        "c3CombinedAcceptance"
+      ],
+      "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187781",
+      "ciJobId": 145799422623,
+      "conclusion": "SUCCESS"
+    },
+    "currentControlledBrowser": {
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "commands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "node scripts/build-public-release.mjs",
+        "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser"
+      ],
+      "actualExecutionResult": "Actual c3a34bd browser job succeeded: 33 standalone Circuit checks, 28 native hosted-shell checks and 389 local public-build checks; 14 native downloads/replays plus separate Circuit package replay and tampered-package rejection. No browser script errors. Native recovery uses the deterministic held-read regression. Fresh desktop and mobile captures were visually reviewed; footer order, cleared private observations and synthetic labels were confirmed.",
+      "independentExpectedResult": "Secure controlled callback/session handling, original-owner Paper controls, native private-state and pinned-asset isolation, exactly one recovery login, accurate UNKNOWN/UNSUPPORTED findings, offline portable replay and preserved retained treasury all pass at the published source.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+      "evidenceRefs": [
+        "c3BrowserObservation",
+        "c3StandaloneBrowser",
+        "c3NativeBrowser",
+        "c3PublicBrowser"
+      ],
+      "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+      "ciJobId": 145800782332,
+      "conclusion": "SUCCESS",
+      "conclusionScope": "RECORDED_JOB_SUCCESS; COMPLETE_CURRENT_WORKFLOW_SUCCESS",
+      "verificationArtifact": {
+        "id": 15949808744,
+        "name": "browser-47560187822-1",
+        "sha256": "a8013fdba10acd879b0319252c996b050113db6015b382f65dd70eba1d2175b0",
+        "bytes": 44597754,
+        "entries": 841,
+        "crcVerified": true
+      },
+      "providerAuthenticatedRequests": 0,
+      "genuinePaperSessions": 0
+    },
+    "currentLocalEvm": {
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "commands": [
+        "npm run demo --prefix scripts/outcome-local-evm",
+        "npm run demo:capital -- --output output/capital-demo",
+        "npm run test:tower",
+        "npm run test:agent-skill",
+        "python3 scripts/test-control-tower.py --out output/control-tower-browser",
+        "python3 scripts/agent-skill/browser.py --out output/agent-skill-browser"
+      ],
+      "actualExecutionResult": "Actual c3a34bd local-EVM job succeeded: all existing financial and local execution regression steps passed; Control Tower browser completed 279 checks and 11 downloads; native reference-agent tool browser completed 100 checks. Public-chain transactions and genuine Circuit activity remain zero.",
+      "independentExpectedResult": "Preserve immutable owner policy, exact prepared-action verification, independently expected raw quantities, actual disposable local execution binding, cooperative native capital responses and deterministic downloaded evidence replay.",
+      "environment": "GITHUB_ACTIONS_DISPOSABLE_LOOPBACK_EVM",
+      "evidenceRefs": [
+        "c3RegressionObservation",
+        "c3LocalEvmTower",
+        "c3LocalEvmAgents"
+      ],
+      "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+      "ciJobId": 145800782390,
+      "conclusion": "SUCCESS",
+      "verificationArtifact": {
+        "id": 15949763993,
+        "name": "outcome-evm-47560187822-1",
+        "sha256": "55f6f306255c5beb1cb24d3108cb7c2bd58bb2f6f001a851a020e21a53921d0c",
+        "bytes": 16727263,
+        "entries": 359,
+        "crcVerified": true
+      },
+      "providerAuthenticatedRequests": 0,
+      "genuinePaperSessions": 0,
+      "publicChainTransactions": 0
+    }
+  },
+  "ci": {
+    "previousTestJob": {
+      "sourceSha": "4cff5f8f4c21d2ce11a79b1a6d8620bec7cc1511",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47557962886",
+      "jobId": 145792445839,
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "scope": "TEST_JOB_ONLY; WORKFLOW_CONCLUSION_NOT_OBSERVED",
+      "evidence": null
+    },
+    "snapshotLimitation": "Current c3a34bd push and PR workflows completed successfully. Test, browser and local-EVM jobs pass within controlled scope; feature-branch delivery was skipped. Earlier failure records remain unchanged. No merge, subsequent public release or genuine provider operation is inferred.",
+    "finalIntegratedRecovery": {
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "evidence": {
+        "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+        "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+        "bytes": 3914,
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+        "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+      }
+    },
+    "published37Push": {
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47558494326",
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "FAILURE",
+      "evidence": {
+        "path": "docs/circuit/evidence/2026-12-05-continuation/browser-37a57eb/observation.json",
+        "sha256": "477001f7e7ae41d85f53a40f1b8b8c7b809748afedc34ff82d3a65df812b5524",
+        "bytes": 3147,
+        "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+        "scope": "Actual failed published-source browser job, preserving preceding successful suites and the original archive identity. Screenshot files are not included in the repository subset.",
+        "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+      },
+      "scope": "Published 37a57e push: test and local-EVM jobs succeeded, native browser job failed, delivery skipped."
+    },
+    "published37PullRequest": {
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47558498193",
+      "statusAtObservation": "COMPLETED",
+      "mergeCheckoutSha": null,
+      "conclusion": "SUCCESS",
+      "evidence": null,
+      "scope": "PR workflow for the same head succeeded, demonstrating timing variability; it does not override the failed push or deterministic red regression. Exact merge-checkout identity is not retained in this historical observation."
+    },
+    "published37Sdk": {
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47558494341",
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "scope": "PUBLIC_TYPES_ONLY",
+      "evidence": null
+    },
+    "published37TestJob": {
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47558494326",
+      "jobId": 145794104020,
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "scope": "TEST_JOB_ONLY; PUBLISHED_37_PUSH_WORKFLOW_FAILED_BROWSER_GATE",
+      "verificationArtifact": {
+        "id": 15949575373,
+        "name": "verification-47558494326-1",
+        "bytes": 1711480,
+        "sha256": "1310d82726683bfce587c80e86b06a009b5ad6fdab729d662224a924b56f78b4",
+        "retainedSanitizedEvidence": "docs/circuit/evidence/2026-12-05-continuation/container-37a57eb/observation.json"
+      },
+      "evidence": null
+    },
+    "published37BrowserJob": {
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47558494326",
+      "jobId": 145795399110,
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "FAILURE",
+      "evidence": {
+        "path": "docs/circuit/evidence/2026-12-05-continuation/browser-37a57eb/observation.json",
+        "sha256": "477001f7e7ae41d85f53a40f1b8b8c7b809748afedc34ff82d3a65df812b5524",
+        "bytes": 3147,
+        "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+        "scope": "Actual failed published-source browser job, preserving preceding successful suites and the original archive identity. Screenshot files are not included in the repository subset.",
+        "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+      }
+    },
+    "published37EvmJob": {
+      "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47558494326",
+      "jobId": 145795399113,
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "counts": null,
+      "evidence": null
+    },
+    "published37PullRequestBrowserJob": {
+      "headSourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47558498193",
+      "jobId": 145795435979,
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "mergeCheckoutSha": null,
+      "evidence": null,
+      "limitation": "This successful timing-dependent run is not accepted as a substitute for the failed push and new deterministic recovery regression."
+    },
+    "currentPush": {
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "evidence": {
+        "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+        "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+        "bytes": 3914,
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+        "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+      }
+    },
+    "currentPullRequest": {
+      "headSourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47560191535",
+      "statusAtObservation": "COMPLETED",
+      "mergeCheckoutSha": null,
+      "conclusion": "SUCCESS",
+      "evidence": {
+        "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+        "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+        "bytes": 3914,
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+        "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+      },
+      "scope": "Successful PR-head context. Exact-source artifacts retained here come from the push checkout at c3a34bd; a separate PR merge-checkout identity is not asserted."
+    },
+    "currentTestJob": {
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+      "jobId": 145799422928,
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "scope": "TEST_JOB_SUCCESS; COMPLETE_CURRENT_WORKFLOW_SUCCESS",
+      "evidence": {
+        "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/test-observation.json",
+        "sha256": "869c0543b2a7daa97d6a0b728d156efdfa1ac9998728b4ca9119b4a63760a22a",
+        "bytes": 3187,
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "scope": "Actual c3a34bd test job and verified original archive; root and real PostgreSQL result counts and exact commands. Complete workflow and browser/EVM jobs are separate.",
+        "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+      },
+      "verificationArtifact": {
+        "id": 15949457650,
+        "name": "verification-47560187822-1",
+        "sha256": "5639702cbc36e0e1a010586fcdfc482fddb0c051bcf400bb83ec0a4341b82cf3",
+        "bytes": 1711462,
+        "entries": 142,
+        "crcVerified": true
+      }
+    },
+    "currentBrowserJob": {
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+      "jobId": 145800782332,
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "evidence": {
+        "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+        "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+        "bytes": 4793,
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+        "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+      },
+      "verificationArtifact": {
+        "id": 15949808744,
+        "name": "browser-47560187822-1",
+        "sha256": "a8013fdba10acd879b0319252c996b050113db6015b382f65dd70eba1d2175b0",
+        "bytes": 44597754,
+        "entries": 841,
+        "crcVerified": true
+      }
+    },
+    "currentEvmJob": {
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+      "jobId": 145800782390,
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "evidence": {
+        "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/regression-observation.json",
+        "sha256": "893fbe8d33bfaf174cee0cf0651edc4c0533b8206ec8fb061dd6a3fe4209ef87",
+        "bytes": 2748,
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "scope": "Actual current-source disposable local-EVM regression with original archive identity and independent financial expectations; not Circuit execution.",
+        "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+      },
+      "verificationArtifact": {
+        "id": 15949763993,
+        "name": "outcome-evm-47560187822-1",
+        "sha256": "55f6f306255c5beb1cb24d3108cb7c2bd58bb2f6f001a851a020e21a53921d0c",
+        "bytes": 16727263,
+        "entries": 359,
+        "crcVerified": true
+      }
+    },
+    "currentSdk": {
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47560187781",
+      "jobId": 145799422623,
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "scope": "PUBLIC_SDK_TYPECHECK_ONLY",
+      "evidence": {
+        "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+        "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+        "bytes": 3914,
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+        "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+      }
+    },
+    "currentOptionalCre": {
+      "headSourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47560191806",
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "mergeCheckoutSha": null,
+      "scope": "OPTIONAL_EXISTING_CRE_WORKFLOW; NOT_CIRCUIT_LIVE_QUALIFICATION",
+      "evidence": {
+        "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+        "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+        "bytes": 3914,
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+        "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+      }
+    },
+    "currentPublicDeliveryJob": {
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "run": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+      "jobId": 145803208115,
+      "statusAtObservation": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "reason": "Feature-branch workflow; public delivery requires subsequent main qualification.",
+      "evidence": {
+        "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+        "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+        "bytes": 3914,
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+        "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+      }
+    }
+  },
+  "providerBudget": {
+    "authenticatedRequestsUsed": 0,
+    "maximumRequests": 60,
+    "genuinePaperSessionsStarted": 0,
+    "maximumPaperSessions": 2,
+    "scope": "Same authoritative qualification grant across environments; no reset, duplicate grant or lost-ownership reassociation. Public GETs are separately classified.",
+    "currentRegistrationProbeUnauthenticatedGets": 9
+  },
+  "registration": {
+    "status": "PUBLIC_ENTRY_ACCEPTED_BOTH_EXACT_PAIRS",
+    "development": {
+      "clientId": "control-tower",
+      "configuredDisplayName": "Control Tower",
+      "returnUrl": "http://127.0.0.1:4173/circuit/linked"
+    },
+    "production": {
+      "clientId": "control-tower-prod1",
+      "configuredDisplayName": "Control Tower Production-1",
+      "returnUrl": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app/circuit/linked"
+    },
+    "displayNameScope": "Configured names; no genuine approval-screen capture retained.",
+    "authorizationCompleted": false,
+    "evidence": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/production-registration.json",
+      "sha256": "40ab8c376661be6ca8f97e6fd717cf93b4f9dc02a6554622bef02047368d54e5",
+      "bytes": 3610,
+      "sourceSha": "f05becbfaac99698d019630c87701fd2f0bbd9b3",
+      "scope": "Nine unauthenticated public GETs; both correct client/redirect pairs accepted at the entry point, crossed pairs rejected. No authorization completion.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    }
+  },
+  "staticReleaseCheckpoint": {
+    "origin": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app/",
+    "status": "ACCEPTED_STATIC_PUBLIC_DELIVERY",
+    "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+    "acceptedAtUtc": "2026-12-05T18:13:31.443Z",
+    "listedAssets": 89,
+    "filesIncludingManifest": 90,
+    "publicHttpsBrowserChecks": 366,
+    "downloads": 14,
+    "replays": 14,
+    "pageErrors": 0,
+    "resourceFailures": 0,
+    "evidence": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/main-084-public-delivery.json",
+      "sha256": "55179f06a9c50a8ce4c9e0d9bd8f993fb8da6eede1e481029be3ba4b00fcaeaf",
+      "bytes": 11324,
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "scope": "Accepted static HTTPS checkpoint: independent byte comparison, public browser checks and release refs; not hosted Circuit operation.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "currentIdentityUrl": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app/release.json",
+    "scope": "Actual separately evidenced static checkpoint at inspection. No later merge, release or operational deployment is predicted or certified.",
+    "digitalOceanControlPlaneInspected": true,
+    "controlPlaneEvidence": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/do-control-plane-2026-12-05.json",
+      "sha256": "465d2c8da11d07061e94ad7012418fd802da2824e6d8ff3d8fddfcb46c59f5e8",
+      "bytes": 4986,
+      "sourceSha": null,
+      "scope": "Read-only control-plane observation and unsubmitted account-specific database quote; not a source-code execution.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    }
+  },
+  "containerQualification": {
+    "schemaVersion": "aftercheck.circuit-container-qualification.v1",
+    "status": "VERIFIED_CONTROLLED_NOT_DEPLOYED",
+    "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+    "baseImage": "node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530",
+    "imageId": "sha256:7bdafb0a7ee2cbc83cd26e8c83b86882d340efa500fef3b06b9bd6fc0478d1cd",
+    "imageIdKind": "LOCAL_IMAGE_CONFIGURATION_DIGEST_NOT_REGISTRY_MANIFEST",
+    "contextDigest": "46d4ec5eb4c10a18aea81cf72e041cdb2c754080a4cbd9b887f477d3c30dad2c",
+    "runtimeArtifactDigest": "73b7acb974f8c14c31f3689cbf26bcc60db65083c637ac3e8d306237cc85605e",
+    "publicReleaseSha256": "08ada1238e73f2b7717dbe7347e5733e8e13abd383072a2ab4db06b982e90334",
+    "hostedShellArtifactDigest": "2269f07758b9a914d2dbac9361b6a4125c16f029349652fd940a452b7aab5537",
+    "imagePlatform": {
+      "os": "linux",
+      "architecture": "amd64"
+    },
+    "runtimeUid": 1000,
+    "checks": {
+      "imageBuilt": true,
+      "artifactHashes": true,
+      "sourceLabels": true,
+      "nonRoot": true,
+      "readOnly": true,
+      "networkDenied": true,
+      "missingConfigurationFailsClosed": true,
+      "restrictedProductionDependencies": true,
+      "noTreasuryOrSignerRuntime": true
+    },
+    "defaultHostedLinking": "HELD",
+    "providerRequests": 0,
+    "providerSessions": 0,
+    "registryPushes": 0,
+    "deployments": 0,
+    "candidateSha256": "5d4956aeceebacfd127c0bedf507f3e33ecafd173323fa4a85d7fabb64e5df69",
+    "limitations": [
+      "No PostgreSQL resource, hosted ingress or account linking is qualified by this image smoke test.",
+      "The existing mandatory real PostgreSQL/TLS suite qualifies ledger semantics separately.",
+      "The image remains local to this disposable CI runner and was not published."
+    ]
+  },
+  "operationalHosting": {
+    "status": "PREPARED_NOT_DEPLOYED",
+    "deployedOperationalUrl": null,
+    "intendedOperationalUrl": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app/circuit/",
+    "canonicalNamespace": "/circuit/",
+    "registeredCallbackPath": "/circuit/linked",
+    "existingTopology": "ONE_STATIC_COMPONENT",
+    "existingAppMonthlyUsd": "0.00",
+    "proposedAdditionalMonthlyUsd": "20.15",
+    "databaseQuotedMonthlyUsd": "15.15",
+    "servicePublicPriceMonthlyUsd": "5.00",
+    "costScope": "Database price is an unsubmitted account-specific quote. Service price is the proposed published plan; final account component quotation and any usage/tax must be checked before approval.",
+    "costApprovalReceived": false,
+    "resourcesCreated": 0,
+    "linkingEnabled": false,
+    "containerImageDigest": null,
+    "registryManifestDigest": null,
+    "databaseProvisioned": false,
+    "deploymentEvidence": null,
+    "evidence": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/do-control-plane-2026-12-05.json",
+      "sha256": "465d2c8da11d07061e94ad7012418fd802da2824e6d8ff3d8fddfcb46c59f5e8",
+      "bytes": 4986,
+      "sourceSha": null,
+      "scope": "Read-only control-plane observation and unsubmitted account-specific database quote; not a source-code execution.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "blockingGates": [
+      "Explicit additional-cost authorization.",
+      "Final image/registry identity and exact-source runtime/public/hosted-shell manifests.",
+      "Observed trusted ingress peers, forwarded-header overwrite and direct-backend isolation.",
+      "Callback authorization-code query privacy throughout actual platform logging.",
+      "Protected operator authentication, secret delivery and single-authority PostgreSQL state.",
+      "Internal-only health/readiness probes, restart and rollback qualification.",
+      "Personal provider approval followed by genuine hosted linking and bounded observation."
+    ]
+  },
+  "integrationLevels": [
+    {
+      "level": "L1",
+      "status": "Partially achieved",
+      "scope": "Both registration entry points accepted; secure linking is controlled-tested. Genuine local and hosted linking remain blocked."
+    },
+    {
+      "level": "L2",
+      "status": "Partially achieved",
+      "scope": "Native agent and activity views work with controlled observations; actual authenticated provider discovery remains blocked."
+    },
+    {
+      "level": "L3",
+      "status": "Blocked",
+      "scope": "No genuine Paper session or activity; grant remains 0/60 requests and 0/2 starts."
+    },
+    {
+      "level": "L4",
+      "status": "Unsupported",
+      "scope": "Selected provider projections lack qualified exact financial-action evidence. Explicit UNKNOWN/UNSUPPORTED coverage findings are implemented."
+    },
+    {
+      "level": "L5",
+      "status": "Blocked",
+      "qualification": "Not qualified",
+      "scope": "Unexposed advisory groundwork only; no genuine agent decision consumption or common capital lane."
+    },
+    {
+      "level": "L6",
+      "status": "Not authorized",
+      "scope": "No supported independent Circuit execution or settlement; public-chain and real-money qualification are outside this mandate."
+    }
+  ],
+  "gates": [
+    {
+      "id": "CI-01",
+      "title": "Registered application and exact redirect configuration",
+      "status": "Verified live, scoped",
+      "actualExecutionResult": "Both actual client/redirect pairs are accepted by Circuit's public entry point; crossed pairs are rejected. Registration entry recognition is established, while genuine approval and account linking remain unexecuted.",
+      "independentExpectedResult": "The registered development and production pairs are accepted exactly, with invalid-pair controls rejected.",
+      "environment": "LIVE_UNAUTHENTICATED_OFFICIAL_ENDPOINTS",
+      "limitations": [
+        "Approval-screen identity, passkey approval, authorization exchange and account permissions have not been observed."
+      ],
+      "acceptanceStatus": "ENTRY_CONFIGURATION_ACCEPTED_ONLY",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": true,
+      "sourceSha": "f05becbfaac99698d019630c87701fd2f0bbd9b3",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "python3 scripts/circuit-public-probe.py"
+      ],
+      "testExecutionRefs": [
+        "registration"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/production-registration.json",
+          "sha256": "40ab8c376661be6ca8f97e6fd717cf93b4f9dc02a6554622bef02047368d54e5",
+          "bytes": 3610,
+          "sourceSha": "f05becbfaac99698d019630c87701fd2f0bbd9b3",
+          "scope": "Nine unauthenticated public GETs; both correct client/redirect pairs accepted at the entry point, crossed pairs rejected. No authorization completion.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47555508912"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-01",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Blocked"
+      },
+      "scopeObservations": [
+        "Historical captures keep their original source, environment and gate status. The new production registration does not rewrite the older development-client/production-URL rejection."
+      ],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-02",
+      "title": "Successful genuine local account linking",
+      "status": "Blocked",
+      "actualExecutionResult": "Controlled c3a34bd browser linking passes; genuine local linking has not occurred. The owner-browser loopback attempt returned ERR_CONNECTION_REFUSED.",
+      "independentExpectedResult": "The owner completes the registered development flow against a running loopback service and a dedicated account with no spending-enabled wallets.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+      "limitations": [
+        "A reachable owner-local service and personal provider approval are still required. Controlled callbacks do not satisfy this live gate."
+      ],
+      "acceptanceStatus": "GENUINE_LOCAL_LINK_NOT_EXECUTED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "node scripts/build-public-release.mjs",
+        "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser"
+      ],
+      "testExecutionRefs": [
+        "currentControlledBrowser"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+          "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+          "bytes": 4793,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/acceptance.json",
+          "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+          "bytes": 6941,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "33 controlled standalone Circuit checks including actual browser export, network-denied replay and tampered-package rejection.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-hosted-browser/acceptance.json",
+          "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+          "bytes": 17495,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "28 native hosted-shell checks including deterministic held-read recovery, pinned asset isolation and private session cleanup. Screenshot identities refer to the original archive; images are not included here.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/public-control-tower/summary.json",
+          "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+          "bytes": 73709,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "389 local public-build checks with 14 downloads/replays. This is not a DigitalOcean HTTPS release.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/do-control-plane-2026-12-05.json",
+          "sha256": "465d2c8da11d07061e94ad7012418fd802da2824e6d8ff3d8fddfcb46c59f5e8",
+          "bytes": 4986,
+          "sourceSha": null,
+          "scope": "Read-only control-plane observation and unsubmitted account-specific database quote; not a source-code execution.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-02",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Blocked"
+      },
+      "scopeObservations": [],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-03",
+      "title": "Callback security, session isolation, authorization storage and disconnect",
+      "status": "Verified controlled",
+      "actualExecutionResult": "At c3a34bd, controlled callback, authorization storage, session isolation and native recovery checks pass. The deterministic held session read disables login until release and allows exactly one recovery submission; prior private observations remain cleared. Actual hosted ingress and log privacy remain held.",
+      "independentExpectedResult": "Unsolicited, replayed, expired or cross-session callbacks and operations fail closed; credentials remain server-side and absent from exported and browser-persistent data.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+      "limitations": [
+        "Actual hosted proxy trust, upstream query logging and operator-secret delivery remain unqualified. Permits are memory-only; restart requires fresh authorization."
+      ],
+      "acceptanceStatus": "CURRENT_CONTROLLED_SECURITY_AND_RECOVERY_ACCEPTED_HOSTED_SECURITY_HELD",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "node scripts/build-public-release.mjs",
+        "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser",
+        "node scripts/circuit/container-ci.mjs",
+        "node scripts/circuit/postgres-ci.mjs",
+        "npm run verify",
+        "npm run demo",
+        "node scripts/check-public-example-inspection.mjs output/demo/pass",
+        "npm run demo:outcomes",
+        "npm run cre:demo",
+        "npm run demo:conformance"
+      ],
+      "testExecutionRefs": [
+        "currentControlledBrowser",
+        "currentPublishedCiTest"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+          "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+          "bytes": 4793,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/acceptance.json",
+          "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+          "bytes": 6941,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "33 controlled standalone Circuit checks including actual browser export, network-denied replay and tampered-package rejection.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-hosted-browser/acceptance.json",
+          "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+          "bytes": 17495,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "28 native hosted-shell checks including deterministic held-read recovery, pinned asset isolation and private session cleanup. Screenshot identities refer to the original archive; images are not included here.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/public-control-tower/summary.json",
+          "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+          "bytes": 73709,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "389 local public-build checks with 14 downloads/replays. This is not a DigitalOcean HTTPS release.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/test-observation.json",
+          "sha256": "869c0543b2a7daa97d6a0b728d156efdfa1ac9998728b4ca9119b4a63760a22a",
+          "bytes": 3187,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual c3a34bd test job and verified original archive; root and real PostgreSQL result counts and exact commands. Complete workflow and browser/EVM jobs are separate.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-qualification.json",
+          "sha256": "15fb451fbca92d621021c7331aaf7de8dfb417d56113674a1b4f62d7d72f98e2",
+          "bytes": 1744,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual restricted Docker image qualification: all nine checks true, UID 1000, read-only and network denied. Local configuration digest is not a registry manifest digest.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-context.json",
+          "sha256": "cac190089b3349cc0f2871ee5bfd28cc82fe71a97676ee8d7ca641dcfdccf247",
+          "bytes": 30723,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Exact c3a34bd source-bound runtime, static asset and hosted-shell manifest; actual built artifact identity.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/digitalocean-candidate.json",
+          "sha256": "5d4956aeceebacfd127c0bedf507f3e33ecafd173323fa4a85d7fabb64e5df69",
+          "bytes": 5973,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Held additive resource candidate. No registry publication, resource creation or operational deployment.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-03",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Verified controlled"
+      },
+      "scopeObservations": [
+        "The current c3a34bd controlled browser pass is separately bound to its source. Earlier 37a57e failure, 292b43e deterministic red and 181c28a isolated pass remain unchanged."
+      ],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-04",
+      "title": "Actual Circuit observations and normalized identities",
+      "status": "Blocked",
+      "actualExecutionResult": "At c3a34bd, strict normalized identities and native agent/activity rendering pass controlled provider tests. Authenticated genuine observations remain zero.",
+      "independentExpectedResult": "Actual provider responses establish agent, session, account, environment and operation identities without conflation or fabricated fields.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+      "limitations": [
+        "No authenticated live account has been linked or synchronized."
+      ],
+      "acceptanceStatus": "LIVE_PROVIDER_OBSERVATIONS_NOT_EXECUTED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "node scripts/build-public-release.mjs",
+        "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser"
+      ],
+      "testExecutionRefs": [
+        "currentControlledBrowser"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+          "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+          "bytes": 4793,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/acceptance.json",
+          "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+          "bytes": 6941,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "33 controlled standalone Circuit checks including actual browser export, network-denied replay and tampered-package rejection.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-hosted-browser/acceptance.json",
+          "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+          "bytes": 17495,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "28 native hosted-shell checks including deterministic held-read recovery, pinned asset isolation and private session cleanup. Screenshot identities refer to the original archive; images are not included here.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/public-control-tower/summary.json",
+          "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+          "bytes": 73709,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "389 local public-build checks with 14 downloads/replays. This is not a DigitalOcean HTTPS release.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-04",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Blocked"
+      },
+      "scopeObservations": [],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-05",
+      "title": "Genuine bounded Paper session, activity and safe termination",
+      "status": "Blocked",
+      "actualExecutionResult": "At c3a34bd, explicit bounded Paper controls, original-owner terminal cleanup and persistent outstanding-session admission pass controlled tests. No genuine Paper session has been started or terminated.",
+      "independentExpectedResult": "After explicit owner confirmation, a bounded genuine Paper session produces observed activity and is stopped with a qualified terminal response.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+      "limitations": [
+        "Two-start and 60-request grant remains unused. A lost original operator session can leave the durable hold indefinite; no automatic recovery or grant reset is implemented."
+      ],
+      "acceptanceStatus": "GENUINE_PAPER_QUALIFICATION_NOT_EXECUTED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "node scripts/build-public-release.mjs",
+        "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser",
+        "node scripts/circuit/container-ci.mjs",
+        "node scripts/circuit/postgres-ci.mjs",
+        "npm run verify",
+        "npm run demo",
+        "node scripts/check-public-example-inspection.mjs output/demo/pass",
+        "npm run demo:outcomes",
+        "npm run cre:demo",
+        "npm run demo:conformance"
+      ],
+      "testExecutionRefs": [
+        "currentControlledBrowser",
+        "currentPublishedCiTest"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+          "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+          "bytes": 4793,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/acceptance.json",
+          "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+          "bytes": 6941,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "33 controlled standalone Circuit checks including actual browser export, network-denied replay and tampered-package rejection.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-hosted-browser/acceptance.json",
+          "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+          "bytes": 17495,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "28 native hosted-shell checks including deterministic held-read recovery, pinned asset isolation and private session cleanup. Screenshot identities refer to the original archive; images are not included here.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/public-control-tower/summary.json",
+          "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+          "bytes": 73709,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "389 local public-build checks with 14 downloads/replays. This is not a DigitalOcean HTTPS release.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/test-observation.json",
+          "sha256": "869c0543b2a7daa97d6a0b728d156efdfa1ac9998728b4ca9119b4a63760a22a",
+          "bytes": 3187,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual c3a34bd test job and verified original archive; root and real PostgreSQL result counts and exact commands. Complete workflow and browser/EVM jobs are separate.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-qualification.json",
+          "sha256": "15fb451fbca92d621021c7331aaf7de8dfb417d56113674a1b4f62d7d72f98e2",
+          "bytes": 1744,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual restricted Docker image qualification: all nine checks true, UID 1000, read-only and network denied. Local configuration digest is not a registry manifest digest.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-context.json",
+          "sha256": "cac190089b3349cc0f2871ee5bfd28cc82fe71a97676ee8d7ca641dcfdccf247",
+          "bytes": 30723,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Exact c3a34bd source-bound runtime, static asset and hosted-shell manifest; actual built artifact identity.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/digitalocean-candidate.json",
+          "sha256": "5d4956aeceebacfd127c0bedf507f3e33ecafd173323fa4a85d7fabb64e5df69",
+          "bytes": 5973,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Held additive resource candidate. No registry publication, resource creation or operational deployment.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-05",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Blocked"
+      },
+      "scopeObservations": [],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-06",
+      "title": "Environment, wallet, asset and session separation",
+      "status": "Verified controlled",
+      "actualExecutionResult": "At c3a34bd, native session separation and actual PostgreSQL atomic budget/admission tests pass. The recorded treasury stays separate; a new operator receives no prior stop authority or new spendable budget.",
+      "independentExpectedResult": "Paper, local EVM and public-chain assets and account allocations never share an invented budget; session identity never creates new spendable capital.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+      "limitations": [
+        "Actual provider wallet and allocation semantics remain to be observed after authorization. No genuine shared capital pool is established."
+      ],
+      "acceptanceStatus": "CURRENT_CONTROLLED_SEPARATION_ACCEPTED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "node scripts/build-public-release.mjs",
+        "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser",
+        "node scripts/circuit/container-ci.mjs",
+        "node scripts/circuit/postgres-ci.mjs",
+        "npm run verify",
+        "npm run demo",
+        "node scripts/check-public-example-inspection.mjs output/demo/pass",
+        "npm run demo:outcomes",
+        "npm run cre:demo",
+        "npm run demo:conformance"
+      ],
+      "testExecutionRefs": [
+        "currentControlledBrowser",
+        "currentPublishedCiTest"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+          "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+          "bytes": 4793,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/acceptance.json",
+          "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+          "bytes": 6941,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "33 controlled standalone Circuit checks including actual browser export, network-denied replay and tampered-package rejection.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-hosted-browser/acceptance.json",
+          "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+          "bytes": 17495,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "28 native hosted-shell checks including deterministic held-read recovery, pinned asset isolation and private session cleanup. Screenshot identities refer to the original archive; images are not included here.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/public-control-tower/summary.json",
+          "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+          "bytes": 73709,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "389 local public-build checks with 14 downloads/replays. This is not a DigitalOcean HTTPS release.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/test-observation.json",
+          "sha256": "869c0543b2a7daa97d6a0b728d156efdfa1ac9998728b4ca9119b4a63760a22a",
+          "bytes": 3187,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual c3a34bd test job and verified original archive; root and real PostgreSQL result counts and exact commands. Complete workflow and browser/EVM jobs are separate.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-qualification.json",
+          "sha256": "15fb451fbca92d621021c7331aaf7de8dfb417d56113674a1b4f62d7d72f98e2",
+          "bytes": 1744,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual restricted Docker image qualification: all nine checks true, UID 1000, read-only and network denied. Local configuration digest is not a registry manifest digest.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-context.json",
+          "sha256": "cac190089b3349cc0f2871ee5bfd28cc82fe71a97676ee8d7ca641dcfdccf247",
+          "bytes": 30723,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Exact c3a34bd source-bound runtime, static asset and hosted-shell manifest; actual built artifact identity.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/digitalocean-candidate.json",
+          "sha256": "5d4956aeceebacfd127c0bedf507f3e33ecafd173323fa4a85d7fabb64e5df69",
+          "bytes": 5973,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Held additive resource candidate. No registry publication, resource creation or operational deployment.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-06",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Verified controlled"
+      },
+      "scopeObservations": [],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-07",
+      "title": "Qualified mapping of actual proposal evidence into F1",
+      "status": "Not applicable to the qualified integration scope",
+      "actualExecutionResult": "The current qualified partner observation profile still has no supported exact prepared-action envelope. c3a34bd controlled tests preserve explicit coverage findings and reuse established F1 boundaries rather than manufacture a supported financial action.",
+      "independentExpectedResult": "Reuse F1 only when actual policy provenance, exact action, qualified protocol and required binding inputs exist.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_NO_PROVIDER_ACCOUNT",
+      "limitations": [
+        "No actual supported proposal has entered F1. UNKNOWN/UNSUPPORTED classifications do not satisfy supported proposal mapping."
+      ],
+      "acceptanceStatus": "UNSUPPORTED_SELECTED_PROVIDER_PROFILE",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "node scripts/circuit/container-ci.mjs",
+        "node scripts/circuit/postgres-ci.mjs",
+        "npm run verify",
+        "npm run demo",
+        "node scripts/check-public-example-inspection.mjs output/demo/pass",
+        "npm run demo:outcomes",
+        "npm run cre:demo",
+        "npm run demo:conformance",
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "node scripts/build-public-release.mjs",
+        "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser"
+      ],
+      "testExecutionRefs": [
+        "currentPublishedCiTest",
+        "currentControlledBrowser"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/test-observation.json",
+          "sha256": "869c0543b2a7daa97d6a0b728d156efdfa1ac9998728b4ca9119b4a63760a22a",
+          "bytes": 3187,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual c3a34bd test job and verified original archive; root and real PostgreSQL result counts and exact commands. Complete workflow and browser/EVM jobs are separate.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-qualification.json",
+          "sha256": "15fb451fbca92d621021c7331aaf7de8dfb417d56113674a1b4f62d7d72f98e2",
+          "bytes": 1744,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual restricted Docker image qualification: all nine checks true, UID 1000, read-only and network denied. Local configuration digest is not a registry manifest digest.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-context.json",
+          "sha256": "cac190089b3349cc0f2871ee5bfd28cc82fe71a97676ee8d7ca641dcfdccf247",
+          "bytes": 30723,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Exact c3a34bd source-bound runtime, static asset and hosted-shell manifest; actual built artifact identity.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/digitalocean-candidate.json",
+          "sha256": "5d4956aeceebacfd127c0bedf507f3e33ecafd173323fa4a85d7fabb64e5df69",
+          "bytes": 5973,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Held additive resource candidate. No registry publication, resource creation or operational deployment.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+          "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+          "bytes": 4793,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/acceptance.json",
+          "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+          "bytes": 6941,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "33 controlled standalone Circuit checks including actual browser export, network-denied replay and tampered-package rejection.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-hosted-browser/acceptance.json",
+          "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+          "bytes": 17495,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "28 native hosted-shell checks including deterministic held-read recovery, pinned asset isolation and private session cleanup. Screenshot identities refer to the original archive; images are not included here.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/public-control-tower/summary.json",
+          "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+          "bytes": 73709,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "389 local public-build checks with 14 downloads/replays. This is not a DigitalOcean HTTPS release.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-07",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Not applicable to the qualified integration scope"
+      },
+      "scopeObservations": [],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-08",
+      "title": "Accurate assessment with UNKNOWN and UNSUPPORTED outcomes",
+      "status": "Verified controlled",
+      "actualExecutionResult": "At c3a34bd, controlled projections preserve unavailable financial quantities and UNKNOWN/UNSUPPORTED findings. Provider status never produces financial-policy PASS; no supported live exact-action evidence has been established.",
+      "independentExpectedResult": "Only the established F1 integrity and support gates can produce favorable policy findings; missing or conflicting evidence stays explicit.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+      "limitations": [
+        "No live supported Circuit financial proposal or independently verified provider outcome is qualified."
+      ],
+      "acceptanceStatus": "CURRENT_CONTROLLED_COVERAGE_CLASSIFICATION_ACCEPTED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "node scripts/build-public-release.mjs",
+        "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser",
+        "node scripts/circuit/container-ci.mjs",
+        "node scripts/circuit/postgres-ci.mjs",
+        "npm run verify",
+        "npm run demo",
+        "node scripts/check-public-example-inspection.mjs output/demo/pass",
+        "npm run demo:outcomes",
+        "npm run cre:demo",
+        "npm run demo:conformance"
+      ],
+      "testExecutionRefs": [
+        "currentControlledBrowser",
+        "currentPublishedCiTest"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+          "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+          "bytes": 4793,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/acceptance.json",
+          "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+          "bytes": 6941,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "33 controlled standalone Circuit checks including actual browser export, network-denied replay and tampered-package rejection.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-hosted-browser/acceptance.json",
+          "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+          "bytes": 17495,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "28 native hosted-shell checks including deterministic held-read recovery, pinned asset isolation and private session cleanup. Screenshot identities refer to the original archive; images are not included here.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/public-control-tower/summary.json",
+          "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+          "bytes": 73709,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "389 local public-build checks with 14 downloads/replays. This is not a DigitalOcean HTTPS release.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/test-observation.json",
+          "sha256": "869c0543b2a7daa97d6a0b728d156efdfa1ac9998728b4ca9119b4a63760a22a",
+          "bytes": 3187,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual c3a34bd test job and verified original archive; root and real PostgreSQL result counts and exact commands. Complete workflow and browser/EVM jobs are separate.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-qualification.json",
+          "sha256": "15fb451fbca92d621021c7331aaf7de8dfb417d56113674a1b4f62d7d72f98e2",
+          "bytes": 1744,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual restricted Docker image qualification: all nine checks true, UID 1000, read-only and network denied. Local configuration digest is not a registry manifest digest.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-context.json",
+          "sha256": "cac190089b3349cc0f2871ee5bfd28cc82fe71a97676ee8d7ca641dcfdccf247",
+          "bytes": 30723,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Exact c3a34bd source-bound runtime, static asset and hosted-shell manifest; actual built artifact identity.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/digitalocean-candidate.json",
+          "sha256": "5d4956aeceebacfd127c0bedf507f3e33ecafd173323fa4a85d7fabb64e5df69",
+          "bytes": 5973,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Held additive resource candidate. No registry publication, resource creation or operational deployment.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-08",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Verified controlled"
+      },
+      "scopeObservations": [],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-09",
+      "title": "Genuine cooperative feedback consumed by a Circuit agent",
+      "status": "Blocked",
+      "actualExecutionResult": "The c3a34bd advisory SDK sample passed the current public type-check workflow. The controller remains unmounted and excluded from the runtime; no genuine agent has consumed a decision.",
+      "independentExpectedResult": "A genuine Circuit agent receives the exact decision and demonstrably waits, declines or reparses its action while preserving owner policy.",
+      "environment": "PUBLIC_SDK_TYPECHECK_ONLY",
+      "limitations": [
+        "Agent bootstrap and synchronous feedback are unqualified. A proposal-approval API is not evidence of an autonomous interception hook."
+      ],
+      "acceptanceStatus": "L5_NOT_QUALIFIED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "node scripts/check-circuit-advisory-sdk.mjs --fetch-public",
+        "npm run verify",
+        "npm run demo --prefix scripts/outcome-local-evm",
+        "npm run demo:capital -- --output output/capital-demo",
+        "npm run test:tower",
+        "npm run test:agent-skill",
+        "python3 scripts/test-control-tower.py --out output/control-tower-browser",
+        "python3 scripts/agent-skill/browser.py --out output/agent-skill-browser",
+        "python3 scripts/test-public-control-tower.py --expected-revision 670e3445ab77a5e06d02264daef8adcdab397515 --out output/public-control-tower"
+      ],
+      "testExecutionRefs": [
+        "currentSdk",
+        "historicalRegression"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed historical push and PR verification, including controlled browser and local-EVM regressions.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/observation.json",
+          "sha256": "75f10a8c8cd57da4f6bc9e25528ba98d43d853c661ac0cd86525f020601dd59b",
+          "bytes": 8067,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Controlled provider and local public-browser downloads, offline replay and tampered-package rejection.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187781",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-09",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Blocked"
+      },
+      "scopeObservations": [],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-10",
+      "title": "F3 admission and reservation for a genuinely shared capital lane",
+      "status": "Not applicable to the qualified integration scope",
+      "actualExecutionResult": "At c3a34bd, existing F3/native reference-agent regression passes on disposable local EVM. No actual Circuit shared capital lane or consumed reservation decision is established. The request-budget ledger remains distinct from capital coordination.",
+      "independentExpectedResult": "Only identical environment, spendable account, asset and allocation semantics justify a common lane, and a genuine agent must consume the reservation decision.",
+      "environment": "GITHUB_ACTIONS_DISPOSABLE_LOOPBACK_EVM",
+      "limitations": [
+        "The request-budget ledger is not F3 capital coordination. Paper balances are never combined with the local-EVM treasury."
+      ],
+      "acceptanceStatus": "CIRCUIT_CAPITAL_COORDINATION_NOT_QUALIFIED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "npm run demo --prefix scripts/outcome-local-evm",
+        "npm run demo:capital -- --output output/capital-demo",
+        "npm run test:tower",
+        "npm run test:agent-skill",
+        "python3 scripts/test-control-tower.py --out output/control-tower-browser",
+        "python3 scripts/agent-skill/browser.py --out output/agent-skill-browser"
+      ],
+      "testExecutionRefs": [
+        "currentLocalEvm"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/regression-observation.json",
+          "sha256": "893fbe8d33bfaf174cee0cf0651edc4c0533b8206ec8fb061dd6a3fe4209ef87",
+          "bytes": 2748,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual current-source disposable local-EVM regression with original archive identity and independent financial expectations; not Circuit execution.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/local-evm-control-tower.json",
+          "sha256": "06263dedc3d21cf8531773f87d6bf45dfbedd83b5ad539ca621eb3f67050b51f",
+          "bytes": 41804,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "279 actual local-EVM Control Tower browser checks and 11 downloads; original summary retained.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/local-evm-agent-skill.json",
+          "sha256": "98babe24a6b545a9e9e4cc1ee991030960c9c56130726b014cf0f097cc37d2f9",
+          "bytes": 9018,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "100 actual native reference-agent tool browser checks on disposable local EVM; no genuine Circuit agent compliance.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-10",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Not applicable to the qualified integration scope"
+      },
+      "scopeObservations": [],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-11",
+      "title": "Execution binding, outcome verification and settlement",
+      "status": "Not applicable to the qualified integration scope",
+      "actualExecutionResult": "No independently verified supported Circuit execution or settlement was attempted. Public-chain transactions and real-money qualification are not authorized.",
+      "independentExpectedResult": "A separately authorized, supported execution must bind to its actual attempt and reconcile through existing F1/F3 settlement gates.",
+      "environment": "NOT_EXECUTED",
+      "limitations": [
+        "Paper/provider-reported fills cannot substitute for chain execution evidence or verified financial effects."
+      ],
+      "acceptanceStatus": "NOT_AUTHORIZED_AND_NOT_SUPPORTED_IN_SELECTED_PROFILE",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": null,
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [],
+      "testExecutionRefs": [],
+      "evidence": [
+        {
+          "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+          "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+          "bytes": 78462,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Immutable prior 670e344 engineering qualification. Its historical gate states remain unchanged.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-11",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Not applicable to the qualified integration scope"
+      },
+      "scopeObservations": [],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-12",
+      "title": "Portable provider evidence and network-disabled deterministic replay",
+      "status": "Verified controlled",
+      "actualExecutionResult": "At c3a34bd, actual controlled browser exports replay with kernel networking denied and tampered packages are rejected. The public-build suite separately completed 14 native downloads/replays. Synthetic/provider provenance remains explicit.",
+      "independentExpectedResult": "Recompute supported findings from retained, integrity-checked inputs without network access; reject tampering and preserve provider/simulation provenance.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+      "limitations": [
+        "Controlled package provenance remains SYNTHETIC_FIXTURE. Replay proves reproducibility of retained analysis, not provider honesty. Current combined-source browser/replay and complete CI passed within controlled scope."
+      ],
+      "acceptanceStatus": "CURRENT_CONTROLLED_PORTABILITY_ACCEPTED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "node scripts/build-public-release.mjs",
+        "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser"
+      ],
+      "testExecutionRefs": [
+        "currentControlledBrowser"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+          "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+          "bytes": 4793,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/acceptance.json",
+          "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+          "bytes": 6941,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "33 controlled standalone Circuit checks including actual browser export, network-denied replay and tampered-package rejection.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-hosted-browser/acceptance.json",
+          "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+          "bytes": 17495,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "28 native hosted-shell checks including deterministic held-read recovery, pinned asset isolation and private session cleanup. Screenshot identities refer to the original archive; images are not included here.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/public-control-tower/summary.json",
+          "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+          "bytes": 73709,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "389 local public-build checks with 14 downloads/replays. This is not a DigitalOcean HTTPS release.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/circuit-browser-package.json",
+          "sha256": "cef13b07b09ca3ac31665e35c52c78516873f930da405f1123f91aeeb3ea179a",
+          "bytes": 12225,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual controlled browser export with explicit SYNTHETIC_FIXTURE provenance, no linked wallets, financial-policy UNKNOWN and no execution or capital reservation.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-12",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Verified controlled"
+      },
+      "scopeObservations": [
+        "The 37a57e failure, 292b43e deterministic red and 181c28a controlled pass retain separate exact-source identities. A successful PR timing sample does not override the failed push."
+      ],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-13",
+      "title": "Integrated browser functionality and desktop/mobile usability",
+      "status": "Verified controlled",
+      "actualExecutionResult": "At c3a34bd, all 28 native browser checks pass, including deterministic recovery, original-owner cleanup, native views, mobile layout and incompatible root assets. Desktop/mobile visual review confirms corrected footer order and cleared private observations. Complete push/PR CI passes; the earlier 37a57e failure remains retained.",
+      "independentExpectedResult": "The authenticated operational view remains usable and session-isolated while the independent static root can advance without altering its pinned assets.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+      "limitations": [
+        "These are execution-host controlled browsers, not a DigitalOcean hosted linking test. Current combined-source browser, local-EVM and complete CI passed within controlled scope."
+      ],
+      "acceptanceStatus": "CURRENT_CONTROLLED_NATIVE_UI_ACCEPTED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "node scripts/build-public-release.mjs",
+        "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser"
+      ],
+      "testExecutionRefs": [
+        "currentControlledBrowser"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+          "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+          "bytes": 4793,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/acceptance.json",
+          "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+          "bytes": 6941,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "33 controlled standalone Circuit checks including actual browser export, network-denied replay and tampered-package rejection.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-hosted-browser/acceptance.json",
+          "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+          "bytes": 17495,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "28 native hosted-shell checks including deterministic held-read recovery, pinned asset isolation and private session cleanup. Screenshot identities refer to the original archive; images are not included here.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/public-control-tower/summary.json",
+          "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+          "bytes": 73709,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "389 local public-build checks with 14 downloads/replays. This is not a DigitalOcean HTTPS release.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-13",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Verified controlled"
+      },
+      "scopeObservations": [
+        "The current c3a34bd controlled browser pass is separately bound to its source. Earlier 37a57e failure, 292b43e deterministic red and 181c28a isolated pass remain unchanged."
+      ],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-14",
+      "title": "Provider failures, expiry, stale responses, malformed inputs and concurrency",
+      "status": "Verified controlled",
+      "actualExecutionResult": "At c3a34bd, session recovery, expiry, stale/malformed responses, ownership and concurrent durable admission pass controlled browser/root/PostgreSQL checks. The prior failed recovery checkpoint remains recorded; the current exact-source held-read regression passes.",
+      "independentExpectedResult": "Failures, replay, concurrency and uncertain submission cannot grant authority, fabricate success, release unresolved exposure or leak another session's data.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+      "limitations": [
+        "Actual provider rate-limit/revocation behavior and production restart/ingress behavior remain unobserved."
+      ],
+      "acceptanceStatus": "CURRENT_CONTROLLED_FAILURE_BOUNDARIES_ACCEPTED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "node scripts/build-public-release.mjs",
+        "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser",
+        "node scripts/circuit/container-ci.mjs",
+        "node scripts/circuit/postgres-ci.mjs",
+        "npm run verify",
+        "npm run demo",
+        "node scripts/check-public-example-inspection.mjs output/demo/pass",
+        "npm run demo:outcomes",
+        "npm run cre:demo",
+        "npm run demo:conformance"
+      ],
+      "testExecutionRefs": [
+        "currentControlledBrowser",
+        "currentPublishedCiTest"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+          "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+          "bytes": 4793,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/acceptance.json",
+          "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+          "bytes": 6941,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "33 controlled standalone Circuit checks including actual browser export, network-denied replay and tampered-package rejection.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-hosted-browser/acceptance.json",
+          "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+          "bytes": 17495,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "28 native hosted-shell checks including deterministic held-read recovery, pinned asset isolation and private session cleanup. Screenshot identities refer to the original archive; images are not included here.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/public-control-tower/summary.json",
+          "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+          "bytes": 73709,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "389 local public-build checks with 14 downloads/replays. This is not a DigitalOcean HTTPS release.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/test-observation.json",
+          "sha256": "869c0543b2a7daa97d6a0b728d156efdfa1ac9998728b4ca9119b4a63760a22a",
+          "bytes": 3187,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual c3a34bd test job and verified original archive; root and real PostgreSQL result counts and exact commands. Complete workflow and browser/EVM jobs are separate.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-qualification.json",
+          "sha256": "15fb451fbca92d621021c7331aaf7de8dfb417d56113674a1b4f62d7d72f98e2",
+          "bytes": 1744,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual restricted Docker image qualification: all nine checks true, UID 1000, read-only and network denied. Local configuration digest is not a registry manifest digest.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-context.json",
+          "sha256": "cac190089b3349cc0f2871ee5bfd28cc82fe71a97676ee8d7ca641dcfdccf247",
+          "bytes": 30723,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Exact c3a34bd source-bound runtime, static asset and hosted-shell manifest; actual built artifact identity.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/digitalocean-candidate.json",
+          "sha256": "5d4956aeceebacfd127c0bedf507f3e33ecafd173323fa4a85d7fabb64e5df69",
+          "bytes": 5973,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Held additive resource candidate. No registry publication, resource creation or operational deployment.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-14",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Verified controlled"
+      },
+      "scopeObservations": [
+        "The current c3a34bd controlled browser pass is separately bound to its source. Earlier 37a57e failure, 292b43e deterministic red and 181c28a isolated pass remain unchanged."
+      ],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-15",
+      "title": "Security, authorization, privacy, dependency and confidentiality review",
+      "status": "Verified controlled",
+      "actualExecutionResult": "At c3a34bd, restricted container, real PostgreSQL and controlled security/browser verification pass and complete CI succeeds. Scoped publication review found no blocker; the separately source-bound production dependency check reported zero advisories. Actual platform security and genuine hosted operation remain unqualified.",
+      "independentExpectedResult": "Allowlisted artifacts exclude disposable signer keys, harnesses, private governance and an unrestricted proxy; secrets stay outside bundles, logs and evidence. Actual deployment boundaries must be proven separately.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+      "limitations": [
+        "This is scoped engineering review, not an independent security audit. Production proxy identity, callback query-log privacy, secrets, registry image identity and operator access remain gated."
+      ],
+      "acceptanceStatus": "CURRENT_CONTROLLED_SECURITY_REVIEW_ACCEPTED_PRODUCTION_HELD",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "node scripts/build-public-release.mjs",
+        "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser",
+        "node scripts/circuit/container-ci.mjs",
+        "node scripts/circuit/postgres-ci.mjs",
+        "npm run verify",
+        "npm run demo",
+        "node scripts/check-public-example-inspection.mjs output/demo/pass",
+        "npm run demo:outcomes",
+        "npm run cre:demo",
+        "npm run demo:conformance",
+        "npm audit --omit=dev --ignore-scripts --json"
+      ],
+      "testExecutionRefs": [
+        "currentControlledBrowser",
+        "currentPublishedCiTest",
+        "productionAudit"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+          "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+          "bytes": 4793,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/acceptance.json",
+          "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+          "bytes": 6941,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "33 controlled standalone Circuit checks including actual browser export, network-denied replay and tampered-package rejection.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-hosted-browser/acceptance.json",
+          "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+          "bytes": 17495,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "28 native hosted-shell checks including deterministic held-read recovery, pinned asset isolation and private session cleanup. Screenshot identities refer to the original archive; images are not included here.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/public-control-tower/summary.json",
+          "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+          "bytes": 73709,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "389 local public-build checks with 14 downloads/replays. This is not a DigitalOcean HTTPS release.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/test-observation.json",
+          "sha256": "869c0543b2a7daa97d6a0b728d156efdfa1ac9998728b4ca9119b4a63760a22a",
+          "bytes": 3187,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual c3a34bd test job and verified original archive; root and real PostgreSQL result counts and exact commands. Complete workflow and browser/EVM jobs are separate.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-qualification.json",
+          "sha256": "15fb451fbca92d621021c7331aaf7de8dfb417d56113674a1b4f62d7d72f98e2",
+          "bytes": 1744,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual restricted Docker image qualification: all nine checks true, UID 1000, read-only and network denied. Local configuration digest is not a registry manifest digest.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-context.json",
+          "sha256": "cac190089b3349cc0f2871ee5bfd28cc82fe71a97676ee8d7ca641dcfdccf247",
+          "bytes": 30723,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Exact c3a34bd source-bound runtime, static asset and hosted-shell manifest; actual built artifact identity.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/digitalocean-candidate.json",
+          "sha256": "5d4956aeceebacfd127c0bedf507f3e33ecafd173323fa4a85d7fabb64e5df69",
+          "bytes": 5973,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Held additive resource candidate. No registry publication, resource creation or operational deployment.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": null,
+          "sha256": "6c657c5a385d079e4ddec2132cc075f8b87659b038b4373786797d5bb7402927",
+          "bytes": null,
+          "sourceSha": "0f15c25621e9e3939cf919fbdbba14647cb771a6",
+          "scope": "Root-observed npm production dependency audit; 14 production dependencies and zero advisories. Not a comprehensive security audit.",
+          "retention": "LOCAL_PRIVATE_ONLY_NOT_A_PUBLIC_REPOSITORY_FILE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/local-combined-qualification.json",
+          "sha256": "e83a679879432e39a4a0cf95a13b66a8296e908af664b1552c1f6e30f0034b30",
+          "bytes": 2493,
+          "sourceSha": null,
+          "scope": "Sanitized local 979-check combined run, 134-check final Circuit run, type check and production dependency audit; each nested result preserves its source identity.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-15",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Verified controlled"
+      },
+      "scopeObservations": [],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-16",
+      "title": "F1-F4 and historical inspector regression",
+      "status": "Verified controlled",
+      "actualExecutionResult": "Current c3a34bd completes all required controlled regression jobs: 980 root, 13 PostgreSQL, 33 Circuit browser, 28 native hosted-shell browser, 389 public-build browser, 279 local-EVM Tower browser and 100 agent-tool browser checks. Public-build downloads/replays total 14; local-EVM Tower downloads total 11. Earlier failures and historical F1-F4 gates remain unchanged.",
+      "independentExpectedResult": "F1-F4 financial engines, schemas, retained evidence, original inspector and independent acceptance gates continue to pass without weakening their semantics.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_NO_PROVIDER_ACCOUNT",
+      "limitations": [],
+      "acceptanceStatus": "CURRENT_F1_F4_INSPECTOR_AND_F5_CONTROLLED_REGRESSIONS_ACCEPTED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "node scripts/circuit/container-ci.mjs",
+        "node scripts/circuit/postgres-ci.mjs",
+        "npm run verify",
+        "npm run demo",
+        "node scripts/check-public-example-inspection.mjs output/demo/pass",
+        "npm run demo:outcomes",
+        "npm run cre:demo",
+        "npm run demo:conformance",
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "node scripts/build-public-release.mjs",
+        "python3 scripts/test-public-control-tower.py --expected-revision c3a34bd406a87af398b80a7ef1719781afc7182a --out output/public-control-tower",
+        "python3 scripts/test-circuit-hosted-browser.py --public-directory build/public --out output/circuit-hosted-browser",
+        "npm run demo --prefix scripts/outcome-local-evm",
+        "npm run demo:capital -- --output output/capital-demo",
+        "npm run test:tower",
+        "npm run test:agent-skill",
+        "python3 scripts/test-control-tower.py --out output/control-tower-browser",
+        "python3 scripts/agent-skill/browser.py --out output/agent-skill-browser"
+      ],
+      "testExecutionRefs": [
+        "currentPublishedCiTest",
+        "currentControlledBrowser",
+        "currentLocalEvm"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/test-observation.json",
+          "sha256": "869c0543b2a7daa97d6a0b728d156efdfa1ac9998728b4ca9119b4a63760a22a",
+          "bytes": 3187,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual c3a34bd test job and verified original archive; root and real PostgreSQL result counts and exact commands. Complete workflow and browser/EVM jobs are separate.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-qualification.json",
+          "sha256": "15fb451fbca92d621021c7331aaf7de8dfb417d56113674a1b4f62d7d72f98e2",
+          "bytes": 1744,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual restricted Docker image qualification: all nine checks true, UID 1000, read-only and network denied. Local configuration digest is not a registry manifest digest.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-context.json",
+          "sha256": "cac190089b3349cc0f2871ee5bfd28cc82fe71a97676ee8d7ca641dcfdccf247",
+          "bytes": 30723,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Exact c3a34bd source-bound runtime, static asset and hosted-shell manifest; actual built artifact identity.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/digitalocean-candidate.json",
+          "sha256": "5d4956aeceebacfd127c0bedf507f3e33ecafd173323fa4a85d7fabb64e5df69",
+          "bytes": 5973,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Held additive resource candidate. No registry publication, resource creation or operational deployment.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+          "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+          "bytes": 4793,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/acceptance.json",
+          "sha256": "6b2f4cd60af0895692b5e77ede386a3725d20abb569fdf165eedfdac57e42bde",
+          "bytes": 6941,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "33 controlled standalone Circuit checks including actual browser export, network-denied replay and tampered-package rejection.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-hosted-browser/acceptance.json",
+          "sha256": "abee3a1174fbe8007379fa43d5f48bc2379f7f7deb3060d4255a2cc6b3a97343",
+          "bytes": 17495,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "28 native hosted-shell checks including deterministic held-read recovery, pinned asset isolation and private session cleanup. Screenshot identities refer to the original archive; images are not included here.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/public-control-tower/summary.json",
+          "sha256": "e175926667402ec491badaa65b6ee951912d863415cc1e620475b35f4ea472a5",
+          "bytes": 73709,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "389 local public-build checks with 14 downloads/replays. This is not a DigitalOcean HTTPS release.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/regression-observation.json",
+          "sha256": "893fbe8d33bfaf174cee0cf0651edc4c0533b8206ec8fb061dd6a3fe4209ef87",
+          "bytes": 2748,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual current-source disposable local-EVM regression with original archive identity and independent financial expectations; not Circuit execution.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/local-evm-control-tower.json",
+          "sha256": "06263dedc3d21cf8531773f87d6bf45dfbedd83b5ad539ca621eb3f67050b51f",
+          "bytes": 41804,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "279 actual local-EVM Control Tower browser checks and 11 downloads; original summary retained.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/local-evm-agent-skill.json",
+          "sha256": "98babe24a6b545a9e9e4cc1ee991030960c9c56130726b014cf0f097cc37d2f9",
+          "bytes": 9018,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "100 actual native reference-agent tool browser checks on disposable local EVM; no genuine Circuit agent compliance.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-16",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Verified controlled"
+      },
+      "scopeObservations": [
+        "The 37a57e failure, 292b43e deterministic red and 181c28a controlled pass retain separate exact-source identities. A successful PR timing sample does not override the failed push."
+      ],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-17",
+      "title": "Actual HTTPS deployment and hosted Circuit linking/observation",
+      "status": "Blocked",
+      "actualExecutionResult": "The actual c3a34bd container was built and verified; its source-bound additive candidate remains held. The separately accepted 084cc9f HTTPS deployment is still static-only; no Circuit backend, database or registry release has been deployed.",
+      "independentExpectedResult": "An exact-source HTTPS operational service must satisfy ingress, log privacy, storage, session, restart and rollback gates, then complete genuine hosted linking and observation.",
+      "environment": "GITHUB_ACTIONS_CONTROLLED_NO_PROVIDER_ACCOUNT",
+      "limitations": [
+        "Additional service and database cost is unapproved. Proposed USD 20.15/month increment is not incurred. Personal provider approval and genuine hosted end-to-end testing remain required."
+      ],
+      "acceptanceStatus": "STATIC_RELEASE_ACCEPTED_OPERATIONAL_DEPLOYMENT_BLOCKED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Source identifies the recorded test or observation, not a final deployment. Genuine unexecuted scope is stated separately.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [
+        "node scripts/circuit/container-ci.mjs",
+        "node scripts/circuit/postgres-ci.mjs",
+        "npm run verify",
+        "npm run demo",
+        "node scripts/check-public-example-inspection.mjs output/demo/pass",
+        "npm run demo:outcomes",
+        "npm run cre:demo",
+        "npm run demo:conformance"
+      ],
+      "testExecutionRefs": [
+        "currentPublishedCiTest"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/test-observation.json",
+          "sha256": "869c0543b2a7daa97d6a0b728d156efdfa1ac9998728b4ca9119b4a63760a22a",
+          "bytes": 3187,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual c3a34bd test job and verified original archive; root and real PostgreSQL result counts and exact commands. Complete workflow and browser/EVM jobs are separate.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-qualification.json",
+          "sha256": "15fb451fbca92d621021c7331aaf7de8dfb417d56113674a1b4f62d7d72f98e2",
+          "bytes": 1744,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Actual restricted Docker image qualification: all nine checks true, UID 1000, read-only and network denied. Local configuration digest is not a registry manifest digest.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/container-context.json",
+          "sha256": "cac190089b3349cc0f2871ee5bfd28cc82fe71a97676ee8d7ca641dcfdccf247",
+          "bytes": 30723,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Exact c3a34bd source-bound runtime, static asset and hosted-shell manifest; actual built artifact identity.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/digitalocean-candidate.json",
+          "sha256": "5d4956aeceebacfd127c0bedf507f3e33ecafd173323fa4a85d7fabb64e5df69",
+          "bytes": 5973,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Held additive resource candidate. No registry publication, resource creation or operational deployment.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/do-control-plane-2026-12-05.json",
+          "sha256": "465d2c8da11d07061e94ad7012418fd802da2824e6d8ff3d8fddfcb46c59f5e8",
+          "bytes": 4986,
+          "sourceSha": null,
+          "scope": "Read-only control-plane observation and unsubmitted account-specific database quote; not a source-code execution.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/main-084-public-delivery.json",
+          "sha256": "55179f06a9c50a8ce4c9e0d9bd8f993fb8da6eede1e481029be3ba4b00fcaeaf",
+          "bytes": 11324,
+          "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+          "scope": "Accepted 084cc9f static HTTPS delivery; does not establish a deployed Circuit service.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/production-registration.json",
+          "sha256": "40ab8c376661be6ca8f97e6fd717cf93b4f9dc02a6554622bef02047368d54e5",
+          "bytes": 3610,
+          "sourceSha": "f05becbfaac99698d019630c87701fd2f0bbd9b3",
+          "scope": "Nine unauthenticated public GETs; both correct client/redirect pairs accepted at the entry point, crossed pairs rejected. No authorization completion.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47560187822"
+      ],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-17",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Blocked"
+      },
+      "scopeObservations": [],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    },
+    {
+      "id": "CI-18",
+      "title": "Demo and public claims aligned with verified functionality",
+      "status": "Verified controlled",
+      "actualExecutionResult": "Claims are scoped to observed registration and controlled implementation results. Final demo integration, storyboard and recording are deferred at the owner's request.",
+      "independentExpectedResult": "Current public claims match verified functionality; a later separate demo task may add only independently supported claims.",
+      "environment": "SCOPED_CLAIMS_REVIEW",
+      "limitations": [
+        "This status qualifies claim review only. No final demo option, recording, sponsor acceptance or organizer eligibility is accepted by this record."
+      ],
+      "acceptanceStatus": "CLAIMS_REVIEW_ONLY_FINAL_DEMO_DEFERRED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_SERVICE_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "sourceScope": "Manual claim review of the qualified code checkpoint; final demo remains explicitly deferred.",
+      "implementationAvailableAtSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "testCommands": [],
+      "testExecutionRefs": [],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+          "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+          "bytes": 78462,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Immutable prior 670e344 engineering qualification. Its historical gate states remain unchanged.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [],
+      "historicalRecordReference": {
+        "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+        "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+        "gateId": "CI-18",
+        "historicalSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "historicalStatus": "Verified controlled"
+      },
+      "scopeObservations": [],
+      "implementationQualification": {
+        "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+        "tree": "18a104a3a59cb5d209c42338152ad199b20cfbd7",
+        "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+        "ciConclusion": "SUCCESS",
+        "evidence": {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/combined-acceptance.json",
+          "sha256": "3cb2fe60b26d310821de54fa6d7e78e9eb9246c1cbf56dcb2da9f6c263eb6268",
+          "bytes": 3914,
+          "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+          "scope": "Completed exact-source push and PR acceptance; test, browser and local-EVM jobs passed, feature-branch public delivery skipped. No merge or deployment is inferred.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        "status": "VERIFIED_CONTROLLED_IMPLEMENTATION; GATE_SCOPE_AND_LIVE_LIMITATIONS_REMAIN_AS_RECORDED"
+      }
+    }
+  ],
+  "unresolvedDependencies": [
+    "The later documentation-only publication requires its own required CI; observe actual merge and static delivery separately. This does not reopen the qualified c3a34bd controlled code checkpoint.",
+    "Obtain explicit approval for the proposed additional USD 20.15/month service/database plan before any paid resource creation.",
+    "Qualify real platform ingress, logging, operator authentication, state authority, private probes and rollback before enabling linking.",
+    "Owner completes Circuit passkey/authorization using a dedicated Paper account with no spending-enabled wallets and explicitly confirms each bounded Paper start.",
+    "Establish actual provider observations and supported semantics without extending capability claims by inference.",
+    "Lost original Paper-session ownership has no qualified automated recovery; provider cleanup plus separately reviewed ledger recovery may be necessary."
+  ],
+  "authorityLimits": {
+    "publicChainTransactions": 0,
+    "realMoneyActions": 0,
+    "automaticProposalApprovals": 0,
+    "externalPartnerMessagesSent": 0,
+    "newPaidResourcesCreated": 0,
+    "finalDemoIntegration": "DEFERRED_BY_OWNER"
+  },
+  "historicalRecords": {
+    "acceptance": {
+      "path": "docs/circuit/CONTINUATION_ACCEPTANCE_2026-12-05.json",
+      "sha256": "7223097c973132967f1bb81d07da6e1cbdb60af458d985bf691f84a7b5d519c1",
+      "bytes": 78462,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "scope": "Immutable prior 670e344 engineering qualification. Its historical gate states remain unchanged.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "preservation": "Original 670e344 gate records, earlier registration failures, browser timing failures and exact-source regression identities remain intact. This record supplies later scoped observations without editing their meaning."
+  },
+  "replay": {
+    "publicControlledPackage": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/circuit-browser-package.json",
+      "sha256": "cef13b07b09ca3ac31665e35c52c78516873f930da405f1123f91aeeb3ea179a",
+      "bytes": 12225,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "Actual controlled browser export with explicit SYNTHETIC_FIXTURE provenance, no linked wallets, financial-policy UNKNOWN and no execution or capital reservation.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "command": "npm run circuit:replay -- docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/circuit-browser/circuit-browser-package.json",
+    "scope": "Actual c3a34bd controlled browser export. Its CI checked kernel networking denial and a read-only replay process; tampered input was rejected.",
+    "limitations": "Reproduction of analysis is not proof of provider honesty or a genuine Circuit activity observation."
+  },
+  "finalDemo": {
+    "status": "DEFERRED_BY_OWNER",
+    "includedWork": "Claims review only",
+    "excludedWork": "Final demo selection, storyboard, new recording, event submission and sponsor claims."
+  },
+  "limitations": [
+    "Controlled synthetic observations are not live Circuit activity.",
+    "Registration entry acceptance is not completed authorization or proof of account scope.",
+    "A public static release cannot hold production permits or satisfy hosted Circuit acceptance.",
+    "No unsupported, unexecuted or unauthorized capability is counted as a pass.",
+    "Private local logs and captures are referenced by digest only; they are not represented as public repository files.",
+    "The published 37a57e push failed; current c3a34bd controlled push and PR verification completed successfully. Later documentation-only CI, actual merge and delivery are separate observations."
+  ],
+  "sessionRecoveryFinding": {
+    "publishedFailureExecutionRef": "publishedBrowserFailure",
+    "deterministicRedExecutionRef": "sessionRecoveryRed",
+    "isolatedFixExecutionRef": "sessionRecoveryFixed",
+    "reviewResult": "No concrete blocker in the narrow fix. Test holds the actual local session route until explicit release; product synchronously renders the existing busy state and disables login controls. No endpoint, permission, budget, epoch, provider-call or financial semantics changed. The try/finally only releases the held request on assertion failure and does not suppress that failure.",
+    "remainingGate": "Closed within controlled implementation scope: current c3a34bd native browser passes all 28 checks and complete push/PR CI succeeds. Genuine provider and hosted acceptance remain separate blocked gates."
+  },
+  "historicalContainerQualification": {
+    "schemaVersion": "aftercheck.circuit-container-qualification.v1",
+    "status": "VERIFIED_CONTROLLED_NOT_DEPLOYED",
+    "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+    "baseImage": "node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530",
+    "imageId": "sha256:5a81ff16d26c655e076a5ad5f836d9fab4c38e8f5a7439ff18ce1bba7d88a6b2",
+    "imageIdKind": "LOCAL_IMAGE_CONFIGURATION_DIGEST_NOT_REGISTRY_MANIFEST",
+    "contextDigest": "145908e72e5085c2f106ade316e52305e7937d6ed29fe1a20ba05053867b7d90",
+    "runtimeArtifactDigest": "414e20961aab4f10dcd1da5b5321a81651b0a3400a09cb1e66bbca2594b02e1f",
+    "publicReleaseSha256": "98cace60820d026c7e265d34e0175791bd7088840b2b1db2194531ba0a41c345",
+    "hostedShellArtifactDigest": "65c4430360d93684515e96697f21afd704bb8f52691b85bd1ab286a6292929e8",
+    "imagePlatform": {
+      "os": "linux",
+      "architecture": "amd64"
+    },
+    "runtimeUid": 1000,
+    "checks": {
+      "imageBuilt": true,
+      "artifactHashes": true,
+      "sourceLabels": true,
+      "nonRoot": true,
+      "readOnly": true,
+      "networkDenied": true,
+      "missingConfigurationFailsClosed": true,
+      "restrictedProductionDependencies": true,
+      "noTreasuryOrSignerRuntime": true
+    },
+    "defaultHostedLinking": "HELD",
+    "providerRequests": 0,
+    "providerSessions": 0,
+    "registryPushes": 0,
+    "deployments": 0,
+    "candidateSha256": "0fdad08f351fd906a243177652801a933675d946d7c4137d19cf7afea2054a61",
+    "limitations": [
+      "No PostgreSQL resource, hosted ingress or account linking is qualified by this image smoke test.",
+      "The existing mandatory real PostgreSQL/TLS suite qualifies ledger semantics separately.",
+      "The image remains local to this disposable CI runner and was not published."
+    ]
+  },
+  "browserQualification": {
+    "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+    "jobId": 145800782332,
+    "ciRun": "https://github.com/denchik37/aftercheck/actions/runs/47560187822",
+    "conclusion": "SUCCESS",
+    "standaloneCircuitChecks": 33,
+    "nativeHostedShellChecks": 28,
+    "publicBuildChecks": 389,
+    "publicDownloads": 14,
+    "publicReplays": 14,
+    "separateCircuitPackageReplay": true,
+    "tamperedCircuitPackageRejected": true,
+    "pageErrors": 0,
+    "environment": "GITHUB_ACTIONS_CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+    "evidence": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-c3a34bd/browser-observation.json",
+      "sha256": "caea9136366361ca7763f9a6d06ae829e007181cc6ed58c00fdd8ad1f20ec8f6",
+      "bytes": 4793,
+      "sourceSha": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+      "scope": "Actual successful c3a34bd controlled browser job, original archive identity, exact commands and independently expected results. No genuine provider or hosted release claim.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "genuineProviderAccepted": false,
+    "publicHttpsReleaseAccepted": false,
+    "visualReview": {
+      "reviewer": "Root delivery agent",
+      "captures": [
+        "native-session-recovered",
+        "mobile-native-agents"
+      ],
+      "result": "Footer order correct, previous private observations cleared and synthetic labels visible.",
+      "retention": "Original CI archive and reviewed local captures; images not copied into the repository subset."
+    }
+  },
+  "verificationObservedAtUtc": "2026-12-05T19:46:08.550841+00:00",
+  "documentationPublication": {
+    "sourceSha": null,
+    "ciRun": null,
+    "ciConclusion": null,
+    "pullRequest": "https://github.com/denchik37/aftercheck/pull/57",
+    "scope": "A later documentation-only commit requires its own CI before merge. Its source identity is not substituted for the qualified code capture. The actual publication and delivery observations are separate records."
+  }
+}

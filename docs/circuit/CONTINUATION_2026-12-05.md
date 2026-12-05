@@ -1,5 +1,7 @@
 # F5.1–F5.4 continuation — 5 December 2026
 
+This early checkpoint is followed by the [complete implementation qualification](CONTINUATION_READINESS_2026-12-05.md) and [separate production registration/hosting addendum](REGISTRATION_AND_HOSTING_2026-12-05.md). Their later observations supersede open items below without rewriting these captures.
+
 This addendum separates later registration and repository observations from the
 original F5 implementation captures. It does not relabel synthetic tests as
 provider acceptance. Final demo integration is deferred; the existing demo

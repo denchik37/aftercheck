@@ -1,0 +1,1352 @@
+{
+  "schemaVersion": "aftercheck.circuit-continuation-acceptance.v1",
+  "recordedDate": "2026-12-05",
+  "verificationObservedAtUtc": "2026-12-05 18:30:25 UTC",
+  "recordStatus": "IMPLEMENTATION_QUALIFIED_CONTROLLED_GENUINE_OPERATIONAL_GATES_BLOCKED",
+  "recordingScope": "This record qualifies implementation 670e3445ab77a5e06d02264daef8adcdab397515. Later documentation-only commits do not retroactively change capture identities. Actual static delivery is separately evidenced by the served release.json and its delivery workflow.",
+  "registrationScope": "Recorded authorization-entry observations concern app ID control-tower, including its historical production-URL error. Different production app IDs or later registration changes require their own source-bound qualification addendum.",
+  "repository": "denchik37/aftercheck",
+  "implementationSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+  "implementationTree": "6b5c2f4897c8a19569f830f4bbce475655494073",
+  "implementationPullRequest": "https://github.com/denchik37/aftercheck/pull/57",
+  "implementationCommit": "https://github.com/denchik37/aftercheck/commit/670e3445ab77a5e06d02264daef8adcdab397515",
+  "publishedCommits": [
+    "7bcb6f8c51c15bd43d79e08a9afb969ef4bb65a8",
+    "6ffb38fa4a9c584eef841597df8f8bcfdcdd4b2d",
+    "1f337b7eb2d212b7161e6668b728b4e7083cd267",
+    "670e3445ab77a5e06d02264daef8adcdab397515"
+  ],
+  "profile": "CIRCUIT_PARTNER_0_1_PAPER_OBSERVATION",
+  "apiVersion": "0.1",
+  "contractSha256": "16f238551bb96d0fc807f589f7103c7f28cce4058199346dcd3478e74b3c1746",
+  "knownSources": {
+    "verifiedPr52Head": "febfb1c0eec20875771cfb04f8ef5a4dac9af532",
+    "mergedPr52": "084cc9fa06682788384629e79c72d19c5449b3b2",
+    "preparedHostedCandidate": "2e6fa1512dd1b41a2faaa07cf88d81e7e1a91933",
+    "reviewedCombinedCandidate": "965442d5bbee409f82b730cb1c3175c025b66775",
+    "expandedPublicBrowserCandidate": "e61949caf5cbc8da09b1ae8ecce9da4efef7d790",
+    "publishedPr57Head": "670e3445ab77a5e06d02264daef8adcdab397515",
+    "verifiedPr52MergeCheckout": "b82e137bf394bde2707d127936f7dc7409a502bb",
+    "verifiedPr52Tree": "e8373f764123fc5b8da651ee0ff84497d2cfc149",
+    "verifiedPr57MergeCheckout": "70952deeda55fd133ca5630be04980c3e981a979"
+  },
+  "ci": {
+    "status": "COMPLETED_SUCCESS",
+    "evidence": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+      "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+      "bytes": 5759,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "push": {
+      "id": 47552547117,
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 145775306253,
+          "name": "test",
+          "conclusion": "success",
+          "startedAt": "2026-12-05T18:14:56Z",
+          "completedAt": "2026-12-05T18:19:40Z"
+        },
+        {
+          "id": 145776805009,
+          "name": "outcome-evm",
+          "conclusion": "success",
+          "startedAt": "2026-12-05T18:19:43Z",
+          "completedAt": "2026-12-05T18:29:06Z"
+        },
+        {
+          "id": 145776805037,
+          "name": "browser",
+          "conclusion": "success",
+          "startedAt": "2026-12-05T18:19:43Z",
+          "completedAt": "2026-12-05T18:23:44Z"
+        },
+        {
+          "id": 145779823989,
+          "name": "Verified public delivery",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-05T18:29:07Z",
+          "completedAt": "2026-12-05T18:29:06Z"
+        }
+      ]
+    },
+    "pullRequest": {
+      "id": 47552607737,
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47552607737",
+      "conclusion": "success",
+      "testedMergeSha": "70952deeda55fd133ca5630be04980c3e981a979",
+      "testedTree": "6b5c2f4897c8a19569f830f4bbce475655494073",
+      "treeMatchesImplementation": true
+    },
+    "sdk": {
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47552547078",
+      "jobUrl": "https://github.com/denchik37/aftercheck/actions/runs/47552547078/job/145775305594",
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "status": "SUCCESS",
+      "evidence": {
+        "path": "docs/circuit/evidence/2026-12-05-continuation/sdk-typecheck-670e344.json",
+        "sha256": "e4e079338038eea5f19cd689f5dc6c8ed0b30c436a02190d85c07041c8ebfd82",
+        "bytes": 3183,
+        "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "scope": "Successful entry/client type qualification against pinned official declarations; no provider CLI, upload or agent execution.",
+        "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+      }
+    },
+    "releaseJobs": {
+      "status": "SKIPPED_AS_REQUIRED_FOR_FEATURE_BRANCH_AND_PULL_REQUEST",
+      "limitation": "These successful Verify workflows establish no new deployment."
+    },
+    "checks": [
+      {
+        "command": "npm run verify",
+        "tests": 955,
+        "result": "PASS",
+        "environment": "CONTROLLED_UNIT_INTEGRATION_AND_OFFLINE_REPLAY"
+      },
+      {
+        "command": "node scripts/circuit/postgres-ci.mjs",
+        "tests": 11,
+        "result": "PASS",
+        "environment": "ACTUAL_LOOPBACK_POSTGRESQL_17.12_DOCKER_WITH_VERIFIED_TLS"
+      },
+      {
+        "command": "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "checks": 33,
+        "result": "PASS",
+        "environment": "CONTROLLED_SYNTHETIC_CIRCUIT_UPSTREAM"
+      },
+      {
+        "command": "python3 scripts/test-public-control-tower.py --expected-revision 670e3445ab77a5e06d02264daef8adcdab397515 --out output/public-control-tower",
+        "checks": 389,
+        "nativeDownloads": 14,
+        "nativeIndependentReplays": 14,
+        "additionalCircuitDownloadAndReplay": true,
+        "result": "PASS",
+        "environment": "LOCAL_STATIC_BUILD"
+      },
+      {
+        "command": "python3 scripts/test-control-tower.py --out output/control-tower-browser",
+        "checks": 279,
+        "downloads": 11,
+        "result": "PASS",
+        "environment": "DISPOSABLE_LOOPBACK_EVM"
+      },
+      {
+        "command": "python3 scripts/agent-skill/browser.py --out output/agent-skill-browser",
+        "checks": 100,
+        "result": "PASS",
+        "environment": "DISPOSABLE_LOOPBACK_EVM"
+      },
+      {
+        "command": "node scripts/check-circuit-advisory-sdk.mjs --fetch-public",
+        "result": "PASS",
+        "runId": 47552547078,
+        "jobId": 145775305594,
+        "environment": "PINNED_OFFICIAL_PUBLIC_DECLARATIONS",
+        "unauthenticatedRequests": 1,
+        "providerCliExecuted": false,
+        "agentExecuted": false,
+        "uploaded": false
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15946776380,
+        "name": "verification-47552547117-1",
+        "bytes": 1697235,
+        "sha256": "bfcd2dc3d2dbb87c0d82a7fb949c64d9cae5867dda50356b6ac71f3c74d7e920",
+        "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "expiresAt": "2027-01-04T18:19:37Z"
+      },
+      {
+        "id": 15946118451,
+        "name": "browser-47552547117-1",
+        "bytes": 43520980,
+        "sha256": "1544ff41a106a2a54f99d750021d40925017e07eba6940710b27cb64b7e39aee",
+        "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "expiresAt": "2027-01-04T18:23:37Z"
+      },
+      {
+        "id": 15946054572,
+        "name": "outcome-evm-47552547117-1",
+        "bytes": 16711628,
+        "sha256": "cb30bacb178c9bb3cd1c537bb5734c88592cea2434166edb094255d717f14573",
+        "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+        "expiresAt": "2027-01-04T18:29:01Z"
+      }
+    ],
+    "commandPresentation": "Repository-relative test commands; CI uses its pinned AFTERCHECK_BROWSER_VENV or AFTERCHECK_TOWER_VENV interpreter for Python. The exact shell invocations and artifact retention are in .github/workflows/ci.yml at the recorded implementation source."
+  },
+  "providerBudget": {
+    "authenticatedRequestsUsed": 0,
+    "maximumRequests": 60,
+    "genuinePaperSessionsStarted": 0,
+    "maximumPaperSessions": 2,
+    "scope": "This qualification continuation; reconcile the same authoritative ledger before genuine activity.",
+    "publicProbeRequests": 7,
+    "publicSdkTypecheckRequests": 1,
+    "publicCountScope": "Named retained executions only; not total lifetime public requests and not the authenticated allowance."
+  },
+  "runtimeArtifact": {
+    "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+    "manifestEntries": 53,
+    "filesIncludingManifest": 54,
+    "listedBytes": 630826,
+    "artifactDigest": "02b5eeb7a5f5a0e89d8d04ffa836cb99071c3121fe7debd7649f9503524c2943",
+    "manifestSha256": "20ac4571fadf9d946a5cf14c77f5940c9bcbdd4d6abdcaa7dec431379645ae47",
+    "ledgerSchemaVersion": 1,
+    "status": "PREPARED_NOT_DEPLOYED",
+    "hostedLinking": "HELD",
+    "independentInventoryAndHashCheck": "PASS",
+    "evidence": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/runtime-manifest-670e344.json",
+      "sha256": "20ac4571fadf9d946a5cf14c77f5940c9bcbdd4d6abdcaa7dec431379645ae47",
+      "bytes": 9325,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "scope": "Exact-source prepared runtime manifest, independently inventoried/hashed; no deployed service.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    }
+  },
+  "browserQualification": {
+    "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+    "status": "VERIFIED_CONTROLLED",
+    "circuitChecks": 33,
+    "publicChecks": 389,
+    "nativeDownloads": 14,
+    "nativeIndependentReplays": 14,
+    "separateCircuitImportDownloadReplay": true,
+    "providerAuthenticatedRequests": 0,
+    "genuinePaperSessions": 0,
+    "scope": "CONTROLLED_CIRCUIT_UPSTREAM_AND_LOCAL_STATIC_BUILD",
+    "evidence": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/observation.json",
+      "sha256": "75f10a8c8cd57da4f6bc9e25528ba98d43d853c661ac0cd86525f020601dd59b",
+      "bytes": 8067,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "scope": "Reviewed browser archive and retained sanitized files: 33 controlled Circuit checks, 389 local-static checks, native and Circuit downloads/replays.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    }
+  },
+  "sdkQualification": {
+    "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+    "status": "PASSED_ENTRY_CLIENT_TYPES",
+    "sdkSha256": "285819115d665434675209fc0d48f1623f689baeda97c5ddd3b752216e3678de",
+    "sdkBytes": 115224,
+    "compilerVersion": "5.9.3",
+    "evidence": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/sdk-typecheck-670e344.json",
+      "sha256": "e4e079338038eea5f19cd689f5dc6c8ed0b30c436a02190d85c07041c8ebfd82",
+      "bytes": 3183,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "scope": "Successful entry/client type qualification against pinned official declarations; no provider CLI, upload or agent execution.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "providerCliExecuted": false,
+    "agentExecuted": false,
+    "uploaded": false,
+    "advisoryControllerMounted": false,
+    "bootstrapQualified": false
+  },
+  "staticReleaseCheckpoint": {
+    "origin": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app/",
+    "status": "ACCEPTED_STATIC_PUBLIC_DELIVERY",
+    "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+    "acceptedAtUtc": "2026-12-05T18:13:31.443Z",
+    "listedAssets": 89,
+    "filesIncludingManifest": 90,
+    "publicHttpsBrowserChecks": 366,
+    "downloads": 14,
+    "replays": 14,
+    "pageErrors": 0,
+    "resourceFailures": 0,
+    "evidence": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/main-084-public-delivery.json",
+      "sha256": "55179f06a9c50a8ce4c9e0d9bd8f993fb8da6eede1e481029be3ba4b00fcaeaf",
+      "bytes": 11324,
+      "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+      "scope": "Accepted static HTTPS checkpoint: independent byte comparison, public browser checks and release refs; not hosted Circuit operation.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "currentIdentityUrl": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app/release.json",
+    "scope": "Recorded static checkpoint. This record neither predicts nor certifies later releases.",
+    "digitalOceanControlPlaneInspected": false
+  },
+  "operationalHosting": {
+    "status": "NOT_DEPLOYED",
+    "deployedCircuitUrl": null,
+    "intendedOrigin": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app",
+    "applicationIdAtImplementationSource": "control-tower",
+    "localReturnUrl": "http://127.0.0.1:4173/circuit/linked",
+    "intendedProductionReturnUrl": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app/circuit/linked",
+    "databaseDeployed": false,
+    "hostedLinkingEnabled": false,
+    "ownerBrowserAvailable": false,
+    "digitalOceanConsoleAccess": "HTTP_403",
+    "newPaidResourcesApproved": false,
+    "newPaidResourcesCreated": 0
+  },
+  "integrationLevels": [
+    {
+      "level": "L1",
+      "status": "Partially achieved",
+      "scope": "Secure controlled linking and live development-entry recognition; genuine local/hosted linking blocked."
+    },
+    {
+      "level": "L2",
+      "status": "Partially achieved",
+      "scope": "Integrated agent/activity views fixture-tested; authenticated genuine observations blocked."
+    },
+    {
+      "level": "L3",
+      "status": "Blocked",
+      "scope": "No genuine Paper session or observed activity."
+    },
+    {
+      "level": "L4",
+      "status": "Unsupported",
+      "scope": "Qualified partner observation profile lacks supported exact financial-action evidence; explicit coverage findings only."
+    },
+    {
+      "level": "L5",
+      "status": "Blocked",
+      "scope": "Controlled SDK advisory groundwork only; no genuine consumption, common capital pool, or reservation cooperation."
+    },
+    {
+      "level": "L6",
+      "status": "Not authorized",
+      "scope": "No independently verified supported Circuit execution; public-chain and real-money qualification are outside authorization."
+    }
+  ],
+  "gates": [
+    {
+      "id": "CI-01",
+      "title": "Registered application and exact redirect configuration",
+      "status": "Blocked",
+      "actualExecutionResult": "The retained probe used app ID control-tower for both URLs: its development entry returned HTTP 302, while control-tower with the production URL returned HTTP 400 invalid_request. This historical pair does not qualify a different production registration or completed account approval.",
+      "independentExpectedResult": "The exact registered app and each required callback are accepted, followed by a separately qualified genuine authorization flow.",
+      "environment": "LIVE_PUBLIC_UNAUTHENTICATED_AUTHORIZATION_ENTRY",
+      "limitations": [
+        "Development entry acceptance is a narrowly scoped live observation, not completed linking.",
+        "Production callback acceptance remains blocked; invalid_request alone does not establish its exact rejection cause.",
+        "Display-name confirmation and genuine account approval remain unobserved."
+      ],
+      "acceptanceStatus": "DEVELOPMENT_ENTRY_VERIFIED_LIVE_SCOPED_PRODUCTION_AND_COMPLETED_LINKING_BLOCKED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "python3 scripts/circuit-public-probe.py"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/public-interface.json",
+          "sha256": "63556a8acf46460a7f1affd893210e169ad348f34ae2033386ebcae4ef62b7b7",
+          "bytes": 2730,
+          "sourceSha": "febfb1c0eec20875771cfb04f8ef5a4dac9af532",
+          "scope": "Seven unauthenticated public probes; no redirects followed, token exchange, authenticated observation or Paper start.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47549419663"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json",
+      "scopeObservations": [
+        {
+          "scope": "Exact development authorization entry",
+          "status": "Verified live, scoped",
+          "sourceSha": "febfb1c0eec20875771cfb04f8ef5a4dac9af532",
+          "httpStatus": 302,
+          "authorizationCompleted": false,
+          "applicationId": "control-tower",
+          "redirectUri": "http://127.0.0.1:4173/circuit/linked"
+        },
+        {
+          "scope": "Exact intended production authorization entry",
+          "status": "Blocked",
+          "sourceSha": "febfb1c0eec20875771cfb04f8ef5a4dac9af532",
+          "httpStatus": 400,
+          "oauthError": "invalid_request",
+          "exactRejectionCauseEstablished": false,
+          "applicationId": "control-tower",
+          "redirectUri": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app/circuit/linked"
+        }
+      ]
+    },
+    {
+      "id": "CI-02",
+      "title": "Successful genuine local account linking",
+      "status": "Blocked",
+      "actualExecutionResult": "Genuine local linking has not occurred. All 33 controlled Circuit browser checks pass at published source 670e344, including the simulated authorization flow; an owner-accessible browser and real Paper-only approval are still required.",
+      "independentExpectedResult": "A real owner-controlled Paper-only account approves the registered loopback flow and returns through bound state/PKCE into the correct application session.",
+      "environment": "CONTROLLED_BROWSER; GENUINE_LOCAL_FLOW_UNEXECUTED",
+      "limitations": [
+        "An owner-accessible browser and the matching reachable loopback runtime are required.",
+        "The approval must leave every spending-enabled wallet unselected."
+      ],
+      "acceptanceStatus": "Blocked",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/observation.json",
+          "sha256": "75f10a8c8cd57da4f6bc9e25528ba98d43d853c661ac0cd86525f020601dd59b",
+          "bytes": 8067,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Reviewed browser archive and retained sanitized files: 33 controlled Circuit checks, 389 local-static checks, native and Circuit downloads/replays.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-03",
+      "title": "Callback security, session isolation, authorization storage and disconnect",
+      "status": "Verified controlled",
+      "actualExecutionResult": "Published-source core and browser tests verify callback binding, session isolation, expiry/replay rejection, local disconnect, and secret handling under controlled conditions. Permits remain server-memory-only; actual hosted proxy/log privacy and provider revocation behavior are unqualified.",
+      "independentExpectedResult": "Unsolicited, replayed, expired and cross-session callbacks fail; CSRF and unauthorized calls fail; credentials do not enter browser storage, exports, or logs; disconnect clears local authorization.",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_PREPARATION",
+      "limitations": [
+        "Controlled callback checks are not genuine account linking.",
+        "Actual hosted proxy, log privacy, secure-cookie and restart qualification remain unexecuted.",
+        "Local disconnect is not provider-side revocation."
+      ],
+      "acceptanceStatus": "VERIFIED_CONTROLLED_CALLBACK_SECURITY_HOSTED_BOUNDARY_UNQUALIFIED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "npm run verify",
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/observation.json",
+          "sha256": "75f10a8c8cd57da4f6bc9e25528ba98d43d853c661ac0cd86525f020601dd59b",
+          "bytes": 8067,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Reviewed browser archive and retained sanitized files: 33 controlled Circuit checks, 389 local-static checks, native and Circuit downloads/replays.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-04",
+      "title": "Actual Circuit observations and normalized identities",
+      "status": "Blocked",
+      "actualExecutionResult": "Zero authenticated Circuit account, agent or activity observations have been made. Strict normalization and integrated views pass controlled tests, and the retained public OpenAPI observation still matches the reviewed 0.1 contract.",
+      "independentExpectedResult": "Actual permitted provider responses normalize agent, session, environment, wallet/allocation, asset and operation identities without conflation or fabricated fields.",
+      "environment": "PUBLIC_DOCUMENTATION_AND_CONTROLLED_FIXTURES",
+      "limitations": [
+        "Public SDK/schema retrieval is not an authenticated agent or account observation.",
+        "Genuine discovery requires completed Paper-only linking."
+      ],
+      "acceptanceStatus": "Blocked",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "npm run verify",
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/observation.json",
+          "sha256": "75f10a8c8cd57da4f6bc9e25528ba98d43d853c661ac0cd86525f020601dd59b",
+          "bytes": 8067,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Reviewed browser archive and retained sanitized files: 33 controlled Circuit checks, 389 local-static checks, native and Circuit downloads/replays.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/public-interface.json",
+          "sha256": "63556a8acf46460a7f1affd893210e169ad348f34ae2033386ebcae4ef62b7b7",
+          "bytes": 2730,
+          "sourceSha": "febfb1c0eec20875771cfb04f8ef5a4dac9af532",
+          "scope": "Seven unauthenticated public probes; no redirects followed, token exchange, authenticated observation or Paper start.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-05",
+      "title": "Genuine bounded Paper session, activity and safe termination",
+      "status": "Blocked",
+      "actualExecutionResult": "Genuine Paper starts remain 0/2. Confirmed start/activity/stop behavior passes against the controlled upstream; no genuine provider event or terminal-session evidence is claimed.",
+      "independentExpectedResult": "One explicitly confirmed, narrowly bounded real Circuit Paper session produces provider activity, then an error-free terminal/stopped observation is retained.",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM; GENUINE_PAPER_UNEXECUTED",
+      "limitations": [
+        "No live session is claimed.",
+        "Only the same durable qualification grant may be used; cleanup allowance and uncertain starts must be preserved.",
+        "No wallet authority, real-money activation, or automatic proposal approval is authorized."
+      ],
+      "acceptanceStatus": "Blocked",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/observation.json",
+          "sha256": "75f10a8c8cd57da4f6bc9e25528ba98d43d853c661ac0cd86525f020601dd59b",
+          "bytes": 8067,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Reviewed browser archive and retained sanitized files: 33 controlled Circuit checks, 389 local-static checks, native and Circuit downloads/replays.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-06",
+      "title": "Environment, wallet, asset and session separation",
+      "status": "Verified controlled",
+      "actualExecutionResult": "Exact-source tests preserve environment, wallet, agent/session and asset identity boundaries, source decimal precision, and the single durable qualification grant. No Circuit Paper allocation is treated as native or onchain treasury capital.",
+      "independentExpectedResult": "Unknown or conflicting identity fails closed; imprecise provider quantities are not manufactured into exact raw units; Paper allocations never become onchain spendable capital.",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM_AND_LOCAL_LEDGER",
+      "limitations": [
+        "Genuine provider allocation semantics remain unobserved.",
+        "No common Circuit/native capital pool has been qualified."
+      ],
+      "acceptanceStatus": "VERIFIED_CONTROLLED_EXACT_SOURCE",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "npm run verify",
+        "node scripts/circuit/postgres-ci.mjs",
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/observation.json",
+          "sha256": "75f10a8c8cd57da4f6bc9e25528ba98d43d853c661ac0cd86525f020601dd59b",
+          "bytes": 8067,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Reviewed browser archive and retained sanitized files: 33 controlled Circuit checks, 389 local-static checks, native and Circuit downloads/replays.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-07",
+      "title": "Qualified mapping of actual proposal evidence into F1",
+      "status": "Not applicable to the qualified integration scope",
+      "actualExecutionResult": "The qualified partner profile lacks the exact prepared action, financial identities and policy binding needed for supported F1 mapping. No actual F1 operation or owner intent is fabricated from a provider summary.",
+      "independentExpectedResult": "Only source-bound supported proposed actions with the required policy and prepared-action evidence enter the existing F1 interfaces.",
+      "environment": "DOCUMENTED_PARTNER_OBSERVATION_PROFILE_AND_CONTROLLED_FIXTURES",
+      "limitations": [
+        "Actual proposal mapping remains unsupported by the qualified observation scope.",
+        "Prepared SDK advisory work has not produced a genuine supported Circuit financial action."
+      ],
+      "acceptanceStatus": "Not applicable to the qualified integration scope",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "npm run verify"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/public-interface.json",
+          "sha256": "63556a8acf46460a7f1affd893210e169ad348f34ae2033386ebcae4ef62b7b7",
+          "bytes": 2730,
+          "sourceSha": "febfb1c0eec20875771cfb04f8ef5a4dac9af532",
+          "scope": "Seven unauthenticated public probes; no redirects followed, token exchange, authenticated observation or Paper start.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-08",
+      "title": "Accurate assessment with UNKNOWN and UNSUPPORTED outcomes",
+      "status": "Verified controlled",
+      "actualExecutionResult": "Exact-source evaluation/replay preserves UNKNOWN policy and UNSUPPORTED financial action findings when required evidence is absent. Provider success/fill statuses cannot produce financial-policy PASS; forged favorable evidence is rejected.",
+      "independentExpectedResult": "Financially favorable findings require existing F1 integrity/binding gates; absent four-value quantities remain unavailable, and forged findings fail recomputation.",
+      "environment": "CONTROLLED_BROWSER_AND_NETWORK_DISABLED_REPLAY",
+      "limitations": [
+        "This establishes truthful evidence coverage, not a financial-policy PASS for Circuit trading.",
+        "The selected partner observation profile still lacks supported prepared-action evidence."
+      ],
+      "acceptanceStatus": "VERIFIED_CONTROLLED_EXACT_SOURCE",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "npm run verify",
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/observation.json",
+          "sha256": "75f10a8c8cd57da4f6bc9e25528ba98d43d853c661ac0cd86525f020601dd59b",
+          "bytes": 8067,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Reviewed browser archive and retained sanitized files: 33 controlled Circuit checks, 389 local-static checks, native and Circuit downloads/replays.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-09",
+      "title": "Genuine cooperative feedback consumed by a Circuit agent",
+      "status": "Blocked",
+      "actualExecutionResult": "The published controller passes 18 controlled tests within the 955-test suite, and its SDK entry/client typecheck passes against official pinned declarations. It remains disabled/unmounted, with no genuine agent consumption; unresolved process/session/capability bootstrap prevents a qualified owner-runnable experiment.",
+      "independentExpectedResult": "A real supported Circuit agent consumes a source-bound structured decision and demonstrably waits, declines, or reprepares while preserving owner policy.",
+      "environment": "CONTROLLED_SDK_ADVISORY_PROTOTYPE; GENUINE_COOPERATION_UNEXECUTED",
+      "limitations": [
+        "Official SDK type compatibility is not runtime compatibility, source-upload acceptance or agent compliance.",
+        "Provider-supported process/session/Paper identity binding and capability delivery before the first one-shot run remain unqualified.",
+        "Private production policy/binding/observation adapters and durable receipt sink are not provided by the prepared controller.",
+        "Passing official types and controlled tests does not establish genuine agent behavior, executable bootstrap or provider compliance."
+      ],
+      "acceptanceStatus": "Blocked",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "npm run verify",
+        "node scripts/check-circuit-advisory-sdk.mjs --fetch-public"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/sdk-typecheck-670e344.json",
+          "sha256": "e4e079338038eea5f19cd689f5dc6c8ed0b30c436a02190d85c07041c8ebfd82",
+          "bytes": 3183,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Successful entry/client type qualification against pinned official declarations; no provider CLI, upload or agent execution.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/development-findings.json",
+          "sha256": "9a6c6f067b93f6f70e0c6651328a7425d7ad134fdc148cead243e95c690c54ec",
+          "bytes": 3449,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Source-bound reproduced liveness failure, fixed regression and incorrect expected-revision invocation; original limits/redaction retained.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547078"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-10",
+      "title": "F3 admission and reservation for a genuinely shared capital lane",
+      "status": "Not applicable to the qualified integration scope",
+      "actualExecutionResult": "No genuine shared Circuit spendable pool or agent-consumed F3 reservation is established. Existing F3 regressions remain independent; Circuit sessions and separately allocated Paper balances do not create or enlarge capital lanes.",
+      "independentExpectedResult": "Only established common spendable capital permits shared-lane admission; actual F1 preflight, atomic reservation and durable handoff use the existing F3 interfaces.",
+      "environment": "EXISTING_CONTROLLED_F3_REGRESSION; CIRCUIT_SHARED_POOL_UNQUALIFIED",
+      "limitations": [
+        "A Circuit session ID cannot create a duplicate budget.",
+        "Paper balances must not be combined with native local-EVM or real treasury capital.",
+        "No Circuit capital-reservation claim is accepted."
+      ],
+      "acceptanceStatus": "Not applicable to the qualified integration scope",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "npm run verify",
+        "npm run demo:capital -- --output output/capital-demo",
+        "npm run test:tower"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-11",
+      "title": "Execution binding, outcome verification and settlement",
+      "status": "Not applicable to the qualified integration scope",
+      "actualExecutionResult": "No supported Circuit execution binding, independently verified outcome or settlement is established. Public-chain transactions and real-money qualification were neither authorized nor performed.",
+      "independentExpectedResult": "A separately authorized supported action binds to the actual attempt and independent execution evidence before qualified settlement.",
+      "environment": "NO_CIRCUIT_EXECUTION_QUALIFICATION",
+      "limitations": [
+        "Provider-reported Paper fills are simulated outcomes, not onchain swap proof.",
+        "Existing local-EVM F1/F3 evidence remains independent and cannot qualify Circuit execution."
+      ],
+      "acceptanceStatus": "NOT_APPLICABLE_TO_OBSERVATION_SCOPE_PUBLIC_CHAIN_AND_REAL_MONEY_NOT_AUTHORIZED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/public-interface.json",
+          "sha256": "63556a8acf46460a7f1affd893210e169ad348f34ae2033386ebcae4ef62b7b7",
+          "bytes": 2730,
+          "sourceSha": "febfb1c0eec20875771cfb04f8ef5a4dac9af532",
+          "scope": "Seven unauthenticated public probes; no redirects followed, token exchange, authenticated observation or Paper start.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-12",
+      "title": "Portable provider evidence and network-disabled deterministic replay",
+      "status": "Verified controlled",
+      "actualExecutionResult": "Exact-source browser tests perform actual controlled package download, network-disabled independent replay and tampered-package rejection. Retained provider/simulation provenance remains explicit; no genuine provider package or proof of provider honesty is claimed.",
+      "independentExpectedResult": "Retained permitted inputs reproduce supported findings without networking, preserve simulation/provider provenance, and reject tampered packages without reusable credentials.",
+      "environment": "CONTROLLED_BROWSER_AND_OFFLINE_REPLAY",
+      "limitations": [
+        "No genuine provider package has yet been exported.",
+        "Replay establishes reproducibility of retained analysis, not independent proof of provider honesty."
+      ],
+      "acceptanceStatus": "VERIFIED_CONTROLLED_EXACT_SOURCE_BROWSER_AND_REPLAY",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "python3 scripts/test-public-control-tower.py --expected-revision 670e3445ab77a5e06d02264daef8adcdab397515 --out output/public-control-tower"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/observation.json",
+          "sha256": "75f10a8c8cd57da4f6bc9e25528ba98d43d853c661ac0cd86525f020601dd59b",
+          "bytes": 8067,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Reviewed browser archive and retained sanitized files: 33 controlled Circuit checks, 389 local-static checks, native and Circuit downloads/replays.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/circuit-browser/circuit-browser-package.json",
+          "sha256": "fdcab8d66302632fdb2f00865482858332d567ded938b657cd01787571e4f943",
+          "bytes": 12225,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Actual controlled browser export; SYNTHETIC_FIXTURE, zero linked wallets, financial-policy UNKNOWN, no execution/reservation.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-13",
+      "title": "Integrated browser functionality and desktop/mobile usability",
+      "status": "Verified controlled",
+      "actualExecutionResult": "Exact 670e344 browser CI passes 33 Circuit and 389 public-distribution checks, including 14 native downloads/replays and separate Circuit import/download/replay. The existing 084cc9f static release also has actual HTTPS acceptance; operational Circuit hosting remains unavailable.",
+      "independentExpectedResult": "Actual UI interactions, downloads, empty/expired/error states and desktop/mobile layouts remain usable; static replay makes zero provider API calls.",
+      "environment": "CI_BROWSER_WITH_CONTROLLED_UPSTREAM_AND_LOCAL_STATIC_DISTRIBUTION",
+      "limitations": [
+        "The owner browser was unavailable for genuine Circuit account linking.",
+        "The accepted static source is 084cc9f; no PR57 deployment is inferred from browser CI."
+      ],
+      "acceptanceStatus": "VERIFIED_CONTROLLED_EXACT_SOURCE_BROWSER_STATIC_HTTPS_CHECKPOINT_SEPARATELY_ACCEPTED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser",
+        "python3 scripts/test-public-control-tower.py --expected-revision 670e3445ab77a5e06d02264daef8adcdab397515 --out output/public-control-tower"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/observation.json",
+          "sha256": "75f10a8c8cd57da4f6bc9e25528ba98d43d853c661ac0cd86525f020601dd59b",
+          "bytes": 8067,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Reviewed browser archive and retained sanitized files: 33 controlled Circuit checks, 389 local-static checks, native and Circuit downloads/replays.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/main-084-public-delivery.json",
+          "sha256": "55179f06a9c50a8ce4c9e0d9bd8f993fb8da6eede1e481029be3ba4b00fcaeaf",
+          "bytes": 11324,
+          "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+          "scope": "Accepted static HTTPS checkpoint: independent byte comparison, public browser checks and release refs; not hosted Circuit operation.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-14",
+      "title": "Provider failures, expiry, stale responses, malformed inputs and concurrency",
+      "status": "Verified controlled",
+      "actualExecutionResult": "Exact published-source CI passes 955 core tests and all 11 pinned PostgreSQL 17.12 container tests, including verified CA acceptance, untrusted-certificate rejection, concurrency, restart and uncertain-result handling. These are controlled failures and durable-authority checks, not production or genuine Circuit qualification.",
+      "independentExpectedResult": "Malformed, expired, stale, unavailable, concurrent or uncertain operations cannot exceed the durable grant, bypass session guards, duplicate exposure or silently regain allowance.",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM_AND_DISPOSABLE_NATIVE_POSTGRESQL",
+      "limitations": [
+        "Actual disposable CI PostgreSQL is not a managed production database.",
+        "Production restore/failover, ingress logging and genuine provider failure behavior remain unqualified."
+      ],
+      "acceptanceStatus": "VERIFIED_CONTROLLED_EXACT_SOURCE",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "npm run verify",
+        "node scripts/circuit/postgres-ci.mjs",
+        "python3 scripts/test-circuit-browser.py --out output/circuit-browser"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/observation.json",
+          "sha256": "75f10a8c8cd57da4f6bc9e25528ba98d43d853c661ac0cd86525f020601dd59b",
+          "bytes": 8067,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Reviewed browser archive and retained sanitized files: 33 controlled Circuit checks, 389 local-static checks, native and Circuit downloads/replays.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-15",
+      "title": "Security, authorization, privacy, dependency and confidentiality review",
+      "status": "Verified controlled",
+      "actualExecutionResult": "Source and artifact review found no identified private governance, relationship context, real credentials or hidden private dependency. The 670e344 runtime inventory/digests, complete push/PR CI and whitespace checks pass; production access control, ingress privacy and database configuration remain unqualified.",
+      "independentExpectedResult": "Only reviewed runtime paths/dependencies enter the artifact; no reusable authorization, local signer, executor, ledger state or private governance is published; hosted feature remains held without a qualified boundary.",
+      "environment": "CONTROLLED_LOCAL_BUILD_AND_SOURCE_REVIEW",
+      "limitations": [
+        "No production security or audit claim is made.",
+        "Actual ingress/query logging, secrets configuration, DB roles and hosted session isolation remain unqualified.",
+        "Artifact integrity does not attest to a running deployment.",
+        "Production deployment/access control, ingress logging and managed database configuration are not established by controlled CI."
+      ],
+      "acceptanceStatus": "PUBLISHED_PREPARATION_REVIEWED_AND_CONTROLLED_CI_VERIFIED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "npm run verify",
+        "node scripts/circuit/postgres-ci.mjs",
+        "node scripts/circuit/prepare-hosted-runtime.mjs --source-sha 670e3445ab77a5e06d02264daef8adcdab397515 --out build/circuit-runtime-670e344",
+        "git diff --check 084cc9fa06682788384629e79c72d19c5449b3b2..670e3445ab77a5e06d02264daef8adcdab397515"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/runtime-manifest-670e344.json",
+          "sha256": "20ac4571fadf9d946a5cf14c77f5940c9bcbdd4d6abdcaa7dec431379645ae47",
+          "bytes": 9325,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Exact-source prepared runtime manifest, independently inventoried/hashed; no deployed service.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/observation.json",
+          "sha256": "75f10a8c8cd57da4f6bc9e25528ba98d43d853c661ac0cd86525f020601dd59b",
+          "bytes": 8067,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Reviewed browser archive and retained sanitized files: 33 controlled Circuit checks, 389 local-static checks, native and Circuit downloads/replays.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/development-findings.json",
+          "sha256": "9a6c6f067b93f6f70e0c6651328a7425d7ad134fdc148cead243e95c690c54ec",
+          "bytes": 3449,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Source-bound reproduced liveness failure, fixed regression and incorrect expected-revision invocation; original limits/redaction retained.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-16",
+      "title": "F1-F4 and historical inspector regression",
+      "status": "Verified controlled",
+      "actualExecutionResult": "Both exact-source Verify workflows succeeded. Regression includes 955 root tests, the actual disposable-EVM financial workflows, 279 Control Tower browser checks with 11 downloads, and 100 agent-tool browser checks. Original F1-F4 gates and historical inspector evidence retain their separate scope.",
+      "independentExpectedResult": "Existing source-bound financial engines, cooperative coordinator, release safeguards, independent reference agents and retrospective inspector continue to satisfy applicable controlled regressions.",
+      "environment": "CI_CONTROLLED_TESTS_LOCAL_EVM_AND_BROWSER",
+      "limitations": [
+        "Counts describe separate suites, not an additive quality score.",
+        "Disposable local-EVM execution is not public-chain Circuit qualification.",
+        "These regressions do not close any separately unfulfilled original live-network, conformance or deployment gate."
+      ],
+      "acceptanceStatus": "VERIFIED_CONTROLLED_EXACT_SOURCE_FULL_REGRESSION",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "npm run verify",
+        "npm run demo --prefix scripts/outcome-local-evm",
+        "npm run demo:capital -- --output output/capital-demo",
+        "npm run test:tower",
+        "npm run test:agent-skill",
+        "python3 scripts/test-control-tower.py --out output/control-tower-browser",
+        "python3 scripts/agent-skill/browser.py --out output/agent-skill-browser",
+        "python3 scripts/test-public-control-tower.py --expected-revision 670e3445ab77a5e06d02264daef8adcdab397515 --out output/public-control-tower"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/main-084-public-delivery.json",
+          "sha256": "55179f06a9c50a8ce4c9e0d9bd8f993fb8da6eede1e481029be3ba4b00fcaeaf",
+          "bytes": 11324,
+          "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+          "scope": "Accepted static HTTPS checkpoint: independent byte comparison, public browser checks and release refs; not hosted Circuit operation.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json"
+    },
+    {
+      "id": "CI-17",
+      "title": "Actual HTTPS deployment and hosted Circuit linking/observation",
+      "status": "Blocked",
+      "actualExecutionResult": "Static source 084cc9f has actual HTTPS byte/browser acceptance. The 670e344 operational artifact is prepared only: no Circuit service, PostgreSQL deployment, secure hosted callback or genuine account observation has been deployed. Feature/PR delivery jobs were correctly skipped.",
+      "independentExpectedResult": "The exact released source runs behind qualified HTTPS ingress, durable authority, protected credentials, safe logging and rollback; a genuine hosted Paper-only linking and observation flow succeeds.",
+      "environment": "LOCAL_PREPARATION; PUBLIC_STATIC_SITE; HOSTED_CIRCUIT_UNEXECUTED",
+      "limitations": [
+        "DigitalOcean console access returned 403; authenticated resource/topology inspection remains blocked.",
+        "New recurring cost/resource approval is absent; no new resource was created.",
+        "Exact production callback still returns invalid_request and needs provider confirmation/amendment.",
+        "Trusted ingress peers, logging privacy, internal probe isolation and released backend identity remain unqualified."
+      ],
+      "acceptanceStatus": "STATIC_COMPONENT_CHECKPOINT_ACCEPTED_OPERATIONAL_CIRCUIT_BLOCKED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [
+        "node scripts/circuit/prepare-hosted-runtime.mjs --source-sha 670e3445ab77a5e06d02264daef8adcdab397515 --out build/circuit-runtime-670e344",
+        "node scripts/release/deliver.mjs"
+      ],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/runtime-manifest-670e344.json",
+          "sha256": "20ac4571fadf9d946a5cf14c77f5940c9bcbdd4d6abdcaa7dec431379645ae47",
+          "bytes": 9325,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Exact-source prepared runtime manifest, independently inventoried/hashed; no deployed service.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/main-084-public-delivery.json",
+          "sha256": "55179f06a9c50a8ce4c9e0d9bd8f993fb8da6eede1e481029be3ba4b00fcaeaf",
+          "bytes": 11324,
+          "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+          "scope": "Accepted static HTTPS checkpoint: independent byte comparison, public browser checks and release refs; not hosted Circuit operation.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/public-interface.json",
+          "sha256": "63556a8acf46460a7f1affd893210e169ad348f34ae2033386ebcae4ef62b7b7",
+          "bytes": 2730,
+          "sourceSha": "febfb1c0eec20875771cfb04f8ef5a4dac9af532",
+          "scope": "Seven unauthenticated public probes; no redirects followed, token exchange, authenticated observation or Paper start.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737",
+        "https://github.com/denchik37/aftercheck/actions/runs/47550757185"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json",
+      "commandScopes": [
+        {
+          "command": "node scripts/circuit/prepare-hosted-runtime.mjs --source-sha 670e3445ab77a5e06d02264daef8adcdab397515 --out build/circuit-runtime-670e344",
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Local runtime preparation; no deployment"
+        },
+        {
+          "command": "node scripts/release/deliver.mjs",
+          "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+          "scope": "Separately retained successful static HTTPS delivery"
+        }
+      ]
+    },
+    {
+      "id": "CI-18",
+      "title": "Demo and public claims aligned with verified functionality",
+      "status": "Verified controlled",
+      "actualExecutionResult": "The reviewed claims separate controlled verification, public authorization-entry observations, accepted static delivery and unperformed genuine provider work. Final demo integration remains deferred; no new storyboard, recording, sponsor acceptance or demo qualification is claimed.",
+      "independentExpectedResult": "Any published claim matches retained evidence and scope. Final demo integration is reviewed separately when the owner resumes that work.",
+      "environment": "IMPLEMENTATION_CLAIMS_REVIEW; FINAL_DEMO_DEFERRED",
+      "limitations": [
+        "No partner endorsement, competition eligibility, L5/L6 success or financial protection is inferred.",
+        "This record does not replace or rewrite historical demo captures."
+      ],
+      "acceptanceStatus": "CURRENT_CLAIMS_REVIEWED_FINAL_DEMO_DEFERRED",
+      "deploymentStatus": "OPERATIONAL_CIRCUIT_BACKEND_NOT_DEPLOYED",
+      "liveProviderAccepted": false,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "sourceScope": "Implementation under qualification; each retained observation separately states its actual capture source.",
+      "testCommands": [],
+      "evidence": [
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/ci-verification-670e344.json",
+          "sha256": "16125a430c0698de67d55a1f014efa9ead8f1b7c4cbd104eacb1480615efe94f",
+          "bytes": 5759,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Completed successful push and PR Verify, exact source/tree, executed suite results and artifact identities.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/public-interface.json",
+          "sha256": "63556a8acf46460a7f1affd893210e169ad348f34ae2033386ebcae4ef62b7b7",
+          "bytes": 2730,
+          "sourceSha": "febfb1c0eec20875771cfb04f8ef5a4dac9af532",
+          "scope": "Seven unauthenticated public probes; no redirects followed, token exchange, authenticated observation or Paper start.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/main-084-public-delivery.json",
+          "sha256": "55179f06a9c50a8ce4c9e0d9bd8f993fb8da6eede1e481029be3ba4b00fcaeaf",
+          "bytes": 11324,
+          "sourceSha": "084cc9fa06682788384629e79c72d19c5449b3b2",
+          "scope": "Accepted static HTTPS checkpoint: independent byte comparison, public browser checks and release refs; not hosted Circuit operation.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        },
+        {
+          "path": "docs/circuit/evidence/2026-12-05-continuation/development-findings.json",
+          "sha256": "9a6c6f067b93f6f70e0c6651328a7425d7ad134fdc148cead243e95c690c54ec",
+          "bytes": 3449,
+          "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+          "scope": "Source-bound reproduced liveness failure, fixed regression and incorrect expected-revision invocation; original limits/redaction retained.",
+          "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+        }
+      ],
+      "relevantCiRuns": [
+        "https://github.com/denchik37/aftercheck/actions/runs/47552547117",
+        "https://github.com/denchik37/aftercheck/actions/runs/47552607737"
+      ],
+      "historicalRecordReference": "historicalRecords and docs/circuit/ACCEPTANCE.json",
+      "acceptanceScope": "Claims review of this implementation increment only; final demo integration explicitly deferred by the owner."
+    }
+  ],
+  "unresolvedDependencies": [
+    {
+      "id": "OWNER_PAPER_LINK",
+      "status": "BLOCKED_OWNER_ACTION",
+      "requiredAction": "Use an owner-accessible browser reaching the matching registered loopback runtime; approve dedicated Paper-only linking with every spending-enabled wallet unselected. No passkeys or permits belong in chat.",
+      "affectedGates": [
+        "CI-02",
+        "CI-04",
+        "CI-05"
+      ]
+    },
+    {
+      "id": "PRODUCTION_REDIRECT",
+      "status": "BLOCKED_PROVIDER_CONFIRMATION",
+      "requiredAction": "Qualify the exact production app/redirect configuration in its own source-bound record. The retained control-tower plus https://aftercheck-control-tower-p5fhe.ondigitalocean.app/circuit/linked error is historical; it neither identifies its rejection cause nor establishes any later or different registration state.",
+      "affectedGates": [
+        "CI-01",
+        "CI-17"
+      ]
+    },
+    {
+      "id": "HOSTED_RUNTIME_BOUNDARY",
+      "status": "BLOCKED_ACCESS_AND_RESOURCE_QUALIFICATION",
+      "requiredAction": "Restore authenticated access to the authorized DigitalOcean application, inspect existing resources, and establish exact ingress peers, same-origin routes, log privacy, protected secrets, database roles/durability, probes and rollback before enabling linking.",
+      "affectedGates": [
+        "CI-03",
+        "CI-15",
+        "CI-17"
+      ]
+    },
+    {
+      "id": "ADDITIONAL_RESOURCE_COST",
+      "status": "BLOCKED_OWNER_AUTHORIZATION_IF_REQUIRED",
+      "requiredAction": "Approve an exact account-specific service/database cost and resource proposal if existing authorized resources cannot supply the qualified boundary. No new resource or charge is authorized by this record.",
+      "affectedGates": [
+        "CI-17"
+      ]
+    },
+    {
+      "id": "COOPERATIVE_BOOTSTRAP",
+      "status": "BLOCKED_PROVIDER_SEMANTICS_AND_IMPLEMENTATION",
+      "requiredAction": "Establish a supported process/session/Paper identity and scoped capability-delivery sequence before the first one-shot run; implement/qualify private admission and receipt adapters separately. The current controller remains unmounted and has no owner-runnable launch sequence.",
+      "affectedGates": [
+        "CI-09",
+        "CI-10"
+      ]
+    }
+  ],
+  "authorityLimits": {
+    "publicChainTransactions": 0,
+    "realMoneyActions": 0,
+    "automaticProposalApprovals": 0,
+    "externalPartnerMessagesSent": 0,
+    "newPaidResourcesCreated": 0,
+    "finalDemoIntegration": "DEFERRED_BY_OWNER"
+  },
+  "historicalRecords": {
+    "originalAcceptancePath": "docs/circuit/ACCEPTANCE.json",
+    "originalReadinessPath": "docs/circuit/READINESS.md",
+    "earlierContinuationPath": "docs/circuit/CONTINUATION_2026-12-05.md",
+    "earlierTestOnlyObservation": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/ci-test-670e344.json",
+      "sha256": "9f592c425a01f76618aaa926a2148e580d5ddbcb7189f98d8776ababff532592",
+      "bytes": 1409,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "scope": "Earlier test-job-only observation; the completed all-suite CI record is authoritative for final workflow conclusions.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "developmentFindings": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/development-findings.json",
+      "sha256": "9a6c6f067b93f6f70e0c6651328a7425d7ad134fdc148cead243e95c690c54ec",
+      "bytes": 3449,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "scope": "Source-bound reproduced liveness failure, fixed regression and incorrect expected-revision invocation; original limits/redaction retained.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "sanitizedRedRegression": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/controller-liveness-red.sanitized.txt",
+      "sha256": "3d87238446d8634b99e043e4190be32e167bf725b130153d730de72632754c34",
+      "bytes": 947,
+      "sourceSha": "5730d19fe22a6f5d62b47974fceaa273db8b80ae",
+      "scope": "One failing regression overlay against earlier controller bytes; scratch prefix redacted, assertion/result unchanged. See development-findings for mixed-source identity.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "localOnlyEvidence": [
+      {
+        "label": "Earlier combined local verification",
+        "sourceSha": "965442d5bbee409f82b730cb1c3175c025b66775",
+        "sha256": "d7361eeb719a568eafd0297f72c8e56db249ccccf2cd5846614be102775a8ff4",
+        "path": null,
+        "retention": "LOCAL_PRIVATE_ONLY_NOT_A_PUBLIC_REPOSITORY_FILE",
+        "role": "Historical execution trace; current acceptance uses retained completed CI evidence."
+      },
+      {
+        "label": "Earlier failed expected-revision invocation",
+        "sourceSha": "e61949caf5cbc8da09b1ae8ecce9da4efef7d790",
+        "sha256": "ff9b7717a1ba22c242cd565c2d8a492d0b42b5c421ed1116694ca306106653b4",
+        "path": null,
+        "retention": "LOCAL_PRIVATE_ONLY_NOT_A_PUBLIC_REPOSITORY_FILE",
+        "role": "Historical execution trace; current acceptance uses retained completed CI evidence."
+      }
+    ],
+    "rule": "Original results retain their actual source identities and limits. Local-only traces are not public repository files; current qualification is backed by the retained completed CI record."
+  },
+  "replay": {
+    "publicControlledPackage": {
+      "path": "docs/circuit/evidence/2026-12-05-continuation/browser-670e344/circuit-browser/circuit-browser-package.json",
+      "sha256": "fdcab8d66302632fdb2f00865482858332d567ded938b657cd01787571e4f943",
+      "bytes": 12225,
+      "sourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "scope": "Actual controlled browser export; SYNTHETIC_FIXTURE, zero linked wallets, financial-policy UNKNOWN, no execution/reservation.",
+      "retention": "SANITIZED_REPOSITORY_EVIDENCE"
+    },
+    "command": "npm run circuit:replay -- docs/circuit/evidence/2026-12-05-continuation/browser-670e344/circuit-browser/circuit-browser-package.json",
+    "scope": "Portable controlled evidence; CI separately exercised kernel network denial and read-only process permissions.",
+    "limitations": "Reproduction of analysis is not proof of provider honesty or a genuine Circuit activity observation."
+  },
+  "limitations": [
+    "Counts belong to their named suites; controller and packaging tests are included within the root total and must not be added again.",
+    "All Circuit account/session/activity tests used explicit synthetic provider data; no genuine linking or Paper activity is established.",
+    "Exact SDK type compatibility is not official Circuit CLI validation, upload acceptance, hosted execution or consumed cooperative feedback.",
+    "No supported Circuit financial-action mapping, shared-capital pool or independently verified execution is established.",
+    "Prepared artifacts, successful CI and static HTTPS acceptance do not establish credential-bearing operational hosting.",
+    "Source/evidence digests establish reproducibility and integrity bindings, not provider honesty, audit status or spending enforcement."
+  ]
+}

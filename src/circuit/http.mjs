@@ -11,7 +11,7 @@ function cookie(req){
 function fields(input,expected){if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).sort().join(',')!==[...expected].sort().join(','))throw new Error('CIRCUIT_REQUEST_FIELDS');}
 
 export function createCircuitRoutes({service,secure=false,returnPath='/control-tower.html#integrations'}={}) {
-  if(!['/control-tower.html#integrations','/circuit'].includes(returnPath))throw new Error('CIRCUIT_RETURN_PATH');
+  if(!['/control-tower.html#integrations','/circuit','/circuit/#integrations'].includes(returnPath))throw new Error('CIRCUIT_RETURN_PATH');
   return {
     async callback(req,res,url) {
       // The callback is the sole cross-site navigation exception. It is bound
@@ -27,7 +27,7 @@ export function createCircuitRoutes({service,secure=false,returnPath='/control-t
     async api(req,res,url,session,readBody,send) {
       if(url.search)throw new Error('CIRCUIT_REQUEST_FIELDS');
       const {pathname}=url;
-      if(pathname==='/api/circuit/status'&&req.method==='GET'){send(res,200,service.status(session.id));return;}
+      if(pathname==='/api/circuit/status'&&req.method==='GET'){send(res,200,await service.status(session.id));return;}
       if(pathname==='/api/circuit/export'&&req.method==='GET'){
         send(res,200,canonicalJson(service.export(session.id))+'\n',{'Content-Disposition':'attachment; filename="circuit-package.json"'});return;
       }
@@ -35,15 +35,15 @@ export function createCircuitRoutes({service,secure=false,returnPath='/control-t
       const input=await readBody(req,8192);
       if(pathname==='/api/circuit/connect'){
         fields(input,[]);const result=await service.begin(session.id,session.expiresAt);
-        send(res,200,{authorizationUrl:result.authorizationUrl},{'Set-Cookie':callbackCookie(result.cookie,secure,300)});return;
+        send(res,200,{authorizationUrl:result.authorizationUrl,registration:service.registration},{'Set-Cookie':callbackCookie(result.cookie,secure,300)});return;
       }
-      if(pathname==='/api/circuit/disconnect'){fields(input,[]);send(res,200,service.disconnect(session.id),{'Set-Cookie':callbackCookie('',secure,0)});return;}
+      if(pathname==='/api/circuit/disconnect'){fields(input,[]);send(res,200,await service.disconnect(session.id),{'Set-Cookie':callbackCookie('',secure,0)});return;}
       if(pathname==='/api/circuit/sync'){send(res,200,await service.sync(session.id,input));return;}
       if(pathname==='/api/circuit/start'){send(res,200,await service.start(session.id,input));return;}
       if(pathname==='/api/circuit/stop'){send(res,200,await service.stop(session.id,input));return;}
       throw Object.assign(new Error('CIRCUIT_NOT_FOUND'),{status:404});
     },
     forget(sessionId){service.forget(sessionId);},
-    close(){service.close();},
+    async close(){await service.close();},
   };
 }

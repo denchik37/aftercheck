@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "aftercheck.circuit-development-findings.v1",
+  "recordedDate": "2026-12-05",
+  "providerAuthenticatedRequests": 0,
+  "genuinePaperStarts": 0,
+  "findings": [
+    {
+      "id": "ADVISORY_FINAL_LIVENESS_RACE",
+      "status": "REPRODUCED_AND_FIXED_CONTROLLED",
+      "productionControllerSourceSha": "5730d19fe22a6f5d62b47974fceaa273db8b80ae",
+      "productionControllerFileSha256": "fcc19eebc0b672064a8423b07fcc929656c9502000f5c42d5161a65fa803697a",
+      "testSource": "Uncommitted regression overlay later committed unchanged in 98165e915be3b5e7bf50d517fb8e332ee3ec454d; not the old commit test suite",
+      "testFileSha256": "7e6a63cbd26e6f00cf63b2e5e01be55741733ec344f3a131815bed1732e08bd9",
+      "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-name-pattern='Revoke or close during a delayed final liveness result' output/controller-before-liveness-fix/test/circuit-advisory-controller.test.mjs",
+      "result": {
+        "tests": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "exitCode": 1,
+        "observedStatus": 200,
+        "expectedResult": "Revocation during a delayed final liveness result must prevent HTTP 200"
+      },
+      "rawLogSha256": "73b994d0899a97b6bc2e086f8655c9702a99de21add6a5e16b25feccff6e0a55",
+      "sanitizedLog": "controller-liveness-red.sanitized.txt",
+      "sanitizedLogSha256": "3d87238446d8634b99e043e4190be32e167bf725b130153d730de72632754c34",
+      "redaction": "Only the scratch filesystem prefix in the stack trace; assertion values and test results unchanged",
+      "resolution": "Synchronous boolean liveness and final no-suspension authorization checks; controller remains unmounted",
+      "fixedControllerFileSha256": "151b0c45b903fc0502c5c154c28d54431db669f6f76c341fd48800d47babc6d8",
+      "fixedSource": "Working tree subsequently committed as 98165e915be3b5e7bf50d517fb8e332ee3ec454d; bytes match that commit",
+      "fixedCommand": "npm run test:circuit",
+      "fixedRetainedLogSha256": "27dfa10eabb077554d7a83272b950d227708dde742ccf0f78f5dba064adf9b17",
+      "fixedResult": {
+        "tests": 89,
+        "passed": 89,
+        "failed": 0,
+        "skipped": 0,
+        "controllerSubset": 18,
+        "exitCode": 0
+      },
+      "publishedRegressionSourceSha": "670e3445ab77a5e06d02264daef8adcdab397515",
+      "publishedRegressionCi": "https://github.com/denchik37/aftercheck/actions/runs/47552547117/job/145775306253",
+      "redRunLimit": "The first revoke assertion failed; that red run did not execute every later loop case. All final cases passed in the retained fixed suite."
+    },
+    {
+      "id": "PUBLIC_BROWSER_WRONG_EXPECTED_REVISION",
+      "status": "COMMAND_ERROR_RETAINED_CORRECTED_RUN_PASSED",
+      "sourceSha": "e61949caf5cbc8da09b1ae8ecce9da4efef7d790",
+      "incorrectExpectedRevision": "e61949c5743f69e866ed1a59f6b6f3a28696ac59",
+      "result": "FAIL",
+      "completedChecks": 0,
+      "failure": {
+        "stage": "verifier_source_matches_expected_release",
+        "type": "AssertionError",
+        "code": null,
+        "scriptLine": 169
+      },
+      "rawSummarySha256": "ff9b7717a1ba22c242cd565c2d8a492d0b42b5c421ed1116694ca306106653b4",
+      "resolution": "Reran with the actual git rev-parse HEAD; clean e61949c source passed 389 checks",
+      "correctedSummarySha256": "efe0399cab61cf733f443c398971f76eb80e762bc39b42ca6eccf6dca7771dcd"
+    }
+  ]
+}

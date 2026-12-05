@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "aftercheck.circuit-public-probe.v1",
+  "observedAt": "2026-12-05T17:42:54.278804+00:00",
+  "authorization": [
+    {
+      "case": "registered_development",
+      "redirectUri": "http://127.0.0.1:4173/circuit/linked",
+      "redirectFollowed": false,
+      "tokenExchange": false,
+      "httpStatus": 302,
+      "bodyTruncated": false,
+      "redirectClass": "circuit"
+    },
+    {
+      "case": "intended_production",
+      "redirectUri": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app/circuit/linked",
+      "redirectFollowed": false,
+      "tokenExchange": false,
+      "httpStatus": 400,
+      "bodyTruncated": false,
+      "oauthError": "invalid_request"
+    },
+    {
+      "case": "invalid_client_control",
+      "redirectUri": "https://aftercheck-control-tower-p5fhe.ondigitalocean.app/circuit/linked",
+      "redirectFollowed": false,
+      "tokenExchange": false,
+      "httpStatus": 400,
+      "bodyTruncated": false,
+      "oauthError": "invalid_client"
+    }
+  ],
+  "publicSources": [
+    {
+      "url": "https://docs.circuit.org/partner-openapi.gen.json",
+      "authenticated": false,
+      "httpStatus": 200,
+      "bodyTruncated": false,
+      "bytes": 25941,
+      "sha256": "16f238551bb96d0fc807f589f7103c7f28cce4058199346dcd3478e74b3c1746",
+      "version": "0.1",
+      "matchesQualifiedDigest": true
+    },
+    {
+      "url": "https://api.circuit.org/dev/sdk.d.ts",
+      "authenticated": false,
+      "httpStatus": 200,
+      "bodyTruncated": false,
+      "bytes": 115224,
+      "sha256": "285819115d665434675209fc0d48f1623f689baeda97c5ddd3b752216e3678de",
+      "documentedSymbolsPresent": {
+        "processId": true,
+        "eventId": true,
+        "agentId": false,
+        "defineAgent": false,
+        "agent(": false,
+        "log(": false,
+        "stop(": false,
+        "swaps": true,
+        "quote": true
+      }
+    },
+    {
+      "url": "https://api.circuit.org/dev/capabilities.json",
+      "authenticated": false,
+      "httpStatus": 200,
+      "bodyTruncated": false,
+      "bytes": 2172,
+      "sha256": "32b702bf67604841150013a782697db67d3f59b9d6084eb9893e3d73799b7c82",
+      "jsonObject": true,
+      "topLevelFieldCount": 4
+    },
+    {
+      "url": "https://circuit.org/partners/circuit.ts",
+      "authenticated": false,
+      "httpStatus": 200,
+      "bodyTruncated": false,
+      "bytes": 8156,
+      "sha256": "94f1b3ea86fd6f52b13dbdfb3ef1f57a06479374cde19e1ce26914735b88389a"
+    }
+  ],
+  "unauthenticatedRequestLimit": 7,
+  "authenticatedRequests": 0,
+  "paperStarts": 0,
+  "limitations": [
+    "Entry acceptance is not completed authorization or code exchange.",
+    "Source availability and symbol presence do not qualify SDK behavior."
+  ]
+}

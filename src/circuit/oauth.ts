@@ -1,8 +1,9 @@
 /** Circuit OAuth 2.1 / PKCE state, independent of HTTP and financial evaluation. */
 import {createHash, randomBytes, timingSafeEqual} from 'node:crypto';
+import {circuitRegistration,type CircuitRegistration} from './registration.ts';
+export {CIRCUIT_CALLBACK_PATH} from './registration.ts';
 
 export const CIRCUIT_ISSUER = 'https://api.circuit.org';
-export const CIRCUIT_CALLBACK_PATH = '/circuit/linked';
 const MAX_PENDING = 8;
 const MAX_AGE_MS = 5 * 60 * 1000;
 const fail = (code: string): never => {throw new Error(code);};
@@ -10,19 +11,13 @@ const secureEqual = (a: string, b: string): boolean => a.length === b.length &&
   Buffer.byteLength(a) === Buffer.byteLength(b) && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
 export function circuitRedirectUri(value: string): string {
-  let url: URL;
-  try {url = new URL(value);} catch {return fail('CIRCUIT_REDIRECT_URI');}
-  if (url.username || url.password || url.search || url.hash || url.pathname !== CIRCUIT_CALLBACK_PATH ||
-      (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.hostname === '127.0.0.1')) ||
-      url.href !== value) return fail('CIRCUIT_REDIRECT_URI');
-  return value;
+  return circuitRegistration(value).redirectUri;
 }
 
-export function circuitConnectionsUrl(redirectUri: string, clientId = 'control-tower'): string {
-  circuitRedirectUri(redirectUri);
-  if (!/^[a-z0-9-]{1,32}$/.test(clientId)) return fail('CIRCUIT_CLIENT_ID');
+export function circuitConnectionsUrl(redirectUri: string, clientId?:string,options:{allowControlledLoopback?:boolean}={}): string {
+  const registration=circuitRegistration(redirectUri,clientId,options);
   const url = new URL('https://app.circuit.org/');
-  url.searchParams.set('app', clientId);
+  url.searchParams.set('app', registration.appId);
   url.searchParams.set('return_url', redirectUri);
   url.searchParams.set('connections', '');
   return url.href;
@@ -38,16 +33,16 @@ export type CircuitOAuthReturn = {
 };
 
 export class CircuitOAuth {
-  readonly redirectUri: string;
-  readonly clientId: string;
+  readonly #registration:Readonly<CircuitRegistration>;
+  get registration():Readonly<CircuitRegistration>{return this.#registration;}
+  get redirectUri():string{return this.#registration.redirectUri;}
+  get clientId():string{return this.#registration.appId;}
   readonly #pending = new Map<string, Pending>();
   readonly #now: () => number;
-  constructor({redirectUri, clientId = 'control-tower', now = Date.now}: {
-    redirectUri: string; clientId?: string; now?: () => number;
+  constructor({redirectUri, clientId, now = Date.now,allowControlledLoopback=false}: {
+    redirectUri: string; clientId?: string; now?: () => number;allowControlledLoopback?:boolean;
   }) {
-    this.redirectUri = circuitRedirectUri(redirectUri);
-    if (!/^[a-z0-9-]{1,32}$/.test(clientId)) fail('CIRCUIT_CLIENT_ID');
-    this.clientId = clientId; this.#now = now;
+    this.#registration=circuitRegistration(redirectUri,clientId,{allowControlledLoopback});this.#now=now;
   }
   begin(sessionId: string, sessionExpiresAt: number): {authorizationUrl: string; cookie: string; expiresAt: number} {
     if (!/^[a-f0-9]{64}$/.test(sessionId) || !Number.isSafeInteger(sessionExpiresAt) || sessionExpiresAt <= this.#now())

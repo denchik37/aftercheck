@@ -1,0 +1,48 @@
+{
+  "baselineSourceSha": "b81ecc8ce95b79b4d93bad4f1a7679b6fee91985",
+  "candidateSourceSha": "c0d7a12642f9912b4d68ac3cdc178462c96cf5e4",
+  "candidateWorkingTreeDirty": false,
+  "inputSha256": "018ba3e64a8b17146bd64fdfd127db291a659aa379b20769318a6e55da7dcf16",
+  "limitsUnchanged": true,
+  "environment": "CONTROLLED_LOCAL_AND_NODE",
+  "node": [
+    {
+      "name": "initial-checkpoint-5",
+      "fullSerializedBytesEqual": true,
+      "sha256": "bd12df9fa109d76f7d450977e67623dfe2391345a734f8bec1647a8a9017657a",
+      "bytes": 54992,
+      "baselineMs": 10662.336003999999,
+      "candidateMs": 7431.054383000001,
+      "reductionPercent": 30.30556924662453
+    },
+    {
+      "name": "full-capital-replay",
+      "fullSerializedBytesEqual": true,
+      "sha256": "9df2b2bcd206267fc7344f6c4e304c7d343607158f303bffccfb676535af15c3",
+      "bytes": 1331002,
+      "baselineMs": 10069.909680000002,
+      "candidateMs": 6552.984352,
+      "reductionPercent": 34.92509307193708
+    },
+    {
+      "name": "final-checkpoint-16",
+      "fullSerializedBytesEqual": true,
+      "sha256": "2300b315d3a7d287c0e99de66989d2215ff480e77f79e80db1bb1e229404ac16",
+      "bytes": 351945,
+      "baselineMs": 1216.8053930000024,
+      "candidateMs": 1106.1723709999987,
+      "reductionPercent": 9.092088401025311
+    }
+  ],
+  "coldBrowser": {
+    "browserVersion": "158.0.8127.0",
+    "baselineSeconds": 9.587947929998336,
+    "candidateSeconds": 7.181155461999879,
+    "reductionPercent": 25.10226886472958,
+    "baselineStatus": "Recomputed in this browser",
+    "candidateStatus": "Recomputed in this browser",
+    "candidatePageErrors": []
+  },
+  "qualification": "Observed controlled improvement and full result parity; actual owner-browser retest remains required.",
+  "diagnosticOnlyInitialCandidate": "output/candidate-working-tree/measurements.json"
+}

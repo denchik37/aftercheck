@@ -227,6 +227,6 @@ export async function createTowerServer({app, host = '127.0.0.1', port = 0, acce
   }
   return {server, url:origin, accessCode, async close() {
     if (closed) return; closed = true; sessions.clear();
-    try {circuitRoutes?.close();} finally {await new Promise(resolve_ => {server.close(resolve_);server.closeAllConnections();});await app.close?.();}
+    try {await circuitRoutes?.close();} finally {await new Promise(resolve_ => {server.close(resolve_);server.closeAllConnections();});await app.close?.();}
   }};
 }

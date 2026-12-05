@@ -489,3 +489,139 @@ cannot prove that a missing session stopped. The [dated acceptance record](docs/
 preserves the source, failed development checks and corrections, final CI and
 the distinction between synthetic qualification and still-unperformed genuine
 provider/hosted qualification.
+
+# Circuit continuation: 5 December 2026
+
+The initial public authorization probe accepted `control-tower` with the exact
+numeric-loopback callback and returned HTTP 400 `invalid_request` when that same
+development ID was paired with the dedicated production callback. A later
+source-bound probe established the separate production registration:
+`control-tower-prod1` with the exact current hosted callback returned HTTP 302.
+Development remains accepted, while both crossed ID/URL pairs are rejected.
+Completed linking and hosted acceptance remain separate from registration entry.
+The current partner OpenAPI is still API 0.1 with the previously reviewed digest.
+
+The official SDK describes outbound HTTPS, process/event identities and a stop
+operation. A bounded, no-money-action evidence-feedback agent is prepared for
+type qualification against the actual pinned declarations. Its incomplete
+proposal can only consume a bound UNKNOWN/UNSUPPORTED + WAIT response. SDK
+process identity has not been equated with a partner session, and no genuine
+consumed-feedback claim follows from controlled tests or typechecking.
+
+App Platform's ephemeral filesystem cannot retain the existing qualification
+ledger safely. Hosted preparation therefore uses transactional PostgreSQL,
+keeps the original global allowance, checks authority before opening the
+listener, and rechecks session authorization after asynchronous admission and
+before provider dispatch. A restart forgets permits but must preserve consumed
+requests and unresolved attempts. Deployment and genuine hosted acceptance
+remain explicit gates.
+
+At this checkpoint there have been zero authenticated provider qualification
+requests and zero genuine Paper starts in this continuation. Controlled tests
+remain labeled synthetic. Final demo integration is deferred.
+
+The published preparation at `670e3445ab77a5e06d02264daef8adcdab397515`
+subsequently passed the actual official-declaration entry/client typecheck,
+955 root tests and 11 PostgreSQL 17.12 container tests with verified TLS. Its
+controlled Circuit browser passed 33 checks; the public distribution passed
+389 checks, including actual Circuit evidence import/download/replay across
+the native views without changing treasury balances. These results do not
+establish a provider account or Paper process. The SDK experiment also exposed
+an unresolved ordering dependency between a running process identity and
+delivery of its scoped credential. The controller remains unmounted until a
+supported bootstrap and the private admission adapters are qualified.
+
+## Circuit operational hardening — 5 December 2026
+
+An actual integrated-browser review found that the hosted Circuit page initially
+kept observations in a separate service shell while the native public views
+required file import. The hosted page now derives the native Control Tower
+layout from its verified release, with a separately bound manifest. Controlled
+browser execution proved that Agents, Operations and Activity consume the
+authenticated service cache directly, without provider polling or an export/import
+bridge. Session expiry clears those private slots, and a fresh login can accept
+revision zero without retaining the previous operator's observations. The
+combined local source passed 979 root tests and 23 native hosted-browser checks;
+these remain controlled results, not genuine Circuit activity.
+
+Independent process tests exposed a second lifecycle issue: a successful Paper
+start could remain active after operator-session loss while another start was
+admitted. Both durable ledgers now hold new starts until confirmed cleanup, under
+the same atomic admission transaction. The original owner can still issue an
+explicit stop after a GET reports stopped if the durable cleanup response is
+missing. A new login receives an outstanding count and does not inherit another
+session's authority. Session-loss recovery remains held until separately qualified;
+deleting or restoring an allowance is not recovery. The executed failures and
+fixes are preserved in [the runtime hardening record](docs/circuit/RUNTIME_HARDENING_2026-12-05.md).
+
+Deployment inspection established that the dedicated DigitalOcean app currently
+contains only its free static component, with no reusable managed database shown.
+The proposed fixed service and observed PostgreSQL quote add $20.15/month before
+tax or usage; no paid resource was created. Restricted container preparation and
+CI image execution keep the operational service separate from the local treasury
+executor. A further review identified that root-level browser assets could drift
+when the independent static release advances. The hosted page now keeps its
+entire browser/evidence graph under a pinned `/circuit/` namespace. A subsequent
+25-check browser run substituted incompatible root assets and still completed
+the authenticated flow, while leaving the exact callback unchanged. Registration entry is confirmed for
+both exact app-ID/callback pairs, while genuine linking and Paper qualification
+still require the operational environment and owner approval. Final demo work is
+deferred.
+
+## Circuit session recovery — retained CI failure and correction
+
+The combined push CI at `37a57eba90a02f92227e9bec7eed3d09474045ab`
+passed 980 root checks, 13 PostgreSQL checks, actual restricted-container checks,
+33 controlled Circuit browser checks and 389 public-distribution checks. Its
+native hosted-browser step then failed after 16 successful checks: a delayed
+cached session read could leave the sign-in form visibly usable while its submit
+handler declined the busy request. No second login POST was sent. The parallel
+PR run passed, confirming that a timing-dependent pass could miss this defect.
+The failed push and original acceptance bytes remain retained.
+
+A test-only source deterministically held the cached session response and
+reproduced the enabled-control failure. The product now renders its busy state
+immediately, disables password entry and submission until the session check
+settles, and renders submission progress immediately. The same controlled
+browser run passed 28 checks, including one successful recovery login after
+release. No assertion timeout, retry, authorization, provider request or financial
+semantics were relaxed. Exact source identities and original red/green captures
+are in the [session recovery record](docs/circuit/evidence/2026-12-05-continuation/session-recovery/retention.json).
+Final combined CI and hosted provider qualification remain separate gates.
+
+The subsequent combined source `c3a34bd406a87af398b80a7ef1719781afc7182a`
+passed its complete push and PR verification: 980 root tests, 13 PostgreSQL/TLS
+checks, nine restricted-image checks, 33 Circuit browser checks, 28 native hosted
+checks, 389 public-build checks, 279 local-EVM Control Tower browser checks and
+100 native external-agent browser checks. Actual downloaded packages replayed
+with networking denied, and the tampered package was rejected. The public SDK
+type check passed separately. The [F5.1–F5.4 acceptance record](docs/circuit/F5_1_4_READINESS_2026-12-05.md)
+binds these results to that exact source and retains the earlier failure. Genuine
+Circuit use remains zero, hosted operation remains held, and the later static
+release requires its own actual delivery acceptance.
+
+## Public replay usability during Circuit release review
+
+The actual connected browser reported `PUBLIC_REPLAY_TIME_LIMIT` on public
+source `084cc9f`, including after a deliberate reload. Financial results remained
+unavailable. The earlier successful controlled and public-delivery runs are
+preserved; they do not erase this later browser-specific finding.
+
+Bounded profiling found repeated strict parsing of already owned immutable
+records within nested replay calls. A narrow private-helper change preserves
+validation at every unknown-input boundary and leaves all financial, digest,
+chronology and settlement checks intact. The clean reviewed local candidate
+`c0d7a12` reduced controlled cold Chromium startup from 9.588 to 7.181 seconds;
+its complete Node replay and both checkpoint outputs matched the baseline byte
+for byte. Four focused mutation and malformed-input tests passed. A prototype
+mismatch in an initial test expectation is retained as a development finding,
+not a financial mismatch. The 45-second bound was not increased.
+The exact clean candidate subsequently passed `npm run verify`: 984 tests,
+zero failures and zero skips, with all type and generated-asset checks passing.
+
+The [source-bound performance record](docs/control-tower/PUBLIC_REPLAY_PERFORMANCE_2026-12-05.md)
+separates controlled measurements from the unresolved operator-browser result.
+Published-source CI and actual released-browser acceptance remain required.
+This changes no Circuit authority or demo narrative, and it establishes no
+genuine provider activity. Local qualification remains possible without cloud
+spending once the service runs on the operator's own registered loopback host.

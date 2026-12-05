@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "aftercheck.circuit-browser-artifact-observation.v1",
+  "sourceSha": "37a57eba90a02f92227e9bec7eed3d09474045ab",
+  "runId": 47558494326,
+  "jobId": 145795399110,
+  "jobConclusion": "FAILURE",
+  "artifactId": 15949640713,
+  "artifactName": "browser-47558494326-1",
+  "artifactZipSha256": "45808add518595cd9492e8d5c21f3546809bca97897e1ebcaa51ef06a4f4f052",
+  "artifactZipBytes": 44275852,
+  "artifactEntries": 840,
+  "allZipEntriesCrcVerified": true,
+  "retainedFiles": [
+    {
+      "path": "circuit-hosted-browser/acceptance.json",
+      "sha256": "e1b3e93212da50363fbd96568c5657c28425b44b5f04b0a35f1afa1d3f26ff80",
+      "bytes": 12542
+    },
+    {
+      "path": "circuit-browser/acceptance.json",
+      "sha256": "b6a54d27d1371ef458bb180c91a7bb50975409ebfb0d00a01f713f75c9cb1839",
+      "bytes": 6941
+    },
+    {
+      "path": "public-control-tower/summary.json",
+      "sha256": "ba587e4d6f39bff3ccbb49e1612cd46e5a1e4b9b3c07ae4eeb5824acc63a71d3",
+      "bytes": 73710
+    },
+    {
+      "path": "circuit-browser/circuit-browser-package.json",
+      "sha256": "c2f1bab6efb7eff4a13ae24ed25c3e1a54b1bf1263a7480a93a04d1a1ffdcf19",
+      "bytes": 12225
+    },
+    {
+      "path": "circuit-browser/circuit-browser-package.replay.json",
+      "sha256": "19713ca6401bc05421d93e94be41a8e4494b7b567cf439417597a8ece126b065",
+      "bytes": 9483
+    },
+    {
+      "path": "circuit-browser/circuit-browser-package.replay.stderr.txt",
+      "sha256": "4b39e646e4338079cdf5aca058efc62eec078f6391afbec2e9a106486fe55c8f",
+      "bytes": 24
+    },
+    {
+      "path": "circuit-browser/tampered-circuit-package.json",
+      "sha256": "d3e79a3bc7bdf89d492dfbdbf8432a4790a4ba1daed7bc1b6d00e5a73c1041af",
+      "bytes": 9965
+    },
+    {
+      "path": "circuit-browser/tampered-circuit-package.replay.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "circuit-browser/tampered-circuit-package.replay.stderr.txt",
+      "sha256": "4ecc1f73eb25c5821fedc63a7a588fcf6922306a07545d30adad4b19a7ff0d36",
+      "bytes": 56
+    }
+  ],
+  "actualResults": {
+    "standaloneCircuit": {
+      "result": "PASS",
+      "checks": 33
+    },
+    "publicControlTower": {
+      "result": "PASS",
+      "checks": 389,
+      "downloads": 14,
+      "replays": 14
+    },
+    "nativeHostedCircuit": {
+      "result": "FAIL",
+      "checksPassed": 16,
+      "recordedStage": "expired_private_activity_not_retained_as_current",
+      "diagnosticScope": "This names the last completed check. The next recovery login did not dispatch POST /api/login; the request trace ends with two GET /api/session checks. The login race is under separate controlled investigation."
+    }
+  },
+  "screenshots": "Referenced screenshot hashes remain in original acceptance metadata. Images are retained in the original CI archive, not copied into this repository subset.",
+  "genuineCircuitAuthenticatedRequests": 0,
+  "genuinePaperSessions": 0,
+  "scope": "Retains the failed combined browser gate and successful preceding controlled suites. No operational deployment or genuine provider acceptance."
+}

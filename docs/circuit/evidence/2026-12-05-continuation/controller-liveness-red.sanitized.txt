@@ -1,0 +1,25 @@
+✖ Revoke or close during a delayed final liveness result cannot return a committed response (33.700187ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 274.442213
+
+✖ failing tests:
+
+test at output/controller-before-liveness-fix/test/circuit-advisory-controller.test.mjs:175:1
+✖ Revoke or close during a delayed final liveness result cannot return a committed response (33.700187ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 200
+      at TestContext.<anonymous> (output/controller-before-liveness-fix/test/circuit-advisory-controller.test.mjs:192:39)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 200,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

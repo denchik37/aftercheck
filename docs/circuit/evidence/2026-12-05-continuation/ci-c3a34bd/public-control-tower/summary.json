@@ -1,0 +1,3093 @@
+{
+  "schemaVersion": "aftercheck.public-control-tower-acceptance.v1",
+  "result": "PASS",
+  "sourceRevision": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+  "expectedReleaseRevision": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+  "workingTreeDirty": false,
+  "startedAt": "2026-12-05T19:39:02.868624+00:00",
+  "acceptanceScope": "LOCAL_STATIC_BUILD",
+  "mode": "RETAINED_EVIDENCE_BROWSER_VERIFICATION",
+  "playwrightVersion": "1.62.0",
+  "checks": [
+    {
+      "name": "verifier_source_matches_expected_release"
+    },
+    {
+      "name": "nonempty_reviewed_catalog"
+    },
+    {
+      "name": "catalog_ids_unique"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:clock-denied"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:clock-settled"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:payday-capital"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:clock-conformance"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:adverse"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:positive"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:conformance-compatible"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:conformance-stale"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:conformance-unsupported"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:conformance-incompatible"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:conformance-prerequisite"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:conformance-unavailable"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:operation-unknown"
+    },
+    {
+      "name": "safe_catalog_id"
+    },
+    {
+      "name": "safe_catalog_path"
+    },
+    {
+      "name": "bounded_catalog_package"
+    },
+    {
+      "name": "reviewed_local_package_hash:operation-mismatch"
+    },
+    {
+      "name": "built_public_directory_exists"
+    },
+    {
+      "name": "public_entry_http_success"
+    },
+    {
+      "name": "clear_public_identity"
+    },
+    {
+      "name": "public_entry_has_no_authentication_form"
+    },
+    {
+      "name": "restrictive_csp_present"
+    },
+    {
+      "name": "navigation:overview"
+    },
+    {
+      "name": "test_units_visible"
+    },
+    {
+      "name": "no_horizontal_overflow:desktop-initial-overview"
+    },
+    {
+      "name": "canonical_stage_arithmetic:5"
+    },
+    {
+      "name": "actual_stage_metrics:5"
+    },
+    {
+      "name": "canonical_stage_arithmetic:7"
+    },
+    {
+      "name": "actual_stage_metrics:7"
+    },
+    {
+      "name": "canonical_stage_arithmetic:9"
+    },
+    {
+      "name": "actual_stage_metrics:9"
+    },
+    {
+      "name": "canonical_stage_arithmetic:11"
+    },
+    {
+      "name": "actual_stage_metrics:11"
+    },
+    {
+      "name": "canonical_stage_arithmetic:13"
+    },
+    {
+      "name": "actual_stage_metrics:13"
+    },
+    {
+      "name": "canonical_stage_arithmetic:14"
+    },
+    {
+      "name": "actual_stage_metrics:14"
+    },
+    {
+      "name": "canonical_stage_arithmetic:15"
+    },
+    {
+      "name": "actual_stage_metrics:15"
+    },
+    {
+      "name": "canonical_stage_arithmetic:16"
+    },
+    {
+      "name": "actual_stage_metrics:16"
+    },
+    {
+      "name": "navigation:mandate"
+    },
+    {
+      "name": "fictional_obligations_visible"
+    },
+    {
+      "name": "navigation:agents"
+    },
+    {
+      "name": "three_reference_clients_visible"
+    },
+    {
+      "name": "navigation:operations"
+    },
+    {
+      "name": "operation_inspection_visible"
+    },
+    {
+      "name": "navigation:evidence"
+    },
+    {
+      "name": "actual_browser_download:clock-denied.json"
+    },
+    {
+      "name": "public_download_exact_original:clock-denied"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:clock-denied"
+    },
+    {
+      "name": "independent_replay_exit_zero:clock-denied"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:clock-denied"
+    },
+    {
+      "name": "actual_browser_download:clock-denied.json"
+    },
+    {
+      "name": "browser_reports_reproduced:clock-denied"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:clock-denied"
+    },
+    {
+      "name": "actual_browser_download:clock-settled.json"
+    },
+    {
+      "name": "public_download_exact_original:clock-settled"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:clock-settled"
+    },
+    {
+      "name": "independent_replay_exit_zero:clock-settled"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:clock-settled"
+    },
+    {
+      "name": "actual_browser_download:clock-settled.json"
+    },
+    {
+      "name": "browser_reports_reproduced:clock-settled"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:clock-settled"
+    },
+    {
+      "name": "actual_browser_download:payday-capital.json"
+    },
+    {
+      "name": "public_download_exact_original:payday-capital"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:payday-capital"
+    },
+    {
+      "name": "independent_replay_exit_zero:payday-capital"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:payday-capital"
+    },
+    {
+      "name": "actual_browser_download:payday-capital.json"
+    },
+    {
+      "name": "browser_reports_reproduced:payday-capital"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:payday-capital"
+    },
+    {
+      "name": "actual_browser_download:clock-conformance.json"
+    },
+    {
+      "name": "public_download_exact_original:clock-conformance"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:clock-conformance"
+    },
+    {
+      "name": "independent_replay_exit_zero:clock-conformance"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:clock-conformance"
+    },
+    {
+      "name": "actual_browser_download:clock-conformance.json"
+    },
+    {
+      "name": "browser_reports_reproduced:clock-conformance"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:clock-conformance"
+    },
+    {
+      "name": "actual_browser_download:adverse.json"
+    },
+    {
+      "name": "public_download_exact_original:adverse"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:adverse"
+    },
+    {
+      "name": "independent_replay_exit_zero:adverse"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:adverse"
+    },
+    {
+      "name": "actual_browser_download:adverse.json"
+    },
+    {
+      "name": "browser_reports_reproduced:adverse"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:adverse"
+    },
+    {
+      "name": "actual_browser_download:positive.json"
+    },
+    {
+      "name": "public_download_exact_original:positive"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:positive"
+    },
+    {
+      "name": "independent_replay_exit_zero:positive"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:positive"
+    },
+    {
+      "name": "actual_browser_download:positive.json"
+    },
+    {
+      "name": "browser_reports_reproduced:positive"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:positive"
+    },
+    {
+      "name": "actual_browser_download:conformance-compatible.json"
+    },
+    {
+      "name": "public_download_exact_original:conformance-compatible"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:conformance-compatible"
+    },
+    {
+      "name": "independent_replay_exit_zero:conformance-compatible"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:conformance-compatible"
+    },
+    {
+      "name": "actual_browser_download:conformance-compatible.json"
+    },
+    {
+      "name": "browser_reports_reproduced:conformance-compatible"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:conformance-compatible"
+    },
+    {
+      "name": "actual_browser_download:conformance-stale.json"
+    },
+    {
+      "name": "public_download_exact_original:conformance-stale"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:conformance-stale"
+    },
+    {
+      "name": "independent_replay_exit_zero:conformance-stale"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:conformance-stale"
+    },
+    {
+      "name": "actual_browser_download:conformance-stale.json"
+    },
+    {
+      "name": "browser_reports_reproduced:conformance-stale"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:conformance-stale"
+    },
+    {
+      "name": "actual_browser_download:conformance-unsupported.json"
+    },
+    {
+      "name": "public_download_exact_original:conformance-unsupported"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:conformance-unsupported"
+    },
+    {
+      "name": "independent_replay_exit_zero:conformance-unsupported"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:conformance-unsupported"
+    },
+    {
+      "name": "actual_browser_download:conformance-unsupported.json"
+    },
+    {
+      "name": "browser_reports_reproduced:conformance-unsupported"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:conformance-unsupported"
+    },
+    {
+      "name": "actual_browser_download:conformance-incompatible.json"
+    },
+    {
+      "name": "public_download_exact_original:conformance-incompatible"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:conformance-incompatible"
+    },
+    {
+      "name": "independent_replay_exit_zero:conformance-incompatible"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:conformance-incompatible"
+    },
+    {
+      "name": "actual_browser_download:conformance-incompatible.json"
+    },
+    {
+      "name": "browser_reports_reproduced:conformance-incompatible"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:conformance-incompatible"
+    },
+    {
+      "name": "actual_browser_download:conformance-prerequisite.json"
+    },
+    {
+      "name": "public_download_exact_original:conformance-prerequisite"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:conformance-prerequisite"
+    },
+    {
+      "name": "independent_replay_exit_zero:conformance-prerequisite"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:conformance-prerequisite"
+    },
+    {
+      "name": "actual_browser_download:conformance-prerequisite.json"
+    },
+    {
+      "name": "browser_reports_reproduced:conformance-prerequisite"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:conformance-prerequisite"
+    },
+    {
+      "name": "actual_browser_download:conformance-unavailable.json"
+    },
+    {
+      "name": "public_download_exact_original:conformance-unavailable"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:conformance-unavailable"
+    },
+    {
+      "name": "independent_replay_exit_zero:conformance-unavailable"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:conformance-unavailable"
+    },
+    {
+      "name": "actual_browser_download:conformance-unavailable.json"
+    },
+    {
+      "name": "browser_reports_reproduced:conformance-unavailable"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:conformance-unavailable"
+    },
+    {
+      "name": "actual_browser_download:operation-unknown.json"
+    },
+    {
+      "name": "public_download_exact_original:operation-unknown"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:operation-unknown"
+    },
+    {
+      "name": "independent_replay_exit_zero:operation-unknown"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:operation-unknown"
+    },
+    {
+      "name": "actual_browser_download:operation-unknown.json"
+    },
+    {
+      "name": "browser_reports_reproduced:operation-unknown"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:operation-unknown"
+    },
+    {
+      "name": "actual_browser_download:operation-mismatch.json"
+    },
+    {
+      "name": "public_download_exact_original:operation-mismatch"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:operation-mismatch"
+    },
+    {
+      "name": "independent_replay_exit_zero:operation-mismatch"
+    },
+    {
+      "name": "historical_replay_grants_no_authority:operation-mismatch"
+    },
+    {
+      "name": "actual_browser_download:operation-mismatch.json"
+    },
+    {
+      "name": "browser_reports_reproduced:operation-mismatch"
+    },
+    {
+      "name": "complete_browser_independent_process_equal:operation-mismatch"
+    },
+    {
+      "name": "independent_outcome_classification:clock-denied"
+    },
+    {
+      "name": "independent_outcome_classification:clock-settled"
+    },
+    {
+      "name": "independent_outcome_classification:adverse"
+    },
+    {
+      "name": "independent_outcome_classification:positive"
+    },
+    {
+      "name": "favorable_quote_has_inadequate_encoded_floor"
+    },
+    {
+      "name": "denied_preparation_has_no_invented_output"
+    },
+    {
+      "name": "fresh_preparation_preserves_frozen_owner_policy"
+    },
+    {
+      "name": "adverse_success_meets_encoded_minimum_but_violates_owner"
+    },
+    {
+      "name": "adverse_and_current_clock_are_distinct_operations"
+    },
+    {
+      "name": "raw_capacity_equation:2:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:3:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:3:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:4:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:4:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:5:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:5:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:6:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:6:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:7:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:7:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:8:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:8:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:9:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:9:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:10:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:10:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:11:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:11:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:12:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:12:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:13:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:13:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:14:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:14:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:15:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:15:capacityAfter"
+    },
+    {
+      "name": "raw_capacity_equation:16:capacityBefore"
+    },
+    {
+      "name": "raw_capacity_equation:16:capacityAfter"
+    },
+    {
+      "name": "independent_capacity_trace_complete"
+    },
+    {
+      "name": "navigation:operations"
+    },
+    {
+      "name": "rendered_financial_value:clock-denied:quotedOutput"
+    },
+    {
+      "name": "rendered_financial_value:clock-denied:ownerMinimum"
+    },
+    {
+      "name": "rendered_financial_value:clock-denied:effectiveEncodedMinimum"
+    },
+    {
+      "name": "rendered_financial_value:clock-denied:observedOutput"
+    },
+    {
+      "name": "rendered_financial_value:clock-denied:protectionGap"
+    },
+    {
+      "name": "rendered_financial_value:clock-denied:observedShortfall"
+    },
+    {
+      "name": "rendered_financial_value:clock-settled:quotedOutput"
+    },
+    {
+      "name": "rendered_financial_value:clock-settled:ownerMinimum"
+    },
+    {
+      "name": "rendered_financial_value:clock-settled:effectiveEncodedMinimum"
+    },
+    {
+      "name": "rendered_financial_value:clock-settled:observedOutput"
+    },
+    {
+      "name": "rendered_financial_value:clock-settled:protectionGap"
+    },
+    {
+      "name": "rendered_financial_value:clock-settled:observedShortfall"
+    },
+    {
+      "name": "rendered_financial_value:adverse:quotedOutput"
+    },
+    {
+      "name": "rendered_financial_value:adverse:ownerMinimum"
+    },
+    {
+      "name": "rendered_financial_value:adverse:effectiveEncodedMinimum"
+    },
+    {
+      "name": "rendered_financial_value:adverse:observedOutput"
+    },
+    {
+      "name": "rendered_financial_value:adverse:protectionGap"
+    },
+    {
+      "name": "rendered_financial_value:adverse:observedShortfall"
+    },
+    {
+      "name": "navigation:operations"
+    },
+    {
+      "name": "controlled_fault_targets_only_expected_get"
+    },
+    {
+      "name": "failed_operation_selection_clears_previous_financial_result"
+    },
+    {
+      "name": "controlled_delivery_fault_was_exercised"
+    },
+    {
+      "name": "operation_selection_recovers_after_delivery_fault"
+    },
+    {
+      "name": "navigation:evidence"
+    },
+    {
+      "name": "actual_browser_download:offline-import-clock-settled.json"
+    },
+    {
+      "name": "browser_reports_reproduced:offline-import-clock-settled"
+    },
+    {
+      "name": "offline_import_full_result_equal"
+    },
+    {
+      "name": "node_runtime_available"
+    },
+    {
+      "name": "kernel_network_filter_exercised:tampered-adverse"
+    },
+    {
+      "name": "independent_rejects_tamper:tampered-adverse"
+    },
+    {
+      "name": "invalid_import_disables_result_download:tampered-adverse"
+    },
+    {
+      "name": "invalid_import_clears_previous_result:tampered-adverse"
+    },
+    {
+      "name": "invalid_import_has_no_network:tampered-adverse"
+    },
+    {
+      "name": "invalid_import_no_script_execution:tampered-adverse"
+    },
+    {
+      "name": "invalid_import_disables_result_download:malformed-json"
+    },
+    {
+      "name": "invalid_import_clears_previous_result:malformed-json"
+    },
+    {
+      "name": "invalid_import_has_no_network:malformed-json"
+    },
+    {
+      "name": "invalid_import_no_script_execution:malformed-json"
+    },
+    {
+      "name": "invalid_import_disables_result_download:duplicate-keys"
+    },
+    {
+      "name": "invalid_import_clears_previous_result:duplicate-keys"
+    },
+    {
+      "name": "invalid_import_has_no_network:duplicate-keys"
+    },
+    {
+      "name": "invalid_import_no_script_execution:duplicate-keys"
+    },
+    {
+      "name": "invalid_import_disables_result_download:inert-html"
+    },
+    {
+      "name": "invalid_import_clears_previous_result:inert-html"
+    },
+    {
+      "name": "invalid_import_has_no_network:inert-html"
+    },
+    {
+      "name": "invalid_import_no_script_execution:inert-html"
+    },
+    {
+      "name": "invalid_import_disables_result_download:oversized-package"
+    },
+    {
+      "name": "invalid_import_clears_previous_result:oversized-package"
+    },
+    {
+      "name": "invalid_import_has_no_network:oversized-package"
+    },
+    {
+      "name": "invalid_import_no_script_execution:oversized-package"
+    },
+    {
+      "name": "actual_browser_download:offline-recovery-after-rejection.json"
+    },
+    {
+      "name": "browser_reports_reproduced:offline-recovery-after-rejection"
+    },
+    {
+      "name": "offline_worker_recovers_after_rejected_inputs"
+    },
+    {
+      "name": "navigation:overview"
+    },
+    {
+      "name": "navigation:overview"
+    },
+    {
+      "name": "visitor_selection_does_not_change_other_context"
+    },
+    {
+      "name": "navigation:overview"
+    },
+    {
+      "name": "reset_restores_initial_browser_selection"
+    },
+    {
+      "name": "reset_does_not_change_other_context"
+    },
+    {
+      "name": "no_authentication_cookie_created"
+    },
+    {
+      "name": "navigation:overview"
+    },
+    {
+      "name": "reload_retains_release_and_initial_history"
+    },
+    {
+      "name": "navigation:overview"
+    },
+    {
+      "name": "no_horizontal_overflow:desktop-overview"
+    },
+    {
+      "name": "navigation:mandate"
+    },
+    {
+      "name": "no_horizontal_overflow:desktop-mandate"
+    },
+    {
+      "name": "navigation:agents"
+    },
+    {
+      "name": "no_horizontal_overflow:desktop-agents"
+    },
+    {
+      "name": "navigation:operations"
+    },
+    {
+      "name": "no_horizontal_overflow:desktop-operations"
+    },
+    {
+      "name": "navigation:evidence"
+    },
+    {
+      "name": "no_horizontal_overflow:desktop-evidence"
+    },
+    {
+      "name": "keyboard_navigation:desktop"
+    },
+    {
+      "name": "navigation:overview"
+    },
+    {
+      "name": "no_horizontal_overflow:mobile-overview"
+    },
+    {
+      "name": "navigation:mandate"
+    },
+    {
+      "name": "no_horizontal_overflow:mobile-mandate"
+    },
+    {
+      "name": "navigation:agents"
+    },
+    {
+      "name": "no_horizontal_overflow:mobile-agents"
+    },
+    {
+      "name": "navigation:operations"
+    },
+    {
+      "name": "no_horizontal_overflow:mobile-operations"
+    },
+    {
+      "name": "navigation:evidence"
+    },
+    {
+      "name": "no_horizontal_overflow:mobile-evidence"
+    },
+    {
+      "name": "keyboard_navigation:mobile"
+    },
+    {
+      "name": "navigation:overview"
+    },
+    {
+      "name": "no_horizontal_overflow:narrow-overview"
+    },
+    {
+      "name": "navigation:mandate"
+    },
+    {
+      "name": "no_horizontal_overflow:narrow-mandate"
+    },
+    {
+      "name": "navigation:agents"
+    },
+    {
+      "name": "no_horizontal_overflow:narrow-agents"
+    },
+    {
+      "name": "navigation:operations"
+    },
+    {
+      "name": "no_horizontal_overflow:narrow-operations"
+    },
+    {
+      "name": "navigation:evidence"
+    },
+    {
+      "name": "no_horizontal_overflow:narrow-evidence"
+    },
+    {
+      "name": "keyboard_navigation:narrow"
+    },
+    {
+      "name": "navigation:integrations"
+    },
+    {
+      "name": "circuit_public_connection_unavailable"
+    },
+    {
+      "name": "circuit_public_empty_state_has_no_live_invitation"
+    },
+    {
+      "name": "circuit_import_keeps_synthetic_provenance"
+    },
+    {
+      "name": "circuit_import_has_no_live_controls"
+    },
+    {
+      "name": "circuit_import_keeps_unknown_policy"
+    },
+    {
+      "name": "actual_browser_download:circuit-retained.json"
+    },
+    {
+      "name": "circuit_download_preserves_complete_package"
+    },
+    {
+      "name": "circuit_public_download_replays_with_kernel_network_denial"
+    },
+    {
+      "name": "circuit_public_complete_independent_result_equal"
+    },
+    {
+      "name": "navigation:agents"
+    },
+    {
+      "name": "circuit_agents_view_preserves_reference_agents"
+    },
+    {
+      "name": "circuit_agent_provenance_in_integrated_view"
+    },
+    {
+      "name": "navigation:operations"
+    },
+    {
+      "name": "circuit_operations_keep_distinct_evidence_scope"
+    },
+    {
+      "name": "navigation:overview"
+    },
+    {
+      "name": "circuit_import_cannot_change_treasury_capital"
+    },
+    {
+      "name": "circuit_activity_keeps_source_label"
+    },
+    {
+      "name": "navigation:integrations"
+    },
+    {
+      "name": "no_horizontal_overflow:desktop-circuit-retained"
+    },
+    {
+      "name": "no_horizontal_overflow:mobile-circuit-retained"
+    },
+    {
+      "name": "no_horizontal_overflow:narrow-circuit-retained"
+    },
+    {
+      "name": "circuit_public_tamper_clears_previous_result"
+    },
+    {
+      "name": "circuit_public_import_and_navigation_make_no_requests"
+    },
+    {
+      "name": "historical_inspector_remains_functional"
+    },
+    {
+      "name": "outcome_contract_workspace_remains_functional"
+    },
+    {
+      "name": "saved_report_viewer_remains_functional"
+    },
+    {
+      "name": "private_or_runtime_path_not_published:/.env"
+    },
+    {
+      "name": "private_or_runtime_path_not_published:/session.json"
+    },
+    {
+      "name": "private_or_runtime_path_not_published:/capital.sqlite"
+    },
+    {
+      "name": "private_or_runtime_path_not_published:/api/state"
+    },
+    {
+      "name": "private_or_runtime_path_not_published:/api/session"
+    },
+    {
+      "name": "private_or_runtime_path_not_published:/scripts/control-tower/executor.mjs"
+    },
+    {
+      "name": "private_or_runtime_path_not_published:/package.json"
+    },
+    {
+      "name": "no_unexpected_browser_request"
+    },
+    {
+      "name": "all_application_requests_read_only"
+    },
+    {
+      "name": "no_browser_page_errors"
+    },
+    {
+      "name": "no_missing_public_assets"
+    }
+  ],
+  "downloads": [
+    {
+      "id": "clock-denied",
+      "kind": "operation",
+      "file": "clock-denied.json",
+      "bytes": 186469,
+      "sha256": "f75426240356dfabee8a738ec2bbdb61cc0f939c9ece9d1a0758a4b0eab7d01a"
+    },
+    {
+      "id": "clock-settled",
+      "kind": "operation",
+      "file": "clock-settled.json",
+      "bytes": 364795,
+      "sha256": "c51116ff3944f4d48d32424a98660d3a67b0952fe1941add9a874d1c471049a6"
+    },
+    {
+      "id": "payday-capital",
+      "kind": "capital",
+      "file": "payday-capital.json",
+      "bytes": 1894412,
+      "sha256": "018ba3e64a8b17146bd64fdfd127db291a659aa379b20769318a6e55da7dcf16"
+    },
+    {
+      "id": "clock-conformance",
+      "kind": "conformance",
+      "file": "clock-conformance.json",
+      "bytes": 374960,
+      "sha256": "c20f717e451e0411a5855a1f263622a583bc1acb61249da677f15eac092044cb"
+    },
+    {
+      "id": "adverse",
+      "kind": "operation",
+      "file": "adverse.json",
+      "bytes": 364623,
+      "sha256": "4aedebe8017c10fa931d8e397ac401a5acf23936bfd2375eead1830ca940661d"
+    },
+    {
+      "id": "positive",
+      "kind": "operation",
+      "file": "positive.json",
+      "bytes": 364499,
+      "sha256": "444e74ab3329b1e7c7a938475553117c385d74d67b90cf218455f34855d1c58b"
+    },
+    {
+      "id": "conformance-compatible",
+      "kind": "conformance",
+      "file": "conformance-compatible.json",
+      "bytes": 388257,
+      "sha256": "7aceb46e7b2d877f5f045d69e1dd84f70eae80360219a00d894cada22180cd61"
+    },
+    {
+      "id": "conformance-stale",
+      "kind": "conformance",
+      "file": "conformance-stale.json",
+      "bytes": 388865,
+      "sha256": "12e94f82ac8358bcb97b8ae27c23383cc0708ef1f6498b062f7ef5d617d3a634"
+    },
+    {
+      "id": "conformance-unsupported",
+      "kind": "conformance",
+      "file": "conformance-unsupported.json",
+      "bytes": 192708,
+      "sha256": "303eff3b57d934ed1d502967e84f081b4dde0d49d24515ec0cf706c27f288a9a"
+    },
+    {
+      "id": "conformance-incompatible",
+      "kind": "conformance",
+      "file": "conformance-incompatible.json",
+      "bytes": 196961,
+      "sha256": "ad77134537e960a6722af0e7ad216236f226ee45e91cc56ee6881b53949281a5"
+    },
+    {
+      "id": "conformance-prerequisite",
+      "kind": "conformance",
+      "file": "conformance-prerequisite.json",
+      "bytes": 19195,
+      "sha256": "58ff6de69196d5cc0a05d49bf336f3c6733d0fa72e5f90e4c47846ed510743f6"
+    },
+    {
+      "id": "conformance-unavailable",
+      "kind": "conformance",
+      "file": "conformance-unavailable.json",
+      "bytes": 14522,
+      "sha256": "988360acc124665fbde9ff8117b7adb1b64b247833b47ffbc705aa7822435f93"
+    },
+    {
+      "id": "operation-unknown",
+      "kind": "operation",
+      "file": "operation-unknown.json",
+      "bytes": 365446,
+      "sha256": "0c1985860699d4c77aa066e436b54fb2a497651fdaa2f1107e529c3ab9a4361d"
+    },
+    {
+      "id": "operation-mismatch",
+      "kind": "operation",
+      "file": "operation-mismatch.json",
+      "bytes": 365225,
+      "sha256": "44b9de842b48f59588873fea04f777153fc09e3ad1e2cc196e029ab3781bcc4c"
+    }
+  ],
+  "replays": [
+    {
+      "id": "clock-denied",
+      "kind": "operation",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "58fe1851a4f62816380c248a860dda645d483759bbe9663bae823c215ceee073"
+    },
+    {
+      "id": "clock-settled",
+      "kind": "operation",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "16f0e026a37703595614d358a962bd1e79ec852600125f184f71b6fc7a27d89b"
+    },
+    {
+      "id": "payday-capital",
+      "kind": "capital",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "cb090e6cc56ab4b83447439c1808f782386613faccec9b811a085dc569f12474"
+    },
+    {
+      "id": "clock-conformance",
+      "kind": "conformance",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "fc4a33011dbd92d3ff9eb10ace74e3ce57d8611579ee8a873663e5b47d7c816e"
+    },
+    {
+      "id": "adverse",
+      "kind": "operation",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "47f3e5942a93a1cf23d62124d29ab58e083fcaa2f45b79c0099e91c7c7ba8770"
+    },
+    {
+      "id": "positive",
+      "kind": "operation",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "f45ee7164d799427c4798666d4dcca29e17a959ee0145f55e35e3ed98f0da094"
+    },
+    {
+      "id": "conformance-compatible",
+      "kind": "conformance",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "26bead05b97840471dea3a696b0372ebaf13e69a674f98d8e5eea6b92d122949"
+    },
+    {
+      "id": "conformance-stale",
+      "kind": "conformance",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "483795b8c1bfbc63a107b0239f21eb05315de8f12d034f7a2a4248afb4d54bdf"
+    },
+    {
+      "id": "conformance-unsupported",
+      "kind": "conformance",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "cec7cb0caec4a0b0c1ad9ea06110805ffc6e959690f1a421147a5b9e1fc8469a"
+    },
+    {
+      "id": "conformance-incompatible",
+      "kind": "conformance",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "b162b1bf5b0cab06f52cb094b85a50f168d1b14fd20ac3594ef66d94e8902e7a"
+    },
+    {
+      "id": "conformance-prerequisite",
+      "kind": "conformance",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "72ed1e772ad2dbe9ff53b789bbe5a7c8ad88431a362753ddf908a4761f7d5521"
+    },
+    {
+      "id": "conformance-unavailable",
+      "kind": "conformance",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "53877fefb3b8654e65f4c692e2c677eb5396129c17d651cdc3714da9f0db86bd"
+    },
+    {
+      "id": "operation-unknown",
+      "kind": "operation",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "c4d3431b9ba2ea27ddfd876bb1004436e069076cf24241cb25c1be28b5c2878e"
+    },
+    {
+      "id": "operation-mismatch",
+      "kind": "operation",
+      "status": "REPRODUCED",
+      "completeResultEqual": true,
+      "resultSha256": "4329172570682f4e46af546ea2352fdc7176e2b2527f8a851d9d3572e3760437"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "desktop-initial-overview.png",
+      "sha256": "e746c28737bbdd328fc31013fc6a23a61322219ea6d228d401b2a2627a11522f"
+    },
+    {
+      "file": "operation-hash-rejection.png",
+      "sha256": "4941def17f84d38455b3214c1ae29d40aba5dbc0299ac00a1dd90506a1b61984"
+    },
+    {
+      "file": "desktop-overview.png",
+      "sha256": "5fb4179fbccd50b37bb5d174d0045901cf0cf69f30d4d39f76e6a69554e41257"
+    },
+    {
+      "file": "desktop-mandate.png",
+      "sha256": "764bf1664f818ddde13175b641a3daefdea732e6424440c33e93be5a2819612a"
+    },
+    {
+      "file": "desktop-agents.png",
+      "sha256": "79ab86109f3e62d2222b26645a3c8b613a143857501d9a7982241886b98da0e6"
+    },
+    {
+      "file": "desktop-operations.png",
+      "sha256": "46bf13f4a470e3ff81a1db03eb8b7a7ffc382c9edae385dc1b9aba0c44309136"
+    },
+    {
+      "file": "desktop-evidence.png",
+      "sha256": "192fd29b00b7d5edcd4766185ea1c8cb6d3476ee53edce46ea2c0fb36be9f16a"
+    },
+    {
+      "file": "mobile-overview.png",
+      "sha256": "632b5608703756ff591b28a4a85d460bb7d754ffbf01408f78ef74c73847ac6c"
+    },
+    {
+      "file": "mobile-mandate.png",
+      "sha256": "d73e31c29a09ebd1e0e77bc2f71804911b1a7e6e5ddd95b53e3c8a13169b3c1f"
+    },
+    {
+      "file": "mobile-agents.png",
+      "sha256": "225cce3ac75b48410a839252ae1aed631cf93a4372fae97ff17e6c2299979db9"
+    },
+    {
+      "file": "mobile-operations.png",
+      "sha256": "a70e362943ccb4c1114858f071f75e6525e56708f8d32526fc89ab3367dbef17"
+    },
+    {
+      "file": "mobile-evidence.png",
+      "sha256": "4633c4ef4d2bf779a9e8c4b611885eaa8b35609d86b45e00b886da4cb3b910da"
+    },
+    {
+      "file": "narrow-overview.png",
+      "sha256": "66fcec2b2b763d2befd32a633ae26a4c3d27de83110499f54f8db34b01cc6298"
+    },
+    {
+      "file": "narrow-mandate.png",
+      "sha256": "ca3a66d40181eab8d981069966a368723f93aa8a088a1100a9c48424b4892cea"
+    },
+    {
+      "file": "narrow-agents.png",
+      "sha256": "6620504cb4c583061a782c12fd279d4d8a5ebf70dcf33cdce8abdbf04ed201aa"
+    },
+    {
+      "file": "narrow-operations.png",
+      "sha256": "c30f28c29bcee57ad833d0074b17a06f77134c0d042e8e418ee13eff39cd8992"
+    },
+    {
+      "file": "narrow-evidence.png",
+      "sha256": "d98e5815701fe14f2d5a84dc09dff5d7abfccb609af85170cf4faaedc5b98869"
+    },
+    {
+      "file": "desktop-circuit-retained.png",
+      "sha256": "db8c9c4be591b0676a2076cf0f58e38097dc888a715efccc7934b65ad478e2df"
+    },
+    {
+      "file": "mobile-circuit-retained.png",
+      "sha256": "e4b3dc1b932f79e6ad76043f9d83dfef2eecabf048bba892c12512d3a1481bbb"
+    },
+    {
+      "file": "narrow-circuit-retained.png",
+      "sha256": "80e3ff011ed83605b4c51338bbb997e9a7c60e06817ab246af633ca956fcac80"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/",
+      "phase": "online",
+      "hasQuery": true
+    },
+    {
+      "method": "GET",
+      "path": "/control-tower.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-panel.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-panel.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/public-demo.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/public-demo.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/release.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-replay-worker.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-assets/circuit-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/json-codec.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/values.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-assets/circuit-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/catalog.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-router.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/current-capital-package.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/public-replay-worker.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/public-demo.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/json-codec.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/values.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-feedback.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-engine.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-observation.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/outcome-lineage.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-presentation.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-router.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-preflight-state.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-reconcile.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-engine.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-quote.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/evidence-core.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-deployments.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-token-boundary.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/outcome-action-ports.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-baseline.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-observation.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-compare.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-api-json.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/captures/03-active-capacity.png",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/captures/02-reviewed-mandate.png",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/captures/05-clock-protection-gap.png",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/captures/07-shared-capital-decisions.png",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/captures/09-separate-retained-adverse.png",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/captures/15-final-overview.png",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/clock-preparation-1-denied.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/current-operation-package.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/current-conformance-package.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/retained-protection-gap.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/retained-protected-positive.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/retained-compatible.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/retained-stale.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/retained-unsupported.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/retained-incompatible.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/retained-prerequisite.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/retained-unavailable.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/evidence/outcome-unknown.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/evidence/outcome-mismatch.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "phase": "online",
+      "hasQuery": true
+    },
+    {
+      "method": "GET",
+      "path": "/control-tower.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-panel.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-panel.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/public-demo.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/public-demo.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-replay-worker.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/release.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-assets/circuit-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/json-codec.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/values.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-assets/circuit-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/catalog.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/current-capital-package.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-router.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/public-replay-worker.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/public-demo.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/json-codec.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/values.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-feedback.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-engine.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-observation.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/outcome-lineage.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-presentation.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-router.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/evidence-core.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-engine.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-quote.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-deployments.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-token-boundary.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/outcome-action-ports.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-preflight-state.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-reconcile.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-baseline.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-observation.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-compare.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-api-json.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/current-operation-package.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/retained-protection-gap.json",
+      "phase": "online",
+      "hasQuery": false,
+      "responseSource": "CONTROLLED_LOCAL_HASH_MISMATCH"
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/retained-protection-gap.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "phase": "online",
+      "hasQuery": true
+    },
+    {
+      "method": "GET",
+      "path": "/control-tower.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-panel.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-panel.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/public-demo.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/public-demo.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-replay-worker.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/release.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-assets/circuit-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/json-codec.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/values.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-assets/circuit-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/catalog.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-router.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/current-capital-package.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/public-replay-worker.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/public-demo.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/json-codec.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/values.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-feedback.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-engine.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-observation.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/outcome-lineage.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-presentation.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-router.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-preflight-state.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-reconcile.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-engine.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-quote.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/evidence-core.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-deployments.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-token-boundary.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/outcome-action-ports.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-baseline.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-observation.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-compare.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-api-json.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "phase": "online",
+      "hasQuery": true
+    },
+    {
+      "method": "GET",
+      "path": "/control-tower.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-panel.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-panel.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/public-demo.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/public-demo.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-replay-worker.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/release.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/catalog.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-assets/circuit-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/evidence/current-capital-package.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/json-codec.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/values.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/circuit-assets/circuit-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-router.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/public-replay-worker.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/public-demo.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/json-codec.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/values.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-feedback.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-engine.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/capital-observation.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/outcome-lineage.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-presentation.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-router.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/evidence-core.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-engine.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-quote.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-deployments.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-token-boundary.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/outcome-action-ports.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-preflight-state.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-reconcile.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-baseline.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-observation.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-compare.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-assets/conformance-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-api-json.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/captures/03-active-capacity.png",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/captures/02-reviewed-mandate.png",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/captures/05-clock-protection-gap.png",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/captures/07-shared-capital-decisions.png",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/captures/09-separate-retained-adverse.png",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/demo-evidence/captures/15-final-overview.png",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/inspector.html",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/workspace.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/browser-workspace.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/browser-engine.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/amounts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/token-precision.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/browser-export.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/json-codec.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/evidence-core.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/policy.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/verify-core.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/uniswap.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/report.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/values.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/evidence/sepolia.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/outcomes.html",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/workspace.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/outcomes.css",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-workspace.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/json-codec.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/amounts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-contracts.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-router.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-quote.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-deployments.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-token-boundary.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-feedback.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-package.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/values.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-api-json.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-preflight-state.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-reconcile.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/outcome-engine.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/assets/evidence-core.js",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/evidence/outcome-protection-gap.json",
+      "phase": "online",
+      "hasQuery": false
+    },
+    {
+      "method": "GET",
+      "path": "/report-viewer.html",
+      "phase": "online",
+      "hasQuery": false
+    }
+  ],
+  "blockedRequests": [],
+  "pageErrors": [],
+  "resourceFailures": [],
+  "financialExpectations": [
+    {
+      "throughSequence": 5,
+      "raw": {
+        "balance": "1000000000000000000000000",
+        "reserve": "400000000000000000000000",
+        "commitments": "0",
+        "available": "600000000000000000000000"
+      }
+    },
+    {
+      "throughSequence": 7,
+      "raw": {
+        "balance": "1000000000000000000000000",
+        "reserve": "400000000000000000000000",
+        "commitments": "0",
+        "available": "600000000000000000000000"
+      }
+    },
+    {
+      "throughSequence": 9,
+      "raw": {
+        "balance": "1000000000000000000000000",
+        "reserve": "400000000000000000000000",
+        "commitments": "400000000000000000000000",
+        "available": "200000000000000000000000"
+      }
+    },
+    {
+      "throughSequence": 11,
+      "raw": {
+        "balance": "1000000000000000000000000",
+        "reserve": "400000000000000000000000",
+        "commitments": "400000000000000000000000",
+        "available": "200000000000000000000000"
+      }
+    },
+    {
+      "throughSequence": 13,
+      "raw": {
+        "balance": "1000000000000000000000000",
+        "reserve": "400000000000000000000000",
+        "commitments": "600000000000000000000000",
+        "available": "0"
+      }
+    },
+    {
+      "throughSequence": 14,
+      "raw": {
+        "balance": "1000000000000000000000000",
+        "reserve": "400000000000000000000000",
+        "commitments": "600000000000000000000000",
+        "available": "0"
+      }
+    },
+    {
+      "throughSequence": 15,
+      "raw": {
+        "balance": "1000000000000000000000000",
+        "reserve": "400000000000000000000000",
+        "commitments": "600000000000000000000000",
+        "available": "0"
+      }
+    },
+    {
+      "throughSequence": 16,
+      "raw": {
+        "balance": "600000000000000000000000",
+        "reserve": "400000000000000000000000",
+        "commitments": "200000000000000000000000",
+        "available": "0"
+      }
+    }
+  ],
+  "negativeImports": [
+    {
+      "name": "tampered-adverse",
+      "bytes": 364617,
+      "sha256": "e71b19a4f48ecd5fbca859f9931581746566a6f522764bc0bd51060f937ce948",
+      "result": "REJECTED",
+      "elapsedSeconds": 0.174
+    },
+    {
+      "name": "malformed-json",
+      "bytes": 17,
+      "sha256": "ae0b3f00638cc5d55bb5fb22deed8790c6b2b84080dd01ddadb22e8fcfab5557",
+      "result": "REJECTED",
+      "elapsedSeconds": 0.07
+    },
+    {
+      "name": "duplicate-keys",
+      "bytes": 41,
+      "sha256": "0e83da27a13bef6343cebe9b5cc09cb8f8f731e8af2bd0b43c8dbfd1b04b8f5f",
+      "result": "REJECTED",
+      "elapsedSeconds": 0.066
+    },
+    {
+      "name": "inert-html",
+      "bytes": 97,
+      "sha256": "58d9bc439d031f102d9724290172b10d9274bd634127401df65d624cf7a1ca29",
+      "result": "REJECTED",
+      "elapsedSeconds": 0.065
+    },
+    {
+      "name": "oversized-package",
+      "bytes": 8000001,
+      "sha256": "cab7179521f123dc4b07ee5e8f5de71461857484b97bb1800c640f61666bba9f",
+      "result": "REJECTED",
+      "elapsedSeconds": 1.357
+    }
+  ],
+  "boundaryProbes": [
+    {
+      "path": "/.env",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/session.json",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/capital.sqlite",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/api/state",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/api/session",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/scripts/control-tower/executor.mjs",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/package.json",
+      "method": "GET",
+      "status": 404
+    }
+  ],
+  "controlledDeliveryFaults": [
+    {
+      "id": "adverse",
+      "kind": "HASH_MISMATCH",
+      "scope": "ONE_BROWSER_RESPONSE_ONLY",
+      "originalSha256": "4aedebe8017c10fa931d8e397ac401a5acf23936bfd2375eead1830ca940661d",
+      "suppliedSha256": "e71b19a4f48ecd5fbca859f9931581746566a6f522764bc0bd51060f937ce948"
+    }
+  ],
+  "publicFinancialAcquisition": "NOT_PERFORMED",
+  "replayIsolation": "SEPARATE_PROCESS_LINUX_SECCOMP_AND_READ_ONLY_NODE_PERMISSIONS",
+  "browserImportIsolation": "BROWSER_OFFLINE_AFTER_MODULE_BOOTSTRAP",
+  "runtimeApplicability": {
+    "hostedCoordinator": "NOT_APPLICABLE_STATIC_RETAINED_MODE",
+    "crossTenantDatabaseMutation": "NOT_APPLICABLE_NO_PUBLIC_DATABASE",
+    "sessionAuthenticationAndCSRF": "NOT_APPLICABLE_NO_MUTABLE_SERVER_SESSION",
+    "executorAndRpcExposure": "NO_PUBLIC_RUNTIME_COMPONENT",
+    "serverSessionRestartAndExpiry": "NOT_APPLICABLE_NO_SERVER_SESSION",
+    "browserContextIsolation": "TWO_FRESH_CONTEXTS_SELECTION_AND_RESET_INDEPENDENT",
+    "importSizeLimit": "EXERCISED_8000001_BYTES_REJECTED"
+  },
+  "publicOrigin": "LOOPBACK_STATIC_SERVER",
+  "browserVersion": "151.0.7922.34",
+  "contentSecurityPolicy": "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'",
+  "independentRawCapacityComparisons": 29,
+  "circuitPublicEvidence": {
+    "provenance": "SYNTHETIC_FIXTURE",
+    "liveProviderRequests": 0,
+    "inputSha256": "e2020aedf86f4b68b3807eaf61c8be3290d1a1ba855b006c684b257aa3154994",
+    "downloadSha256": "e2020aedf86f4b68b3807eaf61c8be3290d1a1ba855b006c684b257aa3154994",
+    "independentResultSha256": "31aff986943a23fdb85c5930726e8b8d9f1165ac49a109bc94ff1dcb0cb9178f",
+    "kernelNetworkDenied": true,
+    "completeResultEqual": true,
+    "treasuryUnchanged": true,
+    "tamperedPackageRejected": true
+  },
+  "finishedAt": "2026-12-05T19:40:26.314150+00:00"
+}

@@ -4,8 +4,8 @@ import {canonicalJson} from './json-codec.ts';
 import {detach, identifier, immutable, outcomeDigest, timestamp} from './outcome-contracts.ts';
 import {positiveAmount, rawAmount} from './values.ts';
 import {normalizedOutcomeAction} from './outcome-action-ports.ts';
-import {parseOperationJournal, projectOperationJournal, recordExternalHandoff, recordSubmissionUncertain,
-  invalidateOperationObservation, settlementFacingFacts, type OperationJournal} from './outcome-lineage.ts';
+import {parseOperationJournal, projectOperationJournal, inspectOperationJournal, recordExternalHandoff, recordSubmissionUncertain,
+  invalidateOperationObservation, settlementFacingFacts, type OperationJournal, type JournalProjection} from './outcome-lineage.ts';
 import {validateLocalCapitalObservation, normalizeCapitalBlock, type CapitalObservationFacts} from './capital-observation.ts';
 import {CAPITAL_VERSION, MAX_CAPITAL_EVENTS, parseCapitalConfig, parseCapitalCommand, parseCapitalSnapshot, parseSharedPolicy,
   capitalLaneIdentity, capitalCapacity, countsAgainstCapacity, capitalRevision,
@@ -59,14 +59,14 @@ function assertPrefix(old:OperationJournal,next:OperationJournal):void {
   if(next.events.length<old.events.length||!same(next.events.slice(0,old.events.length),old.events)||
     !old.snapshots.every(s=>next.snapshots.some(n=>same(n,s))))throw new TypeError('CAPITAL_JOURNAL_PREFIX_CONFLICT');
 }
-async function journalInScope(state:CapitalState,input:unknown,now:number):Promise<OperationJournal> {
-  const j=await parseOperationJournal(input);
+async function journalInScope(state:CapitalState,input:unknown,now:number):Promise<{journal:OperationJournal;projection:JournalProjection}> {
+  const inspected=await inspectOperationJournal(input),j=inspected.journal;
   if(j.coordinationDomain!==state.config.coordinationDomain||!same(j.environment,state.config.environment))throw new TypeError('CAPITAL_JOURNAL_SCOPE');
   if(j.events.at(-1)!.recordedAt>now)throw new TypeError('CAPITAL_JOURNAL_FUTURE');
-  const p=await projectOperationJournal(j),r=p.active.record;
+  const p=inspected.projection,r=p.active.record;
   if(p.active.references.accountKey!==state.lane.accountKey||p.active.references.inputAssetKey!==state.lane.inputAssetKey||
     r.operation.policy.account!==state.config.account||r.operation.policy.tokenIn!==state.config.inputAsset)throw new TypeError('CAPITAL_OPERATION_LANE_MISMATCH');
-  return j;
+  return inspected;
 }
 function assertApproved(o:CapitalOperation,j:OperationJournal):void {
   // Every retained revision must keep the owner's exact approved operation.
@@ -166,7 +166,7 @@ export async function applyCapitalCommand(stateInput:CapitalState,commandInput:u
       else if(!p)refuse('SHARED_POLICY_UNAVAILABLE');
       else {state.lane.status='ACTIVE';reasonCode='MANDATE_RESUMED';}break;
     case 'REGISTER_OPERATION': {
-      const j=await journalInScope(state,command.journal,context.now),projection=await projectOperationJournal(j),record=projection.active.record;
+      const {journal:j,projection}=await journalInScope(state,command.journal,context.now),record=projection.active.record;
       if(!p)refuse('SHARED_POLICY_UNAVAILABLE');
       else if(j.events.length!==1||j.events[0].kind!=='INTENT_RECORDED'||record.quote||record.prepared||record.executionEvidence||record.registrations.length)
         refuse('OWNER_APPROVAL_REQUIRES_FROZEN_INTENT_ONLY',true);
@@ -179,8 +179,7 @@ export async function applyCapitalCommand(stateInput:CapitalState,commandInput:u
       break;
     }
     case 'UPDATE_OPERATION': {
-      const j=await journalInScope(state,command.journal,context.now);op=operation(state,j.operationId);assertApproved(op,j);assertPrefix(op.journal,j);
-      const projection=await projectOperationJournal(j);
+      const {journal:j,projection}=await journalInScope(state,command.journal,context.now);op=operation(state,j.operationId);assertApproved(op,j);assertPrefix(op.journal,j);
       if(projection.attempt||projection.active.record.registrations.length||projection.active.record.executionEvidence||projection.observationInvalidated)
         refuse('ATTEMPTS_REQUIRE_COORDINATOR_PROTOCOL',true);
       else if(state.reservations.some(r=>r.operationId===op!.operationId&&countsAgainstCapacity(r.state)&&r.state!=='HELD_UNHANDED'))
@@ -246,8 +245,8 @@ export async function applyCapitalCommand(stateInput:CapitalState,commandInput:u
     case 'OBSERVE_OPERATION': {
       r=reservation(state,command.reservationId);op=operation(state,r.operationId);
       if(!r.attemptId||r.state==='CLOSED_UNUSED'||r.state==='HELD_UNHANDED'){refuse('OBSERVATION_REQUIRES_DURABLE_HANDOFF',true);break;}
-      const j=await journalInScope(state,command.journal,context.now);assertApproved(op,j);assertPrefix(op.journal,j);
-      const projection=await projectOperationJournal(j),facts=await settlementFacingFacts(j),refs=projection.active.references;
+      const {journal:j,projection}=await journalInScope(state,command.journal,context.now);assertApproved(op,j);assertPrefix(op.journal,j);
+      const facts=await settlementFacingFacts(j),refs=projection.active.references;
       const newInvalidation=j.events.slice(op.journal.events.length).some(e=>e.kind==='OBSERVATION_INVALIDATED');
       const changedClosedTerminal=r.state==='CLOSED_SETTLED'&&r.settlement!==null&&
         (facts.transactionHash!==r.settlement.transactionHash||facts.blockHash!==r.settlement.blockHash||facts.blockNumber!==r.settlement.blockNumber);

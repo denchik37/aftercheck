@@ -150,7 +150,10 @@ def main():
                     request_route.abort()
             context.route("**/*", route)
             stage = "private_access"
-            page.goto(origin + "/circuit")
+            integration_url = origin + ("/circuit/#integrations" if args.public_directory else "/circuit")
+            page.goto(integration_url)
+            if args.public_directory:
+                expect(page.locator("#verification-label")).to_have_text("Recomputed in this browser", timeout=50000)
             expect(page.locator("#circuit-access-code")).to_be_visible()
             check("no_provider_requests_before_login", fixture.command("stats")["calls"] == 0)
             page.locator("#circuit-access-code").fill(fixture.ready["accessCode"])
@@ -167,9 +170,9 @@ def main():
             fixture.command("challenge", authorization["code_challenge"])
             callback = origin + "/circuit/linked?" + urlencode({"code": "synthetic-code", "state": authorization["state"], "iss": "https://api.circuit.org"})
             page.goto(callback)
-            page.wait_for_url(origin + "/circuit")
+            page.wait_for_url(integration_url)
             expect(page.get_by_role("heading", name="Circuit connected", exact=True)).to_be_visible(timeout=15000)
-            check("callback_clean_visible_url", page.url == origin + "/circuit")
+            check("callback_clean_visible_url", page.url == integration_url)
             check("one_token_exchange_and_one_initial_read", fixture.command("stats")["calls"] == 2)
             cookies = context.cookies()
             check("session_http_only_strict_path", len([c for c in cookies if c["name"] == "tower-session" and c["httpOnly"] and c["sameSite"] == "Strict" and c["path"] == "/api"]) == 1)
@@ -254,7 +257,7 @@ def main():
             stage = "isolated_session"
             isolated = browser.new_context()
             isolated_page = isolated.new_page()
-            isolated_page.goto(origin + "/circuit")
+            isolated_page.goto(integration_url)
             expect(isolated_page.locator("#circuit-access-code")).to_be_visible()
             check("second_browser_has_no_provider_state", isolated_page.locator(".circuit-session").count() == 0)
             isolated.close()

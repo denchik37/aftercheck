@@ -1,6 +1,6 @@
 {
   "schemaVersion": "aftercheck.browser-build.v1",
-  "sourceDigest": "6f0fd85fc9268ea1bd2ef06a0f28921856eae4ca64b57831ab8b000fd34f58c1",
+  "sourceDigest": "905ac7dd818fd00a8af576d61127a657ae09e28e2fcaac6b2d2abf4d5ef84283",
   "typescript": "5.9.3",
   "generatorDigest": "2cc89417b98327f6b5c1b162a9b180c183285d92c9ab552cfebdf1ce18ab4922",
   "sources": [
@@ -50,7 +50,7 @@
     },
     {
       "path": "src/outcome-package.ts",
-      "sha256": "624543ceaa0659c9e0d0dc40f90bab58b2f1c2a2de316b419d172c07528ef385"
+      "sha256": "bf61ba93e70b47d7c669c2c4506f46a2ddeea94cb9daaa52220e4a8959296cc1"
     },
     {
       "path": "src/outcome-preflight-state.ts",
@@ -159,8 +159,8 @@
     },
     {
       "path": "assets/outcome-package.js",
-      "bytes": 8442,
-      "sha256": "7e5c88a85e3912683193228cb103ddad6ea43630aa35b4637a3cff9ef8b3e5c3"
+      "bytes": 8667,
+      "sha256": "8ec1007bd5870ca425a659a276a807169eee2a0274f61b93a06a58d48c6ed698"
     },
     {
       "path": "assets/outcome-preflight-state.js",

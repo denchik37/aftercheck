@@ -592,6 +592,83 @@ def main() -> int:
             check("keyboard_navigation:" + label, page.locator("#view-overview").is_visible())
         checkpoint("desktop_mobile_and_narrow_layouts")
 
+        # Circuit is native to the public views, but has no live account or
+        # provider controls here. Exercise actual import/download across those
+        # views while offline, without substituting provider activity for the
+        # retained treasury's independent financial evidence.
+        page.set_viewport_size({"width": 1440, "height": 1000})
+        treasury_before_circuit = metrics(page)
+        view(page, "integrations")
+        circuit_panel = page.locator("[data-circuit-panel]")
+        expect(circuit_panel).to_contain_text("Independent provider evidence")
+        check("circuit_public_connection_unavailable", page.locator('[data-circuit-action="connect"]').count() == 0)
+        check("circuit_public_empty_state_has_no_live_invitation",
+              "Connect and refresh" not in circuit_panel.inner_text()
+              and "can be started here" not in circuit_panel.inner_text())
+        circuit_input = ROOT / "docs/circuit/evidence/2026-12-05/browser/circuit-browser-package.json"
+        expected_circuit = json.loads(circuit_input.read_bytes())
+        requests_before_circuit = len(summary["requests"]) + len(summary["blockedRequests"])
+        phase = "offline"
+        context.set_offline(True)
+        page.locator("#circuit-package-file").set_input_files(circuit_input)
+        page.locator("[data-circuit-import] button").click()
+        expect(page.locator("[data-circuit-message]")).to_contain_text("Recomputed the retained provider package")
+        check("circuit_import_keeps_synthetic_provenance", "SYNTHETIC FIXTURE" in circuit_panel.inner_text())
+        check("circuit_import_has_no_live_controls",
+              page.locator("[data-circuit-start], [data-circuit-stop], [data-circuit-session]").count() == 0)
+        circuit_report = json.loads(page.locator("[data-circuit-report]").text_content())
+        check("circuit_import_keeps_unknown_policy", circuit_report["financial"]["policyVerdict"] == "UNKNOWN"
+              and circuit_report["financial"]["support"] == "UNSUPPORTED"
+              and circuit_report["createsReservation"] is False and circuit_report["executionAuthorized"] is False)
+        circuit_path = downloads / "circuit-retained.json"
+        circuit_bytes = save_download('[data-circuit-action="download-import"]', circuit_path)
+        check("circuit_download_preserves_complete_package", json.loads(circuit_bytes) == expected_circuit)
+        circuit_replay = subprocess.run([sys.executable, "-c", OFFLINE_LAUNCHER, shutil.which("node"),
+            "--disable-warning=ExperimentalWarning", "--experimental-strip-types", "--permission",
+            "--allow-fs-read=" + str(ROOT), "--allow-fs-read=" + str(downloads),
+            "bin/circuit-replay.mjs", str(circuit_path)], cwd=ROOT, stdin=subprocess.DEVNULL,
+            capture_output=True, timeout=60, close_fds=True,
+            env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": "C.UTF-8"})
+        (node_reports / "circuit-retained.stdout.json").write_bytes(circuit_replay.stdout)
+        (node_reports / "circuit-retained.stderr.txt").write_bytes(circuit_replay.stderr)
+        check("circuit_public_download_replays_with_kernel_network_denial",
+              circuit_replay.returncode == 0 and b"SECCOMP_NETWORK_BLOCKED\n" in circuit_replay.stderr)
+        check("circuit_public_complete_independent_result_equal", json.loads(circuit_replay.stdout) == expected_circuit)
+        view(page, "agents")
+        check("circuit_agents_view_preserves_reference_agents",
+              all(name in page.locator("#view-agents").inner_text() for name in ("Clock", "Echo", "Tide")))
+        check("circuit_agent_provenance_in_integrated_view",
+              "SYNTHETIC FIXTURE" in page.locator("[data-circuit-agents]").inner_text())
+        view(page, "operations")
+        check("circuit_operations_keep_distinct_evidence_scope",
+              "SEPARATE PROVIDER EVIDENCE" in page.locator("[data-circuit-operations]").inner_text())
+        view(page, "overview")
+        check("circuit_import_cannot_change_treasury_capital", metrics(page) == treasury_before_circuit)
+        check("circuit_activity_keeps_source_label",
+              "SYNTHETIC FIXTURE" in page.locator("[data-circuit-activity]").inner_text())
+        view(page, "integrations")
+        for width, label in ((1440, "desktop"), (390, "mobile"), (320, "narrow")):
+            page.set_viewport_size({"width": width, "height": 1000 if width == 1440 else 844})
+            screenshot(label + "-circuit-retained")
+        tampered_circuit = copy.deepcopy(expected_circuit)
+        tampered_circuit["report"]["financial"]["policyVerdict"] = "PASS"
+        tampered_circuit_path = downloads / "tampered-circuit-retained.json"
+        tampered_circuit_path.write_text(canonical(tampered_circuit))
+        page.locator("#circuit-package-file").set_input_files(tampered_circuit_path)
+        page.locator("[data-circuit-import] button").click()
+        expect(page.locator("[data-circuit-message]")).to_contain_text("package was rejected")
+        check("circuit_public_tamper_clears_previous_result", page.locator(".circuit-session").count() == 0
+              and page.locator('[data-circuit-action="download-import"]').count() == 0)
+        check("circuit_public_import_and_navigation_make_no_requests",
+              requests_before_circuit == len(summary["requests"]) + len(summary["blockedRequests"]))
+        summary["circuitPublicEvidence"] = {"provenance": "SYNTHETIC_FIXTURE", "liveProviderRequests": 0,
+            "inputSha256": sha256(circuit_input.read_bytes()), "downloadSha256": sha256(circuit_bytes),
+            "independentResultSha256": sha256(circuit_replay.stdout), "kernelNetworkDenied": True,
+            "completeResultEqual": True, "treasuryUnchanged": True, "tamperedPackageRejected": True}
+        phase = "online"
+        context.set_offline(False)
+        checkpoint("integrated_circuit_public_evidence")
+
         # Existing independently useful entry points remain operational.
         page.set_viewport_size({"width": 1440, "height": 1000})
         page.goto(origin + "/inspector.html", wait_until="networkidle")

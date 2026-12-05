@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "aftercheck.circuit-browser-capture-retention.v1",
+  "sourceSha": "e58d6b52e694a801eff48378af83fd64ed3fec7d",
+  "acceptancePath": "hosted-namespace-browser-e58d6b5.json",
+  "acceptanceSha256": "9153355cf63afe43224c3318ef3f9ce7c6f65c80d3d54c531c2b49d58a8d48ed",
+  "scope": "Original clean-source controlled browser acceptance; synthetic upstream only.",
+  "screenshots": "The original acceptance metadata lists screenshot filenames and hashes. The four images were visually reviewed and retained in the local capture; this repository subset includes only acceptance.json, not those images.",
+  "providerAuthenticatedRequests": 0,
+  "genuinePaperSessions": 0,
+  "limitations": "This capture predates the subsequent CI-observed recovery-login timing failure and is not final combined-source acceptance."
+}
