@@ -4,11 +4,21 @@
 
 **Integrated local release — 4 December 2026:** [source, CI, financial acceptance and running instructions](docs/releases/INTEGRATED_RELEASE_2026-12-04.md). All four feature PRs are merged; Control Tower runs locally on the integrated main.
 
+**Public retained-evidence application — 5 December 2026:** the new static build
+provides all five Control Tower views, selectable original checkpoints, unchanged
+evidence downloads and complete browser recomputation using the existing shared
+evaluators. [Judge quickstart and scope](docs/control-tower/PUBLIC_DEMO.md) ·
+[DigitalOcean release operations](docs/DIGITALOCEAN_DEPLOYMENT.md).
+Building or merging this application does not establish that the public provider
+has deployed it. Its inspectable `release.json` and external acceptance record
+identify an actual release. The local operator application remains available.
+
 ## Product entry points
 
 | Component | Use it for | Start here |
 | --- | --- | --- |
 | Control Tower | Author a treasury mandate, coordinate three local strategies, observe external execution and replay downloads | [Install and run](docs/control-tower/README.md) · [Tomorrow Is Payday](docs/control-tower/DEMO.md) |
+| Public Control Tower | Explore retained original decisions and independently recompute complete F1/F2/F3 evidence in a browser | [Judge quickstart](docs/control-tower/PUBLIC_DEMO.md) · `npm run build:public` |
 | Outcome Contracts | Follow frozen intent, quote, exact preparation, binding and supported financial outcome | [Guide and CLI](docs/agentic/OUTCOME_CONTRACTS.md) · `/outcomes.html` in the local app |
 | Integration Conformance | Inspect profile compatibility, diagnostic changes and retained evidence | [Guide](docs/conformance/README.md) · `npm run demo:conformance` |
 | Capital Coordinator | Inspect persistent atomic holds, qualified snapshot settlement and historical accounting | [Guide](docs/capital/README.md) · `npm run demo:capital` after isolated setup |

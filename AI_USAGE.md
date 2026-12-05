@@ -317,3 +317,20 @@ authorship. The release uses authorized public Aftercheck source and inspected
 sanitized outputs. Private instructions, captures, credentials and session stores
 are excluded. No new deployment, public acquisition/execution or event submission
 is claimed. See the [integrated release record](docs/releases/INTEGRATED_RELEASE_2026-12-04.md).
+
+## Public retained-evidence application and delivery — 5 December 2026
+
+ChatGPT assisted with the public five-view presentation, browser-compatible
+historical replay, immutable evidence curation, explicit static build allowlists,
+CI-gated release and rollback implementation, and independent browser/financial
+acceptance. Parallel AI tasks covered evidence/provenance, release safety and
+independent testing. The owner supplied the product direction and canonical
+scenario and authorized the deployment work. These are AI-assisted engineering
+checks, not an external human security audit.
+
+This work extends the recorded local F1–F4 application. Original retained
+packages and screenshots preserve their bytes and source identities. The
+browser adapter reuses the established financial engines; the presentation does
+not implement a second financial evaluator. Existing source history and third-
+party notices remain intact. Deployment, external acceptance and competition
+submission are separate statuses recorded in their respective release documents.

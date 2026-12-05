@@ -4,11 +4,11 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": "24.x"
   },
   "scripts": {
     "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/*.test.mjs",
-    "verify": "npm run typecheck && npm run check:browser && npm run check:control-tower && npm test",
+    "verify": "npm run typecheck && npm run check:browser && npm run check:control-tower && npm run check:public && npm test",
     "cli": "node --disable-warning=ExperimentalWarning --experimental-strip-types bin/aftercheck.mjs",
     "demo": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/demo.mjs",
     "typecheck": "tsc --noEmit",
@@ -32,7 +32,10 @@
     "tower:setup": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/control-tower/setup.mjs",
     "tower:execute": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/control-tower/executor.mjs",
     "tower:replay": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/control-tower/replay.mjs",
-    "test:tower": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-concurrency=1 scripts/control-tower/runtime.test.mjs scripts/control-tower/app.test.mjs"
+    "test:tower": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-concurrency=1 scripts/control-tower/runtime.test.mjs scripts/control-tower/app.test.mjs",
+    "build:public": "node scripts/build-public-release.mjs",
+    "check:public": "node scripts/build-public-replay.mjs --check && node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/build-public-evidence.mjs --check",
+    "test:public": "python3 scripts/test-public-control-tower.py"
   },
   "devDependencies": {
     "@types/node": "24.19.2",
