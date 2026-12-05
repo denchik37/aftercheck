@@ -42,20 +42,25 @@ export function createCircuitService({redirectUri,clientId, transport, sourceSha
   }
   function summary(b) {
     return {requestsUsed:b.requestsUsed,maxRequests:b.requestLimit,sessionStarts:b.startAttempts,maxSessions:b.startLimit,
-      retryAfterMs:b.retryAfterMs??null,unresolvedStartAttempts:b.unresolvedStartAttempts??0};
+      retryAfterMs:b.retryAfterMs??null,unresolvedStartAttempts:b.unresolvedStartAttempts??0,
+      outstandingPaperSessions:b.outstandingPaperSessions};
   }
   async function state(sessionId) {
     const b=await transport.summary();
     const r=record(sessionId);expire(r);
+    // Operational controls disclose only this original operator's current-
+    // generation ownership. The global outstanding warning remains count-only.
+    const cleanupSessionIds=r.status==='CONNECTED'?[...r.ownedSessions.values()].filter(s=>
+      (s.status!=='stopped'||s.hasProviderError||!b.stoppedSessionIds.includes(s.id))&&r.ownedEpochs.get(s.id)===r.generation).map(s=>s.id):[];
     return {schemaVersion:'aftercheck.circuit-state.v1',enabled:true,status:r.status,revision:r.revision,mode:'PAPER_ONLY',
       permitExpiresAt:r.permitExpiresAt,snapshot:r.snapshot,report:r.report,observationStatus:r.observationStatus,
       lastSyncedAt:r.lastSyncedAt,lastError:r.lastError,budget:summary(b),registration:oauth.registration,
       connectionsUrl:circuitConnectionsUrl(redirectUri,oauth.clientId,{allowControlledLoopback}),
       capabilities:{accountLinking:linkingEnabled,paperStart:r.status==='CONNECTED'&&!r.busy&&!r.pendingAction&&!b.retryAfterMs&&
-        !b.unresolvedStartAttempts&&b.startAttempts<2&&b.requestsRemaining>=4,
-        paperStop:r.status==='CONNECTED'&&!r.busy&&!b.retryAfterMs&&[...r.ownedSessions.values()].some(s=>(s.status!=='stopped'||s.hasProviderError)&&r.ownedEpochs.get(s.id)===r.generation),
+        !b.unresolvedStartAttempts&&b.outstandingPaperSessions===0&&b.startAttempts<2&&b.requestsRemaining>=4,
+        paperStop:r.status==='CONNECTED'&&!r.busy&&!b.retryAfterMs&&cleanupSessionIds.length>0,
         liveTrading:false,cooperativeFeedback:false,capitalCoordination:false,exactPreparedActions:false},
-      ownedSessionIds:[...r.ownedSessions.keys()],ownedSessions:[...r.ownedSessions.values()],
+      ownedSessionIds:[...r.ownedSessions.keys()],ownedSessions:[...r.ownedSessions.values()],cleanupSessionIds,
       pendingAction:r.pendingAction?{kind:r.pendingAction.kind,target:r.pendingAction.target,idempotencyKey:r.pendingAction.idempotencyKey,status:r.pendingAction.status}:null,
       actionHistory:r.actionHistory};
   }
@@ -173,14 +178,21 @@ export function createCircuitService({redirectUri,clientId, transport, sourceSha
         if(!(kind==='stop'&&r.pendingAction?.status==='STOP_CLEANUP_UNRESOLVED')){r.busy=false;return state(sessionId);}
       }
       if(kind==='start'){
-        if((await transport.summary()).requestsRemaining<4)fail('CIRCUIT_CLEANUP_BUDGET_REQUIRED');
+        const budget=await transport.summary();
+        if(budget.outstandingPaperSessions!==0)fail('CIRCUIT_PAPER_SESSION_OUTSTANDING');
+        if(budget.requestsRemaining<4)fail('CIRCUIT_CLEANUP_BUDGET_REQUIRED');
         const fresh=await syncInternal(sessionId,{includeAgents:true});
         const agent=fresh.agents?.find(a=>a.id===input.agentId);
         if(!agent||agent.paper!==true)fail('CIRCUIT_PAPER_AGENT_REQUIRED');
       }else{
         const owned=r.ownedSessions.get(input.sessionId);
         if(!owned||owned.environment!=='PAPER'||r.ownedEpochs.get(input.sessionId)!==generation)fail('CIRCUIT_OWNED_PAPER_SESSION_REQUIRED');
-        if(owned.status==='stopped'&&!owned.hasProviderError){r.busy=false;return state(sessionId);}
+        // A terminal GET can update the display without completing durable
+        // cleanup. Keep the original owner's explicit stop available until the
+        // transport has retained an error-free terminal stop response.
+        if(owned.status==='stopped'&&!owned.hasProviderError&&(await transport.summary()).stoppedSessionIds.includes(input.sessionId)){
+          r.busy=false;return state(sessionId);
+        }
         // The authenticated connection was already checked as wallet-free, and
         // this exact session was observed as Paper when created by this session.
       }

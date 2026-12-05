@@ -71,7 +71,7 @@ test('Hosted route serves the bound native shell and clean callback while root a
 async function client(){
   const context=vm.createContext({URL,document:{querySelector:()=>null},location:{origin:'http://127.0.0.1:4173'}});
   vm.runInContext(await readFile(join(root,'web/circuit-panel.js'),'utf8'),context);
-  return vm.runInContext('({state,acceptSession,forgetPrivateSession,apply,snapshot,report})',context);
+  return vm.runInContext('({state,acceptSession,forgetPrivateSession,apply,snapshot,report,hasCleanupAuthority})',context);
 }
 function status(revision=12){return {schemaVersion:'aftercheck.circuit-state.v1',mode:'PAPER_ONLY',revision,
   capabilities:{liveTrading:false},registration:circuitRegistration('http://127.0.0.1:4173/circuit/linked'),
@@ -96,4 +96,15 @@ test('An explicitly imported retained package survives private session loss with
   ui.forgetPrivateSession();assert.equal(ui.state.data,null);assert.equal(ui.state.authenticated,false);
   assert.equal(ui.state.imported,true);assert.equal(ui.snapshot().retainedMarker,'retained-file');
   assert.equal(ui.report().retainedMarker,'retained-report');
+});
+
+test('Owner-scoped cleanup remains available after an observed stopped status until the service confirms durable cleanup',async()=>{
+  const ui=await client();ui.acceptSession({authenticated:true,csrfToken:'a'.repeat(64)});
+  const stopped={id:'owned-paper-session',environment:'PAPER',status:'stopped',hasProviderError:false};
+  ui.state.data={capabilities:{paperStop:true},ownedSessionIds:[stopped.id],cleanupSessionIds:[stopped.id]};
+  assert.equal(ui.hasCleanupAuthority(stopped),true);
+  ui.state.data.cleanupSessionIds=[];assert.equal(ui.hasCleanupAuthority(stopped),false);
+  ui.state.data.cleanupSessionIds=[stopped.id];ui.state.data.ownedSessionIds=[];assert.equal(ui.hasCleanupAuthority(stopped),false);
+  ui.state.data.ownedSessionIds=[stopped.id];ui.state.data.capabilities.paperStop=false;assert.equal(ui.hasCleanupAuthority(stopped),false);
+  ui.state.data.capabilities.paperStop=true;ui.forgetPrivateSession();assert.equal(ui.hasCleanupAuthority(stopped),false);
 });

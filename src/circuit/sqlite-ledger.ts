@@ -78,6 +78,7 @@ export class SqliteCircuitLedger implements CircuitLedger {
     return {requestLimit:CIRCUIT_REQUEST_LIMIT,requestsUsed:row.requests,requestsRemaining:Math.max(0,CIRCUIT_REQUEST_LIMIT-row.requests),
       startLimit:CIRCUIT_START_LIMIT,startAttempts:row.starts,cleanupReserve:CIRCUIT_CLEANUP_RESERVE,
       startedSessionIds:sessions.map(x=>x.session_id),stoppedSessionIds:sessions.filter(x=>x.stopped===1).map(x=>x.session_id),unresolvedStartAttempts:unresolved.length,
+      outstandingPaperSessions:sessions.filter(x=>x.stopped!==1).length,
       retryAfterMs:cooldown.until_ms>at?cooldown.until_ms-at:null};
   }
   reserve(kind: RequestKind, at: number, idempotencyKey: string | null, sessionId: string | null): number {
@@ -98,6 +99,9 @@ export class SqliteCircuitLedger implements CircuitLedger {
         // Explicit retries with unchanged identifiers are safe; an implicit new session may never reuse a key.
         if (previous && (previous.kind !== kind || previous.subject_id !== sessionId)) error('CIRCUIT_IDEMPOTENCY_CONFLICT');
       }
+      // The write transaction covers both this check and admission. A new
+      // browser, relink or restart cannot lose the previous cleanup obligation.
+      if (kind === 'start' && current.outstandingPaperSessions>0) error('CIRCUIT_PAPER_SESSION_OUTSTANDING');
       const inserted = this.#db.prepare("INSERT INTO circuit_attempts(kind,started_at,outcome,idempotency_key,subject_id) VALUES(?,?,'reserved',?,?)").run(kind,at,idempotencyKey,sessionId);
       this.#db.exec('COMMIT');
       return Number(inserted.lastInsertRowid);

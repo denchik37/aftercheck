@@ -136,10 +136,12 @@ test('CI-05/14 two-session and sixty-request grants survive restarts and preserv
     return reply({kind:'session',id,agentId:AGENT,walletId:null,status:body.kind==='start'?'running':'stopped',name:'Controlled fixture',startedAt:'2026-12-05T12:00:00Z'});
   });
   await assert.rejects(f.transport.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:randomUUID()}),expectCode('CIRCUIT_SESSION_NOT_OWNED'));
-  for(let i=0;i<2;i++) await f.transport.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()});
+  await f.transport.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()});
+  await f.transport.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:randomUUID()});
+  await f.transport.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()});
   assert.deepEqual(JSON.parse(f.calls[0].init.body),{kind:'start',agentId:AGENT,walletId:null,amount:null});
   await assert.rejects(f.transport.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()}),expectCode('CIRCUIT_SESSION_BUDGET_EXHAUSTED'));
-  for(let i=0;i<56;i++) await f.transport.read(PERMIT);
+  for(let i=0;i<55;i++) await f.transport.read(PERMIT);
   await assert.rejects(f.transport.read(PERMIT),expectCode('CIRCUIT_REQUEST_BUDGET_EXHAUSTED'));
   await f.transport.close();
   const restarted=new CircuitTransport({ledgerPath:f.ledgerPath,fetchImpl:f.fetchImpl,now:()=>NOW});t.after(async()=>restarted.close());

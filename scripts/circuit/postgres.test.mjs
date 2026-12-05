@@ -10,6 +10,7 @@ import {spawn} from 'node:child_process';
 import {PostgresCircuitLedger,initializePostgresCircuitLedger} from '../../src/circuit/postgres-ledger.ts';
 import {SqliteCircuitLedger} from '../../src/circuit/sqlite-ledger.ts';
 import {CircuitTransport} from '../../src/circuit/transport.ts';
+import {createLedgerTransfer} from '../../src/circuit/ledger-transfer.ts';
 
 const supplied=process.env.CIRCUIT_TEST_DATABASE_URL;
 assert.ok(supplied,'CIRCUIT_TEST_DATABASE_URL is required for actual PostgreSQL tests');
@@ -21,7 +22,7 @@ const reply=value=>new Response(JSON.stringify(value),{headers:{'content-type':'
 const terminal=(status='running',id=SESSION)=>({kind:'session',id,agentId:AGENT,walletId:null,status});
 const isCode=code=>error=>{assert.equal(error.code,code);assert.equal(String(error).includes(PERMIT),false);return true;};
 
-async function database(t,prepare=null){
+async function database(t,prepare=null,transformTransfer=null){
   const admin=new Pool({connectionString:supplied,max:1,connectionTimeoutMillis:2000});admin.on('error',()=>{});
   const name='circuit_test_'+randomUUID().replaceAll('-','');await admin.query(`CREATE DATABASE "${name}"`);
   const url=new URL(base);url.pathname='/'+name;
@@ -29,7 +30,7 @@ async function database(t,prepare=null){
   const control=new Pool({connectionString:url.href,max:2,connectionTimeoutMillis:2000});control.on('error',()=>{});
   const directory=mkdtempSync(join(tmpdir(),'aftercheck-postgres-source-')),source=new SqliteCircuitLedger(join(directory,'grant.sqlite'));
   if(prepare)await prepare(source);
-  const transfer=source.seal(NOW);source.close();
+  const sealed=source.seal(NOW),transfer=transformTransfer?transformTransfer(sealed):sealed;source.close();
   const ledgers=[];
   t.after(async()=>{
     await Promise.all(ledgers.map(ledger=>ledger.close()));await control.end();
@@ -73,9 +74,13 @@ test('CI-14 independent processes share the exact sixty-request grant and leave 
 test('CI-05/14 migrated Paper ownership permits only two final cleanup attempts and preserves all counts',async t=>{
   const secondSession='04040404-0404-4404-8404-040404040404';
   const f=await database(t,source=>{
-    for(const [key,session]of [[KEY,SESSION],[randomUUID(),secondSession]]){const id=source.reserve('start',NOW,key,AGENT);source.rememberSession(id,session,false);source.finish(id,NOW,'succeeded',200,null,null);}
+    for(const [key,session]of [[KEY,SESSION],[randomUUID(),secondSession]]){const id=source.reserve('start',NOW,key,AGENT);source.rememberSession(id,session,false);source.finish(id,NOW,'succeeded',200,null,null);source.markStopped(session);}
     for(let i=0;i<56;i++){const id=source.reserve('read',NOW,null,null);source.finish(id,NOW,'succeeded',200,null,null);}
-  });
+  },sealed=>createLedgerTransfer({sealedAt:sealed.sealedAt,requestsUsed:sealed.requestsUsed,startAttempts:sealed.startAttempts,
+    cooldownUntil:sealed.cooldownUntil,attempts:sealed.attempts,
+    // Explicit legacy fixture: the earlier implementation could start two
+    // outstanding sessions. Import must retain both cleanup obligations.
+    sessions:sealed.sessions.map(session=>({...session,stopped:0}))}));
   await f.initialize();const ledger=await f.open();let calls=0;
   const transport=new CircuitTransport({ledger,now:()=>NOW,fetchImpl:async(_url,init)=>{calls++;return reply(terminal('stopped',JSON.parse(init.body).sessionId));}});
   await transport.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:randomUUID()});
@@ -96,6 +101,52 @@ test('CI-14 a crashed start survives migration/restart; only the same explicit r
   await assert.rejects(second.reserve('start',NOW,randomUUID(),AGENT),isCode('CIRCUIT_SESSION_BUDGET_EXHAUSTED'));
   await assert.rejects(second.reserve('stop',NOW,KEY,SESSION),isCode('CIRCUIT_IDEMPOTENCY_CONFLICT'));
   await assert.rejects(second.sessionAgentId(randomUUID()),isCode('CIRCUIT_SESSION_NOT_OWNED'));
+});
+
+test('CI-05/14 outstanding Paper activity survives PostgreSQL restart and blocks starts until a confirmed stop',async t=>{
+  const f=await database(t);await f.initialize();const original=await f.open();let calls=0,stopped=false,starts=0;
+  const fetchImpl=async(_url,init)=>{
+    calls++;
+    if(init.method==='GET')return reply({wallets:[],sessions:[]});
+    const body=JSON.parse(init.body);
+    if(body.kind==='start')return reply(terminal('running',++starts===1?SESSION:'04040404-0404-4404-8404-040404040404'));
+    return reply(terminal(stopped?'stopped':'running',body.sessionId));
+  };
+  const a=new CircuitTransport({ledger:original,now:()=>NOW,fetchImpl});
+  await a.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:KEY});await a.close();
+  const restarted=await f.open(),b=new CircuitTransport({ledger:restarted,now:()=>NOW,fetchImpl});
+  await assert.rejects(b.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()}),isCode('CIRCUIT_PAPER_SESSION_OUTSTANDING'));
+  assert.equal((await b.summary()).outstandingPaperSessions,1);assert.equal(calls,1);
+  await b.read(PERMIT);
+  assert.equal((await b.summary()).outstandingPaperSessions,1,'A missing list entry cannot prove terminal cleanup');
+  const stopKey=randomUUID();await b.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:stopKey});
+  await assert.rejects(b.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()}),isCode('CIRCUIT_PAPER_SESSION_OUTSTANDING'));
+  stopped=true;await b.stopPaper(PERMIT,{sessionId:SESSION,idempotencyKey:stopKey});
+  assert.equal((await b.summary()).outstandingPaperSessions,0);
+  await b.startPaper(PERMIT,{agentId:AGENT,idempotencyKey:randomUUID()});
+  const summary=await b.summary();assert.equal(summary.outstandingPaperSessions,1);assert.equal(summary.startAttempts,2);
+  assert.equal(summary.requestsUsed,5);assert.equal(calls,5);await b.close();
+});
+
+test('CI-14 independent PostgreSQL processes cannot pass the outstanding-session check before attempt completion',async t=>{
+  const f=await database(t);await f.initialize();const ledger=await f.open();
+  const start=await ledger.reserve('start',NOW,KEY,AGENT);await ledger.rememberSession(start,SESSION,false);
+  const moduleUrl=new URL('../../src/circuit/postgres-ledger.ts',import.meta.url).href;
+  const program=`import {PostgresCircuitLedger} from ${JSON.stringify(moduleUrl)};
+    import {randomUUID} from 'node:crypto';
+    const ledger=await PostgresCircuitLedger.open({connectionString:process.env.CIRCUIT_TEST_DATABASE_URL,allowInsecureLoopback:true});
+    try {await ledger.reserve('start',${NOW},randomUUID(),'${AGENT}');process.stdout.write('accepted');}
+    catch(error){process.stdout.write(error.code);}finally{await ledger.close();}`;
+  const run=()=>new Promise((resolve,reject)=>{
+    const child=spawn(process.execPath,['--disable-warning=ExperimentalWarning','--experimental-strip-types','--input-type=module','-e',program],
+      {env:{...process.env,CIRCUIT_TEST_DATABASE_URL:f.options.connectionString},stdio:['ignore','pipe','pipe'],timeout:10000});
+    let output='',errors='';child.stdout.on('data',data=>output+=data);child.stderr.on('data',data=>errors+=data);
+    child.on('error',reject);child.on('close',code=>code===0?resolve(output):reject(new Error(errors)));
+  });
+  assert.deepEqual(await Promise.all(Array.from({length:3},run)),Array(3).fill('CIRCUIT_PAPER_SESSION_OUTSTANDING'));
+  await ledger.finish(start,NOW,'succeeded',200,null,null);
+  assert.equal((await ledger.summary()).requestsUsed,1);assert.equal((await ledger.summary()).startAttempts,1);
+  assert.equal((await ledger.summary()).outstandingPaperSessions,1);
 });
 
 test('CI-14 cooldown survives independent connections and restart without consuming requests',async t=>{

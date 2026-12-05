@@ -100,9 +100,11 @@ test('CI-03/14 token exchange checks exact client/callback pairs before reservin
   assert.deepEqual(calls.map(c=>new URLSearchParams(c.input.body).get('client_id')),['control-tower','control-tower-prod1']);
   assert.equal((await dev.summary()).requestsUsed,2);assert.equal((await prod.summary()).requestsUsed,2);
   await dev.startPaper('controlled-registration-permit',{agentId:agentA,idempotencyKey:randomUUID()});
+  await assert.rejects(prod.startPaper('controlled-registration-permit',{agentId:agentB,idempotencyKey:randomUUID()}),/CIRCUIT_PAPER_SESSION_OUTSTANDING/);
+  await dev.stopPaper('controlled-registration-permit',{sessionId:sessionA,idempotencyKey:randomUUID()});
   await prod.startPaper('controlled-registration-permit',{agentId:agentB,idempotencyKey:randomUUID()});
   await assert.rejects(dev.startPaper('controlled-registration-permit',{agentId:agentA,idempotencyKey:randomUUID()}),/CIRCUIT_SESSION_BUDGET_EXHAUSTED/);
-  for(let i=0;i<54;i++)await (i%2?prod:dev).read('controlled-registration-permit');
+  for(let i=0;i<53;i++)await (i%2?prod:dev).read('controlled-registration-permit');
   await assert.rejects(prod.exchangeCode({code:'controlled-code',codeVerifier:verifier,clientId:'control-tower-prod1',redirectUri:production}),/CIRCUIT_REQUEST_BUDGET_EXHAUSTED/);
   await dev.stopPaper('controlled-registration-permit',{sessionId:sessionA,idempotencyKey:randomUUID()});
   await prod.stopPaper('controlled-registration-permit',{sessionId:sessionB,idempotencyKey:randomUUID()});

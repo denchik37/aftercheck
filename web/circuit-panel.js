@@ -182,8 +182,16 @@ function observationLabel(s) {
   if(s.context?.provenance==='SYNTHETIC_FIXTURE')return 'SYNTHETIC FIXTURE · not genuine Circuit activity';
   return `${state.imported?'RETAINED PROVIDER OBSERVATION':'PROVIDER OBSERVATION'} · captured ${date(s.context?.observedAt)}${state.lastFailure?' · refresh failed; retained evidence':''}`;
 }
+function hasCleanupAuthority(s) {
+  const ids=state.data?.cleanupSessionIds;
+  // Current services supply owner-scoped cleanup identities. Preserve the old
+  // running/error display only when that optional operational field is absent.
+  const needsCleanup=ids===undefined?s.status!=='stopped'||s.hasProviderError===true:Array.isArray(ids)&&ids.includes(s.id);
+  return state.authenticated&&s.environment==='PAPER'&&state.data?.ownedSessionIds?.includes(s.id)===true&&
+    state.data?.capabilities?.paperStop===true&&needsCleanup;
+}
 function sessionHtml(s) {
-  const paper=s.environment==='PAPER',owned=state.data?.ownedSessionIds?.includes(s.id),canStop=live&&!state.imported&&paper&&owned&&state.data?.capabilities?.paperStop&&s.status!=='stopped';
+  const paper=s.environment==='PAPER',canStop=live&&!state.imported&&hasCleanupAuthority(s);
   return `<article class="circuit-session"><div class="circuit-tags">${badge(paper?'PAPER':s.environment==='REAL_MONEY_UNSUPPORTED'?'REAL WALLET · UNSUPPORTED':'ENVIRONMENT UNAVAILABLE',paper?'neutral':'warning')}${badge('PROVIDER · '+human(s.status))}</div><h4>${escape(s.name)}</h4><p>Started ${escape(date(s.startedAt))}</p><p class="circuit-record-label">${escape(s.observationSource??'Provider read')} · observed ${escape(date(s.observedAt))}</p><dl class="circuit-facts"><div><dt>Provider value · USD</dt><dd>${escape(s.valueUsd??'Not priced')}</dd></div><div><dt>Provider P&amp;L · USD</dt><dd>${escape(s.pnlUsd??'Not priced')}</dd></div></dl><p class="circuit-unavailable">Provider valuations are retained decimal estimates. No shared-treasury reservation or onchain outcome is established.</p><div class="circuit-actions">${live&&!state.imported&&paper?`<button class="button compact" type="button" data-circuit-session="${escape(s.id)}" ${state.busy?'disabled':''}>Inspect activity</button>`:''}${canStop?`<button class="text-button" type="button" data-circuit-stop="${escape(s.id)}" ${state.busy?'disabled':''}>Stop paper session</button>`:''}</div><details><summary>Session identity</summary><p class="circuit-record-label">${escape(s.id)}<br>Agent ${escape(s.agentId)}</p></details></article>`;
 }
 function agentHtml(a) {

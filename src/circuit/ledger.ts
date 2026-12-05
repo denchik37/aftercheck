@@ -10,6 +10,8 @@ export interface CircuitBudgetSummary {
   requestLimit: number; requestsUsed: number; requestsRemaining: number;
   startLimit: number; startAttempts: number; cleanupReserve: number;
   startedSessionIds: string[]; stoppedSessionIds: string[]; unresolvedStartAttempts: number;
+  /** Known Paper sessions lacking a confirmed terminal stop; survives operator-session loss. */
+  outstandingPaperSessions: number;
   retryAfterMs: number | null;
 }
 

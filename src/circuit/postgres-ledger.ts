@@ -69,6 +69,7 @@ function summarize(s:State,at:number):CircuitBudgetSummary {
   if(!Number.isSafeInteger(at)||at<0)fail('CIRCUIT_CLOCK_INVALID');
   return {requestLimit:60,requestsUsed:s.requests,requestsRemaining:60-s.requests,startLimit:2,startAttempts:s.starts,cleanupReserve:2,
     startedSessionIds:s.sessions.map(x=>x.session_id),stoppedSessionIds:s.sessions.filter(x=>x.stopped===1).map(x=>x.session_id),
+    outstandingPaperSessions:s.sessions.filter(x=>x.stopped!==1).length,
     unresolvedStartAttempts:unresolved(s).length,retryAfterMs:s.cooldown>at?s.cooldown-at:null};
 }
 
@@ -104,6 +105,9 @@ export class PostgresCircuitLedger implements CircuitLedger {
       if(kind==='stop'&&!s.sessions.some(x=>x.session_id===subject))fail('CIRCUIT_SESSION_NOT_OWNED');
       const prior=key?s.attempts.find(a=>a.idempotency_key===key):null;
       if(prior&&(prior.kind!==kind||prior.subject_id!==subject))fail('CIRCUIT_IDEMPOTENCY_CONFLICT');
+      // The authority row remains locked through this check and the insert.
+      // Only confirmed durable cleanup allows another bounded Paper start.
+      if(kind==='start'&&b.outstandingPaperSessions>0)fail('CIRCUIT_PAPER_SESSION_OUTSTANDING');
       const id=s.requests+1;
       const attempt:LedgerAttempt={id,kind,started_at:at,finished_at:null,outcome:'reserved',http_status:null,request_id:null,failure_code:null,idempotency_key:key,subject_id:subject};
       validateLedgerData([...s.attempts,attempt],s.sessions,id,s.starts+(kind==='start'?1:0),s.cooldown);
