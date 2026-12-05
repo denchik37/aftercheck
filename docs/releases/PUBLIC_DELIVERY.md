@@ -3,7 +3,7 @@
 ## Release status and scope
 
 The public application origin is
-[https://aftercheck-g4nsb.ondigitalocean.app/](https://aftercheck-g4nsb.ondigitalocean.app/).
+[https://aftercheck-control-tower-p5fhe.ondigitalocean.app/](https://aftercheck-control-tower-p5fhe.ondigitalocean.app/).
 The configuration in this change publishes the **retained-evidence browser
 verification** experience. A source change, successful CI, or an enabled switch
 is not evidence that the provider has deployed it. Record the actual initial and
@@ -24,13 +24,32 @@ fresh execution.
 
 ## Exact source and publication boundary
 
-The dedicated `aftercheck` app keeps the existing `inspector` component and public
-origin. The component remains a **Static Site**. The build uses Node 24, checked
-in `.nvmrc`, and the repository root as its source directory. Its command is:
+The dedicated `aftercheck-control-tower` app has one `control-tower` **Static
+Site** component. The separate historical `aftercheck` app and its original
+[submission URL](https://aftercheck-g4nsb.ondigitalocean.app/) are preserved.
+Never apply this specification to the historical app. The build uses Node 24,
+checked in `.nvmrc`, and the repository root as its source directory. Its strict
+release assembly command is:
 
 ```bash
 node scripts/build-public-release.mjs
 ```
+
+DigitalOcean adds untracked buildpack directories before invoking the build.
+The saved provider command and both app specifications therefore run this same
+strict builder in a detached clean worktree at the bound source SHA, and copy
+only its completed `build/public` output. The original clean-source guard is
+unchanged. Existing output and destination symlinks are refused. The exact
+provider command and the two preserved initial build failures are recorded in
+[the provider deployment record](CONTROL_TOWER_PROVIDER_2026-12-05.md).
+
+`scripts/build-public-provider.mjs` provides a separately tested wrapper with
+tracked-source checks, manifest/inventory/hash validation, staged output and
+temporary-worktree cleanup. It is not the active provider command yet: the first
+deployed source predates that file. Keep the reviewed inline command while any
+accepted or previous rollback source lacks the wrapper. A future cutover requires
+both source identities to contain it and an actual provider rebuild; a repository
+specification alone does not change the provider's saved configuration.
 
 Only `build/public` is published. The builder copies an explicit public allowlist
 and emits deterministic `release.json`; it does not publish the repository root
@@ -52,22 +71,25 @@ Any additional provider account authorization must be handled separately.
 
 ## One-time initial deployment
 
-1. Inspect the existing dedicated app, selected team, current deployment and full
-   source SHA, static-only cost, environment configuration and available rollback
-   target. Preserve its previous specification. Do not select another app or
-   repurpose unrelated resources.
+1. Inspect the dedicated Control Tower app, current deployment and full source
+   SHA, static-only cost and environment configuration. Preserve its prior
+   specification. The historical Aftercheck app is a separate preserved resource,
+   not a recovery target or an app to repurpose.
 2. Keep the delivery policy disabled. Merge the reviewed release implementation
    after its required checks. Wait for `Verify` to complete its `test`, `browser`
    and `outcome-evm` jobs successfully on that exact merged SHA.
-3. Create `release/digitalocean` at that verified SHA. Apply the static-site
-   specification to the existing app, with this branch and `deploy_on_push: true`.
+3. Select an exact source with its own completed successful main-push `Verify`
+   run. It may be an earlier verified main ancestor, recorded separately from
+   the acceptance workflow's revision. Create `release/digitalocean` at that
+   source. Apply the static-site specification to the dedicated Control Tower
+   app, with this branch and `deploy_on_push: true`.
    The initial configuration change is a deliberate provider setup action.
 4. Inspect the actual provider deployment. From a separate browser context, run
    the public acceptance harness at the exact source:
 
    ```bash
    python3 scripts/test-public-control-tower.py \
-     --url https://aftercheck-g4nsb.ondigitalocean.app/ \
+     --url https://aftercheck-control-tower-p5fhe.ondigitalocean.app/ \
      --expected-revision FULL_VERIFIED_SOURCE_SHA \
      --out output/public-control-tower
    ```
@@ -75,12 +97,15 @@ Any additional provider account authorization must be handled separately.
 5. Accept the initial release only after public source/asset identity, product
    interaction, download/replay, negative cases and applicable security checks
    pass. Record its full source, workflow ID, provider deployment ID and evidence.
-6. Create `release/accepted` and the tag
-   `control-tower/FULL_VERIFIED_SOURCE_SHA` at that accepted commit. Preserve the
-   tag's identity. The automatic job refuses to promote without this accepted
-   baseline. A legacy deployment with a different build configuration is not an
-   automatic release-branch recovery target; retain its provider deployment/spec
-   for the initial setup rollback instead.
+6. Follow [initial acceptance](INITIAL_ACCEPTANCE.md): dispatch **Accept initial
+   public release** from a separately verified `main`, naming the exact deployed
+   source and its completed successful main-push Verify run. The workflow repeats
+   the public byte/browser checks and atomically creates `release/accepted` and
+   `control-tower/FULL_VERIFIED_SOURCE_SHA` with absence leases. Preserve the tag's
+   identity. The automatic job refuses to promote without this baseline. The
+   initial source may be an earlier verified main ancestor; it is recorded
+   separately from the acceptance workflow's source. Before first acceptance
+   there is no invented previous accepted release to roll back to.
 7. In a separate legitimate improvement PR, change `enabled` to `true`. Its own
    exact-source verification and public delivery demonstrate the second release.
    Retain the observed evidence; do not describe an unexecuted workflow as proven.
@@ -196,11 +221,14 @@ local application's documented restart/recovery procedure.
 
 ## Cost and security limits
 
-The specification adds no service, worker, database, purchased domain or separate
-paid resource. Confirm the existing app's free static allowance and current
-displayed estimate in the account. The static allowance is not a hard bandwidth
-spending cap: DigitalOcean documents 1 GiB outbound per free static app and charges
-for additional transfer. Inspect actual transfer usage and provider estimates.
+The dedicated app adds no service, worker, database or purchased domain. Its
+observed base estimate on 5 December 2026 was **USD 3/month**, approved for this
+separate static site. The account's three free static-app slots were already
+occupied. The historical app remains separate. This base estimate is not a hard
+bandwidth spending cap: DigitalOcean documents an included transfer allowance
+and additional transfer at USD 0.02/GiB. Inspect actual transfer usage and
+provider estimates; do not infer a free slot or zero total cost from a static-only
+specification. Changing resource type or adding resources needs its own authority.
 
 The hosted browser experience has no shared mutable visitor treasury or server
 signer. Hosted coordinator session isolation, persistent SQLite recovery and

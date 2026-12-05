@@ -1,15 +1,27 @@
 # Public retained-evidence application. No service, worker, database or secrets.
 # Only exact-source CI advances release/digitalocean after the initial bootstrap.
-name: aftercheck
+name: aftercheck-control-tower
 static_sites:
-  - name: inspector
+  - name: control-tower
     environment_slug: node-js
     github:
       repo: denchik37/aftercheck
       branch: release/digitalocean
       deploy_on_push: true
     source_dir: /
-    build_command: node scripts/build-public-release.mjs
+    # Keep the inline build while an accepted rollback source predates the
+    # provider helper. The strict builder still runs on exact committed source.
+    build_command: |
+      set -eu
+      aftercheck_build_dir=$(mktemp -d)
+      test "$PUBLIC_RELEASE_SOURCE_SHA" = "$(git rev-parse HEAD)"
+      git worktree add --detach "$aftercheck_build_dir" HEAD
+      node "$aftercheck_build_dir/scripts/build-public-release.mjs"
+      test ! -L build
+      test ! -L build/public
+      test ! -e build/public
+      mkdir -p build
+      cp -R "$aftercheck_build_dir/build/public" build/public
     output_dir: build/public
     index_document: index.html
     envs:
@@ -19,7 +31,7 @@ static_sites:
 ingress:
   rules:
     - component:
-        name: inspector
+        name: control-tower
       match:
         path:
           prefix: /

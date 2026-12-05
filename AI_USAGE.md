@@ -334,3 +334,20 @@ browser adapter reuses the established financial engines; the presentation does
 not implement a second financial evaluator. Existing source history and third-
 party notices remain intact. Deployment, external acceptance and competition
 submission are separate statuses recorded in their respective release documents.
+
+## Separate public deployment and initial acceptance — 5 December 2026
+
+ChatGPT assisted with creating the dedicated Control Tower static site within the
+owner-approved hosting budget, preserving the original Aftercheck application,
+diagnosing the provider's buildpack additions, exact-source build isolation,
+initial acceptance automation, independent HTTPS byte checks, and publication
+review. The original two failed provider builds and executor browser limitations
+remain recorded alongside the successful deployment. This is AI-assisted
+engineering and provider configuration, not an independent human security audit.
+
+The first live source retains its original commit and evidence identities.
+Acceptance references and automatic delivery are reported only after their actual
+workflows complete. No wallet authority, public-chain execution, new credential,
+external event submission, or revision of historical submission claims is part
+of this deployment. See the [provider record](docs/releases/CONTROL_TOWER_PROVIDER_2026-12-05.md)
+and [initial acceptance procedure](docs/releases/INITIAL_ACCEPTANCE.md).
