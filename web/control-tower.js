@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const html = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pretty = value => JSON.stringify(value, null, 2);
 const MAX_IMPORT_BYTES = 8_000_000;
-const VIEWS = new Set(['overview', 'mandate', 'agents', 'operations', 'evidence']);
+const VIEWS = new Set(['overview', 'mandate', 'agents', 'operations', 'evidence', 'integrations']);
 const STRATEGIES = {
   clock: {name: 'Clock', title: 'Scheduled purchase', mark: '◷', description: 'A due schedule proposes a fixed-size purchase. Owner output requirements stay unchanged.'},
   echo: {name: 'Echo', title: 'Copy-trading reference', mark: '≋', description: 'An explicitly labeled demo leader event triggers a purchase against the same treasury.'},

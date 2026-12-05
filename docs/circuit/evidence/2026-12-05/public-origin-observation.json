@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://aftercheck-g4nsb.ondigitalocean.app/",
+    "observedAt": "2026-12-05T09:40:37.118672+00:00",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "sha256": "8035f9496fb064c9959365c8ec041bcb722a52f13f6a34266d50ae40036ecc5a",
+    "bytes": 14476,
+    "finalUrl": "https://aftercheck-g4nsb.ondigitalocean.app/"
+  },
+  {
+    "url": "https://aftercheck-g4nsb.ondigitalocean.app/release.json",
+    "observedAt": "2026-12-05T09:40:40.379778+00:00",
+    "status": 404,
+    "blockedAt": "HTTP",
+    "contentType": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://aftercheck-g4nsb.ondigitalocean.app/api/circuit/status",
+    "observedAt": "2026-12-05T09:40:44.165587+00:00",
+    "status": 404,
+    "blockedAt": "HTTP",
+    "contentType": "text/html; charset=utf-8"
+  }
+]

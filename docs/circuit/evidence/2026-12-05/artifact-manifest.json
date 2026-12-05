@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "aftercheck.circuit-acceptance-artifacts.v1",
+  "sourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+  "environment": "MIXED_SCOPES_EXPLICIT_PER_FILE",
+  "providerAuthenticatedRequests": 0,
+  "genuinePaperSessions": 0,
+  "files": [
+    {
+      "path": "browser/acceptance.json",
+      "bytes": 6906,
+      "sha256": "5f21249f54e40a8ebe7c4473679f664278004aa6e006d207cdcd90357d0711d7",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser/circuit-browser-package.json",
+      "bytes": 12225,
+      "sha256": "e2020aedf86f4b68b3807eaf61c8be3290d1a1ba855b006c684b257aa3154994",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser/circuit-browser-package.replay.json",
+      "bytes": 9483,
+      "sha256": "31aff986943a23fdb85c5930726e8b8d9f1165ac49a109bc94ff1dcb0cb9178f",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser/circuit-browser-package.replay.stderr.txt",
+      "bytes": 24,
+      "sha256": "4b39e646e4338079cdf5aca058efc62eec078f6391afbec2e9a106486fe55c8f",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser/desktop-activity.png",
+      "bytes": 324925,
+      "sha256": "3eb6c64e8651bd0c84a46f41a26d68bdfdd3e284c2b25a1c01fb871b9f41fe86",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser/desktop-disconnected.png",
+      "bytes": 268818,
+      "sha256": "58fa5407352f143bf1288e73324ff8b759d0002132de781e526b662b4278363a",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser/expired-connection.png",
+      "bytes": 307930,
+      "sha256": "280da4ca04140aaa9088f09a19e0c8776c151ff9a273c30ed4dfb8eb7128066c",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser/mobile-activity.png",
+      "bytes": 291877,
+      "sha256": "5ac2799c65bb67e4c0e5d151217ed20db7c844a64148ffcfe300d3504c149571",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser/tampered-circuit-package.json",
+      "bytes": 9965,
+      "sha256": "2839ce72226eeae6eda35c6efb39a02ecf154effe6e623a767237c728149742a",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser/tampered-circuit-package.replay.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser/tampered-circuit-package.replay.stderr.txt",
+      "bytes": 56,
+      "sha256": "4ecc1f73eb25c5821fedc63a7a588fcf6922306a07545d30adad4b19a7ff0d36",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser-ci/acceptance.json",
+      "bytes": 6906,
+      "sha256": "8c1b545f81838745a32b71963a3a53ac28b125b5dba77e0edbacd172371d4502",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser-ci/circuit-browser-package.json",
+      "bytes": 12225,
+      "sha256": "318ad89cb8a00a4d9ac2e7e629e0c0d6ca83c9edbaff27b278ef50b20cba0427",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser-ci/circuit-browser-package.replay.json",
+      "bytes": 9483,
+      "sha256": "f36ed7d1981568059b625f3b42ebfa8811d06df2c7c9011b5dbe362c9eb277a4",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "browser-ci/circuit-browser-package.replay.stderr.txt",
+      "bytes": 24,
+      "sha256": "4b39e646e4338079cdf5aca058efc62eec078f6391afbec2e9a106486fe55c8f",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "ci-verification.json",
+      "bytes": 4977,
+      "sha256": "d0856cc955f5275d94cf31e16bba8455147ee60e10956a90814fd185bc01ff17",
+      "environment": "GITHUB_CI_CONTROLLED_LOCAL_AND_SYNTHETIC"
+    },
+    {
+      "path": "circuit-tests.txt",
+      "bytes": 7009,
+      "sha256": "97ae52621801382331d0f1c9c1ba110c718a159b34d59b35b47ea8c1a906f451",
+      "environment": "CONTROLLED_SYNTHETIC_UPSTREAM"
+    },
+    {
+      "path": "public-control-tower-summary.json",
+      "bytes": 71106,
+      "sha256": "0f966527ed1d48b02f8d32b24568d8b03b9e7d810038f9aeba0dec3a4d17d4c1",
+      "environment": "CONTROLLED_BROWSER_WITH_RETAINED_FINANCIAL_EVIDENCE"
+    },
+    {
+      "path": "public-origin-observation.json",
+      "bytes": 810,
+      "sha256": "59e3e3f6a1e82c920cc87adb4f3ae6e149a242ce579c059670222c7803a13938",
+      "environment": "PUBLIC_HTTPS_OBSERVATION_ONLY"
+    }
+  ],
+  "sourceBinding": "sourceSha identifies the reviewed implementation; it does not identify the observed public deployment or change retained financial evidence provenance."
+}

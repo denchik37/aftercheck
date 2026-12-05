@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "aftercheck.circuit-ci-observation.v1",
+  "observedAt": "2026-12-05T09:55:26Z",
+  "implementationSourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+  "runs": [
+    {
+      "runId": 47505511942,
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47505511942",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 145628768745,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47505511942/job/145628768745"
+        },
+        {
+          "id": 145629944539,
+          "name": "browser",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47505511942/job/145629944539"
+        },
+        {
+          "id": 145629944542,
+          "name": "outcome-evm",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47505511942/job/145629944542"
+        },
+        {
+          "id": 145631668674,
+          "name": "Verified public delivery",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47505511942/job/145631668674"
+        }
+      ],
+      "checkoutSourceSha": "b096d05b4b896d60db3c8d12096a12ec7c9de21f",
+      "checkoutTreeSha": "8794840161e155431942cee42d6de584407c4c8e",
+      "checkoutKind": "BRANCH_IMPLEMENTATION"
+    },
+    {
+      "runId": 47505609428,
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47505609428",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 145629069155,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47505609428/job/145629069155"
+        },
+        {
+          "id": 145630246892,
+          "name": "browser",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47505609428/job/145630246892"
+        },
+        {
+          "id": 145630246930,
+          "name": "outcome-evm",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47505609428/job/145630246930"
+        },
+        {
+          "id": 145631883103,
+          "name": "Verified public delivery",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47505609428/job/145631883103"
+        }
+      ],
+      "checkoutSourceSha": "67dbcdc349c854f2c14e727c516280ca535293f8",
+      "checkoutTreeSha": "8794840161e155431942cee42d6de584407c4c8e",
+      "checkoutKind": "GITHUB_PR_MERGE_REVISION"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15927147011,
+      "name": "outcome-evm-47505511942-1",
+      "bytes": 12822496,
+      "sha256": "84efde278f137d5ae5080d047879f435344560d9cdad7f1c55b23e468ebab2bb",
+      "expiresAt": "2027-01-04T09:52:01Z",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47505511942/artifacts/15927147011"
+    },
+    {
+      "id": 15926463318,
+      "name": "browser-47505511942-1",
+      "bytes": 42468427,
+      "sha256": "cb579c0bb3f09458841c9b9ea0bceda81e3251d9158d0d0721c4a1ae7d84633f",
+      "expiresAt": "2027-01-04T09:49:09Z",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47505511942/artifacts/15926463318"
+    },
+    {
+      "id": 15926457883,
+      "name": "verification-47505511942-1",
+      "bytes": 1692996,
+      "sha256": "eeb25d3bb3f65213060e2b747a4b23d0a547de6214edf36b0cca221ec0e7b215",
+      "expiresAt": "2027-01-04T09:45:33Z",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47505511942/artifacts/15926457883"
+    }
+  ],
+  "results": {
+    "rootTests": 877,
+    "circuitTests": 58,
+    "circuitBrowserChecks": 33,
+    "publicControlTowerBrowserChecks": 365,
+    "publicControlTowerDownloads": 14,
+    "publicControlTowerIndependentReplays": 14,
+    "localEvmControlTowerBrowserChecks": 279,
+    "localEvmControlTowerDownloads": 11,
+    "authenticatedCircuitRequests": 0,
+    "genuineCircuitPaperSessions": 0,
+    "localEvmPublicBlockchainRequests": 0
+  },
+  "limitations": [
+    "Circuit browser acceptance uses a controlled synthetic upstream.",
+    "Local-EVM execution is disposable and loopback-only; it is not public-chain qualification.",
+    "Skipped public delivery is not deployment acceptance.",
+    "Artifact digests are GitHub-reported; the browser archive was independently downloaded, checked and its Circuit package replayed.",
+    "PR CI checked GitHub merge revision 67dbcdc349c854f2c14e727c516280ca535293f8; its fetched Git tree equals the implementation tree. Capture source identities remain distinct."
+  ]
+}

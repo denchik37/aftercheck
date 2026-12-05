@@ -1,0 +1,71 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> aftercheck@0.2.0 test:circuit
+> node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/circuit-*.test.mjs
+
+✔ CI-03 authorization uses exact registered callback, no wallets and independent S256 PKCE (6.604111ms)
+✔ CI-03 callback requires both initiating browser cookie and original live operator session (0.819546ms)
+✔ CI-03 issuer, duplicate fields, unsolicited state and changed callback are rejected (2.00104ms)
+✔ CI-03 new link invalidates old pending callback and known denial consumes the attempt (9.592996ms)
+✔ CI-03 callback expires at bounded five-minute linking window and state disappears on shutdown (0.713949ms)
+✔ CI-03 exact redirect and connections URL never accept open redirects or private origins (0.435226ms)
+✔ CI-04/06 safe Circuit projection distinguishes catalog, sessions, Paper and missing wallet identity (11.567807ms)
+✔ CI-06 derived environment and normalized provider status cannot be supplied by an import (2.135128ms)
+✔ CI-04 exact decimal strings are preserved without conversion to raw token units or floating arithmetic (8.756565ms)
+✔ CI-08 provider success never establishes F1 financial PASS, exact binding or F3 capital (17.131133ms)
+✔ CI-07/08 scoped proposal summaries retain actual IDs and remain unsupported, with chat text omitted (17.724673ms)
+✔ CI-14 unknown enums remain UNKNOWN and unrecognized fields or raw error bodies cannot enter retained observations (10.500333ms)
+✔ CI-14 error activity content is omitted and cannot masquerade as an available source text (2.220365ms)
+✔ CI-06 activity context never establishes a missing or unqualified session identity (5.599229ms)
+✔ CI-12 activity positions preserve duplicate observations without claiming stable provider event identity (2.307444ms)
+✔ CI-12 package digest domains are independently reproduced and replay rejects forged favorable reports even after resigning (19.832872ms)
+✔ CI-12 stale and expired records replay at captured evaluation time with no clock refresh (43.770636ms)
+✔ CI-14 bounded strict imports reject duplicate IDs/keys, unsupported schema, unsafe fields and invalid dates (1.674705ms)
+✔ CI-12 an actual separate process replays downloaded-format bytes without network or credentials (664.492275ms)
+✔ CI-12 pure generated browser replay reproduces the same full report and retains its separate capability budget (501.629014ms)
+✔ CI-05/12 actual POST-shaped start and stop observations remain separate from the GET snapshot and replay exactly (20.515415ms)
+✔ CI-05/06 action evidence rejects target, paper identity, replayed idempotency and provenance conflicts (2.292201ms)
+✔ CI-05/12 repeated idempotent stop observations preserve nonterminal and terminal evidence with immutable action identity (18.695243ms)
+✔ CI-03 standalone authentication, Origin and CSRF protect every provider operation (245.974615ms)
+✔ CI-03 callback rejects unsolicited, missing-cookie, issuer-conflicting and replayed returns without token exchange (33.808161ms)
+✔ CI-05 controlled browser HTTP flow starts only confirmed paper and exports real controlled POST observations (216.861946ms)
+✔ CI-03 local integration preserves existing loopback operator authority while mounting only Circuit routes (55.254128ms)
+✔ CI-15 standalone public asset surface excludes runtime, secrets, arbitrary paths and financial command endpoints (22.716882ms)
+✔ CI-15 HTTPS proxy mode requires explicit origin, trusted peer and configured access code; cookies remain Secure (29.686931ms)
+✔ CI-15 malformed JSON, duplicate keys and attacker origins never reach provider transport (22.651955ms)
+✔ CI-15 standalone dependency graph contains no treasury runtime, coordinator, EVM harness or signing import (114.079666ms)
+✔ CI-03/04 controlled OAuth link stores permit server-side and isolates operator sessions (42.333844ms)
+✔ CI-03/06 nonempty wallets and reflected credentials cannot become a connection (9.08993ms)
+✔ CI-05 controlled explicit paper start, activity, stop and portable POST evidence remain distinct from GET (78.633433ms)
+✔ CI-06 stop and activity controls cannot affect another operator session or unknown sessions (53.10553ms)
+✔ CI-14 revoked permit retains stale observation, requires relinking and never returns cached green access (21.09439ms)
+✔ CI-14 submission uncertainty blocks another start and survives disconnect as explicit state (39.772502ms)
+✔ CI-03 disconnect is local forgetting, not provider revocation or agent termination (30.656685ms)
+✔ CI-14 explicit same-key stop retry preserves the earlier nonterminal observation and later confirmed stop (62.197982ms)
+✔ CI-15 opaque permits with JSON escape characters cannot be reflected through provider display strings (7.091995ms)
+✔ CI-14 stopped plus provider error remains unresolved until explicit error-free same-key recovery (25.692719ms)
+✔ CI-06 stop response cannot replace the original agent identity while preserving its session ID (24.474435ms)
+✔ CI-04/14 transport fixes official origin and encodes bounded read selectors without exposing the permit (9.887723ms)
+✔ CI-03 authorization code exchange is exact form data and retains no code, verifier or permit in its ledger (3.809884ms)
+✔ CI-14 upstream errors are sanitized, report Retry-After, and never retry automatically (12.48609ms)
+✔ CI-03/15 token exchange never persists an echoed returned permit in a response request ID (4.593787ms)
+✔ CI-14 malformed, ambiguous, redirected and oversized responses fail before normalization (11.672491ms)
+✔ CI-14 provider Retry-After blocks all callers and persists across restart without consuming requests (2.534982ms)
+✔ CI-14 deadline bounds both connection and stalled body reading (43.79339ms)
+✔ CI-05/14 two-session and sixty-request grants survive restarts and preserve two cleanup calls (27.530536ms)
+✔ CI-05 failed and ambiguous starts consume their grant and never adopt real-money session authority (3.797546ms)
+✔ CI-14 a reused idempotency key cannot silently change target or action (1.910536ms)
+✔ CI-14 a new provider status preserves confirmed Paper identity for cleanup without claiming a stopped session (2.011825ms)
+✔ CI-05/14 stopped status with an error never establishes durable cleanup completion (3.154351ms)
+✔ CI-06/14 a stop response cannot change the original agent identity or mark durable cleanup complete (2.768187ms)
+✔ CI-14 unresolved start survives relinking and restart; only an explicit identical retry can resolve it (2.497786ms)
+✔ CI-14 independent processes cannot overrun the durable provider request grant (318.818015ms)
+✔ CI-15 ledger refuses symlinks and permissive directory access (1.073203ms)
+ℹ tests 58
+ℹ suites 0
+ℹ pass 58
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1558.563033
