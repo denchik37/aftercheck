@@ -2,6 +2,13 @@
 
 ## Continuation update
 
+Current controlled acceptance is recorded in the
+[F5.1–F5.4 readiness and 18-gate matrix](F5_1_4_READINESS_2026-12-05.md).
+Exact source `c3a34bd406a87af398b80a7ef1719781afc7182a` passed complete push
+and PR verification, including the corrected session-recovery regression.
+That acceptance does not establish genuine provider linking or operational
+DigitalOcean deployment.
+
 The [F5.1–F5.4 continuation record](CONTINUATION_2026-12-05.md) and
 [production registration record](REGISTRATION_AND_HOSTING_2026-12-05.md)
 supersede this earlier record's pending-registration and historical-host

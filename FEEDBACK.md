@@ -588,3 +588,14 @@ release. No assertion timeout, retry, authorization, provider request or financi
 semantics were relaxed. Exact source identities and original red/green captures
 are in the [session recovery record](docs/circuit/evidence/2026-12-05-continuation/session-recovery/retention.json).
 Final combined CI and hosted provider qualification remain separate gates.
+
+The subsequent combined source `c3a34bd406a87af398b80a7ef1719781afc7182a`
+passed its complete push and PR verification: 980 root tests, 13 PostgreSQL/TLS
+checks, nine restricted-image checks, 33 Circuit browser checks, 28 native hosted
+checks, 389 public-build checks, 279 local-EVM Control Tower browser checks and
+100 native external-agent browser checks. Actual downloaded packages replayed
+with networking denied, and the tampered package was rejected. The public SDK
+type check passed separately. The [F5.1–F5.4 acceptance record](docs/circuit/F5_1_4_READINESS_2026-12-05.md)
+binds these results to that exact source and retains the earlier failure. Genuine
+Circuit use remains zero, hosted operation remains held, and the later static
+release requires its own actual delivery acceptance.

@@ -1,5 +1,11 @@
 # Circuit runtime hardening — 5 December 2026
 
+The subsequent [F5.1–F5.4 record](F5_1_4_READINESS_2026-12-05.md) accepts
+combined source `c3a34bd406a87af398b80a7ef1719781afc7182a` after its complete
+push and PR verification passed. This historical engineering record preserves
+the earlier pending checkpoints and failures; hosted Circuit operation remains
+unqualified.
+
 **Native hosted views, private-session cleanup, durable Paper admission and
 restricted container preparation have executed controlled checks. Final combined
 CI and actual hosted linking remain unqualified at this recording checkpoint.**

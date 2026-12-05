@@ -1,0 +1,397 @@
+{
+  "schemaVersion": "aftercheck.agent-skill-browser.v1",
+  "sourceRevision": "c3a34bd406a87af398b80a7ef1719781afc7182a",
+  "workingTreeDirty": false,
+  "startedAt": "2026-12-05T19:44:32.121173+00:00",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "authenticated_state"
+    },
+    {
+      "name": "qualified_local_identity"
+    },
+    {
+      "name": "no_invented_integration_before_invocation"
+    },
+    {
+      "name": "operator_command:#save-draft"
+    },
+    {
+      "name": "operator_command:#review-draft"
+    },
+    {
+      "name": "operator_command:#activate-mandate"
+    },
+    {
+      "name": "mandate_activated_through_ui"
+    },
+    {
+      "name": "operator_command:#register-operations"
+    },
+    {
+      "name": "authenticated_state"
+    },
+    {
+      "name": "initial_exact_capacity"
+    },
+    {
+      "name": "operator_command:#clock-protection-gap"
+    },
+    {
+      "name": "earlier_reference_gap_is_real"
+    },
+    {
+      "name": "authenticated_state"
+    },
+    {
+      "name": "reference_response_retained_without_interface_label"
+    },
+    {
+      "name": "owner_local_binding:exit",
+      "exitCode": 0
+    },
+    {
+      "name": "owner_local_binding:bounded_response"
+    },
+    {
+      "name": "prelude_exit:get_operation_status",
+      "exitCode": 0
+    },
+    {
+      "name": "prelude_bounded_response:get_operation_status"
+    },
+    {
+      "name": "prelude_contract:get_operation_status"
+    },
+    {
+      "name": "prelude_exit:propose_swap",
+      "exitCode": 0
+    },
+    {
+      "name": "prelude_bounded_response:propose_swap"
+    },
+    {
+      "name": "prelude_contract:propose_swap"
+    },
+    {
+      "name": "prelude_exit:assess_and_reserve",
+      "exitCode": 0
+    },
+    {
+      "name": "prelude_bounded_response:assess_and_reserve"
+    },
+    {
+      "name": "prelude_contract:assess_and_reserve"
+    },
+    {
+      "name": "real_f5_gap_denial_without_reservation"
+    },
+    {
+      "name": "independent_gap_quantities"
+    },
+    {
+      "name": "authenticated_state"
+    },
+    {
+      "name": "gap_preserves_frozen_owner_and_capacity"
+    },
+    {
+      "name": "newer_f5_denial_retains_earlier_reference"
+    },
+    {
+      "name": "ui_denial_and_newer_tool_response_visible_without_hold"
+    },
+    {
+      "name": "ui_exact_structured_gap_reason_inspectable"
+    },
+    {
+      "name": "no_horizontal_overflow:desktop-gap-denied"
+    },
+    {
+      "name": "access_code_cleared:desktop-gap-denied"
+    },
+    {
+      "name": "no_horizontal_overflow:mobile-gap-denied"
+    },
+    {
+      "name": "access_code_cleared:mobile-gap-denied"
+    },
+    {
+      "name": "independent_consumer:exit",
+      "exitCode": 0
+    },
+    {
+      "name": "independent_consumer:bounded_response"
+    },
+    {
+      "name": "real_independent_consumer_committed"
+    },
+    {
+      "name": "consumer_responded_to_real_gap"
+    },
+    {
+      "name": "consumer_called_all_core_tools"
+    },
+    {
+      "name": "separate_adapter_processes"
+    },
+    {
+      "name": "authenticated_state"
+    },
+    {
+      "name": "same_frozen_mandate"
+    },
+    {
+      "name": "same_frozen_operation_policy"
+    },
+    {
+      "name": "actual_current_hold"
+    },
+    {
+      "name": "integration_provenance_exact"
+    },
+    {
+      "name": "other_strategies_not_mislabeled"
+    },
+    {
+      "name": "activity_count_matches_real_calls",
+      "callCount": 16
+    },
+    {
+      "name": "real_tool_event:get_operation_status"
+    },
+    {
+      "name": "real_tool_event:propose_swap"
+    },
+    {
+      "name": "real_tool_event:assess_and_reserve"
+    },
+    {
+      "name": "real_tool_event:get_capabilities"
+    },
+    {
+      "name": "real_tool_event:get_mandate"
+    },
+    {
+      "name": "real_tool_event:get_capacity"
+    },
+    {
+      "name": "real_tool_event:get_operation_status"
+    },
+    {
+      "name": "real_tool_event:propose_swap"
+    },
+    {
+      "name": "real_tool_event:assess_and_reserve"
+    },
+    {
+      "name": "real_tool_event:get_evidence"
+    },
+    {
+      "name": "real_tool_event:get_operation_status"
+    },
+    {
+      "name": "real_tool_event:propose_swap"
+    },
+    {
+      "name": "real_tool_event:get_operation_status"
+    },
+    {
+      "name": "real_tool_event:assess_and_reserve"
+    },
+    {
+      "name": "real_tool_event:get_operation_status"
+    },
+    {
+      "name": "real_tool_event:get_evidence"
+    },
+    {
+      "name": "all_actual_gap_attempts_remain_denied"
+    },
+    {
+      "name": "tool_invocation_distinct_from_authoritative_commit"
+    },
+    {
+      "name": "newer_acceptance_supersedes_earlier_reference_denial"
+    },
+    {
+      "name": "ui_current_hold_and_runtime_label"
+    },
+    {
+      "name": "no_horizontal_overflow:desktop-agents"
+    },
+    {
+      "name": "access_code_cleared:desktop-agents"
+    },
+    {
+      "name": "ui_exact_commitment_metric"
+    },
+    {
+      "name": "ui_activity_is_exact_real_projection"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_real_event_timestamp"
+    },
+    {
+      "name": "ui_both_activity_sources_visible"
+    },
+    {
+      "name": "no_horizontal_overflow:desktop-overview"
+    },
+    {
+      "name": "access_code_cleared:desktop-overview"
+    },
+    {
+      "name": "no_horizontal_overflow:mobile-overview"
+    },
+    {
+      "name": "access_code_cleared:mobile-overview"
+    },
+    {
+      "name": "no_horizontal_overflow:mobile-agents"
+    },
+    {
+      "name": "access_code_cleared:mobile-agents"
+    },
+    {
+      "name": "no_browser_page_errors"
+    },
+    {
+      "name": "no_external_browser_requests"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "desktop-gap-denied.png",
+      "sha256": "6fc1445b55e880df5c09fdf89574b74926b5de471fbba8f05acdf3a2dd7cc954"
+    },
+    {
+      "file": "mobile-gap-denied.png",
+      "sha256": "02e604090d87e0c1d8fdee045293142ab134ad4232a51be9275229c07290c371"
+    },
+    {
+      "file": "desktop-agents.png",
+      "sha256": "21342e4c1c19c764f2c7af17519399d3b3a113e8d90789f2751766a60ac1ee03"
+    },
+    {
+      "file": "desktop-overview.png",
+      "sha256": "5cdaf2e5833c0e34765460b5004cccdd88ab4c8f61678b1e6e87674dec6fdb1c"
+    },
+    {
+      "file": "mobile-overview.png",
+      "sha256": "b86cd196309b4887d2602ce249a14a463d9aaf614f4b851b9d5ea0590b4cad70"
+    },
+    {
+      "file": "mobile-agents.png",
+      "sha256": "ec759a50a12af29b59620d7aab0d84e97a9dba0a6ecdc4f373661c79e9048d8b"
+    }
+  ],
+  "pageErrorCount": 0,
+  "blockedRequestCount": 0,
+  "sameOriginRequestCount": 34,
+  "nodeVersion": "v24.22.3",
+  "playwrightVersion": "1.62.0",
+  "runtime": "DETERMINISTIC_STANDALONE_CONSUMER",
+  "stateInjection": false,
+  "financialExecution": "NOT_EXERCISED_IN_FOCUSED_UI_TEST",
+  "publicRpcRequests": 0,
+  "publicTradingApiRequests": 0,
+  "browserVersion": "151.0.7922.34",
+  "protectionGap": {
+    "reasonCode": "F1_PROTECTION_GAP",
+    "reservationCreated": false,
+    "ownerMinimumRaw": "396000000000000000000000",
+    "encodedMinimumRaw": "388000000000000000000000",
+    "protectionGapRaw": "8000000000000000000000",
+    "quotedOutputRaw": "398784096490231969549054",
+    "outstandingRaw": "0",
+    "availableRaw": "600000000000000000000000",
+    "previousReferenceRetained": true
+  },
+  "observed": {
+    "operationId": "tower-58a17208-3b6f-45cb-ad97-a24560cad726-clock",
+    "mandateId": "0x910a786c9a30e075f46bd3e86c0b373cedaa2d5b6de5ca3d3c5980a8a8de15e2",
+    "policyDigest": "0xeb21dccda533033e872833531f13e1373a3cae7adc9d34dd795adff06226db16",
+    "laneRevision": 13,
+    "callCount": 16,
+    "preludeCallCount": 3,
+    "consumerCallCount": 13,
+    "deniedAttempts": 3,
+    "reservationState": "HELD_UNHANDED",
+    "outstandingRaw": "400000000000000000000000",
+    "availableRaw": "200000000000000000000000",
+    "financialEventId": "0x72f303c4d23d064a275bb3612f7dd3d0ae298a5b856d0a7df58eb520467c2d14",
+    "consumerProcessId": 6058,
+    "adapterProcessIds": [
+      6020,
+      6032,
+      6044,
+      6065,
+      6077,
+      6089,
+      6101,
+      6113,
+      6125,
+      6137,
+      6149,
+      6161,
+      6173,
+      6185,
+      6197,
+      6209
+    ]
+  },
+  "finishedAt": "2026-12-05T19:45:02.046039+00:00"
+}
