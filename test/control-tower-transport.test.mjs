@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {request as httpRequest} from 'node:http';
+import {createConnection} from 'node:net';
 import {createTowerServer} from '../src/control-tower/server.mjs';
 
 // Transport tests use an inert application adapter. Financial decisions and
@@ -234,4 +235,37 @@ test('CT-11 bounded concurrent API requests refuse excess work before invoking t
   assert.equal(entered,4);
   release();
   for(const response of await Promise.all(pending))assert.equal(response.status,200);
+});
+
+test('CT-11 an expired unused preconnection closes without an unsolicited HTTP response or application dispatch', {timeout: 45000}, async t=>{
+  const f=await fixture(t), server=f.running.server;
+  assert.equal(server.headersTimeout,10000);
+  assert.equal(server.requestTimeout,30000);
+  assert.equal(server.connectionsCheckingInterval,30000);
+  assert.equal(server.keepAliveTimeout,5000);
+  assert.equal(server.maxConnections,24);
+  assert.equal(server.maxRequestsPerSocket,100);
+  let requests=0,responseBytes=0;
+  const errors=[];
+  server.on('request',()=>{requests++;});
+  server.on('clientError',(error,socket)=>{errors.push({code:error.code,bytesRead:socket.bytesRead});});
+  const startedAt=Date.now();
+  const socket=createConnection({host:'127.0.0.1',port:Number(new URL(f.origin).port)});
+  t.after(()=>{socket.destroy();});
+  socket.on('data',chunk=>{responseBytes+=chunk.length;});
+  // An untouched TCP connection models a browser preconnection. No request
+  // bytes, fabricated error or altered timer reaches the real HTTP parser.
+  await new Promise((resolve,reject)=>{
+    socket.once('error',reject);
+    socket.once('close',resolve);
+  });
+  assert(Date.now()-startedAt>=server.headersTimeout,'The actual parser header deadline expired');
+  assert.deepEqual(errors,[{code:'ERR_HTTP_REQUEST_TIMEOUT',bytesRead:0}]);
+  assert.equal(requests,0,'No HTTP request was dispatched');
+  assert.equal(f.calls.length,0,'No application action was dispatched');
+  assert.equal(responseBytes,0,'An unused connection must not carry a response for a later request');
+  const fresh=await f.send('/api/session');
+  assert.equal(fresh.status,200);
+  assert.deepEqual(await fresh.json(),{authenticated:false});
+  assert.equal(f.calls.length,0);
 });

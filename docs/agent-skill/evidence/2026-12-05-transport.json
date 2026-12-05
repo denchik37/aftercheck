@@ -1,0 +1,2562 @@
+{
+  "schemaVersion": "aftercheck.transport-followup.v1",
+  "date": "2026-12-05",
+  "scope": "CT-11 / AS-16 / AS-18 local HTTP transport follow-up; financial engines and F5 tool semantics unchanged",
+  "originalCi": {
+    "sourceRevision": "18ae270e0e5fbb0cb2019369ec57de2b2608def8",
+    "runUrl": "https://github.com/denchik37/aftercheck/actions/runs/47525109037",
+    "failedJobId": 145690564203,
+    "artifactId": 15934559913,
+    "artifactSha256": "acffdfb038947eed5fecb68bf32f1c3479492de719c13f4518cc0748def3c71c",
+    "summarySha256": "34522f92cfaad47f320f594bd94c846ee3ad29896f2848852c50d960ddb5ea24",
+    "summary": {
+      "schemaVersion": "aftercheck.control-tower-browser.v1",
+      "sourceRevision": "18ae270e0e5fbb0cb2019369ec57de2b2608def8",
+      "workingTreeDirty": false,
+      "startedAt": "2026-12-05T13:37:04.979403+00:00",
+      "result": "FAIL",
+      "checks": [
+        {
+          "name": "access_code_cleared_after_login"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "initial_local_identity_exact"
+        },
+        {
+          "name": "initial_mandate_is_not_activated"
+        },
+        {
+          "name": "metric:balance",
+          "expectedRaw": "1000000000000000000000000"
+        },
+        {
+          "name": "metric:reserve",
+          "expectedRaw": ""
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": ""
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-initial"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-initial"
+        },
+        {
+          "name": "command_transport:#save-draft",
+          "status": 400
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "invalid_draft_preserves_saved_inputs:negative"
+        },
+        {
+          "name": "invalid_draft_never_activates:negative"
+        },
+        {
+          "name": "command_transport:#save-draft",
+          "status": 400
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "invalid_draft_preserves_saved_inputs:excess_precision"
+        },
+        {
+          "name": "invalid_draft_never_activates:excess_precision"
+        },
+        {
+          "name": "command_transport:#save-draft",
+          "status": 400
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "invalid_draft_preserves_saved_inputs:uint256_overflow"
+        },
+        {
+          "name": "invalid_draft_never_activates:uint256_overflow"
+        },
+        {
+          "name": "command_transport:#save-draft",
+          "status": 200
+        },
+        {
+          "name": "operator_editor_saves_exact_draft"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "mixed_denomination_rejected"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "application_has_no_execution_command"
+        },
+        {
+          "name": "command_transport:#review-draft",
+          "status": 200
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "review_exact_reserve_independent"
+        },
+        {
+          "name": "review_does_not_activate"
+        },
+        {
+          "name": "command_transport:#activate-mandate",
+          "status": 200
+        },
+        {
+          "name": "mandate_activation_snapshot_accepted"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "metric:balance",
+          "expectedRaw": "1000000000000000000000000"
+        },
+        {
+          "name": "metric:reserve",
+          "expectedRaw": "400000000000000000000000"
+        },
+        {
+          "name": "metric:commitments",
+          "expectedRaw": "0"
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": "600000000000000000000000"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-mandate"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-mandate"
+        },
+        {
+          "name": "command_transport:#register-operations",
+          "status": 200
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "three_prospective_unquoted_operations"
+        },
+        {
+          "name": "command_transport:#clock-protection-gap",
+          "status": 200
+        },
+        {
+          "name": "real_client_denies_protection_gap"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "independent_gap_inequalities"
+        },
+        {
+          "name": "metric:commitments",
+          "expectedRaw": "0"
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": "600000000000000000000000"
+        },
+        {
+          "name": "gap_four_value_card:ownerMinimum"
+        },
+        {
+          "name": "gap_four_value_card:effectiveEncodedMinimum"
+        },
+        {
+          "name": "gap_four_value_card:protectionGap"
+        },
+        {
+          "name": "gap_four_value_card:observedOutput"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-current-protection-gap"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-current-protection-gap"
+        },
+        {
+          "name": "command_transport:#reprepare-clock",
+          "status": 200
+        },
+        {
+          "name": "fresh_preparation_actual_clock_hold"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "fresh_preparation_preserves_owner_policy"
+        },
+        {
+          "name": "denied_preparation_retained"
+        },
+        {
+          "name": "metric:commitments",
+          "expectedRaw": "400000000000000000000000"
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": "200000000000000000000000"
+        },
+        {
+          "name": "command_transport:#run-clock",
+          "status": 200
+        },
+        {
+          "name": "existing_hold_yields_actual_early_waiting"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "early_waiting_does_not_reuse_prior_client_fields"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "repreparation_never_implicitly_releases_old_hold"
+        },
+        {
+          "name": "command_transport:#run-echo",
+          "status": 200
+        },
+        {
+          "name": "echo_refusal_uses_actual_capacity"
+        },
+        {
+          "name": "command_transport:#run-tide",
+          "status": 200
+        },
+        {
+          "name": "tide_actual_hold"
+        },
+        {
+          "name": "three_independent_strategy_processes"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "distinct_proposal_demand_950000"
+        },
+        {
+          "name": "metric:balance",
+          "expectedRaw": "1000000000000000000000000"
+        },
+        {
+          "name": "metric:reserve",
+          "expectedRaw": "400000000000000000000000"
+        },
+        {
+          "name": "metric:commitments",
+          "expectedRaw": "600000000000000000000000"
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": "0"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-agents"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-agents"
+        },
+        {
+          "name": "command_transport:#save-draft",
+          "status": 200
+        },
+        {
+          "name": "command_transport:#review-draft",
+          "status": 200
+        },
+        {
+          "name": "command_transport:#activate-mandate",
+          "status": 200
+        },
+        {
+          "name": "outstanding_holds_block_new_mandate"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "active_mandate_stays_immutable"
+        },
+        {
+          "name": "metric:reserve",
+          "expectedRaw": "400000000000000000000000"
+        },
+        {
+          "name": "metric:commitments",
+          "expectedRaw": "600000000000000000000000"
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": "0"
+        },
+        {
+          "name": "lost_response_committed_once"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "lost_response_preserves_holds"
+        },
+        {
+          "name": "command_transport:#recover-command",
+          "status": 200
+        },
+        {
+          "name": "lost_response_retries_identical_body"
+        },
+        {
+          "name": "recovery_is_historical_only"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "lost_response_no_duplicate_lane_transition"
+        },
+        {
+          "name": "paused_ui_blocks_agents"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "paused_agent_api_returns_early_waiting"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "paused_waiting_has_no_previous_denial_fields"
+        },
+        {
+          "name": "command_transport:#resume-mandate",
+          "status": 200
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "older_display_request_is_actually_delayed"
+        },
+        {
+          "name": "duplicate_click_emits_one_command"
+        },
+        {
+          "name": "delayed_precommand_response_cannot_restore_active_display"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "mandate_active",
+          "laneRevision": 2,
+          "authoringRevision": 5,
+          "laneStatus": "ACTIVE",
+          "capacity": {
+            "advisoryAvailableRaw": "600000000000000000000000",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "0",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "600000000000000000000000"
+          },
+          "commitments": []
+        },
+        {
+          "name": "competing_agents_evaluated",
+          "laneRevision": 13,
+          "authoringRevision": 17,
+          "laneStatus": "ACTIVE",
+          "capacity": {
+            "advisoryAvailableRaw": "0",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "600000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "0"
+          },
+          "commitments": [
+            {
+              "actorId": "clock",
+              "state": "HELD_UNHANDED"
+            },
+            {
+              "actorId": "echo",
+              "state": null
+            },
+            {
+              "actorId": "tide",
+              "state": "HELD_UNHANDED"
+            }
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/control-tower.css"
+        },
+        {
+          "method": "GET",
+          "path": "/control-tower.js"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "POST",
+          "path": "/api/login"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        }
+      ],
+      "blockedRequests": [],
+      "pageErrors": [],
+      "downloads": [],
+      "screenshots": [
+        "desktop-initial.png",
+        "desktop-mandate.png",
+        "desktop-current-protection-gap.png",
+        "desktop-agents.png",
+        "failure.png"
+      ],
+      "publicRpcRequests": 0,
+      "publicTradingApiRequests": 0,
+      "executionSource": "SEPARATE_EXPLICIT_LOCAL_EXECUTOR",
+      "replayMode": "SEPARATE_READ_ONLY_NETWORK_GUARDED_PROCESS",
+      "browserVersion": "151.0.7922.34",
+      "lastCommandResponse": {
+        "control": "#resume-mandate",
+        "status": 200,
+        "error": null,
+        "reasonCode": "MANDATE_RESUMED"
+      },
+      "failure": {
+        "stage": "command:#resume-mandate",
+        "type": "JSONDecodeError",
+        "code": null,
+        "scriptLine": 155
+      },
+      "finishedAt": "2026-12-05T13:37:43.830327+00:00"
+    },
+    "clientErrorSubtype": "UNRECORDED_UNPROVEN"
+  },
+  "browserInvestigation": {
+    "schemaVersion": "aftercheck.local-http-diagnostic.v1",
+    "originalFailedCi": {
+      "sourceRevision": "18ae270e0e5fbb0cb2019369ec57de2b2608def8",
+      "runId": "47525109037",
+      "artifactSha256": "acffdfb038947eed5fecb68bf32f1c3479492de719c13f4518cc0748def3c71c",
+      "summarySha256": "34522f92cfaad47f320f594bd94c846ee3ad29896f2848852c50d960ddb5ea24",
+      "actualFailedStep": "second command:#resume-mandate",
+      "passedChecksBeforeFailure": 111,
+      "exception": "JSONDecodeError",
+      "scriptLine": 155,
+      "screenshotObservedToastCode": "HTTP_400",
+      "originalClientErrorSubtype": "UNRECORDED_UNPROVEN"
+    },
+    "probeInstrumentation": {
+      "file": "diagnostic-preload.mjs",
+      "sha256": "2970bde80841c496190967d15ca47843129313870e9b1fab4a4743fc00281f7b",
+      "scope": "Safe method/path/status/error-code metadata only; no payloads, headers, raw packets, cookies, CSRF or credentials. Calls original Server.emit unchanged."
+    },
+    "runs": [
+      {
+        "run": 1,
+        "command": "AFTERCHECK_HTTP_DIAGNOSTIC_LOG=\"$PWD/output/ci-main-47525109037/diagnostic-01/http.jsonl\" NODE_OPTIONS=\"--import=$PWD/output/ci-main-47525109037/diagnostic-preload.mjs\" python3 scripts/test-control-tower.py --chromium /tmp/chromium --out output/ci-main-47525109037/diagnostic-01/browser",
+        "exitCode": 0,
+        "result": "PASS",
+        "checks": 279,
+        "downloads": 11,
+        "screenshots": 22,
+        "sourceRevision": "18ae270e0e5fbb0cb2019369ec57de2b2608def8",
+        "workingTreeDirty": false,
+        "browserVersion": "158.0.8127.0",
+        "startedAt": "2026-12-05T13:43:38.384326+00:00",
+        "finishedAt": "2026-12-05T13:45:52.343496+00:00",
+        "clientErrors": [],
+        "secondResume": {
+          "mapping": "Command24 by original source sequence; no request payload was captured",
+          "afterFirstConnectionMs": 35473,
+          "socketId": 2,
+          "socketRequestCount": 51,
+          "status": 200
+        },
+        "summarySha256": "a73716406e604fc8b3c81a48856b645445660f861305e20d81156fa88661985a",
+        "httpLogSha256": "e5f198916a326498467207f3942fa211e3e92470895cfaeb9b127f4539edbee0",
+        "pageErrors": 0,
+        "blockedRequests": 0
+      },
+      {
+        "run": 2,
+        "command": "AFTERCHECK_HTTP_DIAGNOSTIC_LOG=\"$PWD/output/ci-main-47525109037/diagnostic-02/http.jsonl\" NODE_OPTIONS=\"--import=$PWD/output/ci-main-47525109037/diagnostic-preload.mjs\" python3 scripts/test-control-tower.py --chromium /tmp/chromium --out output/ci-main-47525109037/diagnostic-02/browser",
+        "exitCode": 0,
+        "result": "PASS",
+        "checks": 279,
+        "downloads": 11,
+        "screenshots": 22,
+        "sourceRevision": "18ae270e0e5fbb0cb2019369ec57de2b2608def8",
+        "workingTreeDirty": false,
+        "browserVersion": "158.0.8127.0",
+        "startedAt": "2026-12-05T13:45:59.850262+00:00",
+        "finishedAt": "2026-12-05T13:48:13.796113+00:00",
+        "clientErrors": [],
+        "secondResume": {
+          "mapping": "Command24 by original source sequence; no request payload was captured",
+          "afterFirstConnectionMs": 35661,
+          "socketId": 2,
+          "socketRequestCount": 52,
+          "status": 200
+        },
+        "summarySha256": "e74253b5ab5a89b7c9734aeddc02d58661c8f2f4cf1b68de993db4fe6d638005",
+        "httpLogSha256": "7e7dee6fc6797b9a004dc6d77a397a4526c540e1fab7a243165c20ed7752946b",
+        "pageErrors": 0,
+        "blockedRequests": 0
+      }
+    ],
+    "matchingBrowserAttempt": {
+      "requested": "Chrome Headless Shell151.0.7922.34 / Playwright revision1234",
+      "result": "BLOCKED_HTTP_403",
+      "source": "Official Playwright CDN",
+      "log": "playwright-151-install.log",
+      "logSha256": "94bc0eac93665f656e8440716160d99b04426a75382f488347d3d6c8116618bb",
+      "alternative": "@sparticuz/chromium version registry contains no151.* release"
+    },
+    "conclusion": "Original application workflow passes twice on Chromium158 with zero clientError. Exact original CI clientError subtype remains unproved. Independently reproduced idle-timeout server defect is separate evidence held by root. No retries, production changes, or tracked code edits were made by these probes."
+  },
+  "regressionBeforeFix": {
+    "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-name-pattern='expired unused preconnection' test/control-tower-transport.test.mjs",
+    "sourceRevision": "18ae270e0e5fbb0cb2019369ec57de2b2608def8",
+    "node": "v24.22.3",
+    "serverSha256": "0x6e16f56b803f212abf36364492e6b9054a9be1a7d3b646d9ce4512a9b901bb4a",
+    "testSha256": "0xefc82ca5bd2db0ef799b16946733509b59ed8069d97f0f63d2a0d13df1eb1127",
+    "logSha256": "0xf0503688c2762dda99beb954ef15433ccb4af72f03d3997da8b2e2cae917a5ee",
+    "exitCode": 1,
+    "expectedRegressionFailure": true,
+    "observedUnsolicitedResponseBytes": 47,
+    "expectedResponseBytes": 0,
+    "expectedErrorCode": "ERR_HTTP_REQUEST_TIMEOUT",
+    "requestBytesRead": 0,
+    "httpRequestsDispatched": 0,
+    "applicationActionsDispatched": 0,
+    "note": "Existing unmodified server with newly added actual TCP regression. Original source and failure retained before applying guard."
+  },
+  "regressionAfterFix": {
+    "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/control-tower-transport.test.mjs",
+    "sourceBaseRevision": "18ae270e0e5fbb0cb2019369ec57de2b2608def8",
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "sourceDirty": true,
+    "serverSha256": "0x34986058084962edfa61c42246ab88256cc7179e84db9ee5e9f1f7dacbed4bbd",
+    "testSha256": "0xefc82ca5bd2db0ef799b16946733509b59ed8069d97f0f63d2a0d13df1eb1127",
+    "logSha256": "0x7e6a6f446446bfe22e4a04a074bc09dbc546a6d891b2f2211c0ddec8dba24581",
+    "exitCode": 0,
+    "tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "elapsedMilliseconds": 30764.42242,
+    "actualDefaultTimerRegression": {
+      "errorCode": "ERR_HTTP_REQUEST_TIMEOUT",
+      "requestBytesRead": 0,
+      "httpRequestsDispatched": 0,
+      "applicationActionsDispatched": 0,
+      "responseBytes": 0,
+      "elapsedMilliseconds": 30011.856266,
+      "headersTimeout": 10000,
+      "requestTimeout": 30000,
+      "connectionsCheckingInterval": 30000,
+      "keepAliveTimeout": 5000,
+      "maxConnections": 24,
+      "maxRequestsPerSocket": 100,
+      "freshSessionRequestSucceeded": true
+    },
+    "limitations": [
+      "This regression proves the independently reproduced idle-connection defect. The original CI failure clientError subtype was not captured and is not retrospectively established.",
+      "Only the confirmed zero-byte request-timeout branch changed. Existing malformed/partial request response behavior remains unchanged."
+    ]
+  },
+  "candidateCodeSha256": {
+    "src/control-tower/server.mjs": "34986058084962edfa61c42246ab88256cc7179e84db9ee5e9f1f7dacbed4bbd",
+    "test/control-tower-transport.test.mjs": "efc82ca5bd2db0ef799b16946733509b59ed8069d97f0f63d2a0d13df1eb1127",
+    "scripts/test-control-tower.py": "2341fc823b3e19220033cc0a003fc0c5de252712b60915a3f2b3bebc368c22e5"
+  },
+  "candidateBrowser": {
+    "command": "python3 scripts/test-control-tower.py --chromium /tmp/chromium --out output/f5-timeout-fix/tower-browser",
+    "exitCode": 0,
+    "summarySha256": "a56f46978d330043188c017ee2dd6b255c0afec7014fe959894a261d02bd3c48",
+    "summary": {
+      "schemaVersion": "aftercheck.control-tower-browser.v1",
+      "sourceRevision": "18ae270e0e5fbb0cb2019369ec57de2b2608def8",
+      "workingTreeDirty": true,
+      "startedAt": "2026-12-05T13:51:05.382931+00:00",
+      "result": "PASS",
+      "checks": [
+        {
+          "name": "access_code_cleared_after_login"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "initial_local_identity_exact"
+        },
+        {
+          "name": "initial_mandate_is_not_activated"
+        },
+        {
+          "name": "metric:balance",
+          "expectedRaw": "1000000000000000000000000"
+        },
+        {
+          "name": "metric:reserve",
+          "expectedRaw": ""
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": ""
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-initial"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-initial"
+        },
+        {
+          "name": "command_transport:#save-draft",
+          "status": 400
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "invalid_draft_preserves_saved_inputs:negative"
+        },
+        {
+          "name": "invalid_draft_never_activates:negative"
+        },
+        {
+          "name": "command_transport:#save-draft",
+          "status": 400
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "invalid_draft_preserves_saved_inputs:excess_precision"
+        },
+        {
+          "name": "invalid_draft_never_activates:excess_precision"
+        },
+        {
+          "name": "command_transport:#save-draft",
+          "status": 400
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "invalid_draft_preserves_saved_inputs:uint256_overflow"
+        },
+        {
+          "name": "invalid_draft_never_activates:uint256_overflow"
+        },
+        {
+          "name": "command_transport:#save-draft",
+          "status": 200
+        },
+        {
+          "name": "operator_editor_saves_exact_draft"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "mixed_denomination_rejected"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "application_has_no_execution_command"
+        },
+        {
+          "name": "command_transport:#review-draft",
+          "status": 200
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "review_exact_reserve_independent"
+        },
+        {
+          "name": "review_does_not_activate"
+        },
+        {
+          "name": "command_transport:#activate-mandate",
+          "status": 200
+        },
+        {
+          "name": "mandate_activation_snapshot_accepted"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "metric:balance",
+          "expectedRaw": "1000000000000000000000000"
+        },
+        {
+          "name": "metric:reserve",
+          "expectedRaw": "400000000000000000000000"
+        },
+        {
+          "name": "metric:commitments",
+          "expectedRaw": "0"
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": "600000000000000000000000"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-mandate"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-mandate"
+        },
+        {
+          "name": "command_transport:#register-operations",
+          "status": 200
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "three_prospective_unquoted_operations"
+        },
+        {
+          "name": "command_transport:#clock-protection-gap",
+          "status": 200
+        },
+        {
+          "name": "real_client_denies_protection_gap"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "independent_gap_inequalities"
+        },
+        {
+          "name": "metric:commitments",
+          "expectedRaw": "0"
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": "600000000000000000000000"
+        },
+        {
+          "name": "gap_four_value_card:ownerMinimum"
+        },
+        {
+          "name": "gap_four_value_card:effectiveEncodedMinimum"
+        },
+        {
+          "name": "gap_four_value_card:protectionGap"
+        },
+        {
+          "name": "gap_four_value_card:observedOutput"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-current-protection-gap"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-current-protection-gap"
+        },
+        {
+          "name": "command_transport:#reprepare-clock",
+          "status": 200
+        },
+        {
+          "name": "fresh_preparation_actual_clock_hold"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "fresh_preparation_preserves_owner_policy"
+        },
+        {
+          "name": "denied_preparation_retained"
+        },
+        {
+          "name": "metric:commitments",
+          "expectedRaw": "400000000000000000000000"
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": "200000000000000000000000"
+        },
+        {
+          "name": "command_transport:#run-clock",
+          "status": 200
+        },
+        {
+          "name": "existing_hold_yields_actual_early_waiting"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "early_waiting_does_not_reuse_prior_client_fields"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "repreparation_never_implicitly_releases_old_hold"
+        },
+        {
+          "name": "command_transport:#run-echo",
+          "status": 200
+        },
+        {
+          "name": "echo_refusal_uses_actual_capacity"
+        },
+        {
+          "name": "command_transport:#run-tide",
+          "status": 200
+        },
+        {
+          "name": "tide_actual_hold"
+        },
+        {
+          "name": "three_independent_strategy_processes"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "distinct_proposal_demand_950000"
+        },
+        {
+          "name": "metric:balance",
+          "expectedRaw": "1000000000000000000000000"
+        },
+        {
+          "name": "metric:reserve",
+          "expectedRaw": "400000000000000000000000"
+        },
+        {
+          "name": "metric:commitments",
+          "expectedRaw": "600000000000000000000000"
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": "0"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-agents"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-agents"
+        },
+        {
+          "name": "command_transport:#save-draft",
+          "status": 200
+        },
+        {
+          "name": "command_transport:#review-draft",
+          "status": 200
+        },
+        {
+          "name": "command_transport:#activate-mandate",
+          "status": 200
+        },
+        {
+          "name": "outstanding_holds_block_new_mandate"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "active_mandate_stays_immutable"
+        },
+        {
+          "name": "metric:reserve",
+          "expectedRaw": "400000000000000000000000"
+        },
+        {
+          "name": "metric:commitments",
+          "expectedRaw": "600000000000000000000000"
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": "0"
+        },
+        {
+          "name": "lost_response_committed_once"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "lost_response_preserves_holds"
+        },
+        {
+          "name": "command_transport:#recover-command",
+          "status": 200
+        },
+        {
+          "name": "lost_response_retries_identical_body"
+        },
+        {
+          "name": "recovery_is_historical_only"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "lost_response_no_duplicate_lane_transition"
+        },
+        {
+          "name": "paused_ui_blocks_agents"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "paused_agent_api_returns_early_waiting"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "paused_waiting_has_no_previous_denial_fields"
+        },
+        {
+          "name": "command_transport:#resume-mandate",
+          "status": 200
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "older_display_request_is_actually_delayed"
+        },
+        {
+          "name": "duplicate_click_emits_one_command"
+        },
+        {
+          "name": "delayed_precommand_response_cannot_restore_active_display"
+        },
+        {
+          "name": "command_transport:#resume-mandate",
+          "status": 200
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "stale_lane_revision_rejected"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "actual_sqlite_busy_is_not_admission"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "busy_store_preserves_revision"
+        },
+        {
+          "name": "command_transport:#handoff-clock",
+          "status": 200
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "durable_handoff_keeps_exposure"
+        },
+        {
+          "name": "command_transport:#observe-clock",
+          "status": 200
+        },
+        {
+          "name": "observe_before_external_does_not_guess"
+        },
+        {
+          "name": "application_restart_same_origin"
+        },
+        {
+          "name": "access_code_cleared_after_login"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "handoff_retains_fresh_preflight_chronology"
+        },
+        {
+          "name": "restart_preserves_handoff_and_capital"
+        },
+        {
+          "name": "separate_executor_executed"
+        },
+        {
+          "name": "independent_external_actual_debit"
+        },
+        {
+          "name": "command_transport:#observe-clock",
+          "status": 200
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "matching_successful_policy_compliant_outcome"
+        },
+        {
+          "name": "observation_preserves_handoff_f1_preflight_time"
+        },
+        {
+          "name": "current_f2_uses_supported_observation_chronology"
+        },
+        {
+          "name": "observation_not_premature_release"
+        },
+        {
+          "name": "metric:balance",
+          "expectedRaw": "1000000000000000000000000"
+        },
+        {
+          "name": "metric:commitments",
+          "expectedRaw": "600000000000000000000000"
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": "0"
+        },
+        {
+          "name": "command_transport:#reconcile-snapshot",
+          "status": 200
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "settlement_closed_by_qualified_fresh_snapshot"
+        },
+        {
+          "name": "metric:balance",
+          "expectedRaw": "600000000000000000000000"
+        },
+        {
+          "name": "metric:reserve",
+          "expectedRaw": "400000000000000000000000"
+        },
+        {
+          "name": "metric:commitments",
+          "expectedRaw": "200000000000000000000000"
+        },
+        {
+          "name": "metric:available",
+          "expectedRaw": "0"
+        },
+        {
+          "name": "visible_four_values_after_settlement"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-settled-operation"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-settled-operation"
+        },
+        {
+          "name": "settled_clock_card_does_not_offer_new_handoff"
+        },
+        {
+          "name": "real_browser_download:operation-package.json"
+        },
+        {
+          "name": "real_browser_download:capital-package.json"
+        },
+        {
+          "name": "real_browser_download:conformance-package.json"
+        },
+        {
+          "name": "independent_guarded_replay:operation-package.json"
+        },
+        {
+          "name": "replay_has_no_current_authority:operation-package.json"
+        },
+        {
+          "name": "independent_guarded_replay:capital-package.json"
+        },
+        {
+          "name": "replay_has_no_current_authority:capital-package.json"
+        },
+        {
+          "name": "independent_guarded_replay:conformance-package.json"
+        },
+        {
+          "name": "replay_has_no_current_authority:conformance-package.json"
+        },
+        {
+          "name": "complete_f1_report_and_input_reproduction"
+        },
+        {
+          "name": "complete_f3_state_and_event_reproduction"
+        },
+        {
+          "name": "f3_replay_preserves_denied_history"
+        },
+        {
+          "name": "complete_f2_package_reproduction"
+        },
+        {
+          "name": "browser_import_http:operation-package.json"
+        },
+        {
+          "name": "complete_browser_process_replay_equal:operation-package.json"
+        },
+        {
+          "name": "browser_import_http:capital-package.json"
+        },
+        {
+          "name": "complete_browser_process_replay_equal:capital-package.json"
+        },
+        {
+          "name": "browser_import_http:conformance-package.json"
+        },
+        {
+          "name": "complete_browser_process_replay_equal:conformance-package.json"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "package_imports_do_not_mutate_live_lane"
+        },
+        {
+          "name": "tampered_replay_rejected:synthetic-rehashed-tampered-operation.json"
+        },
+        {
+          "name": "browser_import_rejected:synthetic-rehashed-tampered-operation.json"
+        },
+        {
+          "name": "invalid_import_has_no_prior_pass:synthetic-rehashed-tampered-operation.json"
+        },
+        {
+          "name": "browser_import_rejected:synthetic-duplicate-key-package.json"
+        },
+        {
+          "name": "invalid_import_has_no_prior_pass:synthetic-duplicate-key-package.json"
+        },
+        {
+          "name": "oversized_import_rejected_before_transport"
+        },
+        {
+          "name": "retained_outcome:protection-gap"
+        },
+        {
+          "name": "retained_adverse_four_value_inequalities"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-retained-protection-gap"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-retained-protection-gap"
+        },
+        {
+          "name": "real_browser_download:retained-protection-gap.json"
+        },
+        {
+          "name": "independent_guarded_replay:retained-protection-gap.json"
+        },
+        {
+          "name": "replay_has_no_current_authority:retained-protection-gap.json"
+        },
+        {
+          "name": "retained_complete_process_replay:protection-gap"
+        },
+        {
+          "name": "retained_outcome:protected-positive"
+        },
+        {
+          "name": "real_browser_download:retained-protected-positive.json"
+        },
+        {
+          "name": "independent_guarded_replay:retained-protected-positive.json"
+        },
+        {
+          "name": "replay_has_no_current_authority:retained-protected-positive.json"
+        },
+        {
+          "name": "retained_complete_process_replay:protected-positive"
+        },
+        {
+          "name": "retained_conformance:compatible"
+        },
+        {
+          "name": "real_browser_download:retained-compatible.json"
+        },
+        {
+          "name": "independent_guarded_replay:retained-compatible.json"
+        },
+        {
+          "name": "replay_has_no_current_authority:retained-compatible.json"
+        },
+        {
+          "name": "retained_complete_process_replay:compatible"
+        },
+        {
+          "name": "retained_conformance:stale"
+        },
+        {
+          "name": "retained_staleness_distinct_from_semantics"
+        },
+        {
+          "name": "real_browser_download:retained-stale.json"
+        },
+        {
+          "name": "independent_guarded_replay:retained-stale.json"
+        },
+        {
+          "name": "replay_has_no_current_authority:retained-stale.json"
+        },
+        {
+          "name": "retained_complete_process_replay:stale"
+        },
+        {
+          "name": "retained_conformance:unsupported"
+        },
+        {
+          "name": "real_browser_download:retained-unsupported.json"
+        },
+        {
+          "name": "independent_guarded_replay:retained-unsupported.json"
+        },
+        {
+          "name": "replay_has_no_current_authority:retained-unsupported.json"
+        },
+        {
+          "name": "retained_complete_process_replay:unsupported"
+        },
+        {
+          "name": "retained_conformance:incompatible"
+        },
+        {
+          "name": "real_browser_download:retained-incompatible.json"
+        },
+        {
+          "name": "independent_guarded_replay:retained-incompatible.json"
+        },
+        {
+          "name": "replay_has_no_current_authority:retained-incompatible.json"
+        },
+        {
+          "name": "retained_complete_process_replay:incompatible"
+        },
+        {
+          "name": "retained_conformance:prerequisite"
+        },
+        {
+          "name": "prerequisite_does_not_imply_compatibility"
+        },
+        {
+          "name": "real_browser_download:retained-prerequisite.json"
+        },
+        {
+          "name": "independent_guarded_replay:retained-prerequisite.json"
+        },
+        {
+          "name": "replay_has_no_current_authority:retained-prerequisite.json"
+        },
+        {
+          "name": "retained_complete_process_replay:prerequisite"
+        },
+        {
+          "name": "retained_conformance:unavailable"
+        },
+        {
+          "name": "real_browser_download:retained-unavailable.json"
+        },
+        {
+          "name": "independent_guarded_replay:retained-unavailable.json"
+        },
+        {
+          "name": "replay_has_no_current_authority:retained-unavailable.json"
+        },
+        {
+          "name": "retained_complete_process_replay:unavailable"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "retained_samples_never_change_live_capacity"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "refuses_hostile_display_response:stale_revision"
+        },
+        {
+          "name": "refuses_hostile_display_response:changed_environment"
+        },
+        {
+          "name": "refuses_hostile_display_response:stale_quote_revision"
+        },
+        {
+          "name": "unavailable_display_preserves_last_known_exposure"
+        },
+        {
+          "name": "frozen_deficit_display_preserves_outstanding"
+        },
+        {
+          "name": "frozen_display_offers_no_force_resume"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:synthetic-frozen-deficit-display"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:synthetic-frozen-deficit-display"
+        },
+        {
+          "name": "stale_snapshot_is_labeled_historical"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-final-overview"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-final-overview"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-final-mandate"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-final-mandate"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-final-agents"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-final-agents"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-final-operations"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-final-operations"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:desktop-final-evidence"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:desktop-final-evidence"
+        },
+        {
+          "name": "navigation_keyboard_focus:desktop"
+        },
+        {
+          "name": "navigation_keyboard_activation:desktop"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:mobile-final-overview"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:mobile-final-overview"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:mobile-final-mandate"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:mobile-final-mandate"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:mobile-final-agents"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:mobile-final-agents"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:mobile-final-operations"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:mobile-final-operations"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:mobile-final-evidence"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:mobile-final-evidence"
+        },
+        {
+          "name": "navigation_keyboard_focus:mobile"
+        },
+        {
+          "name": "navigation_keyboard_activation:mobile"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:narrow-final-overview"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:narrow-final-overview"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:narrow-final-mandate"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:narrow-final-mandate"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:narrow-final-agents"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:narrow-final-agents"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:narrow-final-operations"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:narrow-final-operations"
+        },
+        {
+          "name": "viewport_no_horizontal_overflow:narrow-final-evidence"
+        },
+        {
+          "name": "access_code_absent_from_screenshot:narrow-final-evidence"
+        },
+        {
+          "name": "navigation_keyboard_focus:narrow"
+        },
+        {
+          "name": "navigation_keyboard_activation:narrow"
+        },
+        {
+          "name": "retrospective_inspector_evaluates_through_real_app_csp"
+        },
+        {
+          "name": "outcome_workspace_evaluates_through_real_app_csp"
+        },
+        {
+          "name": "saved_report_viewer_executes_reviewed_scripts_through_real_app_csp"
+        },
+        {
+          "name": "no_external_browser_requests"
+        },
+        {
+          "name": "no_browser_page_errors"
+        },
+        {
+          "name": "authenticated_state_http"
+        },
+        {
+          "name": "final_lane_unchanged_by_import_or_display_tests"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "mandate_active",
+          "laneRevision": 2,
+          "authoringRevision": 5,
+          "laneStatus": "ACTIVE",
+          "capacity": {
+            "advisoryAvailableRaw": "600000000000000000000000",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "0",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "600000000000000000000000"
+          },
+          "commitments": []
+        },
+        {
+          "name": "competing_agents_evaluated",
+          "laneRevision": 13,
+          "authoringRevision": 17,
+          "laneStatus": "ACTIVE",
+          "capacity": {
+            "advisoryAvailableRaw": "0",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "600000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "0"
+          },
+          "commitments": [
+            {
+              "actorId": "clock",
+              "state": "HELD_UNHANDED"
+            },
+            {
+              "actorId": "echo",
+              "state": null
+            },
+            {
+              "actorId": "tide",
+              "state": "HELD_UNHANDED"
+            }
+          ]
+        },
+        {
+          "name": "handoff_survived_restart",
+          "laneRevision": 19,
+          "authoringRevision": 23,
+          "laneStatus": "ACTIVE",
+          "capacity": {
+            "advisoryAvailableRaw": "0",
+            "balanceRaw": "1000000000000000000000000",
+            "conservativeDoubleCountingPossible": true,
+            "deficitRaw": "0",
+            "outstandingRaw": "600000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "0"
+          },
+          "commitments": [
+            {
+              "actorId": "clock",
+              "state": "HANDOFF_STARTED"
+            },
+            {
+              "actorId": "echo",
+              "state": null
+            },
+            {
+              "actorId": "tide",
+              "state": "HELD_UNHANDED"
+            }
+          ]
+        },
+        {
+          "name": "qualified_settlement_complete",
+          "laneRevision": 21,
+          "authoringRevision": 23,
+          "laneStatus": "ACTIVE",
+          "capacity": {
+            "advisoryAvailableRaw": "0",
+            "balanceRaw": "600000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "200000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "0"
+          },
+          "commitments": [
+            {
+              "actorId": "clock",
+              "state": "CLOSED_SETTLED"
+            },
+            {
+              "actorId": "echo",
+              "state": null
+            },
+            {
+              "actorId": "tide",
+              "state": "HELD_UNHANDED"
+            }
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/control-tower.css"
+        },
+        {
+          "method": "GET",
+          "path": "/control-tower.js"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "POST",
+          "path": "/api/login"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/control-tower.css"
+        },
+        {
+          "method": "GET",
+          "path": "/control-tower.js"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "POST",
+          "path": "/api/login"
+        },
+        {
+          "method": "GET",
+          "path": "/api/session"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/export/operation"
+        },
+        {
+          "method": "GET",
+          "path": "/api/export/capital"
+        },
+        {
+          "method": "GET",
+          "path": "/api/export/conformance"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/replay"
+        },
+        {
+          "method": "POST",
+          "path": "/api/replay"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "POST",
+          "path": "/api/replay"
+        },
+        {
+          "method": "POST",
+          "path": "/api/replay"
+        },
+        {
+          "method": "POST",
+          "path": "/api/replay"
+        },
+        {
+          "method": "GET",
+          "path": "/api/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/export/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/export/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/export/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/export/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/export/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/api/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/export/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/export/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/export/sample"
+        },
+        {
+          "method": "GET",
+          "path": "/api/state"
+        },
+        {
+          "method": "GET",
+          "path": "/index.html"
+        },
+        {
+          "method": "GET",
+          "path": "/workspace.css"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/browser-workspace.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/browser-engine.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/amounts.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/token-precision.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/browser-export.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/json-codec.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/evidence-core.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/policy.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/verify-core.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/uniswap.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/report.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/values.js"
+        },
+        {
+          "method": "GET",
+          "path": "/evidence/sepolia.json"
+        },
+        {
+          "method": "GET",
+          "path": "/outcomes.html"
+        },
+        {
+          "method": "GET",
+          "path": "/workspace.css"
+        },
+        {
+          "method": "GET",
+          "path": "/outcomes.css"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/outcome-workspace.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/json-codec.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/amounts.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/outcome-contracts.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/outcome-router.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/outcome-quote.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/outcome-deployments.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/outcome-token-boundary.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/outcome-feedback.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/outcome-package.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/values.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/outcome-api-json.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/evidence-core.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/outcome-preflight-state.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/outcome-reconcile.js"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/outcome-engine.js"
+        },
+        {
+          "method": "GET",
+          "path": "/evidence/outcome-protection-gap.json"
+        },
+        {
+          "method": "GET",
+          "path": "/report-viewer.html"
+        }
+      ],
+      "blockedRequests": [],
+      "pageErrors": [],
+      "downloads": [
+        {
+          "kind": "operation",
+          "file": "operation-package.json",
+          "bytes": 364793,
+          "sha256": "a9694c16b6ebf2b0855abaa355310ae30e526b2614e80efba8cfbf4f165313a4"
+        },
+        {
+          "kind": "capital",
+          "file": "capital-package.json",
+          "bytes": 1898930,
+          "sha256": "86d32526c40f191ed1e80ae106c175d10ddd5139d6a301fefd666ba9c9a30f19"
+        },
+        {
+          "kind": "conformance",
+          "file": "conformance-package.json",
+          "bytes": 374958,
+          "sha256": "a42e902b7e816065323fc71e1d6bc9c170fe38fcd3f485b4c7d1f38ef0d86f77"
+        },
+        {
+          "kind": "operation",
+          "file": "retained-protection-gap.json",
+          "bytes": 364623,
+          "sha256": "4aedebe8017c10fa931d8e397ac401a5acf23936bfd2375eead1830ca940661d"
+        },
+        {
+          "kind": "operation",
+          "file": "retained-protected-positive.json",
+          "bytes": 364499,
+          "sha256": "444e74ab3329b1e7c7a938475553117c385d74d67b90cf218455f34855d1c58b"
+        },
+        {
+          "kind": "conformance",
+          "file": "retained-compatible.json",
+          "bytes": 388257,
+          "sha256": "7aceb46e7b2d877f5f045d69e1dd84f70eae80360219a00d894cada22180cd61"
+        },
+        {
+          "kind": "conformance",
+          "file": "retained-stale.json",
+          "bytes": 388865,
+          "sha256": "12e94f82ac8358bcb97b8ae27c23383cc0708ef1f6498b062f7ef5d617d3a634"
+        },
+        {
+          "kind": "conformance",
+          "file": "retained-unsupported.json",
+          "bytes": 192708,
+          "sha256": "303eff3b57d934ed1d502967e84f081b4dde0d49d24515ec0cf706c27f288a9a"
+        },
+        {
+          "kind": "conformance",
+          "file": "retained-incompatible.json",
+          "bytes": 196961,
+          "sha256": "ad77134537e960a6722af0e7ad216236f226ee45e91cc56ee6881b53949281a5"
+        },
+        {
+          "kind": "conformance",
+          "file": "retained-prerequisite.json",
+          "bytes": 19195,
+          "sha256": "58ff6de69196d5cc0a05d49bf336f3c6733d0fa72e5f90e4c47846ed510743f6"
+        },
+        {
+          "kind": "conformance",
+          "file": "retained-unavailable.json",
+          "bytes": 14522,
+          "sha256": "988360acc124665fbde9ff8117b7adb1b64b247833b47ffbc705aa7822435f93"
+        }
+      ],
+      "screenshots": [
+        "desktop-initial.png",
+        "desktop-mandate.png",
+        "desktop-current-protection-gap.png",
+        "desktop-agents.png",
+        "desktop-settled-operation.png",
+        "desktop-retained-protection-gap.png",
+        "synthetic-frozen-deficit-display.png",
+        "desktop-final-overview.png",
+        "desktop-final-mandate.png",
+        "desktop-final-agents.png",
+        "desktop-final-operations.png",
+        "desktop-final-evidence.png",
+        "mobile-final-overview.png",
+        "mobile-final-mandate.png",
+        "mobile-final-agents.png",
+        "mobile-final-operations.png",
+        "mobile-final-evidence.png",
+        "narrow-final-overview.png",
+        "narrow-final-mandate.png",
+        "narrow-final-agents.png",
+        "narrow-final-operations.png",
+        "narrow-final-evidence.png"
+      ],
+      "publicRpcRequests": 0,
+      "publicTradingApiRequests": 0,
+      "executionSource": "SEPARATE_EXPLICIT_LOCAL_EXECUTOR",
+      "replayMode": "SEPARATE_READ_ONLY_NETWORK_GUARDED_PROCESS",
+      "browserVersion": "158.0.8127.0",
+      "lastCommandTransport": {
+        "control": "#reconcile-snapshot",
+        "status": 200,
+        "method": "POST",
+        "requestKind": "RECONCILE",
+        "requestKeyDigest": "9f538bd8dc0de248cc79870c328b62484ed6723b604ff1a2f2d7ef713ba6b4ba",
+        "contentType": "JSON",
+        "bodyBytes": 1224,
+        "bodySha256": "1ae1f782fdcca6cd543c96883a78a01cd70fad14d468292cce9151f1ed40a5a6"
+      },
+      "lastCommandResponse": {
+        "control": "#reconcile-snapshot",
+        "status": 200,
+        "error": null,
+        "reasonCode": "SNAPSHOT_ADOPTED_AND_SETTLEMENTS_CLOSED"
+      },
+      "displayFaultResponses": [
+        {
+          "case": "frozen",
+          "status": 200,
+          "revision": 21,
+          "authoringRevision": 23,
+          "stateSequence": 44,
+          "evaluatedAt": 1796478783
+        },
+        {
+          "case": "stale_snapshot",
+          "status": 200,
+          "revision": 21,
+          "authoringRevision": 23,
+          "stateSequence": 44,
+          "evaluatedAt": 1796478784
+        }
+      ],
+      "displayFaultInjectionScope": "Synthetic transport payloads only; actual busy, pause, response loss and restart were separately exercised. F3 frozen/deficit domain gates remain independent.",
+      "finalFinancialExpectation": {
+        "balanceRaw": "600000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "outstandingRaw": "200000000000000000000000",
+        "advisoryAvailableRaw": "0"
+      },
+      "finishedAt": "2026-12-05T13:53:19.359934+00:00"
+    }
+  },
+  "logs": {
+    "transport-baseline.log": {
+      "originalSha256": "f0503688c2762dda99beb954ef15433ccb4af72f03d3997da8b2e2cae917a5ee",
+      "publishedTextSha256": "f7b5a3fb6dc45e7ce0b67f38b3085d4687d68fdfea3336abc0d909be8bfc4508",
+      "text": "\u2716 CT-11 an expired unused preconnection closes without an unsolicited HTTP response or application dispatch (30047.898845ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 30318.272698\n\n\u2716 failing tests:\n\ntest at test/control-tower-transport.test.mjs:240:1\n\u2716 CT-11 an expired unused preconnection closes without an unsolicited HTTP response or application dispatch (30047.898845ms)\n  AssertionError [ERR_ASSERTION]: An unused connection must not carry a response for a later request\n  \n  47 !== 0\n  \n      at TestContext.<anonymous> (file://$AFTERCHECK_ROOT/test/control-tower-transport.test.mjs:266:10)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 47,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    "transport-fixed.log": {
+      "originalSha256": "7e6a6f446446bfe22e4a04a074bc09dbc546a6d891b2f2211c0ddec8dba24581",
+      "publishedTextSha256": "7e6a6f446446bfe22e4a04a074bc09dbc546a6d891b2f2211c0ddec8dba24581",
+      "text": "\u2714 CT-11 explicit configuration cannot bind the operator service beyond the single loopback identity (3.577892ms)\n\u2714 CT-03/11 transport authenticates reads and uses HttpOnly SameSite local sessions (75.76655ms)\n\u2714 CT-03/11 exact host and origin checks reject DNS rebinding and forwarding aliases (35.571431ms)\n\u2714 CT-03/11 login and every mutation require explicit same-origin JSON and session CSRF (31.895779ms)\n\u2714 CT-09/11 strict JSON and body bounds reject duplicates, invalid UTF-8 and oversized import bytes (325.886081ms)\n\u2714 CT-11 only approved static routes are public and browser policy excludes external resources (25.951619ms)\n\u2714 CT-11 adapter exceptions return safe errors without stack paths or credentials (8.871069ms)\n\u2714 CT-09 exports and replay accept only named package kinds and do not invoke command authority (20.760833ms)\n\u2714 CT-11 bounded concurrent API requests refuse excess work before invoking the adapter (14.105921ms)\n\u2714 CT-11 an expired unused preconnection closes without an unsolicited HTTP response or application dispatch (30011.856266ms)\n\u2139 tests 10\n\u2139 suites 0\n\u2139 pass 10\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 30764.42242\n"
+    },
+    "tower-browser.log": {
+      "originalSha256": "323777318323d2117c3529f8c8122775d7dd5309e0ff68684e9337ec94770b88",
+      "publishedTextSha256": "323777318323d2117c3529f8c8122775d7dd5309e0ff68684e9337ec94770b88",
+      "text": "{\"checkpoint\": \"mandate_active\", \"checks\": 41}\n{\"checkpoint\": \"competing_agents_evaluated\", \"checks\": 84}\n{\"checkpoint\": \"handoff_survived_restart\", \"checks\": 130}\n{\"checkpoint\": \"qualified_settlement_complete\", \"checks\": 152}\n{\"result\": \"PASS\", \"checks\": 279, \"downloads\": 11, \"screenshots\": 22, \"failure\": null}\n"
+    }
+  },
+  "publicationNotes": [
+    "Candidate verification records are explicitly tied to source base 18ae270 plus the recorded modified code hashes; they are not relabeled as clean execution of a later commit.",
+    "The original CI failure subtype was not captured. The zero-byte timeout is an independently reproduced and corrected defect, not retrospective proof of that subtype.",
+    "Only the absolute scratch checkout prefix in embedded command logs is normalized to $AFTERCHECK_ROOT. Original and published text hashes are recorded. No financial evidence package is edited.",
+    "Final exact-source CI and merge status remain in GitHub; failed and skipped steps are not counted as passed."
+  ]
+}
