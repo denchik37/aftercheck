@@ -630,34 +630,76 @@ def main() -> int:
             check("unavailable_display_preserves_last_known_exposure", page.locator('[data-metric="commitments"]').get_attribute("data-raw") == raw(200000)
                   and "Existing exposure has not been released" in page.locator("#global-message").inner_text())
 
-            frozen_display = copy.deepcopy(authoritative)
-            frozen_display["capital"]["status"] = "FROZEN"
-            frozen_display["capital"]["capacity"].update({"balanceRaw": raw(590000), "signedCapacityRaw": "-" + raw(10000),
-                                                           "deficitRaw": raw(10000), "advisoryAvailableRaw": "0"})
-            context.route(origin + "/api/state", lambda route: route.fulfill(status=200, json=frozen_display), times=1)
-            with page.expect_response(lambda r: urlsplit(r.url).path == "/api/state"):
-                page.locator("#refresh-state").click()
-            expect(page.locator("[data-testid=capital-deficit]")).to_be_visible()
-            check("frozen_deficit_display_preserves_outstanding", page.locator('[data-metric="commitments"]').get_attribute("data-raw") == raw(200000)
-                  and page.locator('[data-testid="capital-deficit"]').get_attribute("data-raw") == raw(10000)
-                  and page.locator("#run-clock").is_disabled() and page.locator("#run-all-agents").is_disabled())
-            view("mandate")
-            check("frozen_display_offers_no_force_resume", page.locator("#resume-mandate").count() == 0
-                  and "separately qualified recovery" in page.locator("#mandate-state-actions").inner_text())
-            view("overview")
-            screenshot("synthetic-frozen-deficit-display")
-            summary["displayFaultInjectionScope"] = "Synthetic transport payloads only; actual busy, pause, response loss and restart were separately exercised. F3 frozen/deficit domain gates remain independent."
+            # These accepted display fixtures must use each request's actual
+            # source identity and evaluatedAt. A previously captured body can
+            # correctly be rejected after a newer background refresh. Keep the
+            # selected fixture active for its whole assertion scope so a poll
+            # cannot consume it or replace it with a different display case.
+            # See docs/releases/CI_DISPLAY_FIXTURE_2026-12-05.md.
+            summary["displayFaultResponses"] = []
+
+            def fresh_display(route, case, mutate):
+                response = route.fetch(max_redirects=0)
+                if response.status != 200:
+                    raise AssertionError("fresh_display_source_http:" + case)
+                display = response.json()
+                summary["displayFaultResponses"].append({"case": case, "status": response.status,
+                    "revision": display["revision"], "authoringRevision": display["authoringRevision"],
+                    "stateSequence": display["stateSequence"], "evaluatedAt": display["evaluatedAt"]})
+                mutate(display)
+                headers = {key: value for key, value in response.headers.items()
+                           if key.lower() not in {"content-length", "content-encoding", "transfer-encoding"}}
+                route.fulfill(response=response, json=display,
+                              headers={**headers, "x-aftercheck-display-fixture": case})
+
+            def frozen_state(display):
+                display["capital"]["status"] = "FROZEN"
+                display["capital"]["capacity"].update({"balanceRaw": raw(590000), "signedCapacityRaw": "-" + raw(10000),
+                                                       "deficitRaw": raw(10000), "advisoryAvailableRaw": "0"})
+
+            def frozen_route(route):
+                fresh_display(route, "frozen", frozen_state)
+
+            context.route(origin + "/api/state", frozen_route)
+            try:
+                stage = "synthetic_frozen_deficit_delivery"
+                with page.expect_response(lambda r: urlsplit(r.url).path == "/api/state"
+                                          and r.headers.get("x-aftercheck-display-fixture") == "frozen"):
+                    page.locator("#refresh-state").click()
+                stage = "synthetic_frozen_deficit_visibility"
+                expect(page.locator("[data-testid=capital-deficit]")).to_be_visible()
+                check("frozen_deficit_display_preserves_outstanding", page.locator('[data-metric="commitments"]').get_attribute("data-raw") == raw(200000)
+                      and page.locator('[data-testid="capital-deficit"]').get_attribute("data-raw") == raw(10000)
+                      and page.locator("#run-clock").is_disabled() and page.locator("#run-all-agents").is_disabled())
+                view("mandate")
+                check("frozen_display_offers_no_force_resume", page.locator("#resume-mandate").count() == 0
+                      and "separately qualified recovery" in page.locator("#mandate-state-actions").inner_text())
+                view("overview")
+                screenshot("synthetic-frozen-deficit-display")
+                summary["displayFaultInjectionScope"] = "Synthetic transport payloads only; actual busy, pause, response loss and restart were separately exercised. F3 frozen/deficit domain gates remain independent."
+            finally:
+                context.unroute(origin + "/api/state", frozen_route)
 
             # A stale snapshot may display its historical amounts, but it must
             # not style them as currently available admission capacity.
-            stale_display = copy.deepcopy(authoritative)
-            stale_display["capital"]["snapshot"]["freshness"] = "STALE"
-            context.route(origin + "/api/state", lambda route: route.fulfill(status=200, json=stale_display), times=1)
-            with page.expect_response(lambda r: urlsplit(r.url).path == "/api/state"):
-                page.locator("#refresh-state").click()
-            page.wait_for_timeout(100)
-            check("stale_snapshot_is_labeled_historical", "Historical capacity" in page.locator('[data-metric="available"]').inner_text()
-                  and "Unavailable for current admission" in page.locator('[data-metric="available"]').inner_text())
+            def stale_state(display):
+                display["capital"]["snapshot"]["freshness"] = "STALE"
+
+            def stale_route(route):
+                fresh_display(route, "stale_snapshot", stale_state)
+
+            context.route(origin + "/api/state", stale_route)
+            try:
+                stage = "synthetic_stale_snapshot_delivery"
+                with page.expect_response(lambda r: urlsplit(r.url).path == "/api/state"
+                                          and r.headers.get("x-aftercheck-display-fixture") == "stale_snapshot"):
+                    page.locator("#refresh-state").click()
+                stage = "synthetic_stale_snapshot_visibility"
+                expect(page.locator('[data-metric="available"]')).to_contain_text("Historical capacity")
+                check("stale_snapshot_is_labeled_historical", "Historical capacity" in page.locator('[data-metric="available"]').inner_text()
+                      and "Unavailable for current admission" in page.locator('[data-metric="available"]').inner_text())
+            finally:
+                context.unroute(origin + "/api/state", stale_route)
             with page.expect_response(lambda r: urlsplit(r.url).path == "/api/state"):
                 page.locator("#refresh-state").click()
             page.wait_for_timeout(100)
