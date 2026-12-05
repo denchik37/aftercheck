@@ -1,0 +1,77 @@
+name: Outcome live qualification
+on:
+  push:
+    branches: ['qualification/f1-sepolia-*']
+    paths: ['.github/qualification/active.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: aftercheck-outcome-live-qualification
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - name: Reject repeated grants before credential injection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {assertPublicQualificationDisclosure} from './scripts/qualification-operation.mjs';
+          const p=JSON.parse(readFileSync('.github/qualification/active.json','utf8'));
+          assertPublicQualificationDisclosure(p);
+          if(p.branch!==process.env.GITHUB_REF_NAME||process.env.GITHUB_RUN_ATTEMPT!=='1')throw Error('GRANT_BRANCH_OR_ATTEMPT_MISMATCH');
+          const url=`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/outcome-live-qualification.yml/runs?branch=${encodeURIComponent(p.branch)}&event=push&per_page=100`;
+          const r=await fetch(url,{headers:{authorization:`Bearer ${process.env.GH_TOKEN}`,accept:'application/vnd.github+json'},redirect:'error'});
+          if(!r.ok)throw Error('GRANT_HISTORY_UNAVAILABLE');
+          const body=await r.json();
+          if(body.total_count!==1||body.workflow_runs[0].id.toString()!==process.env.GITHUB_RUN_ID)throw Error('GRANT_ALREADY_USED_OR_AMBIGUOUS');
+          console.log(`Single-use grant ${p.phase} admitted at ${process.env.GITHUB_SHA}.`);
+          JS
+      - name: Acquire with the existing credential and fixed Sepolia endpoint
+        id: acquire
+        env:
+          AFTERCHECK_UNISWAP_API_KEY: ${{ secrets.UNISWAP_API_KEY }}
+          AFTERCHECK_RPC_URL: https://ethereum-sepolia-rpc.publicnode.com
+        run: node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/qualify-outcome-live.mjs
+      - name: Inspect exact artifacts and independently replay without credentials
+        run: node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/review-live-evidence.mjs
+      - name: Retain reviewed acquisition evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: outcome-live-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/live-qualification/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preserve conservative accounting if acquisition or publication fails
+        if: failure() && steps.acquire.outcome != 'skipped'
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
+          const p=JSON.parse(readFileSync('.github/qualification/active.json','utf8'));
+          const safe={schemaVersion:'aftercheck.failed-qualification-budget.v1',source:process.env.GITHUB_SHA,phase:p.phase,allocated:p.grant.allocated,previouslyConsumed:p.grant.previouslyConsumed,counts:null,uncertainty:'Full allocation remains consumed unless a valid retained ledger establishes fewer dispatches.'};
+          try{const x=JSON.parse(readFileSync('output/live-qualification/request-ledger.json','utf8'));
+            const same=x.grant?.assignment===p.grant.assignment&&x.grant?.grant===p.grant.grant&&['ceiling','previouslyConsumed','allocated'].every(k=>['TRADING_API','PUBLIC_RPC'].every(r=>x.grant[k]?.[r]===p.grant[k][r]));
+            if(x.schemaVersion==='aftercheck.request-budget.v1'&&same&&Array.isArray(x.attempts)&&x.attempts.length<=275&&x.attempts.every(a=>['TRADING_API','PUBLIC_RPC'].includes(a.resource)))safe.counts={TRADING_API:x.attempts.filter(a=>a.resource==='TRADING_API').length,PUBLIC_RPC:x.attempts.filter(a=>a.resource==='PUBLIC_RPC').length};
+          }catch{}
+          mkdirSync('output/live-budget-failure',{recursive:true});writeFileSync('output/live-budget-failure/accounting.json',JSON.stringify(safe)+'\n');
+          console.log('Acquisition publication failed; conservative request accounting retained. No raw response published by this step.');
+          JS
+      - name: Retain failure accounting only
+        if: failure() && steps.acquire.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: outcome-live-budget-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/live-budget-failure/accounting.json
+          if-no-files-found: error
+          retention-days: 30

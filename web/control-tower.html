@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Control Tower — Aftercheck</title>
+  <link rel="stylesheet" href="./control-tower.css">
+  <script type="module" src="./control-tower.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <div id="login-view" class="login-view">
+    <main class="login-card">
+      <a class="wordmark" href="./control-tower.html"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>Control Tower<small>BUILT ON AFTERCHECK</small></span></a>
+      <p class="eyebrow">YOUR LOCAL TREASURY WORKSPACE</p>
+      <h1>Many agents.<br>One treasury.<br>One mandate.</h1>
+      <p class="lede">Review shared commitments, follow actual strategy decisions, and take the evidence with you.</p>
+      <form id="login-form">
+        <label for="access-code">Local access code</label>
+        <input id="access-code" type="password" autocomplete="off" required maxlength="160" placeholder="Code from your local startup terminal">
+        <p class="help">Use the code displayed when you start Control Tower. It stays in this local session.</p>
+        <button type="submit" class="button primary">Open workspace <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="login-status" class="help" role="status">Checking local connection…</p>
+      <div class="login-boundary"><span class="status-dot muted-dot" aria-hidden="true"></span><span>Disposable local EVM · illustrative obligations · test assets</span></div>
+      <div class="login-links"><a href="./inspector.html">Transaction inspector</a><a href="./outcomes.html">Outcome Contracts</a></div>
+    </main>
+  </div>
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="wordmark" href="./control-tower.html"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>Control Tower<small>BUILT ON AFTERCHECK</small></span></a>
+      <div class="workspace-label"><span class="workspace-avatar" aria-hidden="true">T</span><div>Demo treasury<small>Tomorrow Is Payday</small></div><span class="workspace-dot" aria-hidden="true"></span></div>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="main-nav" aria-label="Control Tower views">
+        <button type="button" class="nav-item" data-view="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span>Overview</button>
+        <button type="button" class="nav-item" data-view="mandate"><span class="nav-icon" aria-hidden="true">≡</span>Mandate</button>
+        <button type="button" class="nav-item" data-view="agents"><span class="nav-icon" aria-hidden="true">◈</span>Agents</button>
+        <button type="button" class="nav-item" data-view="operations"><span class="nav-icon" aria-hidden="true">⇄</span>Operations</button>
+        <button type="button" class="nav-item" data-view="evidence"><span class="nav-icon" aria-hidden="true">▤</span>Evidence</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-note"><span class="status-dot" aria-hidden="true"></span><div>Cooperative coordination<small>Advisory · no wallet access</small></div></div><div class="other-workspaces"><a href="./inspector.html">Transaction inspector <span aria-hidden="true">→</span></a><a href="./outcomes.html">Outcome Contracts <span aria-hidden="true">→</span></a></div><p>Many agents. One treasury.<br>One mandate.</p></div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar"><div class="breadcrumbs"><span>Demo treasury</span><span aria-hidden="true">/</span><strong id="breadcrumb-view">Overview</strong></div><div class="topbar-actions"><span id="connection-state" class="connection-label"><span class="status-dot" aria-hidden="true"></span>Local connection</span><button id="refresh-state" class="button compact" type="button">Refresh view</button></div></header>
+      <div class="environment-bar"><span class="badge neutral">LOCAL EVM</span><span id="environment-label">Disposable test assets · illustrative business records</span><button class="text-button" type="button" data-action="show-identity">View identity <span aria-hidden="true">→</span></button></div>
+      <main id="workspace" tabindex="-1">
+        <div id="global-message" class="message" role="status" hidden></div>
+        <div id="uncertain-command" class="notice warning" hidden><div><strong>The response was interrupted.</strong><p>The command may have committed. Recover this exact request to check authoritative state.</p></div><button id="recover-command" class="button" type="button">Recover request</button></div>
+
+        <section id="view-overview" class="view" aria-labelledby="overview-title">
+          <div class="page-heading"><div><p class="eyebrow">TREASURY OVERVIEW</p><h1 id="overview-title">Tomorrow Is Payday<span class="title-period">.</span></h1><p>Your obligations come first. See what every strategy is committing.</p></div><div class="heading-actions"><span id="overview-lane-status" class="badge neutral">Not activated</span><button id="overview-primary" class="button primary" type="button" data-action="review-mandate">Review mandate <span aria-hidden="true">→</span></button></div></div>
+          <div id="capital-metrics" class="metrics" aria-label="Treasury capital"></div>
+          <div id="capital-attention" class="attention-stack"></div>
+          <div class="overview-columns">
+            <section class="panel obligations-panel" aria-labelledby="obligations-title"><div class="panel-heading"><div><span class="eyebrow">UPCOMING OBLIGATIONS</span><h2 id="obligations-title">Keep the essentials in view</h2></div><button class="text-button" data-view="mandate" type="button">Edit mandate <span aria-hidden="true">→</span></button></div><div id="overview-obligations"></div><div id="reserve-summary" class="reserve-summary"></div></section>
+            <section class="panel activity-panel" aria-labelledby="activity-title"><div class="panel-heading"><div><span class="eyebrow">ACTUAL COMMITTED ACTIVITY</span><h2 id="activity-title">What just happened</h2></div><span id="activity-count" class="small-label">No events</span></div><div id="activity-stream" class="activity-stream"></div></section>
+          </div>
+          <section aria-labelledby="overview-agents-title"><div class="section-heading"><div><p class="eyebrow">THREE REFERENCE STRATEGIES</p><h2 id="overview-agents-title">Independent plans. Shared capital.</h2></div><button class="text-button" data-view="agents" type="button">Manage agents <span aria-hidden="true">→</span></button></div><div id="overview-agents" class="agents-grid"></div></section>
+          <section id="overview-compatibility" class="compatibility-summary panel"></section>
+          <div class="scope-footer"><span>Illustrative obligations in qualified local test assets. No dollar valuation.</span><span id="state-stamp">Waiting for authoritative state</span></div>
+        </section>
+
+        <section id="view-mandate" class="view" aria-labelledby="mandate-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">OWNER MANDATE</p><h1 id="mandate-title">Set the shared boundary.</h1><p>Review obligations and the operating buffer before activating an immutable revision.</p></div><div id="mandate-state-actions" class="heading-actions"></div></div>
+          <div class="mandate-columns"><section class="panel"><div class="panel-heading"><div><span class="eyebrow">OPERATOR-AUTHORED DEMO RECORDS</span><h2>Obligations &amp; buffer</h2></div><span id="draft-status" class="badge neutral">Draft</span></div>
+            <form id="mandate-form"><div id="draft-identity" class="input-identity"></div><div id="obligation-fields"></div><div class="buffer-field"><label for="buffer-amount">Operating liquidity buffer <span id="buffer-unit" class="label-note"></span></label><input id="buffer-amount" name="buffer" type="text" inputmode="decimal" maxlength="100" required><p class="help">Additional input assets kept outside strategy commitments.</p></div><div id="draft-options"></div><div class="form-actions"><button id="save-draft" class="button" type="submit">Save draft</button><button id="discard-draft" class="text-button" type="button" data-action="discard-draft">Reload saved draft</button><button id="review-draft" class="button primary" type="button" data-action="review-draft">Review saved draft <span aria-hidden="true">→</span></button></div><p id="draft-edit-status" class="help">Amounts are validated in exact raw units by the local application.</p></form>
+          </section><div class="stack"><section class="panel review-panel"><div class="panel-heading"><div><span class="eyebrow">REVIEW BEFORE ACTIVATION</span><h2>One common reserve</h2></div></div><div id="mandate-review"></div></section><section class="panel"><div class="panel-heading"><h2>Revision history</h2></div><div id="mandate-history"></div></section></div></div>
+          <div class="notice"><span class="notice-mark" aria-hidden="true">i</span><div><strong>The mandate coordinates cooperating strategies.</strong><p>It does not lock funds onchain. Pausing stops new cooperative admissions and handoffs; outstanding commitments remain counted.</p></div></div>
+        </section>
+
+        <section id="view-agents" class="view" aria-labelledby="agents-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">COOPERATING REFERENCE STRATEGIES</p><h1 id="agents-title">Three plans. One mandate.</h1><p>Each client evaluates its own trigger, prepares an action, and asks the same coordinator.</p></div><div class="heading-actions"><button class="button" id="register-operations" data-action="register-operations" type="button">Register owner policies</button><button class="button primary" id="run-all-agents" data-action="run-agents" type="button">Run agents <span aria-hidden="true">→</span></button></div></div>
+          <div id="proposal-demand" class="proposal-demand"></div><div id="agent-cards" class="agents-grid detailed"></div>
+          <section class="panel"><div class="panel-heading"><div><span class="eyebrow">CLIENT FEEDBACK</span><h2>Actual responses, with their reasons</h2></div></div><div id="agent-feedback"></div></section>
+          <div class="notice"><span class="notice-mark" aria-hidden="true">i</span><div><strong>Run agents evaluates and coordinates proposals.</strong><p>Signing and submission belong to the separate disposable local executor. A hold or favorable preflight grants no execution authority.</p></div></div>
+        </section>
+
+        <section id="view-operations" class="view" aria-labelledby="operations-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">OUTCOME CONTRACTS</p><h1 id="operations-title">Intent. Action. Outcome.</h1><p>Compare what the owner required, what the call allowed, and what the evidence establishes.</p></div><div class="heading-actions"><label class="select-label" for="operation-select">Operation<select id="operation-select"></select></label></div></div>
+          <div id="operation-detail"></div>
+        </section>
+
+        <section id="view-evidence" class="view" aria-labelledby="evidence-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">INDEPENDENT VERIFICATION</p><h1 id="evidence-title">Take the evidence with you.</h1><p>Download separate, recomputable records. Historical replay changes no live commitments.</p></div></div>
+          <div id="evidence-exports" class="evidence-grid"></div>
+          <div class="evidence-columns"><section class="panel"><div class="panel-heading"><div><span class="eyebrow">IMPORT &amp; RECOMPUTE</span><h2>Check a downloaded package</h2></div><span class="badge neutral">HISTORICAL REPLAY</span></div><form id="replay-form"><label for="replay-kind">Package type</label><select id="replay-kind"><option value="operation">F1 · Operation dossier</option><option value="capital">F3 · Coordinator journal</option><option value="conformance">F2 · Integration conformance</option></select><label for="replay-file">Package JSON</label><input id="replay-file" type="file" accept="application/json,.json" required><p class="help">Imports are bounded and strictly validated. Supplied verdicts are recomputed from retained inputs.</p><button id="replay-package" class="button primary" type="submit">Replay package <span aria-hidden="true">→</span></button></form><div id="replay-result" aria-live="polite"></div></section><section class="panel"><div class="panel-heading"><div><span class="eyebrow">SOURCE &amp; SCOPE</span><h2>Know what each record proves</h2></div></div><div class="evidence-scope"><div><span class="scope-index">F1</span><p><strong>Operation</strong>Frozen policy, exact preparation, binding and supported outcomes.</p></div><div><span class="scope-index">F3</span><p><strong>Coordination</strong>Historical admission and settlement accounting under recorded snapshots.</p></div><div><span class="scope-index">F2</span><p><strong>Compatibility</strong>Scoped integration observations. Never permission for a new operation.</p></div></div><details><summary>Independent command-line replay</summary><pre class="command">npm run outcome -- replay outcome-package.json output/replay
+npm run replay:capital -- capital-package.json output/capital-replay</pre><p class="help">Run in a prepared checkout with networking disabled. Package identities and retained evaluation times remain unchanged.</p></details></section></div>
+          <section class="panel"><div class="panel-heading"><div><span class="eyebrow">SCOPED DIAGNOSTICS</span><h2>Integration compatibility</h2></div></div><div id="compatibility-detail"></div></section>
+        </section>
+      </main>
+      <footer class="app-footer"><span>Control Tower <span class="footer-dot">·</span> Built on Aftercheck</span><span>Local demonstration · Not audited</span></footer>
+    </div>
+  </div>
+  <dialog id="detail-dialog"><div class="dialog-heading"><h2 id="detail-title">Evidence detail</h2><button id="close-detail" class="button compact" type="button" aria-label="Close detail">Close ×</button></div><div id="detail-content"></div></dialog>
+  <noscript><p class="noscript">Enable JavaScript to use the local Control Tower application.</p></noscript>
+</body>
+</html>

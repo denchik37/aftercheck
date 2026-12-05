@@ -1,0 +1,2461 @@
+{
+  "schema": "aftercheck-integrated-release-gate-review.v1",
+  "record_kind": "CURRENT_MAIN_LOCAL_RELEASE_ACCEPTANCE_WITH_HISTORICAL_GATES_PRESERVED",
+  "review_date": "2026-12-04",
+  "repository": "denchik37/aftercheck",
+  "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+  "source_tree": "ab5a4d48b45b561188a518fa4954ee5739df2084",
+  "historical_implementation_commit": "2ae2ef4031c45c04772c6a4b12a421c44fdf5b3c",
+  "historical_evidence_commit": "05bfd19b9fd94e0f3814cbe4396c7c6e6269de80",
+  "final_main_reverification": "VERIFIED_FOR_TESTED_MAIN_023_LOCAL_SCOPE",
+  "interpretation": "Historical recorded statuses, scopes, public sources and original boundaries are preserved. Current-main qualification is source-bound to 023e6898 and explicitly scoped to local execution, retained public history and synthetic tests. Full G4/G6 and public prospective acceptance remain open. No private CF-02 capture was newly acquired or replayed. An evidence-only later head needs its own applicable CI.",
+  "public_rpc_budget": 0,
+  "trading_api_budget": 0,
+  "gate_count": 69,
+  "gates": [
+    {
+      "gate": "G0",
+      "recorded_status": "SOURCE_REVIEWED",
+      "established_scope": "Repository, lineage, official source/runtime pins and separate dependency environments reviewed.",
+      "remaining_boundary": "Actual merged source, final-source CI and independent clean reproduction are established for the tested 023e6898 head; any later changed head requires its applicable verification.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/UNISWAP_SOURCE_REGISTER.md"
+      ],
+      "recorded_remaining_boundary": "Record actual merged source, final CI and clean reproduction before release completion.",
+      "current_main_status": "VERIFIED_CURRENT_MAIN_SOURCE_AND_REPRODUCTION",
+      "current_main_evidence": {
+        "qualification": "Actual merged source 023e6898/tree ab5a4d48, successful exact-source CI and two independent fresh checkouts establish the local release baseline.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "MAIN_CRE",
+          "RUNTIME_PUBLICATION",
+          "QA_PUBLICATION"
+        ],
+        "regression_source_files": [
+          ".github/workflows/ci.yml",
+          ".github/workflows/cre.yml",
+          "package-lock.json",
+          "scripts/outcome-local-evm/package-lock.json"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "G1",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "Frozen F1 intent, policy, prepared action, debit and lifecycle interfaces; narrow pending lineage correction.",
+      "remaining_boundary": "No wider route, token or execution support.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE.md",
+        "docs/control-tower/PENDING_OBSERVATION_AMENDMENT.md"
+      ],
+      "recorded_remaining_boundary": "No wider route, token or execution support.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "The frozen F1 contracts and promoted pending-to-included lifecycle regressions passed within 796 root tests; the same interfaces qualified in actual local execution.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS"
+        ],
+        "regression_source_files": [
+          "test/outcome-contracts.test.mjs",
+          "test/outcome-lineage.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "G2",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "Four actual local outcomes, favorable-quote adverse experiment, separate positive control and portable replay.",
+      "remaining_boundary": "Controlled local execution does not establish a public prospective outcome.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE_PROTECTION_GAP_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "Controlled local execution does not establish a public prospective outcome.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Fresh execution reproduced four original outcomes, the favorable-quote adverse VIOLATION and distinct positive PASS; independent integer arithmetic and package replay agreed.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "FINANCIAL_GAP_RACE"
+        ],
+        "regression_source_files": [
+          "scripts/outcome-local-evm/protection-gap.test.mjs",
+          "test/outcome-engine.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "G3",
+      "recorded_status": "PARTIAL_RECORDED",
+      "established_scope": "Browser and CLI plus retained genuine public acquisition and public source qualification.",
+      "remaining_boundary": "Full prospective public-testnet owner outcome remains unestablished; no current public request grant.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/READINESS.md"
+      ],
+      "recorded_remaining_boundary": "Full prospective public-testnet owner outcome remains unestablished; no current public request grant.",
+      "current_main_status": "PARTIAL_CURRENT_MAIN_LOCAL_ONLY",
+      "current_main_evidence": {
+        "qualification": "Current local browser/CLI and source-proof qualification passed; retained genuine public evidence remains historical. Public prospective owner acceptance is still unestablished.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/outcome-public-boundary.test.mjs",
+          "scripts/outcome-local-evm/public-runtime-proof.test.mjs"
+        ],
+        "scope_note": "No new public acquisition, public prospective outcome, production deployment or private CF-02 capture replay is established by this release."
+      }
+    },
+    {
+      "gate": "G4",
+      "recorded_status": "SCOPED_ACCEPTANCE_RECORDED",
+      "established_scope": "F2 shared interpretation, diagnostics, comparison and replay; prior genuine quote-only CF-02 acceptance.",
+      "remaining_boundary": "Compatible current prepared action/runtime and full G4 remain unestablished. Earlier pre-probe blocker is superseded only in the recorded quote-only scope.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/conformance/ACCEPTANCE_AMENDMENT_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "Compatible current prepared action/runtime and full G4 remain unestablished. Earlier pre-probe blocker is superseded only in the recorded quote-only scope.",
+      "current_main_status": "LOCAL_SCOPED_ACCEPTANCE_FULL_GATE_OPEN",
+      "current_main_evidence": {
+        "qualification": "Current F2 tests, five actual conformance downloads/replays and shared F1 interpretation passed. Historical quote-only CF-02 remains scoped; full G4 stays open.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/conformance-adversarial.test.mjs",
+          "test/conformance-package.test.mjs"
+        ],
+        "scope_note": "No new public acquisition, public prospective outcome, production deployment or private CF-02 capture replay is established by this release."
+      }
+    },
+    {
+      "gate": "G5",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "One persistent atomic local lane; independent contention, restart, qualified settlement and pending recovery.",
+      "remaining_boundary": "Cooperative single-store scope; no global spending enforcement, cross-host consensus or automatic reorg reconstruction.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md",
+        "docs/control-tower/PENDING_OBSERVATION_AMENDMENT.md"
+      ],
+      "recorded_remaining_boundary": "Cooperative single-store scope; no global spending enforcement, cross-host consensus or automatic reorg reconstruction.",
+      "current_main_status": "VERIFIED_LOCAL_SINGLE_STORE_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Persistent local coordination, actual independent-process contention, restart, qualified settlement and genuine pending recovery passed for one authoritative local store.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "PENDING_RECOVERY"
+        ],
+        "regression_source_files": [
+          "test/capital-store.test.mjs",
+          "test/capital-adversarial.test.mjs",
+          "scripts/control-tower/runtime.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "G6",
+      "recorded_status": "LOCAL_INTEGRATION_RECORDED_FULL_GATE_OPEN",
+      "established_scope": "Integrated F1/F2/F3/F4 local implementation and existing controlled acceptance.",
+      "remaining_boundary": "Full G6 is not claimed. Current merged-source local integration acceptance is established; public prospective and hosted prerequisites remain separate.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/control-tower/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Full G6 is not claimed. Final merged source acceptance remains pending at this review cut; public prospective and hosted prerequisites remain separate.",
+      "current_main_status": "LOCAL_INTEGRATION_VERIFIED_FULL_GATE_OPEN",
+      "current_main_evidence": {
+        "qualification": "Local F1/F2/F3/F4 consolidation is accepted on actual main 023e6898: 796 root tests, 14 runtime commands, 6 Tower tests, 279 browser checks and 11 actual download replays. Full G6 remains open.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "MAIN_CRE",
+          "FINANCIAL_PAYDAY",
+          "FINANCIAL_BROWSER",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          ".github/workflows/ci.yml",
+          "scripts/test-control-tower.py",
+          "scripts/control-tower/runtime.test.mjs"
+        ],
+        "scope_note": "No new public acquisition, public prospective outcome, production deployment or private CF-02 capture replay is established by this release."
+      }
+    },
+    {
+      "gate": "OB-01",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Frozen owner policies, exact raw-unit amounts and authoring boundaries.",
+      "remaining_boundary": "Supported identities and amount domains only; no inferred market-value guarantee.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Supported identities and amount domains only; no inferred market-value guarantee.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Exact owner-policy and raw-unit contracts passed; actual draft review/activation preserved the owner boundary.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FINANCIAL_PAYDAY",
+          "FINANCIAL_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/outcome-contracts.test.mjs",
+          "test/control-tower-authoring.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "OB-02",
+      "recorded_status": "HISTORICAL_GENUINE_PRESERVED",
+      "established_scope": "Retained genuine public acquisition and the later quote-only F2 amendment.",
+      "remaining_boundary": "Historical evidence preserved; zero new acquisition and no current favorable action inferred.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE.md",
+        "docs/conformance/ACCEPTANCE_AMENDMENT_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "Historical evidence preserved; zero new acquisition and no current favorable action inferred.",
+      "current_main_status": "HISTORICAL_GENUINE_PRESERVED_NO_NEW_ACQUISITION",
+      "current_main_evidence": {
+        "qualification": "Publicly retained historical genuine acquisition records and quote-only amendment are preserved. No new acquisition or current favorable public action is claimed.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY"
+        ],
+        "regression_source_files": [
+          "test/conformance-adversarial.test.mjs",
+          "test/outcome-live-publication.test.mjs"
+        ],
+        "scope_note": "No new public acquisition, public prospective outcome, production deployment or private CF-02 capture replay is established by this release."
+      }
+    },
+    {
+      "gate": "OB-03",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Admitted router/profile/runtime and complete exact-input prepared action.",
+      "remaining_boundary": "Unsupported commands, routes and token behavior remain unsupported.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Unsupported commands, routes and token behavior remain unsupported.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Reviewed fixed profiles, strict calldata/output-protection decoding and compiled source/runtime comparisons passed; broader action support remains excluded.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS"
+        ],
+        "regression_source_files": [
+          "test/outcome-router.test.mjs",
+          "test/outcome-output-protection.test.mjs",
+          "scripts/outcome-local-evm/runtime-proof.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "OB-04",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Preflight, original protection-gap denial and fresh protected Clock request.",
+      "remaining_boundary": "Quote, owner floor, effective encoded minimum and current assessment remain distinct.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Quote, owner floor, effective encoded minimum and current assessment remain distinct.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Actual Clock 388,000 TEST-OUT protection gap was refused; a fresh 396,000 TEST-OUT preparation used the same owner-policy digest. Local adverse/positive experiment passed.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "FINANCIAL_GAP_RACE",
+          "FINANCIAL_PAYDAY",
+          "FINANCIAL_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/outcome-engine.test.mjs",
+          "scripts/outcome-local-evm/protection-gap.test.mjs",
+          "scripts/control-tower/runtime.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "OB-05",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Exact binding/journal identities, mismatch, duplicate and pending-reference regressions.",
+      "remaining_boundary": "Ambiguous replacement cannot become a favorable binding.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE.md",
+        "docs/control-tower/PENDING_OBSERVATION_AMENDMENT.md"
+      ],
+      "recorded_remaining_boundary": "Ambiguous replacement cannot become a favorable binding.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Exact transaction/action binding and pending lineage tests passed; actual pending recovery reused the original immutable handoff and rejected conflicting references.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "PENDING_RECOVERY"
+        ],
+        "regression_source_files": [
+          "test/outcome-lineage.test.mjs",
+          "test/outcome-reconcile.test.mjs",
+          "scripts/control-tower/runtime.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "OB-06",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Actual controlled local four-operation and adverse/positive execution; separate executor.",
+      "remaining_boundary": "No public-chain execution established by local chronology.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "No public-chain execution established by local chronology.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Four original actual local operations, the separate adverse/positive experiment and explicit local executor completed successfully within their expected financial classifications.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "FINANCIAL_GAP_RACE"
+        ],
+        "regression_source_files": [
+          "scripts/outcome-local-evm/run.mjs",
+          "scripts/outcome-local-evm/protection-gap.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "OB-07",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Independent AMM/raw-unit expectations, observed effects and supported financial reconciliation.",
+      "remaining_boundary": "Receipt success is distinct from policy verdict; missing reserve proof remains UNKNOWN.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Receipt success is distinct from policy verdict; missing reserve proof remains UNKNOWN.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Independent V3 integer calculations, receipt effects and 25/35/39 capacity comparisons matched actual local capital/runtime/browser packages. Missing reserve proof still produces UNKNOWN.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "FINANCIAL_GAP_RACE",
+          "FINANCIAL_PAYDAY",
+          "FINANCIAL_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/outcome-pool-delta.test.mjs",
+          "test/outcome-reconcile.test.mjs",
+          "test/outcome-engine.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "OB-08",
+      "recorded_status": "NOT_ESTABLISHED",
+      "established_scope": "Earlier public-readiness and feasibility evidence retained.",
+      "remaining_boundary": "Prospective public-testnet owner outcome NOT ESTABLISHED.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Prospective public-testnet owner outcome NOT ESTABLISHED.",
+      "current_main_status": "NOT_ESTABLISHED",
+      "current_main_evidence": {
+        "qualification": "No prospective public-testnet owner outcome was established. Passing local execution and retained historical records do not close this gate.",
+        "executed_evidence_refs": [
+          "MAIN_CI_RECORD"
+        ],
+        "regression_source_files": [
+          "test/outcome-testnet.test.mjs",
+          "test/outcome-public-boundary.test.mjs"
+        ],
+        "scope_note": "No new public acquisition, public prospective outcome, production deployment or private CF-02 capture replay is established by this release."
+      }
+    },
+    {
+      "gate": "OB-09",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Actual browser downloads and complete independent guarded replay.",
+      "remaining_boundary": "Historical recomputation gives no live store, reservation or current-capacity authority.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Historical recomputation gives no live store, reservation or current-capacity authority.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Actual Outcome/Control Tower downloads and strict guarded replays passed; eight preserved original capital/outcome packages also reproduced independently.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "HISTORICAL_REPLAY",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/outcome-package.test.mjs",
+          "scripts/test-outcome-workspace.py",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "OB-10",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Real independent clients and browser journey over shared F1 interfaces.",
+      "remaining_boundary": "Stale or delayed results cannot replace newer authoritative state.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Stale or delayed results cannot replace newer authoritative state.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Independent Clock/Echo/Tide clients and the complete operator browser journey passed; concurrent state-read and stale-response regressions passed.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/outcome-agent.test.mjs",
+          "scripts/control-tower/runtime.test.mjs",
+          "test/control-tower-state.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "OB-11",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Authority, signing-import and write-RPC boundaries; separately invoked local executor.",
+      "remaining_boundary": "App login is not wallet ownership or execution consent; no signing in verification/app runtime.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "App login is not wallet ownership or execution consent; no signing in verification/app runtime.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Import-graph, read-only RPC, transport and command-authority checks passed; execution remained a separately invoked disposable local executor.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "RUNTIME_PUBLICATION",
+          "QA_PUBLICATION"
+        ],
+        "regression_source_files": [
+          "test/control-tower-boundaries.test.mjs",
+          "test/outcome-action-ports.test.mjs",
+          "scripts/control-tower/runtime.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "OB-12",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Root, TypeScript, generated assets, retrospective, browser, CLI and local-EVM regression families.",
+      "remaining_boundary": "Applicable gates passed for the tested actual main 023e6898. Later changed heads require applicable verification. Optional authenticated public simulation stays skipped and is not counted as passed.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/agentic/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Must pass for the actual final source. Optional authenticated public simulation stays skipped and is not counted as passed.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Actual-main CI and both fresh checkouts passed applicable root/assets/TypeScript/browser/CLI/local-EVM gates. Public CRE simulation remained explicitly skipped.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "MAIN_CRE",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          ".github/workflows/ci.yml",
+          ".github/workflows/cre.yml",
+          "package.json"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CF-01",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Release-derived baselines, independent digest expectations and shared profile identity.",
+      "remaining_boundary": "Imported data cannot qualify its own registry or runtime.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/conformance/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Imported data cannot qualify its own registry or runtime.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Current root qualification passed release-derived baseline and independent identity/hash regressions; imported baseline data could not self-qualify.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/conformance-adversarial.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CF-02",
+      "recorded_status": "VERIFIED_LIVE_SCOPED_HISTORICAL",
+      "established_scope": "Previously authorized genuine quote-only probe and portable owner-local guarded replay; VERIFIED_LIVE_SCOPED.",
+      "remaining_boundary": "APPROVAL_REQUIRED; semantics UNKNOWN; comparison NOT_COMPARABLE; evidence PARTIAL. No current prepared-action/runtime continuity, public execution, new grant or second-environment full pinned-Node replay claimed.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/conformance/ACCEPTANCE_AMENDMENT_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "APPROVAL_REQUIRED; semantics UNKNOWN; comparison NOT_COMPARABLE; evidence PARTIAL. No current prepared-action/runtime continuity, public execution, new grant or second-environment full pinned-Node replay claimed.",
+      "current_main_status": "HISTORICAL_VERIFIED_LIVE_SCOPED_QUOTE_ONLY",
+      "current_main_evidence": {
+        "qualification": "Historical genuine quote-only VERIFIED_LIVE_SCOPED remains preserved by the public amendment. This release neither acquired new public data nor replayed the private owner-local capture; current tests only reverified provenance/transport guards.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY"
+        ],
+        "regression_source_files": [
+          "test/conformance-adversarial.test.mjs",
+          "test/conformance-probe.test.mjs"
+        ],
+        "scope_note": "No new public acquisition, public prospective outcome, production deployment or private CF-02 capture replay is established by this release."
+      }
+    },
+    {
+      "gate": "CF-03",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Router/version drift and observed-change diagnostics with original reports preserved.",
+      "remaining_boundary": "Adversarial mutations are synthetic; no new upstream incident claimed.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/conformance/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Adversarial mutations are synthetic; no new upstream incident claimed.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Router/version drift and observed-change/recovery diagnostics passed with original financial reports preserved; negative changes remain labelled synthetic.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/conformance-adversarial.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CF-04",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Unknown commands and allow-revert flags rejected by the shared strict decoder.",
+      "remaining_boundary": "Unsupported action cannot receive partial favorable preflight.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/conformance/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Unsupported action cannot receive partial favorable preflight.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Shared strict-decoder unknown-command, flags and exact-input regressions passed; no partial favorable result for unsupported action.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/conformance-adversarial.test.mjs",
+          "test/outcome-router.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CF-05",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Schema, offsets, path/array, trailing-data and quote-ID conflicts rejected.",
+      "remaining_boundary": "Malformed or conflicting evidence stays nonfavorable.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/conformance/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Malformed or conflicting evidence stays nonfavorable.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Malformed ABI, offset/path/array/trailing-data and quote-ID identity-conflict regressions passed.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/conformance-adversarial.test.mjs",
+          "test/outcome-router.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CF-06",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Admitted ordinary market variation and explicit reviewed profile selection.",
+      "remaining_boundary": "Variation is interpreted within frozen policy and exact profile context.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/conformance/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Variation is interpreted within frozen policy and exact profile context.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Ordinary observed-amount/estimate variation and explicit reviewed-profile selection regressions passed without rewriting original policy or denial.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/conformance-adversarial.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CF-07",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Bounded injected authentication/rate-limit/timeout/malformed/provider/no-route cases.",
+      "remaining_boundary": "Synthetic/injected tests do not establish an observed new provider outage or successful new dispatch.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/conformance/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Synthetic/injected tests do not establish an observed new provider outage or successful new dispatch.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Injected transport/no-route/simulation/provider diagnostics passed with precise classifications. No new public provider outage or successful dispatch is inferred.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/conformance-probe.test.mjs",
+          "test/conformance-adversarial.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CF-08",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Missing runtime UNKNOWN; material runtime/proxy drift and conflicting hash context.",
+      "remaining_boundary": "Observed old runtime does not establish current continuity.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/conformance/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Observed old runtime does not establish current continuity.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Missing runtime remained partial/UNKNOWN; runtime/proxy/hash-context drift and rehashed-baseline negative regressions passed. Current public continuity remains unestablished.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/conformance-adversarial.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CF-09",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Stale/superseded comparison and source-time preservation.",
+      "remaining_boundary": "Refresh or unrelated new attempt cannot renew old evidence or authorize an action.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/conformance/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Refresh or unrelated new attempt cannot renew old evidence or authorize an action.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Stale/superseded and source-time preservation tests passed; unrelated new attempts did not refresh prior evidence or authorize an old action.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/conformance-adversarial.test.mjs",
+          "test/conformance-package.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CF-10",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Full source/baseline/report/manifest recomputation, actual downloads and independent guarded replay.",
+      "remaining_boundary": "Packages are historical evidence; supplied digests or badges alone are insufficient.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/conformance/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Packages are historical evidence; supplied digests or badges alone are insufficient.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Complete source/baseline/report/manifest recomputation and semantic-tamper tests passed; five actual conformance downloads and Tower conformance downloads replayed.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/conformance-package.test.mjs",
+          "test/conformance-adversarial.test.mjs",
+          "scripts/test-conformance-workspace.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CF-11",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Fixed endpoints, grants/accounting, strict bounds, secret/permit rejection and authority boundaries.",
+      "remaining_boundary": "No credential or external acquisition authority is acquired by the UI; current budgets remain zero.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/conformance/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "No credential or external acquisition authority is acquired by the UI; current budgets remain zero.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Fixed endpoint/grant/ledger bounds, credential/signature rejection and guarded offline replay passed; acquisition budgets stayed zero.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "RUNTIME_PUBLICATION",
+          "QA_PUBLICATION"
+        ],
+        "regression_source_files": [
+          "test/conformance-probe.test.mjs",
+          "test/conformance-adversarial.test.mjs",
+          "test/conformance-package.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CF-12",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "F1 evaluator, quote interpretation, registry and exact router decoder reused by F2.",
+      "remaining_boundary": "Monitoring never overrides per-action F1 admission.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/conformance/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Monitoring never overrides per-action F1 admission.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Exact F1 report/shared-decoder parity passed for controlled action inputs; monitoring remained separate from per-action admission.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/conformance-adversarial.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-01",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Independent-process oversubscription race with exactly one committed winner; actual local-quote repeat.",
+      "remaining_boundary": "Single authoritative local store; ordered demo is not concurrency proof.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "Single authoritative local store; ordered demo is not concurrency proof.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Two real independent clients raced 40 + 35 against 60 available. Exactly one winner was admitted; this run first admitted Echo 35, then safely cancelled it before separately ordered Clock 40.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "FINANCIAL_GAP_RACE"
+        ],
+        "regression_source_files": [
+          "test/capital-store.test.mjs",
+          "scripts/capital-demo.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-02",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Common lane identity excludes agent/policy partitioning; actor checks prevent duplicated capacity.",
+      "remaining_boundary": "Separate agent labels do not create separate capital.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "Separate agent labels do not create separate capital.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Lane/domain identity and actor ownership regressions passed; the three actual clients shared one capacity ledger.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/capital-contracts.test.mjs",
+          "test/capital-adversarial.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-03",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Pinned environment/source namespaces isolate equal addresses; synthetic sources cannot impersonate local execution.",
+      "remaining_boundary": "No cross-environment fungibility inferred.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "No cross-environment fungibility inferred.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Environment/source namespace and equal-address isolation regressions passed; synthetic evidence could not claim local/public provenance.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/capital-observer.test.mjs",
+          "test/capital-adversarial.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-04",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Idempotent historical result plus current state; changed payload conflict; actual lost-response recovery.",
+      "remaining_boundary": "A recovered historical response is not a new authorization.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "A recovered historical response is not a new authorization.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Current root and application tests passed duplicate/lost-response conflict, idempotent restart and historical-result/current-state separation.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS"
+        ],
+        "regression_source_files": [
+          "test/capital-store.test.mjs",
+          "scripts/control-tower/app.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-05",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Stale policy, journal, quote, action, snapshot and revision rejected, including commit-window crossing.",
+      "remaining_boundary": "Time-valid evidence must be rechecked at its actual transition.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "Time-valid evidence must be rechecked at its actual transition.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Stale policy/journal/quote/action/snapshot/revision and commit-window crossing tests passed. Actual contention stale-revision refusals retained unchanged capacity.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FINANCIAL_GAP_RACE"
+        ],
+        "regression_source_files": [
+          "test/capital-adversarial.test.mjs",
+          "test/capital-store.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-06",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Qualified canonical snapshot; missing observation yields unavailable capacity.",
+      "remaining_boundary": "Producer-derived arithmetic alone cannot qualify observed balance.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "Producer-derived arithmetic alone cannot qualify observed balance.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Exact hash-bound raw balance/precision and canonical ancestry checks passed; unsupported or missing observations retained unavailable capacity.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FINANCIAL_PAYDAY",
+          "FINANCIAL_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/capital-observer.test.mjs",
+          "test/capital-adversarial.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-07",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Independent bigint oracle above 2^53, uint256 limits, aggregate holds and exact signed deficit.",
+      "remaining_boundary": "Raw units remain exact; no floating-point balance calculation.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "Raw units remain exact; no floating-point balance calculation.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Bigint boundary/deficit regressions passed; independent actual-package comparisons matched exact raw capacities without floating-point arithmetic.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FINANCIAL_PAYDAY",
+          "FINANCIAL_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/capital-contracts.test.mjs",
+          "test/capital-adversarial.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-08",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Unused pre-handoff cancellation/expiry only; outstanding commitments block policy replacement.",
+      "remaining_boundary": "Attempted or handed-off operations cannot be released on expiry alone.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "Attempted or handed-off operations cannot be released on expiry alone.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Unused expiry/cancellation and outstanding-policy block tests passed. Actual Echo race cancellation occurred before handoff; handed/attempted holds were not released on expiry.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "FINANCIAL_GAP_RACE"
+        ],
+        "regression_source_files": [
+          "test/capital-adversarial.test.mjs",
+          "scripts/control-tower/app.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-09",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Durable handoff and journal survive process loss; uncertainty and pending inclusion retain exposure.",
+      "remaining_boundary": "Missing receipt/replacement is not safe release; genuine pending fix requires corrected lifecycle consumers.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md",
+        "docs/control-tower/PENDING_OBSERVATION_AMENDMENT.md"
+      ],
+      "recorded_remaining_boundary": "Missing receipt/replacement is not safe release; genuine pending fix requires corrected lifecycle consumers.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Durable handoff/restart regressions and actual pending-to-included recovery passed. The 400,000 TEST-IN commitment remained outstanding until qualified closure.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "PENDING_RECOVERY"
+        ],
+        "regression_source_files": [
+          "test/capital-store.test.mjs",
+          "test/capital-adversarial.test.mjs",
+          "scripts/control-tower/runtime.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-10",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Permanent attempt/transaction association and duplicate rejection after closure.",
+      "remaining_boundary": "Conflicting exposure remains disputed.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "Conflicting exposure remains disputed.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Permanent attempt/transaction association and after-closure reuse rejection passed; conflicting exposure did not become favorable.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/capital-adversarial.test.mjs",
+          "test/outcome-lineage.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-11",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Terminal matched evidence and actual successful execution retain hold until incorporation.",
+      "remaining_boundary": "Successful receipt alone cannot release capacity.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md",
+        "docs/control-tower/PENDING_OBSERVATION_AMENDMENT.md"
+      ],
+      "recorded_remaining_boundary": "Successful receipt alone cannot release capacity.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Actual successful Clock execution retained its commitment through receipt observation; terminal-effect/hold-retention regressions passed.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "PENDING_RECOVERY",
+          "FINANCIAL_PAYDAY",
+          "FINANCIAL_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/capital-adversarial.test.mjs",
+          "scripts/control-tower/runtime.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-12",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Qualified ancestry/inclusion atomically adopts balance and closes eligible commitment.",
+      "remaining_boundary": "Arithmetic-only or missing-inclusion settlement rejected; only Clock closes in the final scenario.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md",
+        "docs/control-tower/PENDING_OBSERVATION_AMENDMENT.md"
+      ],
+      "recorded_remaining_boundary": "Arithmetic-only or missing-inclusion settlement rejected; only Clock closes in the final scenario.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Actual canonical snapshot adoption closed only the qualified Clock commitment atomically with the new balance; Tide 200,000 remained held in Payday.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "PENDING_RECOVERY",
+          "FINANCIAL_PAYDAY",
+          "FINANCIAL_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/capital-adversarial.test.mjs",
+          "test/capital-observer.test.mjs",
+          "scripts/control-tower/runtime.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-13",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Observed concurrent debit yields visible signed deficit without false agent attribution.",
+      "remaining_boundary": "Synthetic/process financial vectors are not new public-chain observations.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "Synthetic/process financial vectors are not new public-chain observations.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Synthetic/process concurrent-debit and signed-deficit vectors passed without unsupported attribution. No new public-chain debit was acquired.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/capital-contracts.test.mjs",
+          "test/capital-adversarial.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-14",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Invalidation/replacement/reorg contradictions conservatively preserve or restore disputed exposure.",
+      "remaining_boundary": "Automatic reconstruction, migration and safe unfreezing are not established.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md",
+        "docs/control-tower/PENDING_OBSERVATION_AMENDMENT.md"
+      ],
+      "recorded_remaining_boundary": "Automatic reconstruction, migration and safe unfreezing are not established.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Conservative invalidation/replacement/reorg contradiction regressions passed, including re-observation after closure; automatic reconstruction and safe unfreezing remain unsupported.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/capital-adversarial.test.mjs",
+          "test/outcome-lineage.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-15",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Independent-process snapshot/admission/closure races with revision checks.",
+      "remaining_boundary": "No stale overwrite or double debit; one local authoritative store.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "No stale overwrite or double debit; one local authoritative store.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Independent-process admission/snapshot/closure races passed expected-revision serialization; evidence remains one authoritative local store.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/capital-store.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-16",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Actual SQLite contention, busy failure, lost response, crash and idempotent restart.",
+      "remaining_boundary": "No mixed-version store migration or vanished-chain recovery claim.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "No mixed-version store migration or vanished-chain recovery claim.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "SQLite contention, bounded busy failure, lost response, write-transaction process loss and restart tests passed; real app busy storage caused no capital mutation.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS"
+        ],
+        "regression_source_files": [
+          "test/capital-store.test.mjs",
+          "scripts/control-tower/app.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-17",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Authentication before lookup, ownership, private paths and immutable identities.",
+      "remaining_boundary": "Common-lane visibility is intentional; cooperative actors are not forced to obey off-platform.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "Common-lane visibility is intentional; cooperative actors are not forced to obey off-platform.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Authentication-before-lookup, actor ownership, filesystem and immutable SQLite identity regressions passed.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/capital-store.test.mjs",
+          "test/capital-adversarial.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CR-18",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Complete event/state replay and fully rehashed semantic tamper rejection.",
+      "remaining_boundary": "Offline replay creates no live lane, new commitment or present capacity.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/capital/ACCEPTANCE_2026-12-04.md"
+      ],
+      "recorded_remaining_boundary": "Offline replay creates no live lane, new commitment or present capacity.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Full event/state recomputation and rehashed semantic-tamper rejection passed; eight original historical packages replayed without opening a live lane.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "HISTORICAL_REPLAY"
+        ],
+        "regression_source_files": [
+          "test/capital-store.test.mjs",
+          "test/capital-adversarial.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "IN-01",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Same prepared action and original financial report in F1 and F2; complete report parity.",
+      "remaining_boundary": "Actual controlled local evidence; no separate financial engine.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/control-tower/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Actual controlled local evidence; no separate financial engine.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "F1/F2 exact original financial-report and shared-decoder parity passed; actual browser conformance package replay preserved the same interpretation.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/conformance-adversarial.test.mjs",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "IN-02",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Incompatible action produces nonfavorable F1 findings and F2 diagnostics.",
+      "remaining_boundary": "Synthetic negatives are labeled; monitor cannot override policy or replace pinned profile.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/control-tower/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Synthetic negatives are labeled; monitor cannot override policy or replace pinned profile.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Unsupported/drifted actions and stale comparisons remained nonfavorable in current regression tests; original financial reports were preserved.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA"
+        ],
+        "regression_source_files": [
+          "test/conformance-adversarial.test.mjs",
+          "test/conformance-package.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "IN-03",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Fresh request cannot borrow old hold; exact journal rechecked at handoff; stale UI/read guards.",
+      "remaining_boundary": "Existing preparation and denial history are preserved.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/control-tower/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Existing preparation and denial history are preserved.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Fresh preparation/held-action separation, handoff freshness and stale UI state guards passed; original Clock refusal and policy were retained.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "FINANCIAL_PAYDAY",
+          "FINANCIAL_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/capital-adversarial.test.mjs",
+          "test/control-tower-state.test.mjs",
+          "scripts/control-tower/runtime.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "IN-04",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Three independent strategy processes share one F3 lane; separate barrier-based race.",
+      "remaining_boundary": "Ordered narrative and simultaneous contention are separate evidence.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/control-tower/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Ordered narrative and simultaneous contention are separate evidence.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Three separate Clock/Echo/Tide processes shared one lane; a separate barrier-based two-process race independently proved atomic admission.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "FINANCIAL_GAP_RACE"
+        ],
+        "regression_source_files": [
+          "test/capital-store.test.mjs",
+          "scripts/capital-demo.mjs",
+          "scripts/control-tower/runtime.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "IN-05",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Actual local adverse F1 transaction remains VIOLATION; F3 consumes supported violating debit.",
+      "remaining_boundary": "F3 adverse-debit settlement vector is synthetic; it is not misrepresented as the same live execution.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/control-tower/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "F3 adverse-debit settlement vector is synthetic; it is not misrepresented as the same live execution.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Actual local adverse F1 execution remained VIOLATION; the separate explicitly synthetic F3 violating-debit settlement regression passed without relabeling its provenance.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "FINANCIAL_GAP_RACE"
+        ],
+        "regression_source_files": [
+          "test/capital-adversarial.test.mjs",
+          "scripts/outcome-local-evm/protection-gap.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "IN-06",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Actual pending-to-included transaction retains commitment through qualified snapshot; conservative conflicts.",
+      "remaining_boundary": "Synthetic replacement/reorg tests do not establish automatic recovery.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/control-tower/ACCEPTANCE.md",
+        "docs/control-tower/PENDING_OBSERVATION_AMENDMENT.md"
+      ],
+      "recorded_remaining_boundary": "Synthetic replacement/reorg tests do not establish automatic recovery.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "A genuine pending transaction became included through the immutable handoff, retained exposure until snapshot incorporation and reproduced offline; synthetic conflict regressions remained separate.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "PENDING_RECOVERY"
+        ],
+        "regression_source_files": [
+          "scripts/control-tower/runtime.test.mjs",
+          "test/capital-adversarial.test.mjs",
+          "test/outcome-lineage.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "IN-07",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Current and retained F1/F2/F3 actual downloads replay fully in guarded separate processes.",
+      "remaining_boundary": "Live revision remains unchanged; replay has no current capacity authority.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/control-tower/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Live revision remains unchanged; replay has no current capacity authority.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Current F1/F2/F3 Tower downloads and eight original public capital/outcome packages replayed in guarded separate processes; replay conferred no live capacity authority.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "HISTORICAL_REPLAY",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/conformance-package.test.mjs",
+          "test/capital-store.test.mjs",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "IN-08",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Original retrospective and Outcome views work under the new service; prior CLI/browser/optional gates retained.",
+      "remaining_boundary": "Skipped optional public simulation is never a successful simulation.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/control-tower/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "Skipped optional public simulation is never a successful simulation.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "All six preserved browser suites and retrospective/Outcome/CRE/F2 offline demos passed; optional CRE compiled, with public simulation guard-skipped.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "MAIN_CRE",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "scripts/test-browser-workspace.py",
+          "scripts/test-outcome-workspace.py",
+          "scripts/test-inspector.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "IN-09",
+      "recorded_status": "VERIFIED_RECORDED",
+      "established_scope": "Static asset allowlist, strict parsing, import/write-RPC boundaries and publication inspection.",
+      "remaining_boundary": "No session credentials, private stores or hidden coordinator authority in exported/static data.",
+      "public_sources": [
+        "docs/control-tower/READINESS.md",
+        "docs/control-tower/ACCEPTANCE.md"
+      ],
+      "recorded_remaining_boundary": "No session credentials, private stores or hidden coordinator authority in exported/static data.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Static/transport/import/write-RPC/publication guards passed and actual exported evidence was allowlisted and inspected without private sessions or stores.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "RUNTIME_PUBLICATION",
+          "QA_PUBLICATION"
+        ],
+        "regression_source_files": [
+          "test/control-tower-boundaries.test.mjs",
+          "test/control-tower-transport.test.mjs",
+          "test/control-tower-publication.test.mjs"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CT-01",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "Persistent local identity, precision and snapshot state with cross-environment rejection.",
+      "remaining_boundary": "Initial observation preview is not an activated accepted snapshot.",
+      "public_sources": [
+        "docs/control-tower/ACCEPTANCE.md",
+        "docs/control-tower/READINESS.md"
+      ],
+      "recorded_remaining_boundary": "Initial observation preview is not an activated accepted snapshot.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Actual local identity/precision and unaccepted initial snapshot preview qualified; namespace mismatch regressions passed.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/capital-observer.test.mjs",
+          "scripts/control-tower/runtime.test.mjs",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CT-02",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "Actual obligation editing, exact reserve derivation, review and immutable activation.",
+      "remaining_boundary": "Invalid precision, negative/overflow and mixed identity are rejected.",
+      "public_sources": [
+        "docs/control-tower/ACCEPTANCE.md",
+        "docs/control-tower/READINESS.md"
+      ],
+      "recorded_remaining_boundary": "Invalid precision, negative/overflow and mixed identity are rejected.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Actual obligation edits, exact 400,000 TEST-IN reserve derivation, review and immutable activation passed; malformed amount/identity cases were rejected.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "FINANCIAL_PAYDAY",
+          "FINANCIAL_BROWSER",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/control-tower-authoring.test.mjs",
+          "scripts/control-tower/app.test.mjs",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CT-03",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "Crash-window activation, outstanding-policy block, pause/resume and durable exposure.",
+      "remaining_boundary": "Pausing or restarting is not a commitment release.",
+      "public_sources": [
+        "docs/control-tower/ACCEPTANCE.md",
+        "docs/control-tower/READINESS.md"
+      ],
+      "recorded_remaining_boundary": "Pausing or restarting is not a commitment release.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Activation acknowledgement recovery, policy-change blocking, pause/resume and durable commitments passed actual app/runtime/browser checks.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/control-tower-authoring.test.mjs",
+          "scripts/control-tower/app.test.mjs",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CT-04",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "Clock, Echo and Tide invoke independent strategy code in separate processes.",
+      "remaining_boundary": "Structured results derive from each actual invocation.",
+      "public_sources": [
+        "docs/control-tower/ACCEPTANCE.md",
+        "docs/control-tower/READINESS.md"
+      ],
+      "recorded_remaining_boundary": "Structured results derive from each actual invocation.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Actual Clock/Echo/Tide invocations ran in separate processes with structured results; strategy-code regressions passed.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/capital-agent.test.mjs",
+          "scripts/control-tower/runtime.test.mjs",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CT-05",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "Four F1 values and two distinct deltas; missing actual output unavailable.",
+      "remaining_boundary": "Execution success is distinct from binding and financial verdict.",
+      "public_sources": [
+        "docs/control-tower/ACCEPTANCE.md",
+        "docs/control-tower/READINESS.md"
+      ],
+      "recorded_remaining_boundary": "Execution success is distinct from binding and financial verdict.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "279 browser checks verified owner minimum, quote, encoded minimum, observed output and distinct gaps/shortfalls, preserving unavailable actual-output states.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/outcome-feedback.test.mjs",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CT-06",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "Clock consumes protection-gap denial and freshly protects the unchanged floor; Echo waits after refusal.",
+      "remaining_boundary": "No weakened owner minimum or rewritten denied preparation.",
+      "public_sources": [
+        "docs/control-tower/ACCEPTANCE.md",
+        "docs/control-tower/READINESS.md"
+      ],
+      "recorded_remaining_boundary": "No weakened owner minimum or rewritten denied preparation.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Actual Clock refusal then fresh protected preparation preserved the 396,000 TEST-OUT owner floor; Echo waited after the 350,000 TEST-IN capital refusal.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "FINANCIAL_PAYDAY",
+          "FINANCIAL_BROWSER",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "scripts/control-tower/runtime.test.mjs",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CT-07",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "Exact million-unit accounting, independent contention and durable server-side holds.",
+      "remaining_boundary": "Cooperative advisory accounting; browser cannot invent admission.",
+      "public_sources": [
+        "docs/control-tower/ACCEPTANCE.md",
+        "docs/control-tower/READINESS.md"
+      ],
+      "recorded_remaining_boundary": "Cooperative advisory accounting; browser cannot invent admission.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Actual million-unit accounting and independent-process contention passed; independent Tower/browser raw checks confirmed 600,000 balance \u2212 400,000 reserve \u2212 200,000 holds = 0 available.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "FINANCIAL_GAP_RACE",
+          "FINANCIAL_PAYDAY",
+          "FINANCIAL_BROWSER",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/capital-store.test.mjs",
+          "scripts/control-tower/runtime.test.mjs",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CT-08",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "Acknowledged handoff before separate execution, observation and qualified snapshot closure.",
+      "remaining_boundary": "Pending, inclusion and receipt success alone do not release exposure.",
+      "public_sources": [
+        "docs/control-tower/ACCEPTANCE.md",
+        "docs/control-tower/READINESS.md"
+      ],
+      "recorded_remaining_boundary": "Pending, inclusion and receipt success alone do not release exposure.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Durable acknowledged handoff preceded separate local execution; pending/included observations retained exposure until canonical snapshot closure.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "PENDING_RECOVERY",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "scripts/control-tower/runtime.test.mjs",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CT-09",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "Eleven actual browser downloads with complete guarded separate-process replay and UI reimports.",
+      "remaining_boundary": "Imports create no commitment and give no current capacity.",
+      "public_sources": [
+        "docs/control-tower/ACCEPTANCE.md",
+        "docs/control-tower/READINESS.md"
+      ],
+      "recorded_remaining_boundary": "Imports create no commitment and give no current capacity.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "All 11 actual browser downloads replayed in strict separate guarded processes and reimported; the browser capital package also passed 39 independent raw comparisons.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "HISTORICAL_REPLAY",
+          "TOWER_BROWSER",
+          "RUNTIME_PUBLICATION",
+          "QA_PUBLICATION"
+        ],
+        "regression_source_files": [
+          "test/control-tower-publication.test.mjs",
+          "test/control-tower-transport.test.mjs",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CT-10",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "Five connected views, activity, drilldowns, response ordering, desktop/mobile/narrow layouts and legacy controls.",
+      "remaining_boundary": "Qualified Linux browser/platform scope only; macOS/native Windows/WSL2 not independently qualified.",
+      "public_sources": [
+        "docs/control-tower/ACCEPTANCE.md",
+        "docs/control-tower/READINESS.md"
+      ],
+      "recorded_remaining_boundary": "Qualified Linux browser/platform scope only; macOS/native Windows/WSL2 not independently qualified.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Five connected views, activity/drilldowns, ordering, desktop/mobile/narrow layouts and legacy controls passed 279 checks with 22 screenshots on the recorded Linux browser environment.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "TOWER_BROWSER"
+        ],
+        "regression_source_files": [
+          "test/control-tower-state.test.mjs",
+          "scripts/control-tower/app.test.mjs",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    },
+    {
+      "gate": "CT-11",
+      "recorded_status": "VERIFIED_LOCAL_RECORDED",
+      "established_scope": "Authenticated loopback, bounded transport/input, safe exports, provenance and source-bound reproducibility.",
+      "remaining_boundary": "No hosting, independent security audit, production protection, sponsor acceptance or broader support implied.",
+      "public_sources": [
+        "docs/control-tower/ACCEPTANCE.md",
+        "docs/control-tower/READINESS.md"
+      ],
+      "recorded_remaining_boundary": "No hosting, independent security audit, production protection, sponsor acceptance or broader support implied.",
+      "current_main_status": "VERIFIED_LOCAL_CURRENT_MAIN",
+      "current_main_evidence": {
+        "qualification": "Authenticated loopback, bounded transport/input and source-bound reproducibility passed; inspected exports omitted private sessions, credentials and stores. No hosting or assurance claim was added.",
+        "executed_evidence_refs": [
+          "MAIN_VERIFY",
+          "MAIN_CI_RECORD",
+          "FRESH_QA",
+          "FRESH_RUNTIME",
+          "RUNTIME_COMMANDS",
+          "TOWER_BROWSER",
+          "RUNTIME_PUBLICATION",
+          "QA_PUBLICATION"
+        ],
+        "regression_source_files": [
+          "test/control-tower-boundaries.test.mjs",
+          "test/control-tower-transport.test.mjs",
+          "scripts/test-control-tower.py"
+        ],
+        "scope_note": "Specific local/synthetic regressions and controlled execution retain their evidence classes; aggregate passing tests do not establish unavailable public or production prerequisites."
+      }
+    }
+  ],
+  "prior_matrix": {
+    "sha256": "b53d8f4b98ddad044c943375bd9bb83bd8bccbba1043c8643d0ffbf34ee28173",
+    "record_kind": "PREPARATORY_SOURCE_REVIEW_NOT_FINAL_MAIN_ACCEPTANCE",
+    "source_commit": "bf40bc85f153a6e0e9238e1de1671aa2239db190",
+    "source_tree": "ab5a4d48b45b561188a518fa4954ee5739df2084",
+    "historical_record_preserved": true
+  },
+  "current_main_qualification": {
+    "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+    "source_tree": "ab5a4d48b45b561188a518fa4954ee5739df2084",
+    "main_verify_run": 47416112069,
+    "main_cre_run": 47416111854,
+    "root_tests": 796,
+    "root_failures": 0,
+    "root_skips": 0,
+    "root_count_explanation": "Historical 795 root tests plus one ordinary-CI/public-simulation authorization regression; repeated verification runs do not increase the unique test count.",
+    "fresh_checkout_count": 2,
+    "runtime_commands": 14,
+    "tower_runtime_tests": 6,
+    "preserved_browser_suites": 6,
+    "tower_browser_checks": 279,
+    "actual_tower_downloads_and_replays": 11,
+    "tower_screenshots": 22,
+    "historical_public_capital_outcome_replays": 8,
+    "independent_browser_capacity_comparisons": 39,
+    "source_clean_before_and_after": true,
+    "public_rpc_budget": 0,
+    "trading_api_budget": 0,
+    "production_deployment": false,
+    "public_cre_simulation": "SKIPPED_BY_AUTHORIZATION_GUARD_NOT_PASSED",
+    "browser_environment": {
+      "versions": {
+        "git": "git version 2.56.1",
+        "node": "v24.22.3",
+        "npm": "11.19.1",
+        "python": "Python 3.12.16",
+        "chromium": "Chromium 152.0.7977.0"
+      },
+      "playwright": "1.62.0",
+      "installation_qualification": "Official Playwright download was unavailable with HTTP403 during prerequisite preparation; the retained provenance identifies the actual Chromium152 supplier and binary. Every fresh browser suite passed with that binary. The original failed prerequisite was not converted into a pass."
+    }
+  },
+  "evidence_catalog": {
+    "MAIN_CI_RECORD": {
+      "kind": "retained_release_bundle_member",
+      "bundle": "f4-main-review",
+      "path": "f4/main/ci-summary.json",
+      "sha256": "094f322d0ec6d1a1a12486763572fec3dc536fa8a349d66ced354efa4a9d7ae5",
+      "description": "Actual-main CI source, jobs, results and artifact identities; all applicable jobs passed."
+    },
+    "MAIN_VERIFY": {
+      "kind": "github_workflow_run",
+      "run_id": 47416112069,
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47416112069",
+      "status": "SUCCESS",
+      "description": "796 root tests, six legacy browser suites, actual EVM and complete Tower qualification on the actual merge commit."
+    },
+    "MAIN_CRE": {
+      "kind": "github_workflow_run",
+      "run_id": 47416111854,
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47416111854",
+      "status": "BUILD_SUCCESS_PUBLIC_SIMULATION_SKIPPED",
+      "description": "Actual WASM compilation passed; optional authenticated public simulation was skipped by the authorization guard, never counted as passed."
+    },
+    "FRESH_QA": {
+      "kind": "retained_release_bundle_member",
+      "bundle": "final-qa",
+      "path": "summary.json",
+      "sha256": "bbc7724144e97e14ab1ec9cdd0473b3f8d28f1a7af1ba6c4478d5a7fa3f2c5fa",
+      "description": "Fresh separate checkout: 796 substantive tests before isolated install and after setup; six legacy browser suites; Tower 279 checks / 11 downloads / 22 screenshots; replay aliases and reset."
+    },
+    "FRESH_RUNTIME": {
+      "kind": "retained_release_bundle_member",
+      "bundle": "final-runtime",
+      "path": "acceptance/summary.json",
+      "sha256": "6df0ae1dc72333e88b5a508aa85e877f1f5fb16b45c57e998cace9d2a314da80",
+      "description": "Fresh separate checkout: fourteen runtime commands and six Tower runtime/application tests passed; source clean before/after."
+    },
+    "RUNTIME_COMMANDS": {
+      "kind": "retained_release_bundle_member",
+      "bundle": "final-runtime",
+      "path": "acceptance/execution.json",
+      "sha256": "75f2e1732f6ec4f94ca49e76030c57b31c76aa74da5b22014b9b970d084ac5ca",
+      "description": "Exact fourteen commands, versions, durations, source/tree and original log hashes."
+    },
+    "FINANCIAL_PAYDAY": {
+      "kind": "retained_release_bundle_member",
+      "bundle": "final-runtime",
+      "path": "acceptance/independent-tower-payday.json",
+      "sha256": "9aa522660af8e5a22c571d57913bc889cc28b797f06f719655c520155c0f2528",
+      "description": "Independent Python raw-unit and immutable-policy verification: 35 capacity comparisons; final TEST-IN balance 600,000 / reserve 400,000 / outstanding 200,000 / available 0."
+    },
+    "FINANCIAL_BROWSER": {
+      "kind": "retained_release_bundle_member",
+      "bundle": "final-runtime",
+      "path": "browser-download/independent-browser-payday.json",
+      "sha256": "f2e47e7d3e47846e8e61a1d056e626096856a1877235651622f52373662161b0",
+      "description": "Independent verification of actual browser-downloaded bytes: 39 capacity comparisons and exact expected final accounting."
+    },
+    "FINANCIAL_GAP_RACE": {
+      "kind": "retained_release_bundle_member",
+      "bundle": "final-runtime",
+      "path": "acceptance/independent-experiments.json",
+      "sha256": "9fa80ae7c22fa1e4ae9b7085f86d2c680bdbd2e7260e2cac758b92f896f6d127",
+      "description": "Independent integer V3/receipt arithmetic for adverse/positive experiments and 27 race capacity comparisons; Echo initial winner followed by safe unused cancellation and ordered Clock execution."
+    },
+    "PENDING_RECOVERY": {
+      "kind": "retained_release_bundle_member",
+      "bundle": "final-runtime",
+      "path": "acceptance/independent-pending-recovery.json",
+      "sha256": "9394529a1b0934077c512d10ff0a9fe6b404cab8fa07c6da0e3f386e6ebb7fc7",
+      "description": "Actual null-inclusion transaction to included receipt, same immutable handoff and qualified snapshot closure; 15 independent comparisons."
+    },
+    "HISTORICAL_REPLAY": {
+      "kind": "retained_release_bundle_member",
+      "bundle": "final-runtime",
+      "path": "historical-capital-replay/summary.json",
+      "sha256": "29e2794e654e00310215eb766e27936763e4441c4ceb23225d47664331ab9265",
+      "description": "Eight original public F3 capital/outcome packages replayed independently and network-guarded; not the private historical CF-02 capture."
+    },
+    "TOWER_BROWSER": {
+      "kind": "retained_release_bundle_member",
+      "bundle": "final-qa",
+      "path": "control-tower/summary.json",
+      "sha256": "abdf3294b9fb9ecff9af27f31dcafa08e41366982fb6a673a04b07d32d453ef0",
+      "description": "Actual desktop/mobile browser journey, 279 checks, 11 downloaded-package replays and 22 screenshots."
+    },
+    "RUNTIME_PUBLICATION": {
+      "kind": "retained_release_bundle_member",
+      "bundle": "final-runtime",
+      "path": "publication-manifest.json",
+      "sha256": "185cff53470edf3572d8ceae667d3ba8eb9b47aa948cc18b66e66ea31a49619f",
+      "description": "Explicit output allowlist and original/published hashes; package bytes unchanged and local-path-only log substitutions."
+    },
+    "QA_PUBLICATION": {
+      "kind": "retained_release_bundle_member",
+      "bundle": "final-qa",
+      "path": "publication-manifest.json",
+      "sha256": "c188f7c558c89aad2b6475bec7df3112940e98ec34b505289fc7279b9565a3ce",
+      "description": "Explicit browser evidence allowlist, hashes and documented command/log path substitutions."
+    }
+  },
+  "validated_repository_references": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "b7aab9bf63b77c9baa2c492882564b36f33ecaba",
+      "sha256": "5ea63e8a44effd298b04b9f3c0c87df9a5e0a8b038da48f5deb0fb1a1d72d40d",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/.github/workflows/ci.yml"
+    },
+    {
+      "path": ".github/workflows/cre.yml",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "c74c7e6d9da91da88b6a1303b6998ac9c780830f",
+      "sha256": "d85a108b239bfb02bcb23cc0312b47a9b070f8df5628d4151ac52202eccc9e6c",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/.github/workflows/cre.yml"
+    },
+    {
+      "path": "docs/agentic/ACCEPTANCE.md",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "025d722a75c372463bee2befb1648466644b6b47",
+      "sha256": "9957b5b619408943a5dce9224c11209104b1f28eadd0bbca868c499248c13b2c",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/docs/agentic/ACCEPTANCE.md"
+    },
+    {
+      "path": "docs/agentic/ACCEPTANCE_PROTECTION_GAP_2026-12-04.md",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "bbd165fb704ba2f8a7eeea873b59aa23fa70c5df",
+      "sha256": "dc9f8d6d5ed1acce624e0fb8773e31b11f5a707728afb6ac5385b408be060259",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/docs/agentic/ACCEPTANCE_PROTECTION_GAP_2026-12-04.md"
+    },
+    {
+      "path": "docs/agentic/READINESS.md",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "28ef33920bff1dd58564bab12f49e0841d787ff2",
+      "sha256": "ec465a537143a025d884b52b92b75321f16565c64a9920f9f03c8726ea032fd0",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/docs/agentic/READINESS.md"
+    },
+    {
+      "path": "docs/agentic/UNISWAP_SOURCE_REGISTER.md",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "b6aae168d9c08196ed819993d1a818a5320aa2da",
+      "sha256": "c2f183d9867664d02ad7edf5f283d5fa513dd117362ccd9aea912fc7773d4332",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/docs/agentic/UNISWAP_SOURCE_REGISTER.md"
+    },
+    {
+      "path": "docs/capital/ACCEPTANCE_2026-12-04.md",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "44a0c4c8f5c2abb508d9d33b017c6ed7e18c55b7",
+      "sha256": "9bba7108e843099420c108599c30678e5f37cc150ec18ea096eadf74330b00a9",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/docs/capital/ACCEPTANCE_2026-12-04.md"
+    },
+    {
+      "path": "docs/conformance/ACCEPTANCE.md",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "8f8293be898a909e12d454961b32052b7d6cd1e7",
+      "sha256": "6ecc9ed9f7c5ae54a1d856967f6bb3de1796c73af2d31a17c23657d36de9ecfb",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/docs/conformance/ACCEPTANCE.md"
+    },
+    {
+      "path": "docs/conformance/ACCEPTANCE_AMENDMENT_2026-12-04.md",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "8cc4d4b5a13102cf8a929ae3ad8e13814e4ee6e3",
+      "sha256": "84581adc27504c146f0b10f2b5f98e51b250c6510222716562190c166f74e386",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/docs/conformance/ACCEPTANCE_AMENDMENT_2026-12-04.md"
+    },
+    {
+      "path": "docs/control-tower/ACCEPTANCE.md",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "bcfd9748d015e6966f009ea7694a4da36c93a0ce",
+      "sha256": "7956d46aee8803041a5cf80835f81ea7f3b79436b17bd1f2f828c68bfa01693c",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/docs/control-tower/ACCEPTANCE.md"
+    },
+    {
+      "path": "docs/control-tower/PENDING_OBSERVATION_AMENDMENT.md",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "6d2b23848fad7bbc38c9a00bc2dc3b30b83b6c8c",
+      "sha256": "dd56a382176acbb50d2416cc309c814bbe8d48790ae715c48e95490996d434dc",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/docs/control-tower/PENDING_OBSERVATION_AMENDMENT.md"
+    },
+    {
+      "path": "docs/control-tower/READINESS.md",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "295729c817f123494c37732cb48a8adfc40982f0",
+      "sha256": "406da28b36d0121afa8ca223d2f7335216f80a62c9d1fd236ff3b77144a6ba16",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/docs/control-tower/READINESS.md"
+    },
+    {
+      "path": "package-lock.json",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "a15ae197c7668cd6c03dd8431d36309f466438ec",
+      "sha256": "9112ae7767a31e6b412eba542d8f6808493292e74b9fb8ed3275efa80e6870c8",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/package-lock.json"
+    },
+    {
+      "path": "package.json",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "9179ffd78a204b6e0dcacaac918caf1ba91b1084",
+      "sha256": "aad7af788a3c9e74b9f4bc5441c8db5361d843c6d9107419ecd87129506ae9ff",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/package.json"
+    },
+    {
+      "path": "scripts/capital-demo.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "670c6fa7bdfe2cc868c118dfffd1f6363658647e",
+      "sha256": "8e7e4327b7f68378a3f6a1061b43b152ffabd283f335688d99708042f6c88159",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/scripts/capital-demo.mjs"
+    },
+    {
+      "path": "scripts/control-tower/app.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "186e8fa6a041521de1bc903fd7b3eb1d1940cf67",
+      "sha256": "d104ff6766548feac37782a8260d0187affd483649d3505013ba8cfad6ecee43",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/scripts/control-tower/app.test.mjs"
+    },
+    {
+      "path": "scripts/control-tower/runtime.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "cb97f8412a496bedeccd80822ca661cd456d503f",
+      "sha256": "f062b398b5c63fbe0d8b13c1cea51325228c58400322f264d146245a97ba6ca1",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/scripts/control-tower/runtime.test.mjs"
+    },
+    {
+      "path": "scripts/outcome-local-evm/package-lock.json",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "dce7d9e3acd4e6c3c93bcbf8f7f05af4aa23dd74",
+      "sha256": "39bee4d087a8fc76acf06cbe0a534d6980af6eecb3aa042462ea73aced7de6a3",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/scripts/outcome-local-evm/package-lock.json"
+    },
+    {
+      "path": "scripts/outcome-local-evm/protection-gap.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "21267ce5330cacdcb59a1cae533759b6ac357f30",
+      "sha256": "6eae7d1808931f53991a4dcad615244bd2be64e40e646dd22cdd37a58da9e756",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/scripts/outcome-local-evm/protection-gap.test.mjs"
+    },
+    {
+      "path": "scripts/outcome-local-evm/public-runtime-proof.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "1711bb80d41a49d0f477024addd872e1ef4fd00e",
+      "sha256": "7c522c5bcbf1f68afc3abc995c0c65287503d8b92595bb7aa43db21a9f0884f6",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/scripts/outcome-local-evm/public-runtime-proof.test.mjs"
+    },
+    {
+      "path": "scripts/outcome-local-evm/run.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "d8cb9c11605a667bac1ec0df9c5422cf2d3e49ff",
+      "sha256": "757d0f9e4a3d750c8690cd9daa21b68b6991f887622d4d5d756881602a3ffead",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/scripts/outcome-local-evm/run.mjs"
+    },
+    {
+      "path": "scripts/outcome-local-evm/runtime-proof.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "0b6e48206cc46dc3234fd68ad3d1827fd12167bd",
+      "sha256": "21ad7e254a55b8c0d22a1114bcc69196bf9240f16a1b36ed33b501b2b11dc32c",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/scripts/outcome-local-evm/runtime-proof.test.mjs"
+    },
+    {
+      "path": "scripts/test-browser-workspace.py",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "d402106813bb6435f5a92cdf0881698b2226c38c",
+      "sha256": "c4edfecde56c8714eba8c93c2e23103a6bcd6531d6ef5b6c724c5dbcac6caf35",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/scripts/test-browser-workspace.py"
+    },
+    {
+      "path": "scripts/test-conformance-workspace.py",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "4a0f314c79023630e06bea73eeb0b2d8e0c7aaac",
+      "sha256": "ef983058e5108dbd1c277bb560e9fe760337f7f167a7d5a0bc61382a74b1e10a",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/scripts/test-conformance-workspace.py"
+    },
+    {
+      "path": "scripts/test-control-tower.py",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "075484aa221600691b0ea6552d67dd95867f6582",
+      "sha256": "00bc16f234f09fefa4b3c990326ac12f62c0cfd13b40de503c2bae26ac747f67",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/scripts/test-control-tower.py"
+    },
+    {
+      "path": "scripts/test-inspector.py",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "4fc42a0d21c0b563d443d26375c5d086e8b6da80",
+      "sha256": "21d3f187672d86c66915e63a3347bedf942cd37e4fbc82cf69de80c8b8c480e3",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/scripts/test-inspector.py"
+    },
+    {
+      "path": "scripts/test-outcome-workspace.py",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "6f105cfe7329aed73e969bdcfed9d52036a83b6c",
+      "sha256": "fa83ca9cbb58e946d2bee450cf1996d0a02d1dc0577969371b91bd9031cb84ff",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/scripts/test-outcome-workspace.py"
+    },
+    {
+      "path": "test/capital-adversarial.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "6ee6e6580e02a58ed238dc8411eacf6fb1969337",
+      "sha256": "2743831ff9115c6881901699602a93d085b0073aa4c21cac101479484c8c3a39",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/capital-adversarial.test.mjs"
+    },
+    {
+      "path": "test/capital-agent.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "4bb1d6bc00ae830274465c9e2a07ae6d27154005",
+      "sha256": "982aad28d5a437950838735afa6fafcc89be76ea6b209371c19f770c3e311ac1",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/capital-agent.test.mjs"
+    },
+    {
+      "path": "test/capital-contracts.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "a0f9eb027d21b6ec077518a84d1fbfe6c4b71222",
+      "sha256": "1b35d7c320cb7f206ef5aa90986fb10a7ef5d35360695f63bed926da52958df9",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/capital-contracts.test.mjs"
+    },
+    {
+      "path": "test/capital-observer.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "69558b54e84e2d69250a76c4493b2e750f8470a9",
+      "sha256": "561cd3d9fc1eb732d575593f6c3e176cea6b5d26ae99e852b368fa099b367a3f",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/capital-observer.test.mjs"
+    },
+    {
+      "path": "test/capital-store.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "4c39cbd07042dbc643b2b7267413a070f0c1d1b6",
+      "sha256": "6805e93eb60c2f0772fad1b3d3493534d5e8d21aae211ea1a6592bf48ccdc73c",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/capital-store.test.mjs"
+    },
+    {
+      "path": "test/conformance-adversarial.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "756614ba7c66c524cf0c5d060a5639190a98cb74",
+      "sha256": "e631338a7b4b8d8bfdbeb7dc4ec1ec40a9b49264c593636855d3cfbbd3940661",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/conformance-adversarial.test.mjs"
+    },
+    {
+      "path": "test/conformance-package.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "729a4c4f11e147c6c46d0fc8fb1419cb404f1c85",
+      "sha256": "6b4d3079c5daefa8d29d28c58903c7b83148aad072afec5ef389d9a1f38c7940",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/conformance-package.test.mjs"
+    },
+    {
+      "path": "test/conformance-probe.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "745b333ae89beeb31d612e12f4d10719db9ce4a5",
+      "sha256": "3f632758ebff6bec9aee0dc83ccba454f681b6138176d96bb89d030791b90381",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/conformance-probe.test.mjs"
+    },
+    {
+      "path": "test/control-tower-authoring.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "766a059afcdfc708202876924c967e33b162fac0",
+      "sha256": "9e54ec6886b99203f5e7973d381607e714f7b643f50ff4dd54391bbf6e565a49",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/control-tower-authoring.test.mjs"
+    },
+    {
+      "path": "test/control-tower-boundaries.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "7a2991fdf2b6104fbe65d6e4f17d3bf1a6c1594b",
+      "sha256": "97cca8733665642b165bd5205495f7782880bcd2fea615611aee961ac762bd00",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/control-tower-boundaries.test.mjs"
+    },
+    {
+      "path": "test/control-tower-publication.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "0c99294bf86f59ae9d3695ba6469b1837c64290d",
+      "sha256": "64528c6cb0c1ae58357b14b7af0e18a773dc47923adcdca271d7f0a09aa3d893",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/control-tower-publication.test.mjs"
+    },
+    {
+      "path": "test/control-tower-state.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "f350a9b256688316bfa6a3744fc7f8b1ac5ad558",
+      "sha256": "6e84bdc6afe75f32b010c6c991ac1735bd7ee9c9d7b08cdc117887abbe4636b3",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/control-tower-state.test.mjs"
+    },
+    {
+      "path": "test/control-tower-transport.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "955d2d3f14f6aadd7d24d12ba478b87cc5f9ac35",
+      "sha256": "765aeb3257460779258e4580643286d1bd52b21a61f8efbaf81406d284fccb7e",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/control-tower-transport.test.mjs"
+    },
+    {
+      "path": "test/outcome-action-ports.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "14014b22887b207564b463c259f9d7e6e7cc3e5c",
+      "sha256": "24358ea9cc13ac8c947ebe297b52748749f0272288dcc39493742f1ad0672d72",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-action-ports.test.mjs"
+    },
+    {
+      "path": "test/outcome-agent.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "2a8651a5b6e79c5e7106848f537435267ba88ca3",
+      "sha256": "cce64740d01b4decf4b6dd6b7dd015f8af7887604e81467a9151445c9f446704",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-agent.test.mjs"
+    },
+    {
+      "path": "test/outcome-contracts.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "5b424ede420e75d4ff77ac109a86979fec55426b",
+      "sha256": "636d0975ca4b7520693596ac9b52ab43030a97518c973e8042a23756753c6e01",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-contracts.test.mjs"
+    },
+    {
+      "path": "test/outcome-engine.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "2699c428f3550f62879207088d05e0c8e8e6567f",
+      "sha256": "190e151509ee1ddf5d10e1334532cd7e3efad7449ee231388516d83783a1f52e",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-engine.test.mjs"
+    },
+    {
+      "path": "test/outcome-feedback.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "7c5f20209510a9172c007105663740541dbbb7f6",
+      "sha256": "fd8a1c2d72ccee0aa71e771c859ea081bd218d69f0fa4a37123a3bcee108b389",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-feedback.test.mjs"
+    },
+    {
+      "path": "test/outcome-lineage.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "d650d830a0c8408e21532ed1f9a8f9f3a4abf072",
+      "sha256": "cfd46cedb5d448ed8696ee8ab7edc18bf3f4e637698adb922f111fa49054b6a0",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-lineage.test.mjs"
+    },
+    {
+      "path": "test/outcome-live-publication.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "136d5e71c9ca1d8ba682c50ac77444630211d3c1",
+      "sha256": "3c2104e1cceae042a07e72bec5579c08066274b2673cbf31896da21b53b8f32f",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-live-publication.test.mjs"
+    },
+    {
+      "path": "test/outcome-output-protection.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "a33c9cb44c769929e835f0df446991f4b088ddbf",
+      "sha256": "bb67e96d09d92ecbdb01549c46e709b3538e3a25deae1c32a2714f2db72179d0",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-output-protection.test.mjs"
+    },
+    {
+      "path": "test/outcome-package.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "c0de98a68c355940626a9991b3360af2a4337265",
+      "sha256": "664ea9a07565a83cbdf18cc54cb398622208bea077a88079bcc41c87d8824381",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-package.test.mjs"
+    },
+    {
+      "path": "test/outcome-pool-delta.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "798c8db9309f072e1d361bc37495a709ed0a6f4a",
+      "sha256": "3a5d6c1db80eb520c98c0fb0211915cbb4597b52104a9f58d61842bd7db364b9",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-pool-delta.test.mjs"
+    },
+    {
+      "path": "test/outcome-public-boundary.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "c9930724aecec43c44eb61fc216ff708261e7368",
+      "sha256": "e515edd5e9e352f247f414e1a4c4f0a108b56eaaf144e9568cb032605becd152",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-public-boundary.test.mjs"
+    },
+    {
+      "path": "test/outcome-reconcile.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "d95659374910fd495d8a0d3be7967b94399e6d23",
+      "sha256": "4bdbfd3865bdd8b8842978f807107707a038d320c436c98fe85b409d46d1a1f8",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-reconcile.test.mjs"
+    },
+    {
+      "path": "test/outcome-router.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "6f864df7540d9a7ca8e438adf5c1dcce447ae9a2",
+      "sha256": "8a3ae945186f12af5a97cc684429f24bc2a9465c8d6586865bea932a6791286b",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-router.test.mjs"
+    },
+    {
+      "path": "test/outcome-testnet.test.mjs",
+      "source_commit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "git_blob": "12be63a382eebbb6398ec46014bfac56d8d36fb7",
+      "sha256": "6df8a76353d2084369af61b7741576666d00d7e28e47d379598120cbec94643b",
+      "url": "https://github.com/denchik37/aftercheck/blob/023e68985a858d48f6c71bc05d467d50fb2fbbaf/test/outcome-testnet.test.mjs"
+    }
+  ],
+  "validation": {
+    "gate_ids_count": 69,
+    "unique_gate_ids": 69,
+    "original_gate_order_and_ids_preserved": true,
+    "all_original_recorded_statuses_preserved": true,
+    "all_original_public_sources_preserved": true,
+    "all_original_established_scopes_preserved": true,
+    "all_original_remaining_boundaries_preserved_in_recorded_field": true,
+    "current_boundary_updates_only": [
+      "G0",
+      "G6",
+      "OB-12"
+    ],
+    "repository_paths_exist_at_tested_source": true,
+    "repository_path_count": 54,
+    "bundle_members_checked_for_existence_and_sha256": true,
+    "private_governance_copied": false
+  }
+}

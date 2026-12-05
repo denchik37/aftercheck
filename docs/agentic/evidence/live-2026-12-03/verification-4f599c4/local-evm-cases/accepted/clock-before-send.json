@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "aftercheck.local-clock-plan.v1",
+  "environment": "LOCAL_EVM",
+  "parentBlock": {
+    "hash": "0xd3f9bf4ec455f83b182d863805256f13f5b35bab49195f8a91cd6277c82b0ea5",
+    "number": "0xe",
+    "timestamp": "0x6b11e13a"
+  },
+  "preparationFloor": 1796333882,
+  "scheduledTimestamp": 1796333883,
+  "hostTimestampBeforeScheduling": 1796333883,
+  "method": "evm_setNextBlockTimestamp"
+}

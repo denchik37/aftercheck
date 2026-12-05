@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "aftercheck.integrated-release-final-publication-review.v1",
+  "reviewedAt": "2026-12-04T20:39:43.002091+00:00",
+  "status": "CLEARED_FOR_DOCUMENTATION_AND_EVIDENCE_PUBLICATION",
+  "repository": "denchik37/aftercheck",
+  "qualifiedProductSource": {
+    "sha": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+    "tree": "ab5a4d48b45b561188a518fa4954ee5739df2084"
+  },
+  "scope": "Exact current documentation and selected archive bytes. Product acceptance is verified at the stated merge; later evidence-head CI is a separate completion requirement.",
+  "sourceDiff": {
+    "trackedFiles": [
+      "AI_USAGE.md",
+      "README.md",
+      "docs/READINESS.md",
+      "docs/agentic/NEXT_FEATURES.md",
+      "docs/control-tower/CONTINUATION.md",
+      "docs/control-tower/DEMO.md",
+      "docs/control-tower/EVIDENCE.md",
+      "docs/control-tower/READINESS.md"
+    ],
+    "newFilesConfinedTo": "docs/releases/",
+    "runtimeWorkflowDependencyTestOrGeneratedAssetChanges": false,
+    "diffWhitespaceCheck": "PASS",
+    "historicalRecordsPreserved": true
+  },
+  "liveRepositoryVerification": [
+    {
+      "kind": "pr",
+      "number": 47,
+      "state": "closed",
+      "merged": true,
+      "head": "3eb95d47f71ef6f4ef5b2f0300c999b2861d3b40",
+      "headRef": "feat/outcome-contracts",
+      "base": "main",
+      "mergeCommit": "5197af8ba16c7d783fbf67344766b78206e861df",
+      "mergedAt": "2026-12-04T19:19:05Z"
+    },
+    {
+      "kind": "pr",
+      "number": 49,
+      "state": "closed",
+      "merged": true,
+      "head": "a6acf7de58bc104732b021d47c5dda49581af4b3",
+      "headRef": "feat/integration-conformance-monitor",
+      "base": "main",
+      "mergeCommit": "29acb65c51763512a62e0fde419bde7ade2a2022",
+      "mergedAt": "2026-12-04T19:29:06Z"
+    },
+    {
+      "kind": "pr",
+      "number": 48,
+      "state": "closed",
+      "merged": true,
+      "head": "b226abaee080fea1175fab9f852292f5c6cc9858",
+      "headRef": "feat/capital-coordinator",
+      "base": "main",
+      "mergeCommit": "6fb00bdc416db112c4b72c0b950c69dda1f91bcc",
+      "mergedAt": "2026-12-04T19:55:05Z"
+    },
+    {
+      "kind": "pr",
+      "number": 50,
+      "state": "closed",
+      "merged": true,
+      "head": "bf8396ba938bd5c0c8ea7bfc6421ece0d7d69a1b",
+      "headRef": "feat/control-tower",
+      "base": "main",
+      "mergeCommit": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "mergedAt": "2026-12-04T20:11:51Z"
+    },
+    {
+      "kind": "run",
+      "id": 47416112069,
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "event": "push",
+      "attempt": 1
+    },
+    {
+      "kind": "run",
+      "id": 47416111854,
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+      "event": "push",
+      "attempt": 1
+    }
+  ],
+  "historicalPrCandidateTreeVerification": [
+    {
+      "sha": "21d29c3a806c6ff7d6b553864785ff5308781c8f",
+      "tree": "9cad624af9da64c76074132da3328354a7dee32e",
+      "parents": [
+        "0f837b3188ac9c888cb38f50939cf351653753dc",
+        "3eb95d47f71ef6f4ef5b2f0300c999b2861d3b40"
+      ]
+    },
+    {
+      "sha": "22fe930700158e0fd0ace78348c9ec9c1ca3160c",
+      "tree": "51d5cb091a12aab928375b54f23239f6de8f53df",
+      "parents": [
+        "5197af8ba16c7d783fbf67344766b78206e861df",
+        "a6acf7de58bc104732b021d47c5dda49581af4b3"
+      ]
+    },
+    {
+      "sha": "3a897d4259d6bc16339399b0214dc5514226903a",
+      "tree": "362702e4ad6c723af0dc7971ffc8da98fc127c4e",
+      "parents": [
+        "29acb65c51763512a62e0fde419bde7ade2a2022",
+        "b226abaee080fea1175fab9f852292f5c6cc9858"
+      ]
+    },
+    {
+      "sha": "c83ec3db3f0492228ad759e76cc6045069fe989c",
+      "tree": "ab5a4d48b45b561188a518fa4954ee5739df2084",
+      "parents": [
+        "6fb00bdc416db112c4b72c0b950c69dda1f91bcc",
+        "bf8396ba938bd5c0c8ea7bfc6421ece0d7d69a1b"
+      ]
+    }
+  ],
+  "archives": [
+    {
+      "file": "integration-ci-review.tar.xz",
+      "bytes": 813660,
+      "sha256": "c318abe155e2deb7b9e318d336cfab23a5891f64ab2ad640a092cab16920c6ea",
+      "regularFileCount": 60,
+      "uncompressedFileBytes": 1264782,
+      "metadata": "Sorted regular files only; uid/gid/mtime 0, owner names empty, mode 0644. Exact selected-file bytes."
+    },
+    {
+      "file": "local-runtime-acceptance.tar.xz",
+      "bytes": 215644,
+      "sha256": "89068bf67f84ceb01afbcaa59cf2b600e4b21c7b50ef8c06f8436e25f4b318bb",
+      "regularFileCount": 329,
+      "uncompressedFileBytes": 29797828,
+      "metadata": "Sorted regular files only; uid/gid/mtime 0, owner names empty, mode 0644. Exact selected-file bytes."
+    },
+    {
+      "file": "local-browser-acceptance.tar.xz",
+      "bytes": 5248480,
+      "sha256": "d36d107b5976cfb8b6d30ecb2b64458b03828f6de35e61cfe2a7e6a1b160dd32",
+      "regularFileCount": 90,
+      "uncompressedFileBytes": 15233038,
+      "metadata": "Sorted regular files only; uid/gid/mtime 0, owner names empty, mode 0644. Exact selected-file bytes."
+    }
+  ],
+  "totalRegularArchiveMembers": 479,
+  "totalExpandedMemberBytes": 46295648,
+  "archiveChecks": {
+    "outerAndMemberHashes": "PASS",
+    "membersByteIdenticalToClearedSelections": true,
+    "exactAllowlistEquality": true,
+    "unsafePathsDuplicatePathsLinksOrDevices": 0,
+    "uidGidMtime": 0,
+    "ownerNames": "empty",
+    "fileMode": "0644",
+    "paxMetadata": "Only safe path records when required by long paths"
+  },
+  "underlyingSelectionReviews": [
+    {
+      "record": "final-runtime-stage-review.json",
+      "sha256": "800698daadf628f1f0b59a3d2b054ae1767f9b69b95488e4092f86e181a3b511",
+      "result": "CLEARED_FOR_SELECTED_PUBLICATION"
+    },
+    {
+      "record": "final-qa-stage-review.json",
+      "sha256": "e9335b7723aed00b05553772f8df01d7b8050a0a6802d17b1fbf18c5a50dcb2a",
+      "result": "CLEARED_FOR_SELECTED_PUBLICATION"
+    }
+  ],
+  "gateMatrix": {
+    "gateCount": 69,
+    "originalGateStatusesScopesAndBoundariesPreserved": true,
+    "currentBoundaryWordingAmendments": [
+      "G0",
+      "G6",
+      "OB-12"
+    ],
+    "repositorySourceReferencesVerified": 54,
+    "catalogMemberHashesVerified": 12,
+    "remainingStatuses": {
+      "G3": "PARTIAL_CURRENT_MAIN_LOCAL_ONLY",
+      "G4": "LOCAL_SCOPED_ACCEPTANCE_FULL_GATE_OPEN",
+      "G6": "LOCAL_INTEGRATION_VERIFIED_FULL_GATE_OPEN",
+      "OB-02": "HISTORICAL_GENUINE_PRESERVED_NO_NEW_ACQUISITION",
+      "OB-08": "NOT_ESTABLISHED",
+      "CF-02": "HISTORICAL_VERIFIED_LIVE_SCOPED_QUOTE_ONLY"
+    }
+  },
+  "documentation": {
+    "reviewedMarkdownFiles": 11,
+    "localLinksChecked": 552,
+    "anchorsChecked": 354,
+    "brokenLinks": [],
+    "deferredGeneratedLinks": [
+      {
+        "document": "docs/releases/evidence/2026-12-04/README.md",
+        "target": "docs/releases/evidence/2026-12-04/publication-review.json"
+      },
+      {
+        "document": "docs/releases/evidence/2026-12-04/README.md",
+        "target": "docs/releases/evidence/2026-12-04/SHA256SUMS"
+      }
+    ],
+    "exactUiLabelCorrected": true,
+    "financialDenominationsExplicit": true,
+    "noticesEvidencePreciselyDescribed": true,
+    "futureFinalHeadSuccessNotPreclaimed": true
+  },
+  "publicationFindings": {
+    "credentialSignedUrlSensitiveSourceOrScratchPathFindings": 0,
+    "unresolvedDraftPlaceholders": 0,
+    "materialPublicationBlockers": []
+  },
+  "evidenceBoundaries": {
+    "actualMainArtifacts": "metadata only; equal-tree candidate artifact and fresh local bytes inspected separately",
+    "helperFailures": "Two original helper-only failed reports preserved; twelve synthetic controls do not inflate product tests",
+    "browserPrerequisite": "Original HTTP403 preserved; actual @sparticuz/chromium 152.0.0 supplier and Chromium152 binary pinned; missing original argv explicitly disclosed",
+    "screenshots": "22 unchanged actual PNGs inspected in QA selection; three unchanged representative copies outside archives",
+    "deployment": "Not performed; provider automatic deployment owner-confirmed disabled, not independently authenticated",
+    "publicFinancialAcquisition": "Zero new public RPC and Trading API acquisition; historical/scoped private evidence not rerun or republished"
+  },
+  "reviewedCurrentFiles": [
+    {
+      "path": "AI_USAGE.md",
+      "bytes": 21555,
+      "sha256": "c00b948d6c60df053919e63141423f1059a104f384df973132d65c9cc4d1f08b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 29565,
+      "sha256": "b9714fc5e09e73358f10140e106d9eaad0d96e34f86332b7bb8482c2a3a299ac"
+    },
+    {
+      "path": "docs/READINESS.md",
+      "bytes": 47249,
+      "sha256": "f336cb2b156f467b46fbdc2d45e1f0c8f05159bb63327395aca71cde177c3787"
+    },
+    {
+      "path": "docs/agentic/NEXT_FEATURES.md",
+      "bytes": 14289,
+      "sha256": "f7ce1370f746fa38b58e07b40d93ff1c749decbb7aab2ab187b1e3f04c1a612e"
+    },
+    {
+      "path": "docs/control-tower/CONTINUATION.md",
+      "bytes": 6124,
+      "sha256": "fa2496ab7f6a42cc40429f1a8927dc9c3e79637121213ac163136bb9fc2afe69"
+    },
+    {
+      "path": "docs/control-tower/DEMO.md",
+      "bytes": 6387,
+      "sha256": "b23820bb14c228e72dbf6137ab992b54b53ebc6e2712ccfb9887814f9fec2278"
+    },
+    {
+      "path": "docs/control-tower/EVIDENCE.md",
+      "bytes": 15331,
+      "sha256": "e2f562a3f42939a0f3f65744e3a1203e11d4b068899fafb2dd2dbd032ec313eb"
+    },
+    {
+      "path": "docs/control-tower/READINESS.md",
+      "bytes": 13206,
+      "sha256": "b9c4205c86112806e9c194e6a4955669c61d73fbebfa12f88487bc13a3cddf2d"
+    },
+    {
+      "path": "docs/releases/INTEGRATED_RELEASE_2026-12-04.md",
+      "bytes": 19277,
+      "sha256": "64f3273cab6cb2b123fc0bc7025f0633a93b421bf0ec044ac0f6605fd9652d06"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/README.md",
+      "bytes": 9434,
+      "sha256": "ae8f59193eb1445a10894062aeb0a58b6ab1adead7a2b64c0993332e3082b737"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/archive-manifest.json",
+      "bytes": 116238,
+      "sha256": "13b155205dc25a7fc73573679639b5e29c41c42f0f4ecd40949ae1f236bafd77"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/desktop-current-protection-gap.png",
+      "bytes": 224121,
+      "sha256": "8d510871c580557e3e79b8299fabef82a2729fb8ea0909da6d83bded8e06fd43"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/desktop-final-overview.png",
+      "bytes": 185740,
+      "sha256": "a0b00135b8512edd9b47ad263030e63a68483e0b5669a28db5824d16a9fba6b4"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/gate-matrix.json",
+      "bytes": 127787,
+      "sha256": "e0d699887864b7a20c9311d73f7a7cbd4bcfaf60416586750a76342c41919b75"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/gate-matrix.md",
+      "bytes": 95686,
+      "sha256": "5c08e32d1de7dd1fd87211b263616287922e5e9372680bb3e2837363484f3e7e"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/integration-ci-review.tar.xz",
+      "bytes": 813660,
+      "sha256": "c318abe155e2deb7b9e318d336cfab23a5891f64ab2ad640a092cab16920c6ea"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/local-browser-acceptance.tar.xz",
+      "bytes": 5248480,
+      "sha256": "d36d107b5976cfb8b6d30ecb2b64458b03828f6de35e61cfe2a7e6a1b160dd32"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/local-runtime-acceptance.tar.xz",
+      "bytes": 215644,
+      "sha256": "89068bf67f84ceb01afbcaa59cf2b600e4b21c7b50ef8c06f8436e25f4b318bb"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/main-ci-summary.json",
+      "bytes": 18937,
+      "sha256": "094f322d0ec6d1a1a12486763572fec3dc536fa8a349d66ced354efa4a9d7ae5"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/mobile-final-overview.png",
+      "bytes": 166021,
+      "sha256": "bb72483fac403b09f182d5411d2a60e77f9ca3fcea21b1dd4bd0ebab33416279"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/pr-status-at-product-acceptance.json",
+      "bytes": 1873,
+      "sha256": "6d7c480810ddd32a376e9020b86eb464192423a2ce44d0bb563eb0faf2bfcb9e"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/qa-summary.json",
+      "bytes": 10420,
+      "sha256": "bbc7724144e97e14ab1ec9cdd0473b3f8d28f1a7af1ba6c4478d5a7fa3f2c5fa"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/release-manifest.json",
+      "bytes": 16907,
+      "sha256": "8507b69e56381e949286b13f7ded0feaca19273e95e8a088738c104ed96001dc"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/root-visual-review.json",
+      "bytes": 1540,
+      "sha256": "d7204db085bdb4be29f67808801a40faf9a3269cafb5141eb60278b5114909c8"
+    },
+    {
+      "path": "docs/releases/evidence/2026-12-04/runtime-summary.json",
+      "bytes": 9382,
+      "sha256": "6df0ae1dc72333e88b5a508aa85e877f1f5fb16b45c57e998cace9d2a314da80"
+    }
+  ],
+  "remainingReleaseCompletionSteps": [
+    "Copy this reviewed record and generate SHA256SUMS without changing cleared content.",
+    "Verify the actual documentation/evidence publication head with applicable GitHub CI and publish its exact SHA/tree/status in the authorized PR50 checkpoint."
+  ],
+  "limits": [
+    "Targeted engineering/publication review is not an independent security audit or legal opinion.",
+    "Local acceptance does not establish full G6, public prospective execution, hosted operation, production protection or sponsor acceptance."
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "aftercheck.assignment-accounting.v1",
+  "assignment": "f1-live-2026-12-03",
+  "earlierCredentialCheck": {
+    "run": "https://github.com/denchik37/aftercheck/actions/runs/47178018659",
+    "consumed": {
+      "TRADING_API": 1,
+      "PUBLIC_RPC": 0
+    },
+    "limitation": "Successful mainnet quote reported by preceding run; original response was not retained. Counted conservatively; not repeated or used as Sepolia qualification."
+  },
+  "captures": [
+    {
+      "phase": "phase-01",
+      "source": "c6dd1f64a9a1d94911638909d25663acea4e198a",
+      "used": {
+        "TRADING_API": 2,
+        "PUBLIC_RPC": 28
+      },
+      "apiOutcomes": [
+        {
+          "attempt": 1,
+          "endpoint": "/quote",
+          "finishedAt": 1796330472,
+          "httpStatus": 200,
+          "startedAt": 1796330471,
+          "status": "SUCCEEDED"
+        },
+        {
+          "attempt": 2,
+          "endpoint": "/check_approval",
+          "finishedAt": 1796330472,
+          "httpStatus": 200,
+          "startedAt": 1796330472,
+          "status": "SUCCEEDED"
+        }
+      ],
+      "rpcErrors": 0,
+      "ledger": "phase-01/request-ledger.json"
+    },
+    {
+      "phase": "phase-02",
+      "source": "4e14a875f106f27a3fa5667684e4eab9725afeed",
+      "used": {
+        "TRADING_API": 2,
+        "PUBLIC_RPC": 17
+      },
+      "apiOutcomes": [
+        {
+          "attempt": 1,
+          "endpoint": "/quote",
+          "finishedAt": 1796331219,
+          "httpStatus": 200,
+          "startedAt": 1796331219,
+          "status": "SUCCEEDED"
+        },
+        {
+          "attempt": 2,
+          "endpoint": "/check_approval",
+          "finishedAt": 1796331219,
+          "httpStatus": 200,
+          "startedAt": 1796331219,
+          "status": "SUCCEEDED"
+        }
+      ],
+      "rpcErrors": 0,
+      "ledger": "phase-02/request-ledger.json"
+    },
+    {
+      "phase": "phase-03",
+      "source": "fab9755140b3eba3a2681aeda60df4d269537b23",
+      "used": {
+        "TRADING_API": 3,
+        "PUBLIC_RPC": 5
+      },
+      "apiOutcomes": [
+        {
+          "attempt": 1,
+          "endpoint": "/quote",
+          "finishedAt": 1796331458,
+          "httpStatus": 200,
+          "startedAt": 1796331457,
+          "status": "SUCCEEDED"
+        },
+        {
+          "attempt": 2,
+          "endpoint": "/check_approval",
+          "finishedAt": 1796331458,
+          "httpStatus": 200,
+          "startedAt": 1796331458,
+          "status": "SUCCEEDED"
+        },
+        {
+          "attempt": 3,
+          "endpoint": "/swap",
+          "finishedAt": 1796331458,
+          "httpStatus": 200,
+          "startedAt": 1796331458,
+          "status": "SUCCEEDED"
+        }
+      ],
+      "rpcErrors": 1,
+      "ledger": "phase-03/request-ledger.json"
+    },
+    {
+      "phase": "phase-04",
+      "source": "6c9246c1e20b3dc45c61b72f04702fbcef003c50",
+      "used": {
+        "TRADING_API": 3,
+        "PUBLIC_RPC": 25
+      },
+      "apiOutcomes": [
+        {
+          "attempt": 1,
+          "endpoint": "/quote",
+          "finishedAt": 1796333231,
+          "httpStatus": 200,
+          "startedAt": 1796333231,
+          "status": "SUCCEEDED"
+        },
+        {
+          "attempt": 2,
+          "endpoint": "/check_approval",
+          "finishedAt": 1796333232,
+          "httpStatus": 200,
+          "startedAt": 1796333231,
+          "status": "SUCCEEDED"
+        },
+        {
+          "attempt": 3,
+          "endpoint": "/swap",
+          "finishedAt": 1796333232,
+          "httpStatus": 200,
+          "startedAt": 1796333232,
+          "status": "SUCCEEDED"
+        }
+      ],
+      "rpcErrors": 0,
+      "ledger": "phase-04/request-ledger.json"
+    }
+  ],
+  "consumed": {
+    "TRADING_API": 11,
+    "PUBLIC_RPC": 75
+  },
+  "ceiling": {
+    "TRADING_API": 25,
+    "PUBLIC_RPC": 150
+  },
+  "remaining": {
+    "TRADING_API": 14,
+    "PUBLIC_RPC": 75
+  },
+  "publicTransactions": 0,
+  "approvalsSubmitted": 0,
+  "providerExpenditure": 0,
+  "plannedProspectiveReadBudget": {
+    "freshPreflight": 25,
+    "singleOutcomeCollection": 31,
+    "remainingAfterBoth": 19
+  },
+  "limitations": [
+    "Read-only successes do not establish public execution.",
+    "No automatic retries; failures and reserved requests count.",
+    "A further complete outcome recapture requires31RPC;19headroom alone cannot fund it.",
+    "GitHub metadata, source downloads, local EVM calls and offline tests are outside the authorized public API/RPC request counts."
+  ]
+}

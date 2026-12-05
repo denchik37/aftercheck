@@ -1,0 +1,23 @@
+{
+  "archive": "aftercheck-control-tower-qa-2ae2ef4.tar.xz",
+  "sourceRevision": "2ae2ef4031c45c04772c6a4b12a421c44fdf5b3c",
+  "sourceTree": "f1d3f632d5da2974ac5ed0c8930b203a01ab4f3a",
+  "archiveRoot": "aftercheck-control-tower-qa-2ae2ef4",
+  "bytes": 4752624,
+  "sha256": "a9a7bd6837ff6e03f0f3a9ce960684637393e75a402fd78eb5a559e453d0e741",
+  "memberCount": 100,
+  "fileCount": 93,
+  "directoryCount": 7,
+  "uncompressedFileBytes": 14979768,
+  "manifestSha256": "d851e03b75f6cfbca7f48d13597745c759f2b6625879c1068015f1dd717aabee",
+  "repeatBuildByteIdentical": true,
+  "archiveMembersReverifiedAgainstManifest": true,
+  "recommendedScreenshots": [
+    "aftercheck-control-tower-qa-2ae2ef4/control-tower-browser/desktop-final-overview.png",
+    "aftercheck-control-tower-qa-2ae2ef4/control-tower-browser/desktop-current-protection-gap.png",
+    "aftercheck-control-tower-qa-2ae2ef4/control-tower-browser/narrow-final-operations.png"
+  ],
+  "browserSummary": "aftercheck-control-tower-qa-2ae2ef4/control-tower-browser/summary.json",
+  "downloadDirectory": "aftercheck-control-tower-qa-2ae2ef4/control-tower-browser/downloads",
+  "replayInstructions": "aftercheck-control-tower-qa-2ae2ef4/README.md"
+}

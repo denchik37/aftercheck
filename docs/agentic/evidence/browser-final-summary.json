@@ -1,0 +1,707 @@
+{
+  "schemaVersion": "aftercheck.outcome-browser-test.v1",
+  "result": "PASS",
+  "mode": "LOCAL_HTTP",
+  "startedAt": "2026-12-03T19:22:14.175987+00:00",
+  "checks": [
+    {
+      "device": "startup",
+      "case": "four controlled samples identify real local execution and local simulation quote",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "initial workflow has no fabricated evaluation and disables future stages",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "accepted: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "accepted: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "violation: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "violation: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "mismatch: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "mismatch: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "unknown: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "unknown: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "policy edits clear assessments; new revision retains violating proposal and inert purpose",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "malformed, duplicate-key and unsupported imports remove prior findings and export",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "quote refresh preserves owner instructions and clears every dependent action and observation",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "unobserved token identities remain raw; preparation retains exact financial action without implying execution",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "execution evidence import binds to the registered operation and rejects another policy",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "explicit external-hash replacement records history and invalidates prior observation",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "late asynchronous file completion cannot restore superseded PASS",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "zero requests during offline edits, imports, registration and exports; zero runtime errors",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "initial workflow has no fabricated evaluation and disables future stages",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "accepted: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "accepted: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "violation: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "mismatch: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "unknown: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "policy edits clear assessments; new revision retains violating proposal and inert purpose",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "malformed, duplicate-key and unsupported imports remove prior findings and export",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "quote refresh preserves owner instructions and clears every dependent action and observation",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "unobserved token identities remain raw; preparation retains exact financial action without implying execution",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "execution evidence import binds to the registered operation and rejects another policy",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "explicit external-hash replacement records history and invalidates prior observation",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "late asynchronous file completion cannot restore superseded PASS",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "zero requests during offline edits, imports, registration and exports; zero runtime errors",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "initial workflow has no fabricated evaluation and disables future stages",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "accepted: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "accepted: actual browser download reproduces full canonical CLI package without network",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "violation: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "mismatch: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "unknown: recomputed verdict, independent binding, raw values, source-qualified exact token units and contained table",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "policy edits clear assessments; new revision retains violating proposal and inert purpose",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "malformed, duplicate-key and unsupported imports remove prior findings and export",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "quote refresh preserves owner instructions and clears every dependent action and observation",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "unobserved token identities remain raw; preparation retains exact financial action without implying execution",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "execution evidence import binds to the registered operation and rejects another policy",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "explicit external-hash replacement records history and invalidates prior observation",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "late asynchronous file completion cannot restore superseded PASS",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "zero requests during offline edits, imports, registration and exports; zero runtime errors",
+      "result": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/outcomes.html",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/workspace.css",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/outcomes.css",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-workspace.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/amounts.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-quote.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-deployments.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-package.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-api-json.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-preflight-state.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-reconcile.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-engine.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/evidence-core.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "sample",
+      "url": "http://127.0.0.1:35963/evidence/outcome-accepted.json",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "sample",
+      "url": "http://127.0.0.1:35963/evidence/outcome-violation.json",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "sample",
+      "url": "http://127.0.0.1:35963/evidence/outcome-mismatch.json",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "sample",
+      "url": "http://127.0.0.1:35963/evidence/outcome-unknown.json",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/outcomes.html",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/workspace.css",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/outcomes.css",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-workspace.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/amounts.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-quote.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-deployments.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-package.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-api-json.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-preflight-state.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-reconcile.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-engine.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/evidence-core.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "sample",
+      "url": "http://127.0.0.1:35963/evidence/outcome-accepted.json",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "sample",
+      "url": "http://127.0.0.1:35963/evidence/outcome-violation.json",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "sample",
+      "url": "http://127.0.0.1:35963/evidence/outcome-mismatch.json",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "sample",
+      "url": "http://127.0.0.1:35963/evidence/outcome-unknown.json",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/outcomes.html",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/workspace.css",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/outcomes.css",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-workspace.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/amounts.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-contracts.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-router.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-quote.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-deployments.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-package.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-api-json.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-preflight-state.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-reconcile.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/outcome-engine.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "assets",
+      "url": "http://127.0.0.1:35963/assets/evidence-core.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "sample",
+      "url": "http://127.0.0.1:35963/evidence/outcome-accepted.json",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "sample",
+      "url": "http://127.0.0.1:35963/evidence/outcome-violation.json",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "sample",
+      "url": "http://127.0.0.1:35963/evidence/outcome-mismatch.json",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "sample",
+      "url": "http://127.0.0.1:35963/evidence/outcome-unknown.json",
+      "method": "GET"
+    }
+  ],
+  "offlineRequests": [],
+  "pageErrors": [],
+  "dialogs": [],
+  "screenshots": [
+    "desktop-overview.png",
+    "desktop-results.png",
+    "desktop-comparison.png",
+    "mobile-overview.png",
+    "mobile-results.png",
+    "mobile-comparison.png",
+    "narrow-overview.png",
+    "narrow-results.png",
+    "narrow-comparison.png"
+  ],
+  "replays": [
+    {
+      "file": "desktop-accepted.json",
+      "sha256": "8168d6c30b0df3c2cd697e2dc35cf6df1201e5ad3bd896df8e640b3f2db1c467",
+      "outcome": "PASS",
+      "preflight": "ALLOW_ADVISORY",
+      "binding": "MATCH",
+      "exitCode": 0,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-violation.json",
+      "sha256": "f6a8a981d7c798679c4baa8fb0c436d2cba63e5d9379696c703f973eec8ba5bd",
+      "outcome": "VIOLATION",
+      "preflight": "DENY",
+      "binding": "MATCH",
+      "exitCode": 2,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-mismatch.json",
+      "sha256": "44b9de842b48f59588873fea04f777153fc09e3ad1e2cc196e029ab3781bcc4c",
+      "outcome": "UNKNOWN",
+      "preflight": "ALLOW_ADVISORY",
+      "binding": "MISMATCH",
+      "exitCode": 3,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "desktop-unknown.json",
+      "sha256": "0c1985860699d4c77aa066e436b54fb2a497651fdaa2f1107e529c3ab9a4361d",
+      "outcome": "UNKNOWN",
+      "preflight": "UNKNOWN",
+      "binding": "MATCH",
+      "exitCode": 3,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "mobile-accepted.json",
+      "sha256": "8168d6c30b0df3c2cd697e2dc35cf6df1201e5ad3bd896df8e640b3f2db1c467",
+      "outcome": "PASS",
+      "preflight": "ALLOW_ADVISORY",
+      "binding": "MATCH",
+      "exitCode": 0,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    },
+    {
+      "file": "narrow-accepted.json",
+      "sha256": "8168d6c30b0df3c2cd697e2dc35cf6df1201e5ad3bd896df8e640b3f2db1c467",
+      "outcome": "PASS",
+      "preflight": "ALLOW_ADVISORY",
+      "binding": "MATCH",
+      "exitCode": 0,
+      "canonicalReportParity": true,
+      "completePackageParity": true,
+      "networkControl": "Node offline guard; common fetch/HTTP/HTTPS/net/DNS entry points disabled"
+    }
+  ],
+  "sourceRevision": "ded5bf1c0a2084da25f54aed074c2fa135a43ce4",
+  "workingTreeHasChanges": false,
+  "harnessSha256": "0e23b73553e16008f7911dff84c96b33b7bd5491202b8cbf26ac776f56d352ab",
+  "browserSourceDigest": "603e09bfb85c215713bf4565298990a62a80696c38c4932de945a339a4792736",
+  "url": "http://127.0.0.1:35963/outcomes.html",
+  "browserVersion": "152.0.7977.0",
+  "finishedAt": "2026-12-03T19:22:32.913522+00:00"
+}

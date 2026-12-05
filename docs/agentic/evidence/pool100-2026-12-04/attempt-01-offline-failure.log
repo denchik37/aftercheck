@@ -1,0 +1,258 @@
+﻿2026-12-04T08:49:50.9940929Z Current runner version: '2.338.2'
+2026-12-04T08:49:50.9962814Z ##[group]Runner Image Provisioner
+2026-12-04T08:49:50.9963818Z Hosted Compute Agent
+2026-12-04T08:49:50.9964375Z Version: 20261111.635
+2026-12-04T08:49:50.9964905Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T08:49:50.9965593Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T08:49:50.9966168Z Worker ID: {b5101819-c5de-4fb0-a77a-8d76a4d6190b}
+2026-12-04T08:49:50.9966815Z Region: westus2
+2026-12-04T08:49:50.9967293Z Cloud: Azure
+2026-12-04T08:49:50.9967750Z ##[endgroup]
+2026-12-04T08:49:50.9969218Z ##[group]Operating System
+2026-12-04T08:49:50.9969745Z Ubuntu
+2026-12-04T08:49:50.9970204Z 26.04.1
+2026-12-04T08:49:50.9970703Z LTS
+2026-12-04T08:49:50.9971140Z ##[endgroup]
+2026-12-04T08:49:50.9971954Z ##[group]Runner Image
+2026-12-04T08:49:50.9972460Z Image: ubuntu-26.04
+2026-12-04T08:49:50.9972940Z Version: 20261122.9.1
+2026-12-04T08:49:50.9974282Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-04T08:49:50.9975556Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-04T08:49:50.9976344Z ##[endgroup]
+2026-12-04T08:49:50.9977352Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T08:49:50.9979170Z Actions: read
+2026-12-04T08:49:50.9979651Z Contents: read
+2026-12-04T08:49:50.9980200Z Metadata: read
+2026-12-04T08:49:50.9980700Z ##[endgroup]
+2026-12-04T08:49:50.9982685Z Secret source: Actions
+2026-12-04T08:49:50.9983644Z Cache mode: write
+2026-12-04T08:49:50.9984257Z Prepare workflow directory
+2026-12-04T08:49:51.0255456Z Prepare all required actions
+2026-12-04T08:49:51.0311660Z Getting action download info
+2026-12-04T08:49:51.3569360Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-04T08:49:51.4306568Z Download action repository 'actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444' (SHA:a0853c24544627f65ddf259abe73b1d18a591444)
+2026-12-04T08:49:51.5644887Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T08:49:51.7441937Z Complete job name: qualify
+2026-12-04T08:49:51.8152315Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-04T08:49:51.8153275Z with:
+2026-12-04T08:49:51.8153633Z   persist-credentials: false
+2026-12-04T08:49:51.8154063Z   repository: denchik37/aftercheck
+2026-12-04T08:49:51.8157288Z   token: ***
+2026-12-04T08:49:51.8157644Z   ssh-strict: true
+2026-12-04T08:49:51.8157994Z   ssh-user: git
+2026-12-04T08:49:51.8158324Z   clean: true
+2026-12-04T08:49:51.8158679Z   sparse-checkout-cone-mode: true
+2026-12-04T08:49:51.8159096Z   fetch-depth: 1
+2026-12-04T08:49:51.8159447Z   fetch-tags: false
+2026-12-04T08:49:51.8159804Z   show-progress: true
+2026-12-04T08:49:51.8160165Z   lfs: false
+2026-12-04T08:49:51.8160492Z   submodules: false
+2026-12-04T08:49:51.8160853Z   set-safe-directory: true
+2026-12-04T08:49:51.8161275Z   allow-unsafe-pr-checkout: false
+2026-12-04T08:49:51.8161843Z ##[endgroup]
+2026-12-04T08:49:52.0768496Z Syncing repository: denchik37/aftercheck
+2026-12-04T08:49:52.0770886Z ##[group]Getting Git version info
+2026-12-04T08:49:52.0772032Z Working directory is '/home/runner/work/aftercheck/aftercheck'
+2026-12-04T08:49:52.0776868Z [command]/usr/bin/git version
+2026-12-04T08:49:52.0849574Z git version 2.56.1
+2026-12-04T08:49:52.0873534Z ##[endgroup]
+2026-12-04T08:49:52.0890276Z Temporarily overriding HOME='/home/runner/work/_temp/32e91ab2-d1e1-4e15-8561-c04d4090c3f7' before making global git config changes
+2026-12-04T08:49:52.0892697Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T08:49:52.0896394Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aftercheck/aftercheck
+2026-12-04T08:49:52.0973627Z Deleting the contents of '/home/runner/work/aftercheck/aftercheck'
+2026-12-04T08:49:52.0979259Z ##[group]Initializing the repository
+2026-12-04T08:49:52.0985782Z [command]/usr/bin/git init /home/runner/work/aftercheck/aftercheck
+2026-12-04T08:49:52.1113713Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T08:49:52.1115255Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T08:49:52.1116267Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T08:49:52.1117077Z hint: call:
+2026-12-04T08:49:52.1117441Z hint:
+2026-12-04T08:49:52.1117946Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T08:49:52.1118531Z hint:
+2026-12-04T08:49:52.1119514Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T08:49:52.1121345Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T08:49:52.1122674Z hint:
+2026-12-04T08:49:52.1125042Z hint: 	git branch -m <name>
+2026-12-04T08:49:52.1125807Z hint:
+2026-12-04T08:49:52.1126724Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T08:49:52.1128348Z Initialized empty Git repository in /home/runner/work/aftercheck/aftercheck/.git/
+2026-12-04T08:49:52.1141372Z [command]/usr/bin/git remote add origin https://github.com/denchik37/aftercheck
+2026-12-04T08:49:52.1205300Z ##[endgroup]
+2026-12-04T08:49:52.1206361Z ##[group]Disabling automatic garbage collection
+2026-12-04T08:49:52.1207096Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T08:49:52.1240110Z ##[endgroup]
+2026-12-04T08:49:52.1241073Z ##[group]Setting up auth
+2026-12-04T08:49:52.1247189Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T08:49:52.1291552Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T08:49:52.1730452Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T08:49:52.1762726Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T08:49:52.2011789Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T08:49:52.2046044Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T08:49:52.2287134Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T08:49:52.2324452Z ##[endgroup]
+2026-12-04T08:49:52.2325282Z ##[group]Fetching the repository
+2026-12-04T08:49:52.2332206Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +578900fb658a086c35884779f27ed30217d8fbc3:refs/remotes/origin/qualification/f1-pool100-01
+2026-12-04T08:49:54.0501566Z From https://github.com/denchik37/aftercheck
+2026-12-04T08:49:54.0504263Z  * [new ref]         578900fb658a086c35884779f27ed30217d8fbc3 -> origin/qualification/f1-pool100-01
+2026-12-04T08:49:54.0508149Z ##[endgroup]
+2026-12-04T08:49:54.0509584Z ##[group]Determining the checkout info
+2026-12-04T08:49:54.0511206Z ##[endgroup]
+2026-12-04T08:49:54.0513959Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T08:49:54.0563783Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T08:49:54.0591132Z ##[group]Checking out the ref
+2026-12-04T08:49:54.0594970Z [command]/usr/bin/git checkout --progress --force -B qualification/f1-pool100-01 refs/remotes/origin/qualification/f1-pool100-01
+2026-12-04T08:49:54.1408270Z Switched to a new branch 'qualification/f1-pool100-01'
+2026-12-04T08:49:54.1412099Z branch 'qualification/f1-pool100-01' set up to track 'origin/qualification/f1-pool100-01'.
+2026-12-04T08:49:54.1425697Z ##[endgroup]
+2026-12-04T08:49:54.1470681Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T08:49:54.1494299Z 578900fb658a086c35884779f27ed30217d8fbc3
+2026-12-04T08:49:54.1502764Z ##[group]Removing auth
+2026-12-04T08:49:54.1506173Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T08:49:54.1534850Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T08:49:54.1779692Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T08:49:54.1801189Z http.https://github.com/.extraheader
+2026-12-04T08:49:54.1808453Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T08:49:54.1838804Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T08:49:54.2082955Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T08:49:54.2111529Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T08:49:54.2356103Z ##[endgroup]
+2026-12-04T08:49:54.2756748Z ##[group]Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+2026-12-04T08:49:54.2758086Z with:
+2026-12-04T08:49:54.2758788Z   node-version: 24
+2026-12-04T08:49:54.2759562Z   always-auth: false
+2026-12-04T08:49:54.2760353Z   check-latest: false
+2026-12-04T08:49:54.2768810Z   token: ***
+2026-12-04T08:49:54.2769639Z   package-manager-cache: true
+2026-12-04T08:49:54.2770536Z ##[endgroup]
+2026-12-04T08:49:54.4090929Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-04T08:49:54.4094163Z (node:2276) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T08:49:54.4096729Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T08:49:54.4098762Z ##[group]Environment details
+2026-12-04T08:49:54.7800767Z node: v24.22.3
+2026-12-04T08:49:54.7801096Z npm: 11.19.1
+2026-12-04T08:49:54.7801291Z yarn: 1.22.22
+2026-12-04T08:49:54.7801803Z ##[endgroup]
+2026-12-04T08:49:54.7931326Z ##[group]Run node --experimental-strip-types --import ./scripts/offline-guard.mjs --test test/outcome-pool-delta.test.mjs test/outcome-request-budget.test.mjs
+2026-12-04T08:49:54.7932297Z [36;1mnode --experimental-strip-types --import ./scripts/offline-guard.mjs --test test/outcome-pool-delta.test.mjs test/outcome-request-budget.test.mjs[0m
+2026-12-04T08:49:54.7973748Z shell: /usr/bin/bash -e {0}
+2026-12-04T08:49:54.7974073Z ##[endgroup]
+2026-12-04T08:49:54.9886634Z ✖ candidate prediction reproduces the reviewed full-program and masked-artifact identities (13.020055ms)
+2026-12-04T08:49:54.9972205Z ✖ synthetic candidate fixture exercises exact 13-call proof; no live claim (10.189847ms)
+2026-12-04T08:49:55.0044013Z ✖ candidate proof rejects wrong runtime byte, old fee, pool identity, selector, reorg and missing observation (4.584894ms)
+2026-12-04T08:49:55.0061552Z ✔ wrong chain and unavailable reads stop without retry and retain explicit failure (2.364774ms)
+2026-12-04T08:49:55.0208456Z ✔ budget consumes failures and interrupted attempts across restarted processes (29.642238ms)
+2026-12-04T08:49:55.0209946Z ✔ budget rejects wrong endpoints, mutations and changed grants before dispatch (8.605535ms)
+2026-12-04T08:49:55.0212940Z ✔ concurrent clients cannot consume the final grant twice (5.887315ms)
+2026-12-04T08:49:55.0215184Z ✔ explicit amended RPC ceiling preserves the original grant and enforces the new ceiling (6.037989ms)
+2026-12-04T08:49:55.0225060Z ℹ tests 8
+2026-12-04T08:49:55.0233858Z ℹ suites 0
+2026-12-04T08:49:55.0234275Z ℹ pass 5
+2026-12-04T08:49:55.0234585Z ℹ fail 3
+2026-12-04T08:49:55.0234887Z ℹ cancelled 0
+2026-12-04T08:49:55.0235217Z ℹ skipped 0
+2026-12-04T08:49:55.0235518Z ℹ todo 0
+2026-12-04T08:49:55.0235868Z ℹ duration_ms 188.763112
+2026-12-04T08:49:55.0239600Z 
+2026-12-04T08:49:55.0239886Z ✖ failing tests:
+2026-12-04T08:49:55.0240072Z 
+2026-12-04T08:49:55.0240438Z test at test/outcome-pool-delta.test.mjs:19:1
+2026-12-04T08:49:55.0241335Z ✖ candidate prediction reproduces the reviewed full-program and masked-artifact identities (13.020055ms)
+2026-12-04T08:49:55.0242352Z   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+2026-12-04T08:49:55.0242860Z   + actual - expected
+2026-12-04T08:49:55.0243260Z   
+2026-12-04T08:49:55.0243519Z   + [Object: null prototype] {
+2026-12-04T08:49:55.0243757Z   - {
+2026-12-04T08:49:55.0243972Z       length: 32,
+2026-12-04T08:49:55.0244180Z       start: 3311,
+2026-12-04T08:49:55.0244511Z       value: '0x00000000000000000000000000000000000000000000000000000000000001f4'
+2026-12-04T08:49:55.0244886Z     }
+2026-12-04T08:49:55.0245063Z   
+2026-12-04T08:49:55.0245547Z       at predictCandidateRuntime (file:///home/runner/work/aftercheck/aftercheck/scripts/outcome-pool-delta.mjs:58:10)
+2026-12-04T08:49:55.0246413Z       at async TestContext.<anonymous> (file:///home/runner/work/aftercheck/aftercheck/test/outcome-pool-delta.test.mjs:20:10)
+2026-12-04T08:49:55.0247039Z       at async Test.run (node:internal/test_runner/test:1409:7)
+2026-12-04T08:49:55.0247527Z       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+2026-12-04T08:49:55.0247919Z     generatedMessage: true,
+2026-12-04T08:49:55.0248166Z     code: 'ERR_ASSERTION',
+2026-12-04T08:49:55.0248618Z     actual: { start: 3311, length: 32, value: '0x00000000000000000000000000000000000000000000000000000000000001f4' },
+2026-12-04T08:49:55.0249269Z     expected: { start: 3311, length: 32, value: '0x00000000000000000000000000000000000000000000000000000000000001f4' },
+2026-12-04T08:49:55.0249724Z     operator: 'deepStrictEqual',
+2026-12-04T08:49:55.0249966Z     diff: 'simple'
+2026-12-04T08:49:55.0250163Z   }
+2026-12-04T08:49:55.0250272Z 
+2026-12-04T08:49:55.0250447Z test at test/outcome-pool-delta.test.mjs:22:1
+2026-12-04T08:49:55.0251048Z ✖ synthetic candidate fixture exercises exact 13-call proof; no live claim (10.189847ms)
+2026-12-04T08:49:55.0251588Z   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+2026-12-04T08:49:55.0252235Z   + actual - expected
+2026-12-04T08:49:55.0252436Z   
+2026-12-04T08:49:55.0252645Z   + [Object: null prototype] {
+2026-12-04T08:49:55.0252869Z   - {
+2026-12-04T08:49:55.0253211Z       length: 32,
+2026-12-04T08:49:55.0253527Z       start: 3311,
+2026-12-04T08:49:55.0253858Z       value: '0x00000000000000000000000000000000000000000000000000000000000001f4'
+2026-12-04T08:49:55.0254186Z     }
+2026-12-04T08:49:55.0254384Z   
+2026-12-04T08:49:55.0254899Z       at predictCandidateRuntime (file:///home/runner/work/aftercheck/aftercheck/scripts/outcome-pool-delta.mjs:58:10)
+2026-12-04T08:49:55.0255665Z       at async fixture (file:///home/runner/work/aftercheck/aftercheck/test/outcome-pool-delta.test.mjs:9:10)
+2026-12-04T08:49:55.0256463Z       at async TestContext.<anonymous> (file:///home/runner/work/aftercheck/aftercheck/test/outcome-pool-delta.test.mjs:23:10)
+2026-12-04T08:49:55.0257115Z       at async Test.run (node:internal/test_runner/test:1409:7)
+2026-12-04T08:49:55.0257635Z       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+2026-12-04T08:49:55.0258105Z     generatedMessage: true,
+2026-12-04T08:49:55.0258398Z     code: 'ERR_ASSERTION',
+2026-12-04T08:49:55.0258891Z     actual: { start: 3311, length: 32, value: '0x00000000000000000000000000000000000000000000000000000000000001f4' },
+2026-12-04T08:49:55.0259610Z     expected: { start: 3311, length: 32, value: '0x00000000000000000000000000000000000000000000000000000000000001f4' },
+2026-12-04T08:49:55.0260094Z     operator: 'deepStrictEqual',
+2026-12-04T08:49:55.0260358Z     diff: 'simple'
+2026-12-04T08:49:55.0260589Z   }
+2026-12-04T08:49:55.0260692Z 
+2026-12-04T08:49:55.0260890Z test at test/outcome-pool-delta.test.mjs:28:1
+2026-12-04T08:49:55.0261673Z ✖ candidate proof rejects wrong runtime byte, old fee, pool identity, selector, reorg and missing observation (4.584894ms)
+2026-12-04T08:49:55.0262761Z   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+2026-12-04T08:49:55.0263624Z   + actual - expected
+2026-12-04T08:49:55.0263898Z   
+2026-12-04T08:49:55.0264169Z   + [Object: null prototype] {
+2026-12-04T08:49:55.0264397Z   - {
+2026-12-04T08:49:55.0264586Z       length: 32,
+2026-12-04T08:49:55.0264792Z       start: 3311,
+2026-12-04T08:49:55.0265321Z       value: '0x00000000000000000000000000000000000000000000000000000000000001f4'
+2026-12-04T08:49:55.0265669Z     }
+2026-12-04T08:49:55.0265853Z   
+2026-12-04T08:49:55.0266348Z       at predictCandidateRuntime (file:///home/runner/work/aftercheck/aftercheck/scripts/outcome-pool-delta.mjs:58:10)
+2026-12-04T08:49:55.0267478Z       at async fixture (file:///home/runner/work/aftercheck/aftercheck/test/outcome-pool-delta.test.mjs:9:10)
+2026-12-04T08:49:55.0268658Z       at async TestContext.<anonymous> (file:///home/runner/work/aftercheck/aftercheck/test/outcome-pool-delta.test.mjs:37:51)
+2026-12-04T08:49:55.0269618Z       at async Test.run (node:internal/test_runner/test:1409:7)
+2026-12-04T08:49:55.0270342Z       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+2026-12-04T08:49:55.0270912Z     generatedMessage: true,
+2026-12-04T08:49:55.0271258Z     code: 'ERR_ASSERTION',
+2026-12-04T08:49:55.0271964Z     actual: { start: 3311, length: 32, value: '0x00000000000000000000000000000000000000000000000000000000000001f4' },
+2026-12-04T08:49:55.0273015Z     expected: { start: 3311, length: 32, value: '0x00000000000000000000000000000000000000000000000000000000000001f4' },
+2026-12-04T08:49:55.0273882Z     operator: 'deepStrictEqual',
+2026-12-04T08:49:55.0274244Z     diff: 'simple'
+2026-12-04T08:49:55.0274530Z   }
+2026-12-04T08:49:55.0312883Z ##[error]Process completed with exit code 1.
+2026-12-04T08:49:55.0414760Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-04T08:49:55.0415142Z with:
+2026-12-04T08:49:55.0415349Z   name: pool100-qualification-47300941548
+2026-12-04T08:49:55.0415609Z   path: output/pool100-qualification/
+2026-12-04T08:49:55.0415842Z   if-no-files-found: warn
+2026-12-04T08:49:55.0416038Z   retention-days: 30
+2026-12-04T08:49:55.0416221Z   compression-level: 6
+2026-12-04T08:49:55.0416405Z   overwrite: false
+2026-12-04T08:49:55.0416589Z   include-hidden-files: false
+2026-12-04T08:49:55.0416793Z ##[endgroup]
+2026-12-04T08:49:55.1799838Z (node:2338) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T08:49:55.1800564Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T08:49:55.1848682Z ##[warning]No files were found with the provided path: output/pool100-qualification/. No artifacts will be uploaded.
+2026-12-04T08:49:55.2068791Z Post job cleanup.
+2026-12-04T08:49:55.2810840Z [command]/usr/bin/git version
+2026-12-04T08:49:55.2850026Z git version 2.56.1
+2026-12-04T08:49:55.2883795Z Temporarily overriding HOME='/home/runner/work/_temp/40c9d50d-8437-43b1-8036-0bf191a48fda' before making global git config changes
+2026-12-04T08:49:55.2884698Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T08:49:55.2888734Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aftercheck/aftercheck
+2026-12-04T08:49:55.2930488Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T08:49:55.2967728Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T08:49:55.3256973Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T08:49:55.3294333Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T08:49:55.3582566Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T08:49:55.3643814Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T08:49:55.4029800Z Cleaning up orphan processes
+2026-12-04T08:49:55.4406514Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

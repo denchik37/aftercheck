@@ -1,0 +1,261 @@
+{
+  "label": "four-original-cases",
+  "source": {
+    "commit": "605f66881a5943be3421cd05993d93fed57492e8",
+    "tree": "3689d4488bbc1c982b169e5bdf13bd4514b838b1",
+    "workingTreeDirty": false
+  },
+  "matches": 50,
+  "files": {
+    "scripts/outcome-local-evm/compile.mjs": {
+      "expectedSha256": "0xeafcc0edf1079f350d596c10077afa876a4ba204ee5655a5ca5ebff7d7a54187",
+      "currentSha256": "eafcc0edf1079f350d596c10077afa876a4ba204ee5655a5ca5ebff7d7a54187",
+      "committedSha256": "eafcc0edf1079f350d596c10077afa876a4ba204ee5655a5ca5ebff7d7a54187"
+    },
+    "scripts/outcome-local-evm/contracts/ControlledAssets.sol": {
+      "expectedSha256": "0x117c3242edb811c6310285dab85ae86ca484cd2b15f83e300b2c68af2d55d3d5",
+      "currentSha256": "117c3242edb811c6310285dab85ae86ca484cd2b15f83e300b2c68af2d55d3d5",
+      "committedSha256": "117c3242edb811c6310285dab85ae86ca484cd2b15f83e300b2c68af2d55d3d5"
+    },
+    "scripts/outcome-local-evm/local-clock.mjs": {
+      "expectedSha256": "0x6f57a2836399d5770e03b6926442e2cbfdb6810d27fc060817befcdbbc93f674",
+      "currentSha256": "6f57a2836399d5770e03b6926442e2cbfdb6810d27fc060817befcdbbc93f674",
+      "committedSha256": "6f57a2836399d5770e03b6926442e2cbfdb6810d27fc060817befcdbbc93f674"
+    },
+    "scripts/outcome-local-evm/package-lock.json": {
+      "expectedSha256": "0x39bee4d087a8fc76acf06cbe0a534d6980af6eecb3aa042462ea73aced7de6a3",
+      "currentSha256": "39bee4d087a8fc76acf06cbe0a534d6980af6eecb3aa042462ea73aced7de6a3",
+      "committedSha256": "39bee4d087a8fc76acf06cbe0a534d6980af6eecb3aa042462ea73aced7de6a3"
+    },
+    "scripts/outcome-local-evm/package.json": {
+      "expectedSha256": "0xd372b08a61b3e5da82f9d2f04da0e39d918c94c8442cf08e67faa496e70096aa",
+      "currentSha256": "d372b08a61b3e5da82f9d2f04da0e39d918c94c8442cf08e67faa496e70096aa",
+      "committedSha256": "d372b08a61b3e5da82f9d2f04da0e39d918c94c8442cf08e67faa496e70096aa"
+    },
+    "scripts/outcome-local-evm/run.mjs": {
+      "expectedSha256": "0x757d0f9e4a3d750c8690cd9daa21b68b6991f887622d4d5d756881602a3ffead",
+      "currentSha256": "757d0f9e4a3d750c8690cd9daa21b68b6991f887622d4d5d756881602a3ffead",
+      "committedSha256": "757d0f9e4a3d750c8690cd9daa21b68b6991f887622d4d5d756881602a3ffead"
+    },
+    "scripts/outcome-local-evm/runtime-proof.mjs": {
+      "expectedSha256": "0x948848d974cf6dbf1e4b4324f7b2440f5129afefabbfb6c7d5abd9548228f03c",
+      "currentSha256": "948848d974cf6dbf1e4b4324f7b2440f5129afefabbfb6c7d5abd9548228f03c",
+      "committedSha256": "948848d974cf6dbf1e4b4324f7b2440f5129afefabbfb6c7d5abd9548228f03c"
+    },
+    "scripts/outcome-local-evm/setup.mjs": {
+      "expectedSha256": "0xbee1206924964335909fdfb83520bbae58c571d14398078ebcedbe47edab5e65",
+      "currentSha256": "bee1206924964335909fdfb83520bbae58c571d14398078ebcedbe47edab5e65",
+      "committedSha256": "bee1206924964335909fdfb83520bbae58c571d14398078ebcedbe47edab5e65"
+    },
+    "src/amounts.ts": {
+      "expectedSha256": "0x3e96687bf76db258e4edb037007e4aebb82c1fcdf5fd8f9d3f27f171f4954012",
+      "currentSha256": "3e96687bf76db258e4edb037007e4aebb82c1fcdf5fd8f9d3f27f171f4954012",
+      "committedSha256": "3e96687bf76db258e4edb037007e4aebb82c1fcdf5fd8f9d3f27f171f4954012"
+    },
+    "src/browser-engine.ts": {
+      "expectedSha256": "0xfccbf85cde9661380f3de86793ba3d1b95a92ef2b3cbd70961a2c2379a5577fd",
+      "currentSha256": "fccbf85cde9661380f3de86793ba3d1b95a92ef2b3cbd70961a2c2379a5577fd",
+      "committedSha256": "fccbf85cde9661380f3de86793ba3d1b95a92ef2b3cbd70961a2c2379a5577fd"
+    },
+    "src/browser-export.ts": {
+      "expectedSha256": "0x71159e154950506c884fc3ac41bd6eca18a1051e076975b5e90bbc98fcfc6097",
+      "currentSha256": "71159e154950506c884fc3ac41bd6eca18a1051e076975b5e90bbc98fcfc6097",
+      "committedSha256": "71159e154950506c884fc3ac41bd6eca18a1051e076975b5e90bbc98fcfc6097"
+    },
+    "src/browser-workspace.ts": {
+      "expectedSha256": "0xa6bd9a046807c49861241c157e20e129beba00cfa60dd944aa06c04a95cfbdd4",
+      "currentSha256": "a6bd9a046807c49861241c157e20e129beba00cfa60dd944aa06c04a95cfbdd4",
+      "committedSha256": "a6bd9a046807c49861241c157e20e129beba00cfa60dd944aa06c04a95cfbdd4"
+    },
+    "src/collect.ts": {
+      "expectedSha256": "0x94f9206513eed69af7907f664d24dd3a2136f5a0edaa761def53238d221ab363",
+      "currentSha256": "94f9206513eed69af7907f664d24dd3a2136f5a0edaa761def53238d221ab363",
+      "committedSha256": "94f9206513eed69af7907f664d24dd3a2136f5a0edaa761def53238d221ab363"
+    },
+    "src/corroboration.ts": {
+      "expectedSha256": "0x0b857ea27eac87f7c235ac38e6e4e9e261e3407f4b69fc4a22e62ef4191cc0d3",
+      "currentSha256": "0b857ea27eac87f7c235ac38e6e4e9e261e3407f4b69fc4a22e62ef4191cc0d3",
+      "committedSha256": "0b857ea27eac87f7c235ac38e6e4e9e261e3407f4b69fc4a22e62ef4191cc0d3"
+    },
+    "src/evaluate.ts": {
+      "expectedSha256": "0xf025baac2fee8cb30068f2cbf0d84636e214172d9909aa12fbbe73968c495ef0",
+      "currentSha256": "f025baac2fee8cb30068f2cbf0d84636e214172d9909aa12fbbe73968c495ef0",
+      "committedSha256": "f025baac2fee8cb30068f2cbf0d84636e214172d9909aa12fbbe73968c495ef0"
+    },
+    "src/evidence-core.ts": {
+      "expectedSha256": "0xe33548d04f8780afc0f6c4865adeb6773d19c4c2b93b6046040e9edf8959e7a1",
+      "currentSha256": "e33548d04f8780afc0f6c4865adeb6773d19c4c2b93b6046040e9edf8959e7a1",
+      "committedSha256": "e33548d04f8780afc0f6c4865adeb6773d19c4c2b93b6046040e9edf8959e7a1"
+    },
+    "src/evidence.ts": {
+      "expectedSha256": "0xf097ed536873cbe63d4a8d7eee85672f9d3d592d8855eaeb669eb2c41d944013",
+      "currentSha256": "f097ed536873cbe63d4a8d7eee85672f9d3d592d8855eaeb669eb2c41d944013",
+      "committedSha256": "f097ed536873cbe63d4a8d7eee85672f9d3d592d8855eaeb669eb2c41d944013"
+    },
+    "src/inspect.ts": {
+      "expectedSha256": "0x25c3ab203ecd25355f504ce1045cd4d6d4e1824cf686f983cbca8d0681ff850c",
+      "currentSha256": "25c3ab203ecd25355f504ce1045cd4d6d4e1824cf686f983cbca8d0681ff850c",
+      "committedSha256": "25c3ab203ecd25355f504ce1045cd4d6d4e1824cf686f983cbca8d0681ff850c"
+    },
+    "src/io.ts": {
+      "expectedSha256": "0xbdccbaf8b5ba0f070f2ba2b6ea869629d49857027f8d919c7cea7975affcac5a",
+      "currentSha256": "bdccbaf8b5ba0f070f2ba2b6ea869629d49857027f8d919c7cea7975affcac5a",
+      "committedSha256": "bdccbaf8b5ba0f070f2ba2b6ea869629d49857027f8d919c7cea7975affcac5a"
+    },
+    "src/json-codec.ts": {
+      "expectedSha256": "0xc385f8024f444fe9af1a32463fe886c809d5aad63dc8c170b69608dc0f322638",
+      "currentSha256": "c385f8024f444fe9af1a32463fe886c809d5aad63dc8c170b69608dc0f322638",
+      "committedSha256": "c385f8024f444fe9af1a32463fe886c809d5aad63dc8c170b69608dc0f322638"
+    },
+    "src/json.ts": {
+      "expectedSha256": "0xc020ea609481a77db4a1551bb9c52f72ab322c8cbaa3f150589411a8bc79c3a3",
+      "currentSha256": "c020ea609481a77db4a1551bb9c52f72ab322c8cbaa3f150589411a8bc79c3a3",
+      "committedSha256": "c020ea609481a77db4a1551bb9c52f72ab322c8cbaa3f150589411a8bc79c3a3"
+    },
+    "src/outcome-action-ports.ts": {
+      "expectedSha256": "0x4049b3586f87c0ae6eaee6bd5ac3c1a64fc4c69bffa43738ad2c3d0bbeb2c120",
+      "currentSha256": "4049b3586f87c0ae6eaee6bd5ac3c1a64fc4c69bffa43738ad2c3d0bbeb2c120",
+      "committedSha256": "4049b3586f87c0ae6eaee6bd5ac3c1a64fc4c69bffa43738ad2c3d0bbeb2c120"
+    },
+    "src/outcome-agent.ts": {
+      "expectedSha256": "0x0be0aa0c7f8404fd3bb11e4b5faa9b1dc58b874d1169e7ca0a9fadc585d7f687",
+      "currentSha256": "0be0aa0c7f8404fd3bb11e4b5faa9b1dc58b874d1169e7ca0a9fadc585d7f687",
+      "committedSha256": "0be0aa0c7f8404fd3bb11e4b5faa9b1dc58b874d1169e7ca0a9fadc585d7f687"
+    },
+    "src/outcome-api-json.ts": {
+      "expectedSha256": "0x1dd2ef0db290b47de9ce92a6d8ba14aa2849497fe71bf0235135ee8df563eeef",
+      "currentSha256": "1dd2ef0db290b47de9ce92a6d8ba14aa2849497fe71bf0235135ee8df563eeef",
+      "committedSha256": "1dd2ef0db290b47de9ce92a6d8ba14aa2849497fe71bf0235135ee8df563eeef"
+    },
+    "src/outcome-collect.ts": {
+      "expectedSha256": "0xcab6923d87f76f2d3e64d9e4bfd5f547d8f56e29ada56348434803dc8a30c034",
+      "currentSha256": "cab6923d87f76f2d3e64d9e4bfd5f547d8f56e29ada56348434803dc8a30c034",
+      "committedSha256": "cab6923d87f76f2d3e64d9e4bfd5f547d8f56e29ada56348434803dc8a30c034"
+    },
+    "src/outcome-contracts.ts": {
+      "expectedSha256": "0xcd4bc21a2e5dfe66851398ff5eee412f6a82db4f534639875961f16849760bd2",
+      "currentSha256": "cd4bc21a2e5dfe66851398ff5eee412f6a82db4f534639875961f16849760bd2",
+      "committedSha256": "cd4bc21a2e5dfe66851398ff5eee412f6a82db4f534639875961f16849760bd2"
+    },
+    "src/outcome-deployments.ts": {
+      "expectedSha256": "0x6c750b5f1fdfc71d4108ad85b8c2c801f4032489c6acf303810a8161de3ee0ee",
+      "currentSha256": "6c750b5f1fdfc71d4108ad85b8c2c801f4032489c6acf303810a8161de3ee0ee",
+      "committedSha256": "6c750b5f1fdfc71d4108ad85b8c2c801f4032489c6acf303810a8161de3ee0ee"
+    },
+    "src/outcome-engine.ts": {
+      "expectedSha256": "0xc2de6f20ebe3fcbe1292dc7a33b3c7283c9c6a4dbc85161476b96881944bb7bf",
+      "currentSha256": "c2de6f20ebe3fcbe1292dc7a33b3c7283c9c6a4dbc85161476b96881944bb7bf",
+      "committedSha256": "c2de6f20ebe3fcbe1292dc7a33b3c7283c9c6a4dbc85161476b96881944bb7bf"
+    },
+    "src/outcome-feedback.ts": {
+      "expectedSha256": "0xcaaf0c207dfd28a3044ffb1dc34adcbb64676d2d222fcb912b75fe6669c22d4b",
+      "currentSha256": "caaf0c207dfd28a3044ffb1dc34adcbb64676d2d222fcb912b75fe6669c22d4b",
+      "committedSha256": "caaf0c207dfd28a3044ffb1dc34adcbb64676d2d222fcb912b75fe6669c22d4b"
+    },
+    "src/outcome-journal-file.ts": {
+      "expectedSha256": "0x1bc7b6418aaa535a133070941c019e56afc803f06a813bb7c3741731326a73d4",
+      "currentSha256": "1bc7b6418aaa535a133070941c019e56afc803f06a813bb7c3741731326a73d4",
+      "committedSha256": "1bc7b6418aaa535a133070941c019e56afc803f06a813bb7c3741731326a73d4"
+    },
+    "src/outcome-lineage.ts": {
+      "expectedSha256": "0x4fc300bdf98fe248e0ad46b9d9541ac22a89c802fe839e8f7d7e82a4eb2f0aa0",
+      "currentSha256": "4fc300bdf98fe248e0ad46b9d9541ac22a89c802fe839e8f7d7e82a4eb2f0aa0",
+      "committedSha256": "4fc300bdf98fe248e0ad46b9d9541ac22a89c802fe839e8f7d7e82a4eb2f0aa0"
+    },
+    "src/outcome-package.ts": {
+      "expectedSha256": "0x624543ceaa0659c9e0d0dc40f90bab58b2f1c2a2de316b419d172c07528ef385",
+      "currentSha256": "624543ceaa0659c9e0d0dc40f90bab58b2f1c2a2de316b419d172c07528ef385",
+      "committedSha256": "624543ceaa0659c9e0d0dc40f90bab58b2f1c2a2de316b419d172c07528ef385"
+    },
+    "src/outcome-preflight-state.ts": {
+      "expectedSha256": "0xfe87a93210e4b6ecf473cd15d0cf10fc5cd8c7545fe02617bf635641d842deae",
+      "currentSha256": "fe87a93210e4b6ecf473cd15d0cf10fc5cd8c7545fe02617bf635641d842deae",
+      "committedSha256": "fe87a93210e4b6ecf473cd15d0cf10fc5cd8c7545fe02617bf635641d842deae"
+    },
+    "src/outcome-quote.ts": {
+      "expectedSha256": "0xdfeac822c6a679d164eeb2735337b88030c5236d3a524ee96a73aceff3ad00c1",
+      "currentSha256": "dfeac822c6a679d164eeb2735337b88030c5236d3a524ee96a73aceff3ad00c1",
+      "committedSha256": "dfeac822c6a679d164eeb2735337b88030c5236d3a524ee96a73aceff3ad00c1"
+    },
+    "src/outcome-reconcile.ts": {
+      "expectedSha256": "0x80365f064ecb72625f56c2515ac287d5c81db6bb7839fab5c3cbc9f93b022faf",
+      "currentSha256": "80365f064ecb72625f56c2515ac287d5c81db6bb7839fab5c3cbc9f93b022faf",
+      "committedSha256": "80365f064ecb72625f56c2515ac287d5c81db6bb7839fab5c3cbc9f93b022faf"
+    },
+    "src/outcome-request-budget.ts": {
+      "expectedSha256": "0x4f1c773a7d6a2be58ff2292ddbabbffba0dbc776e26944adb70c0147547b1a5e",
+      "currentSha256": "4f1c773a7d6a2be58ff2292ddbabbffba0dbc776e26944adb70c0147547b1a5e",
+      "committedSha256": "4f1c773a7d6a2be58ff2292ddbabbffba0dbc776e26944adb70c0147547b1a5e"
+    },
+    "src/outcome-router.ts": {
+      "expectedSha256": "0x025792b254084be3b486152f5a4b2c3114e62ded068f724af8c42e2e35deea6e",
+      "currentSha256": "025792b254084be3b486152f5a4b2c3114e62ded068f724af8c42e2e35deea6e",
+      "committedSha256": "025792b254084be3b486152f5a4b2c3114e62ded068f724af8c42e2e35deea6e"
+    },
+    "src/outcome-testnet.ts": {
+      "expectedSha256": "0x2b284985bafbb76eae17b86ccbf425bae3d91aa8334bdb9aa0e93e001441258c",
+      "currentSha256": "2b284985bafbb76eae17b86ccbf425bae3d91aa8334bdb9aa0e93e001441258c",
+      "committedSha256": "2b284985bafbb76eae17b86ccbf425bae3d91aa8334bdb9aa0e93e001441258c"
+    },
+    "src/outcome-token-boundary.ts": {
+      "expectedSha256": "0x7b2d70e0c3f5e31f17815cf0f245aac8c65a0071d8ec4f6aee8d9745a3262fe8",
+      "currentSha256": "7b2d70e0c3f5e31f17815cf0f245aac8c65a0071d8ec4f6aee8d9745a3262fe8",
+      "committedSha256": "7b2d70e0c3f5e31f17815cf0f245aac8c65a0071d8ec4f6aee8d9745a3262fe8"
+    },
+    "src/outcome-trading-api.ts": {
+      "expectedSha256": "0xfd30de9b70df3a10966a1794d6271615bb02cc69eb0a22210f0f648a5f264631",
+      "currentSha256": "fd30de9b70df3a10966a1794d6271615bb02cc69eb0a22210f0f648a5f264631",
+      "committedSha256": "fd30de9b70df3a10966a1794d6271615bb02cc69eb0a22210f0f648a5f264631"
+    },
+    "src/outcome-workspace.ts": {
+      "expectedSha256": "0xd963be5112dcf390edcf0636b87bfe13b627fcca6d662552866a953149a42903",
+      "currentSha256": "d963be5112dcf390edcf0636b87bfe13b627fcca6d662552866a953149a42903",
+      "committedSha256": "d963be5112dcf390edcf0636b87bfe13b627fcca6d662552866a953149a42903"
+    },
+    "src/output.ts": {
+      "expectedSha256": "0xcab1a833df8c95fdd7f9e9edc199740b5eca7a2542030cbe30c00d976ffdf8bf",
+      "currentSha256": "cab1a833df8c95fdd7f9e9edc199740b5eca7a2542030cbe30c00d976ffdf8bf",
+      "committedSha256": "cab1a833df8c95fdd7f9e9edc199740b5eca7a2542030cbe30c00d976ffdf8bf"
+    },
+    "src/policy.ts": {
+      "expectedSha256": "0x7a54c54fc10dcd3da9856b09e29b91d0969fddb4e529c4e93b4e959e31dfdd3e",
+      "currentSha256": "7a54c54fc10dcd3da9856b09e29b91d0969fddb4e529c4e93b4e959e31dfdd3e",
+      "committedSha256": "7a54c54fc10dcd3da9856b09e29b91d0969fddb4e529c4e93b4e959e31dfdd3e"
+    },
+    "src/report.ts": {
+      "expectedSha256": "0x4020059f4eb0d9697c6931551cf1c37c4ffd9928ff44ae09d88642044e768311",
+      "currentSha256": "4020059f4eb0d9697c6931551cf1c37c4ffd9928ff44ae09d88642044e768311",
+      "committedSha256": "4020059f4eb0d9697c6931551cf1c37c4ffd9928ff44ae09d88642044e768311"
+    },
+    "src/rpc.ts": {
+      "expectedSha256": "0xfb59b26dad316a1d432babd4d2711b0232d7615b2cdb7d421d40912da581e3de",
+      "currentSha256": "fb59b26dad316a1d432babd4d2711b0232d7615b2cdb7d421d40912da581e3de",
+      "committedSha256": "fb59b26dad316a1d432babd4d2711b0232d7615b2cdb7d421d40912da581e3de"
+    },
+    "src/token-precision.ts": {
+      "expectedSha256": "0x9e84d2dc85ff6f9ae05d5bf393360c7f3af5004e17b3075bed68cd6477207ff9",
+      "currentSha256": "9e84d2dc85ff6f9ae05d5bf393360c7f3af5004e17b3075bed68cd6477207ff9",
+      "committedSha256": "9e84d2dc85ff6f9ae05d5bf393360c7f3af5004e17b3075bed68cd6477207ff9"
+    },
+    "src/uniswap.ts": {
+      "expectedSha256": "0xbc1bb8380ffe04fa9a803a7dc864c2e9ee348d04db1c7b7d487a5a26aa3dfc3a",
+      "currentSha256": "bc1bb8380ffe04fa9a803a7dc864c2e9ee348d04db1c7b7d487a5a26aa3dfc3a",
+      "committedSha256": "bc1bb8380ffe04fa9a803a7dc864c2e9ee348d04db1c7b7d487a5a26aa3dfc3a"
+    },
+    "src/values.ts": {
+      "expectedSha256": "0xb45927d058520466b80879727cd119878ea3e4be7e7f3e9f60d59e696fb6fd0a",
+      "currentSha256": "b45927d058520466b80879727cd119878ea3e4be7e7f3e9f60d59e696fb6fd0a",
+      "committedSha256": "b45927d058520466b80879727cd119878ea3e4be7e7f3e9f60d59e696fb6fd0a"
+    },
+    "src/verify-core.ts": {
+      "expectedSha256": "0xcda9fce2176f1a6b4690cf3d7cae7cddd2a4f264a7dbd1caf7744fcc65a5bf8d",
+      "currentSha256": "cda9fce2176f1a6b4690cf3d7cae7cddd2a4f264a7dbd1caf7744fcc65a5bf8d",
+      "committedSha256": "cda9fce2176f1a6b4690cf3d7cae7cddd2a4f264a7dbd1caf7744fcc65a5bf8d"
+    },
+    "src/verify.ts": {
+      "expectedSha256": "0xb8188051625910fcad45e3a1b686ee7b46eb5343354fcc4716c60de270e87619",
+      "currentSha256": "b8188051625910fcad45e3a1b686ee7b46eb5343354fcc4716c60de270e87619",
+      "committedSha256": "b8188051625910fcad45e3a1b686ee7b46eb5343354fcc4716c60de270e87619"
+    }
+  }
+}

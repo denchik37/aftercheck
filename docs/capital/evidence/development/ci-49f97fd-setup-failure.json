@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "aftercheck.capital-development-failure.v1",
+  "classification": "ACTUAL_LOCAL_EVM_SETUP_FAILURE",
+  "sourceRevision": "49f97fd2dcf177af80771cf7eec183bc731bed99",
+  "sourceTree": "14f398bde4d1590be741dcc5b19179509c8ddfe5",
+  "workflowRun": "https://github.com/denchik37/aftercheck/actions/runs/47331155639",
+  "jobId": "145036098867",
+  "failedStep": "Coordinate independent local agents, execute and reconcile actual capital",
+  "failedOperation": "Initial disposable V3 liquidity seed, before any agent reservation",
+  "receipt": {
+    "transactionHash": "0xcb200fbeb9bd00105be34e3eb498f0528c340c8c6722bfeffe7e3792a0bc7769",
+    "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+    "blockNumber": "12",
+    "blockHash": "0x602125a8ffd9d919efec391251b94e317b3bcc02a2f036ef69df5eefecf4b70e",
+    "status": "0",
+    "gasUsed": "344256",
+    "logs": []
+  },
+  "sameHeadOtherResults": {
+    "pushNodeAndBrowser": "SUCCESS",
+    "earlierF1ControlledSteps": "SUCCESS",
+    "pullRequestVerify": "https://github.com/denchik37/aftercheck/actions/runs/47331163094",
+    "pullRequestVerifyConclusion": "SUCCESS",
+    "independentCleanLocalDemonstration": "SUCCESS, retained separately with its own package identities"
+  },
+  "actualControlledReproduction": {
+    "test": "scripts/outcome-local-evm/capital-setup-gas.test.mjs",
+    "independentVariablesPinned": ["pre-mint state", "parent block", "calldata", "nonce", "fee caps", "base fee"],
+    "sameTimestamp": {"gasLimit": "348936", "status": "1", "gasUsed": "319857"},
+    "nextSecondSameSignedTransaction": {"gasLimit": "348936", "status": "0", "gasUsed": "344256", "nestedPoolTraceError": "out of gas"},
+    "nextSecondBoundedSetupControl": {"gasLimit": "1000000", "status": "1", "gasUsed": "324256"},
+    "additionalTimestampGas": "4399",
+    "sameUnpaddedTransactionHashAsFailedCi": true
+  },
+  "correction": "Bound only the disposable liquidity setup transaction to 1000000 gas and add the actual three-branch regression to CI. Do not retry failed operations or change verifier/coordinator semantics.",
+  "causalityLimit": "The original CI log retained the failed receipt but no execution trace. The actual local trace proves the reproduced mechanism and matches the original transaction and failed gas usage; original CI causality is consistent, not independently traced.",
+  "publicRpcRequests": 0,
+  "publicTradingApiRequests": 0,
+  "executionAuthorized": false
+}

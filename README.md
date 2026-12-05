@@ -1,6 +1,140 @@
 # Aftercheck
 
-**Experimental, read-only financial verification for a supported Uniswap swap.** Aftercheck compares retained transaction evidence with a user-supplied retrospective policy. The shared browser/Node engine validates the evidence, reconciles the supported receipt and produces exact, reproducible PASS / VIOLATION / UNKNOWN findings. It is not audited and does not establish safety for real funds.
+**Experimental, read-only financial verification for supported Uniswap swaps.** Aftercheck connects financial instructions with observed execution and produces exact, reproducible PASS / VIOLATION / UNKNOWN findings. The shared browser/Node engine supports a historical transaction inspector and a separately versioned prospective operation workflow. It is not audited and does not establish safety for real funds.
+
+**Integrated local release — 4 December 2026:** [source, CI, financial acceptance and running instructions](docs/releases/INTEGRATED_RELEASE_2026-12-04.md). All four feature PRs are merged; Control Tower runs locally on the integrated main.
+
+## Product entry points
+
+| Component | Use it for | Start here |
+| --- | --- | --- |
+| Control Tower | Author a treasury mandate, coordinate three local strategies, observe external execution and replay downloads | [Install and run](docs/control-tower/README.md) · [Tomorrow Is Payday](docs/control-tower/DEMO.md) |
+| Outcome Contracts | Follow frozen intent, quote, exact preparation, binding and supported financial outcome | [Guide and CLI](docs/agentic/OUTCOME_CONTRACTS.md) · `/outcomes.html` in the local app |
+| Integration Conformance | Inspect profile compatibility, diagnostic changes and retained evidence | [Guide](docs/conformance/README.md) · `npm run demo:conformance` |
+| Capital Coordinator | Inspect persistent atomic holds, qualified snapshot settlement and historical accounting | [Guide](docs/capital/README.md) · `npm run demo:capital` after isolated setup |
+| Retrospective inspector | Evaluate retained transaction evidence against a supplied policy | [Local instructions](#run-locally) · `/inspector.html` in the local app |
+
+The operator application uses one local authoritative coordinator. Signing and
+broadcast remain in the separately invoked disposable executor. Historical
+public-chain captures, local execution and labeled synthetic cases keep their
+separate provenance; replay does not acquire current public data.
+
+## Control Tower — local operator application
+
+**Many agents. One treasury. One mandate.** The [Control Tower first-run guide](docs/control-tower/README.md)
+opens a real local treasury workspace over the existing F1, F2 and F3 interfaces.
+Author and activate obligations, run independent Clock/Echo/Tide clients, inspect
+their real proposals and holds, follow separately invoked disposable execution,
+reconcile its snapshot and replay the actual downloaded packages offline.
+
+The **Tomorrow Is Payday** demonstration uses qualified local TEST-IN / TEST-OUT
+assets, fictional obligations and genuine local Uniswap quotes/execution.
+The UI service has no signing or broadcast command. Initial setup, the app and
+the explicitly invoked local executor run as separate processes.
+
+[Click-through](docs/control-tower/DEMO.md) · [Acceptance](docs/control-tower/ACCEPTANCE.md) ·
+[Source/evidence](docs/control-tower/EVIDENCE.md) · [Security](docs/control-tower/SECURITY.md) ·
+[Integrated release PR #50](https://github.com/denchik37/aftercheck/pull/50).
+The supported application runs locally on Linux. Hosted deployment and public
+prospective execution remain separate release decisions.
+
+## Capital Coordinator
+
+The [Capital Coordinator guide](docs/capital/README.md) adds persistent SQLite
+commitments for independent cooperating agents on one shared capital lane.
+Clock, Echo and Tide use the existing F1 evaluator; the coordinator atomically
+admits compatible requests, retains uncertain exposure and closes an executed
+hold only when a qualified balance snapshot incorporates its effect.
+`npm run demo:capital` runs the local **Tomorrow Is Payday** scenario and a separate
+actual two-process oversubscription race after the documented isolated-tool setup.
+It exports both F1 and coordinator evidence for independent offline replay.
+This is cooperative advisory accounting, not custody or onchain spending
+enforcement. The dated F3 record remains separate from the newer Control Tower
+application acceptance linked above; public deployment remains unclaimed.
+
+[Source-bound acceptance and evidence](docs/capital/ACCEPTANCE_2026-12-04.md) ·
+[F4 API and event handoff](docs/capital/F4_HANDOFF.md) ·
+[Coordinator security boundary](docs/capital/SECURITY.md).
+
+## Integration Conformance — 4 December 2026
+
+The additive [F2 conformance workflow](docs/conformance/README.md) compares retained
+Uniswap observations with release-reviewed profiles and explains transport,
+acquisition, compatibility, changed invariants, freshness and evidence coverage.
+It reuses the F1 financial interpreter and preserves the original reports.
+
+```sh
+npm run conformance -- baseline
+npm run demo:conformance
+npm run conformance -- inspect path/to/outcome-package.json output/compatibility-review
+```
+
+Open the generated `compatibility.html` locally or replay its portable
+`conformance-package.json` independently. No network request is made by inspection,
+demo or replay. The isolated view leaves the existing browser workspace unchanged.
+The separately gated acquisition command requires a new bounded grant. The
+[later scoped amendment](docs/conformance/ACCEPTANCE_AMENDMENT_2026-12-04.md)
+records an earlier authorized genuine quote-only probe and portable replay:
+approval remained required, semantics UNKNOWN, comparison NOT_COMPARABLE and
+evidence PARTIAL. Its private capture is not shipped here. A compatible current
+prepared action and full G4 acceptance remain unestablished; no new acquisition
+grant or F2 deployment is implied.
+See [current F2 readiness](docs/conformance/READINESS.md),
+[acceptance](docs/conformance/ACCEPTANCE.md), and
+[F1/F3/F4 interfaces](docs/conformance/CONTRACT.md). Earlier dated checkpoints below
+retain their original scope and are not current request authorizations.
+
+## Outcome Contracts — product upgrade, 3 December 2026
+
+**Owner policy → Agent proposal → Quote → Exact prepared action → External execution → Verified outcome.**
+The new [Outcome Contracts guide](docs/agentic/OUTCOME_CONTRACTS.md) covers the browser
+journey, importable TypeScript interface, bounded Trading API client, local CLI,
+immutable instructions and complete offline packages.
+
+The working demonstration uses **four actual isolated local-EVM executions** with
+official Universal Router **2.1.2**, Permit2 and a V3 pool. It shows a matched PASS,
+a successful swap violating the owner's wider minimum, a changed-recipient
+execution mismatch, and a required reserve that remains UNKNOWN. Quotes in those
+examples are actual local QuoterV2 simulations.
+
+The [live qualification continuation](docs/agentic/LIVE_QUALIFICATION.md) now
+retains genuine Sepolia USDC→WETH Trading API responses, exact unsigned calldata,
+bounded PublicNode observations and independently reproduced public runtime
+identities. The explicit public v2 profile includes USDC proxy continuity and the
+observed quote-ID trailer; default SAFE sweep output remains unsupported.
+[Durable operation lineage](docs/agentic/LINEAGE.md) and an
+[owner-input preparation command](docs/agentic/TESTNET_PREPARATION.md) expose
+stable coordination interfaces. **The new feature has not been deployed.**
+The linked public feasibility records do not themselves establish an
+owner-controlled prospective public-testnet outcome.
+
+```bash
+npm ci --ignore-scripts
+npm run verify
+npm run demo:outcomes
+python3 -m http.server 8080 --bind 127.0.0.1 --directory web
+```
+
+Open `http://127.0.0.1:8080/outcomes.html` to **Evaluate an agent operation**, or
+`http://127.0.0.1:8080/inspector.html` to **Inspect a transaction**. PowerShell uses
+`npm.cmd` and `py`. Replay one complete package with:
+
+```bash
+npm run outcome -- replay examples/outcomes/accepted/outcome-package.json output/outcome-replay
+```
+
+The quote/collect commands use local environment credentials and never sign or
+broadcast. Advisory approval grants no execution authority. Required unverifiable
+constraints stay UNKNOWN; quote estimates do not replace observed results.
+
+[Current feature readiness](docs/agentic/READINESS.md) ·
+[Executed acceptance](docs/agentic/ACCEPTANCE.md) ·
+[Demo and Windows commands](docs/agentic/DEMO.md) ·
+[Trust boundaries](docs/agentic/SECURITY_AND_TRUST.md) ·
+[Official Uniswap source register](docs/agentic/UNISWAP_SOURCE_REGISTER.md).
+
+The records below describe the earlier historical workflow and event handoff;
+this independently dated upgrade does not change those submission claims.
 
 **ETHGlobal Mumbai submission handoff:** [final project copy, three partner evidence links and a concise 2:58 video cut plan](docs/ETHGLOBAL_SUBMISSION_HANDOFF.md). The local CRE simulator is verified; **the owner reports completing the ETHGlobal submission with its final video on 7 November 2026 IST**, and supplied the public [Aftercheck showcase link](https://ethglobal.com/showcase/aftercheck-ypb4t). The public page could not be independently fetched in this documentation update. **Owner-confirmed Hacker Dashboard cutoff is Saturday 7 November 2026, 09:00 IST**. Do not rely on a later date displayed in conflicting public guidance.
 
@@ -68,7 +202,7 @@ npm run cli -- verify output/capture/evidence.json <your-policy.json> output/rep
 
 Use dedicated output directories and check exit status. The managed output set is staged before replacement; a new collection removes earlier reports in that directory. Invalid input does not refresh earlier output.
 
-## Implemented Uniswap integration
+## Historical Uniswap integration
 
 The bounded profile supports **Ethereum Sepolia, chain 11155111**, direct Uniswap v3 **SwapRouter02 `exactInputSingle`**, zero native value and price limit, full exact input, and one factory-selected pool. Deployment addresses and ABI details are pinned in [PROTOCOL.md](docs/PROTOCOL.md).
 

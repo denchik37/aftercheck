@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "aftercheck.public-ci-clock-review.v1",
+  "originalSource": "fab9755140b3eba3a2681aeda60df4d269537b23",
+  "workflowRun": 47201462006,
+  "job": 144594382911,
+  "artifact": 15771363181,
+  "artifactUrl": "https://github.com/denchik37/aftercheck/actions/runs/47201462006/artifacts/15771363181",
+  "artifactBytes": 149870,
+  "artifactSha256": "9d23537446829d2ba29d449bd68e3a442792aca922f0dd4c92f87b469ced6c1f",
+  "originalFilesUnmodified": true,
+  "environment": "LOCAL_EVM",
+  "case": "accepted",
+  "actualOriginalResult": {
+    "execution": "SUCCEEDED",
+    "binding": "MATCH",
+    "support": "SUPPORTED",
+    "coverage": "CONFLICTED",
+    "verdict": "UNKNOWN",
+    "reasonCodes": [
+      "OUTCOME_EXECUTION_CHRONOLOGY_CONFLICT"
+    ]
+  },
+  "times": {
+    "policyCreatedAt": 1796331552,
+    "intentCreatedAt": 1796331552,
+    "quoteAcquiredAt": 1796331552,
+    "preparedAt": 1796331552,
+    "evidenceAcquiredAt": 1796331552,
+    "includedBlockTimestamp": 1796331551
+  },
+  "diagnosis": "The actual included block predates every frozen preparation timestamp by one second. The verifier correctly rejects this contradiction. The local harness assumed Anvil mining time and the host whole-second clock were aligned instead of scheduling the actual case block explicitly. The exact internal Anvil timer path was not instrumented.",
+  "repairScope": "Only local harness block scheduling; preserve real host instruction/acquisition times and every verifier condition. Explicit next-block timestamp must be at least frozen preparation and greater than parent, with a bounded real-host-clock wait before scheduling.",
+  "originalFileHashes": {
+    "cases/accepted/execution-evidence.json": "e3eb8016b84ac3985817b641c9b9bd927019364d4c83c956f92f5bf0193547f9",
+    "cases/accepted/experiment-before-send.json": "449d11d4d3d74ae5d6c6eceb7f7f46df7ee05cb2828dfa3bb158666f405711e7",
+    "cases/accepted/operation-before-quote.json": "b1e522730025f5045e57d0fdcdf44cc5eb1929914b66b52330cdf0202953cdf8",
+    "cases/accepted/outcome.json": "ae5aa6def1b90aae1b9d38fa5f3812c3e482a25192eb7b72233207c1ba5cf0cf",
+    "cases/accepted/preflight-before-send.json": "7ac31019f62c04f4517f339a36291599ae1befe335e58bc3fbd0ea3407232ea0",
+    "cases/accepted/preflight-state-before-send.json": "046cb2e07edc799936cde9ad72077f1c1bcbc7dd6a9e8e7bddedbf5beb68053f",
+    "cases/accepted/preflight-state-raw.json": "436f985adb33f29c82e36518f5e75544e1b014f0be81570c7b9cfd169565a30b",
+    "cases/accepted/prepared-before-send.json": "e31c278dec1f3a20718d9671bc83d880d329c3ca24dcdbb1be5c10699aef8386",
+    "cases/accepted/quote-before-send.json": "e79f927dc8d52bb2e1f9ce70d7dcbfedd7b2e778ec2a522e46b251d91021dd58",
+    "compiled/source-hashes.json": "ccb276f37b9642c128b474747b65bd9eefce0d8e729023281c3163360cff3dd6",
+    "controlled-run.log": "851264c1c3a25f5c2df2bf799bb701624ad788b257e19516fe00b380635f43b6",
+    "qualification.json": "f0799c0a7e7a42ebc8a9150804af42d84cb9d94a793022a666dd15d9df9abbd0",
+    "runtime-source-comparison.json": "f67380f2836cf97ee216548be86d3be4dcdff7939e48403d5569b04e7684a33a"
+  },
+  "publicApiRequestsInDiagnosis": 0,
+  "publicRpcRequestsInDiagnosis": 0,
+  "recordKind": "SANITIZED_DIAGNOSTIC_PROJECTION",
+  "recordedDate": "2026-12-03",
+  "correctedFunctionalSource": "4f599c40955634999b84d8f7b6e813e9a443b607",
+  "actualPostFixRegressionFile": "clock-regression-original/result.json",
+  "copyManifest": [
+    {
+      "path": "ci-original/operation-before-quote.json",
+      "originalArchivePath": "cases/accepted/operation-before-quote.json",
+      "bytes": 1779,
+      "sha256": "b1e522730025f5045e57d0fdcdf44cc5eb1929914b66b52330cdf0202953cdf8",
+      "copyMode": "UNCHANGED_ORIGINAL_BYTES"
+    },
+    {
+      "path": "ci-original/quote-before-send.json",
+      "originalArchivePath": "cases/accepted/quote-before-send.json",
+      "bytes": 3476,
+      "sha256": "e79f927dc8d52bb2e1f9ce70d7dcbfedd7b2e778ec2a522e46b251d91021dd58",
+      "copyMode": "UNCHANGED_ORIGINAL_BYTES"
+    },
+    {
+      "path": "ci-original/prepared-before-send.json",
+      "originalArchivePath": "cases/accepted/prepared-before-send.json",
+      "bytes": 2122,
+      "sha256": "e31c278dec1f3a20718d9671bc83d880d329c3ca24dcdbb1be5c10699aef8386",
+      "copyMode": "UNCHANGED_ORIGINAL_BYTES"
+    },
+    {
+      "path": "ci-original/execution-evidence.json",
+      "originalArchivePath": "cases/accepted/execution-evidence.json",
+      "bytes": 176638,
+      "sha256": "e3eb8016b84ac3985817b641c9b9bd927019364d4c83c956f92f5bf0193547f9",
+      "copyMode": "UNCHANGED_ORIGINAL_BYTES"
+    },
+    {
+      "path": "ci-original/outcome.json",
+      "originalArchivePath": "cases/accepted/outcome.json",
+      "bytes": 3149,
+      "sha256": "ae5aa6def1b90aae1b9d38fa5f3812c3e482a25192eb7b72233207c1ba5cf0cf",
+      "copyMode": "UNCHANGED_ORIGINAL_BYTES"
+    },
+    {
+      "path": "ci-original/qualification.json",
+      "originalArchivePath": "qualification.json",
+      "bytes": 1019,
+      "sha256": "f0799c0a7e7a42ebc8a9150804af42d84cb9d94a793022a666dd15d9df9abbd0",
+      "copyMode": "UNCHANGED_ORIGINAL_BYTES"
+    },
+    {
+      "path": "clock-regression-original/clock-aligned.json",
+      "originalLocalExperimentFile": "clock-aligned.json",
+      "bytes": 4015,
+      "sha256": "1097440cb5ba36ba5e9fa6f138dd0cfbed61a7a5a08d76252639881f28e4406c",
+      "copyMode": "UNCHANGED_ORIGINAL_BYTES"
+    },
+    {
+      "path": "clock-regression-original/clock-before-corrected-send.json",
+      "originalLocalExperimentFile": "clock-before-corrected-send.json",
+      "bytes": 401,
+      "sha256": "baf5048cae167b9d45e55f5655009b762da4defdc344e7bba83b9551f6bb7913",
+      "copyMode": "UNCHANGED_ORIGINAL_BYTES"
+    },
+    {
+      "path": "clock-regression-original/intentional-skew.json",
+      "originalLocalExperimentFile": "intentional-skew.json",
+      "bytes": 4019,
+      "sha256": "936dd9eeab3f2fd46695e1caff9c87f3d3167fda9a1cf534597a9b814124d30f",
+      "copyMode": "UNCHANGED_ORIGINAL_BYTES"
+    },
+    {
+      "path": "clock-regression-original/recorded-before-transactions.json",
+      "originalLocalExperimentFile": "recorded-before-transactions.json",
+      "bytes": 501,
+      "sha256": "df1ef96cdff4158833baf98a546be484255ac6f3c024b873893b418d6fbbd2b4",
+      "copyMode": "UNCHANGED_ORIGINAL_BYTES"
+    },
+    {
+      "path": "clock-regression-original/result.json",
+      "originalLocalExperimentFile": "result.json",
+      "bytes": 1154,
+      "sha256": "1d50afd52feb1219daef068cbeaa90191d8c160525d13ed5bbb13557d43ddf8a",
+      "copyMode": "UNCHANGED_ORIGINAL_BYTES"
+    }
+  ],
+  "replayScope": "The replay derives a registration association from the unchanged captured transaction hash because the failing job stopped before exporting its registration file. This is replay input, not a claim that the original registration artifact was retained. No financial record or timestamp is altered."
+}

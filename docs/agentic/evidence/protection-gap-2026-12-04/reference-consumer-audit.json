@@ -1,0 +1,20 @@
+{
+  "byteIdentical": true,
+  "consumedReasonCodes": [
+    "PROTECTION_GAP"
+  ],
+  "executionAuthority": "NONE",
+  "feedback": "reference-consumer/operation-feedback.json",
+  "feedbackSha256": "dd5b762b597dd47660a7f075e2d5290d24a8918339bf6419f1e63d1ef8644985",
+  "inputArchive": "dev-attempt-03.tar.xz",
+  "inputMember": "dev-attempt-03/capture/adverse-protection-gap/prospective-record-before-execution.json",
+  "inputSha256": "065841ee6108e277c694334d937146bdfc9c332d43c592efd17c74e682cb9b20",
+  "outputRecord": "reference-consumer/outcome-record.json",
+  "outputRecordSha256": "065841ee6108e277c694334d937146bdfc9c332d43c592efd17c74e682cb9b20",
+  "response": "reference-consumer/reference-response.json",
+  "responseSha256": "76e272ccd83ef6143fa64aebd85e72da5d4ed48b1d520676bfbbaf5ea3b23f06",
+  "schemaVersion": "aftercheck.reference-consumer-preservation.v1",
+  "scope": "Actual deterministic offline reference consumer over the genuine retained prospective record. No new acquisition, execution, policy edit, calldata edit or live freshness check.",
+  "sourceState": "CURRENT_DIRTY_11B_DEVELOPMENT_SOURCE",
+  "state": "WAIT_FOR_PROTECTED_PROPOSAL"
+}

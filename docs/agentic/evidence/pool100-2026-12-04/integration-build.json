@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "aftercheck.integration-build-record.v1",
+  "source": "7db5baf4a1e0b849db47131d0fbaa0f5f58af2fa",
+  "run": 47302019071,
+  "job": 144935641617,
+  "classification": "STAGED_SOURCE_WITH_ACTUALLY_GENERATED_ASSETS",
+  "tests": 652,
+  "passed": 652,
+  "failed": 0,
+  "skipped": 0,
+  "browserAssets": 25,
+  "browserBytes": 319363,
+  "browserSourceDigest": "6f0fd85fc9268ea1bd2ef06a0f28921856eae4ca64b57831ab8b000fd34f58c1",
+  "generatedFileSha256": {
+    "web/assets/browser-build.json": "558ff649ebc41a6fbe8612dbafd24e9d6246cb8a7602cdeed80b8a3f62d7995b",
+    "web/assets/outcome-deployments.js": "29261b9ae6ec508ae43105cafc9eaa7194462f7da3b9dc1717638b12a8b63aef",
+    "web/assets/outcome-feedback.js": "289312251637cae740ee2e874b674c5aad370e3461913f198d993e887997bf1f",
+    "web/assets/outcome-preflight-state.js": "61062db225c21e47d03194e611e5b7c6dc4e4a66521878be7e86126d3f6ec3ec",
+    "web/assets/outcome-reconcile.js": "b936ceda32a54e1ab2fc0aac2ae76524def21e8c7119048d98e6b27621ce5090",
+    "web/assets/outcome-token-boundary.js": "14df093a1efe1cd166aff21ea69f7a234d96a5f81a9b784a9464f4beaec54a15"
+  },
+  "originalStandardVerify": {
+    "run": 47302019026,
+    "job": 144935642202,
+    "conclusion": "failure",
+    "cause": "checked-in browser outputs stale before generated outputs were published"
+  },
+  "networkAcquisitionRequests": 0,
+  "executionAuthority": "NONE"
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "aftercheck.postcapture-audit-notes.v1",
+  "source": {
+    "commit": "605f66881a5943be3421cd05993d93fed57492e8",
+    "tree": "3689d4488bbc1c982b169e5bdf13bd4514b838b1",
+    "workingTreeDirty": false
+  },
+  "failures": [
+    {
+      "attempt": 1,
+      "script": "postcapture-verify.mjs",
+      "log": "postcapture.log",
+      "record": "postcapture-failure.json",
+      "scope": "Independent audit comparator, before package assembly.",
+      "diagnosis": "The original four-case source hashes include a 0x prefix; the audit initially compared them to bare SHA256 hex. Strict representation normalization retained the same 32-byte digest."
+    },
+    {
+      "attempt": 2,
+      "script": "postcapture-verify-v2.mjs",
+      "log": "postcapture-v2.log",
+      "record": "postcapture-failure-v2.json",
+      "scope": "Independent audit inventory lookup, after all financial and consumer checks succeeded.",
+      "diagnosis": "The development preservation inventory is external and is not included in the clean functional source commit. The completion step uses the original external inventory and independently checks baseline Git blobs."
+    }
+  ],
+  "originalFailureFilesRetained": true,
+  "remediationScope": "Only external audit tooling and inventory location; no financial source, capture, historical report or original fixture was modified."
+}

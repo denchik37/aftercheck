@@ -1,0 +1,293 @@
+{
+  "schemaVersion": "aftercheck.f4-clean-runtime-summary.v1",
+  "sourceRevision": "2ae2ef4031c45c04772c6a4b12a421c44fdf5b3c",
+  "sourceTree": "f1d3f632d5da2974ac5ed0c8930b203a01ab4f3a",
+  "status": "ALL_RUNTIME_GATES_PASSED",
+  "sourceCleanBefore": true,
+  "sourceCleanAfter": true,
+  "freshInstallAndCompile": true,
+  "dependenciesOrOutputCopied": false,
+  "nodeVersion": "v24.22.3",
+  "npmVersion": "11.19.1",
+  "anvilVersion": "anvil Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)\nBuild Profile: dist",
+  "steps": [
+    {
+      "name": "root-install",
+      "exitCode": 0,
+      "durationSeconds": 0.666,
+      "log": "00-root-install.log",
+      "testCounts": {}
+    },
+    {
+      "name": "evm-install",
+      "exitCode": 0,
+      "durationSeconds": 2.021,
+      "log": "01-evm-install.log",
+      "testCounts": {}
+    },
+    {
+      "name": "setup",
+      "exitCode": 0,
+      "durationSeconds": 79.757,
+      "log": "02-setup.log",
+      "testCounts": {}
+    },
+    {
+      "name": "compile",
+      "exitCode": 0,
+      "durationSeconds": 37.108,
+      "log": "03-compile.log",
+      "testCounts": {}
+    },
+    {
+      "name": "compile-public-permit2",
+      "exitCode": 0,
+      "durationSeconds": 44.338,
+      "log": "04-compile-public-permit2.log",
+      "testCounts": {}
+    },
+    {
+      "name": "compile-public-signature",
+      "exitCode": 0,
+      "durationSeconds": 2.328,
+      "log": "05-compile-public-signature.log",
+      "testCounts": {}
+    },
+    {
+      "name": "runtime-source-proofs",
+      "exitCode": 0,
+      "durationSeconds": 0.468,
+      "log": "06-runtime-source-proofs.log",
+      "testCounts": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "local-clock",
+      "exitCode": 0,
+      "durationSeconds": 6.13,
+      "log": "07-local-clock.log",
+      "testCounts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "capital-setup-gas",
+      "exitCode": 0,
+      "durationSeconds": 7.435,
+      "log": "08-capital-setup-gas.log",
+      "testCounts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "four-operations",
+      "exitCode": 0,
+      "durationSeconds": 11.281,
+      "log": "09-four-operations.log",
+      "testCounts": {}
+    },
+    {
+      "name": "protection-gap",
+      "exitCode": 0,
+      "durationSeconds": 10.662,
+      "log": "10-protection-gap.log",
+      "testCounts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "metadata-suffix",
+      "exitCode": 0,
+      "durationSeconds": 6.894,
+      "log": "11-metadata-suffix.log",
+      "testCounts": {}
+    },
+    {
+      "name": "shared-capital",
+      "exitCode": 0,
+      "durationSeconds": 44.052,
+      "log": "12-shared-capital.log",
+      "testCounts": {}
+    },
+    {
+      "name": "control-tower",
+      "exitCode": 0,
+      "durationSeconds": 121.712,
+      "log": "13-control-tower.log",
+      "testCounts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "originalFourOperations": [
+    {
+      "name": "accepted",
+      "path": "scripts/outcome-local-evm/output/cases/accepted/outcome.json",
+      "verdict": "PASS",
+      "binding": "MATCH",
+      "execution": "SUCCEEDED"
+    },
+    {
+      "name": "execution-mismatch",
+      "path": "scripts/outcome-local-evm/output/cases/execution-mismatch/outcome.json",
+      "verdict": "UNKNOWN",
+      "binding": "MISMATCH",
+      "execution": "SUCCEEDED"
+    },
+    {
+      "name": "policy-violation",
+      "path": "scripts/outcome-local-evm/output/cases/policy-violation/outcome.json",
+      "verdict": "VIOLATION",
+      "binding": "MATCH",
+      "execution": "SUCCEEDED"
+    },
+    {
+      "name": "reserve-unknown",
+      "path": "scripts/outcome-local-evm/output/cases/reserve-unknown/outcome.json",
+      "verdict": "UNKNOWN",
+      "binding": "MATCH",
+      "execution": "SUCCEEDED"
+    }
+  ],
+  "sharedCapital": [
+    {
+      "scenario": "tomorrow-is-payday",
+      "clients": [
+        {
+          "actorId": "clock",
+          "pid": 766,
+          "decision": "ACCEPTED",
+          "reasonCode": "CAPITAL_HELD"
+        },
+        {
+          "actorId": "echo",
+          "pid": 778,
+          "decision": "DENIED",
+          "reasonCode": "INSUFFICIENT_CAPITAL"
+        },
+        {
+          "actorId": "tide",
+          "pid": 790,
+          "decision": "ACCEPTED",
+          "reasonCode": "CAPITAL_HELD"
+        }
+      ],
+      "finalRaw": {
+        "balanceRaw": "600000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "outstandingRaw": "200000000000000000000000",
+        "advisoryAvailableRaw": "0",
+        "deficitRaw": "0"
+      },
+      "packageDigest": "0x68efcf117167fb3ef94aa879129720c5a548e607b19465b29381ebf1102c32b1",
+      "offlineReplay": "REPRODUCED",
+      "operationOfflineReplay": "REPRODUCED"
+    },
+    {
+      "scenario": "independent-race-100",
+      "clients": [
+        {
+          "actorId": "clock",
+          "pid": 844,
+          "decision": "DENIED",
+          "reasonCode": "INSUFFICIENT_CAPITAL"
+        },
+        {
+          "actorId": "echo",
+          "pid": 845,
+          "decision": "ACCEPTED",
+          "reasonCode": "CAPITAL_HELD"
+        }
+      ],
+      "finalRaw": {
+        "balanceRaw": "60000000000000000000",
+        "reserveFloorRaw": "40000000000000000000",
+        "outstandingRaw": "0",
+        "advisoryAvailableRaw": "20000000000000000000",
+        "deficitRaw": "0"
+      },
+      "packageDigest": "0xe33454f8a2554986d8836b65407769d1c276a1c42d413dbc1cd05857df2ae9f4",
+      "offlineReplay": "REPRODUCED",
+      "operationOfflineReplay": "REPRODUCED"
+    }
+  ],
+  "controlTower": {
+    "status": "VERIFIED_CONTROLLED",
+    "finalRaw": {
+      "balanceRaw": "600000000000000000000000",
+      "reserveFloorRaw": "400000000000000000000000",
+      "outstandingRaw": "200000000000000000000000",
+      "advisoryAvailableRaw": "0",
+      "deficitRaw": "0"
+    },
+    "gapRaw": {
+      "quotedOutput": "398784096490231969549054",
+      "ownerMinimum": "396000000000000000000000",
+      "effectiveEncodedMinimum": "388000000000000000000000",
+      "protectionGap": "8000000000000000000000",
+      "observedOutput": null
+    },
+    "capitalPackageDigest": "0x86adb96e701b11e57b3bb9e0cdca913d548c7518efec26050bb76bb959406916",
+    "capitalReplay": "REPRODUCED",
+    "operationReplay": "REPRODUCED",
+    "evidenceDirectory": "output/tower-runtime-nJB4Qw/evidence"
+  },
+  "pendingRecovery": {
+    "status": "VERIFIED_CONTROLLED",
+    "pendingState": "PENDING",
+    "includedState": "SETTLED_AWAITING_SNAPSHOT",
+    "registrationCount": 1,
+    "sameOriginalHandoffReferenceRetained": true,
+    "pendingObservationAppendedNewHead": true,
+    "finalRaw": {
+      "balanceRaw": "600000000000000000000000",
+      "reserveFloorRaw": "400000000000000000000000",
+      "outstandingRaw": "0",
+      "advisoryAvailableRaw": "200000000000000000000000",
+      "deficitRaw": "0"
+    },
+    "replay": "REPRODUCED",
+    "capitalPackageDigest": "0x264a7807c5345144013531c32f7233010bff5dcdb29a69cca5e19a52f394af04",
+    "evidenceDirectory": "output/tower-pending-DNHRA2/evidence"
+  },
+  "operatorApplication": {
+    "status": "VERIFIED_CONTROLLED",
+    "selectedActors": [
+      "clock",
+      "tide"
+    ],
+    "executionRequests": 0,
+    "evidenceFile": "output/tower-app-RYvoc4/app-acceptance.json"
+  },
+  "publicationScan": {
+    "status": "NO_SECRET_MATCHES_IN_SELECTED_ARTIFACTS",
+    "selectedFileCount": 281,
+    "selectedBytes": 20507048,
+    "credentialValuesComparedInMemory": 23,
+    "findings": [],
+    "manifest": "artifact-scan.json"
+  },
+  "publicRpcRequests": 0,
+  "publicTradingApiRequests": 0,
+  "limitations": [
+    "Actual disposable local EVM observations and controlled synthetic failure cases; no public-chain execution or hosted deployment.",
+    "Browser, general Node verification, CI and visual review are separately qualified; this file records the clean local EVM gate.",
+    "A clean exact-credential/content scan is not an absolute confidentiality or provenance proof."
+  ]
+}

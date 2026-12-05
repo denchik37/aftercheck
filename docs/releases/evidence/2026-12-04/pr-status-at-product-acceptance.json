@@ -1,0 +1,57 @@
+[
+  {
+    "pr": 47,
+    "title": "Qualify Outcome Contracts for Uniswap 2.1.2 with bounded live evidence",
+    "state": "closed",
+    "merged": true,
+    "mergeSha": "5197af8ba16c7d783fbf67344766b78206e861df",
+    "mergedAt": "2026-12-04T19:19:05Z",
+    "baseBranch": "main",
+    "headBranch": "feat/outcome-contracts",
+    "headSha": "3eb95d47f71ef6f4ef5b2f0300c999b2861d3b40"
+  },
+  {
+    "pr": 49,
+    "title": "Add replayable integration conformance and bounded on-demand probes",
+    "state": "closed",
+    "merged": true,
+    "mergeSha": "29acb65c51763512a62e0fde419bde7ade2a2022",
+    "mergedAt": "2026-12-04T19:29:06Z",
+    "baseBranch": "main",
+    "headBranch": "feat/integration-conformance-monitor",
+    "headSha": "a6acf7de58bc104732b021d47c5dda49581af4b3"
+  },
+  {
+    "pr": 48,
+    "title": "Add persistent Capital Coordinator for shared agent capital",
+    "state": "closed",
+    "merged": true,
+    "mergeSha": "6fb00bdc416db112c4b72c0b950c69dda1f91bcc",
+    "mergedAt": "2026-12-04T19:55:05Z",
+    "baseBranch": "main",
+    "headBranch": "feat/capital-coordinator",
+    "headSha": "b226abaee080fea1175fab9f852292f5c6cc9858"
+  },
+  {
+    "pr": 50,
+    "title": "Control Tower: verified local treasury, independent agents and replay",
+    "state": "closed",
+    "merged": true,
+    "mergeSha": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+    "mergedAt": "2026-12-04T20:11:51Z",
+    "baseBranch": "main",
+    "headBranch": "feat/control-tower",
+    "headSha": "bf8396ba938bd5c0c8ea7bfc6421ece0d7d69a1b"
+  },
+  {
+    "pr": 46,
+    "title": "Add official Uniswap swap-integration skill",
+    "state": "open",
+    "merged": false,
+    "mergeSha": "e119f1c72d371f03879ac8e9da65b933bf73fc14",
+    "mergedAt": null,
+    "baseBranch": "main",
+    "headBranch": "chore/uniswap-swap-integration-skill",
+    "headSha": "d679597890c8d2e709e857bbb19a8f37046d5b33"
+  }
+]

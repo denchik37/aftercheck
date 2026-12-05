@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "aftercheck.clean-node-browser-verification.v1",
+  "sourceRevision": "605f66881a5943be3421cd05993d93fed57492e8",
+  "sourceTree": "3689d4488bbc1c982b169e5bdf13bd4514b838b1",
+  "finishedAt": "2026-12-03T22:46:14.622267+00:00",
+  "scope": "Clean root dependency install, Node/typecheck/browser asset gate, offline historical/outcome/CRE demos, Outcome and historical loopback browser acceptance. Fresh EVM execution is owned separately and not claimed here.",
+  "result": "PASS",
+  "source": {
+    "headUnchanged": true,
+    "treeUnchanged": true,
+    "trackedFilesUnchanged": true,
+    "trackedCountBefore": 664,
+    "trackedCountAfter": 664,
+    "changedTrackedFiles": [],
+    "initialStatusPorcelain": "",
+    "finalStatusPorcelain": ""
+  },
+  "commands": [
+    {
+      "metadata": "node/npm-ci.json",
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "stdoutStderr": "node/npm-ci.log"
+    },
+    {
+      "metadata": "node/verify.json",
+      "command": [
+        "npm",
+        "run",
+        "verify"
+      ],
+      "exitCode": 0,
+      "stdoutStderr": "node/verify.log"
+    },
+    {
+      "metadata": "node/demo-historical.json",
+      "command": [
+        "npm",
+        "run",
+        "demo"
+      ],
+      "exitCode": 0,
+      "stdoutStderr": "node/demo-historical.log"
+    },
+    {
+      "metadata": "node/demo-outcomes.json",
+      "command": [
+        "npm",
+        "run",
+        "demo:outcomes"
+      ],
+      "exitCode": 0,
+      "stdoutStderr": "node/demo-outcomes.log"
+    },
+    {
+      "metadata": "node/demo-cre.json",
+      "command": [
+        "npm",
+        "run",
+        "cre:demo"
+      ],
+      "exitCode": 0,
+      "stdoutStderr": "node/demo-cre.log"
+    },
+    {
+      "metadata": "browser/outcome-command.json",
+      "command": [
+        "python3",
+        "scripts/test-outcome-workspace.py",
+        "--local",
+        "--chromium",
+        "/tmp/chromium",
+        "--live-package",
+        "docs/agentic/evidence/live-2026-12-03/phase-04/outcome-package.json",
+        "--out",
+        "/workspace/scratch/15c0ad974438/session-evidence/verification-605f668/browser/outcome"
+      ],
+      "exitCode": 0,
+      "stdoutStderr": "browser/outcome-command.log"
+    },
+    {
+      "metadata": "historical/browser-command.json",
+      "command": [
+        "python3",
+        "scripts/test-browser-workspace.py",
+        "--local",
+        "--chromium",
+        "/tmp/chromium",
+        "--expected-revision",
+        "605f66881a5943be3421cd05993d93fed57492e8",
+        "--out",
+        "/workspace/scratch/15c0ad974438/session-evidence/verification-605f668/historical/browser"
+      ],
+      "exitCode": 0,
+      "stdoutStderr": "historical/browser-command.log"
+    }
+  ],
+  "nodeVerification": {
+    "tests": 643,
+    "pass": 643,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "browserAssets": {
+    "assets": 25,
+    "bytes": 318394,
+    "capBytes": 320000,
+    "sourceDigest": "00dcba30df6d48fde535eaae88c9cdaadb926cba1f3f12beaaa6524633dc7775"
+  },
+  "demos": {
+    "historical": {
+      "cases": 3,
+      "cliExitCodes": [
+        0,
+        2,
+        3
+      ]
+    },
+    "outcomes": {
+      "cases": 4,
+      "advisory": [
+        "ALLOW_ADVISORY",
+        "DENY",
+        "ALLOW_ADVISORY",
+        "UNKNOWN"
+      ],
+      "binding": [
+        "MATCH",
+        "MATCH",
+        "MISMATCH",
+        "MATCH"
+      ],
+      "outcome": [
+        "PASS",
+        "VIOLATION",
+        "UNKNOWN",
+        "UNKNOWN"
+      ]
+    },
+    "creRetainedRehearsal": {
+      "cases": 5,
+      "consumerExitCodes": [
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "liveCreExecution": false
+    }
+  },
+  "outcomeBrowser": {
+    "result": "PASS",
+    "checks": 103,
+    "completeDownloadedPackagesReplayed": 14,
+    "feedbackExportsCompared": 14,
+    "allFeedbackCanonicalParity": true,
+    "allFeedbackRecordsUnchanged": true,
+    "allFeedbackCapturedTimeNoAuthority": true,
+    "offlineRequests": 0,
+    "pageErrors": 0,
+    "retainedPublicPackage": {
+      "file": "outcome-package.json",
+      "sha256": "6bd90f4374f54dad2ac6bd3761b9056e0514700149b6b6733455a26c846a2df3",
+      "preflight": "DENY",
+      "preparedBytes": 602,
+      "profileRevision": "sepolia-usdc-weth-500-2026-12-03.v1",
+      "execution": "NOT_OBSERVED"
+    },
+    "source": "browser/outcome/summary.json"
+  },
+  "historicalBrowser": {
+    "result": "PASS",
+    "checks": 46,
+    "completeDownloadedPackagesReplayed": 18,
+    "allFullCanonicalParity": true,
+    "localEvaluationRequests": 0,
+    "pageErrors": 0,
+    "source": "historical/browser/workspace-results.json"
+  },
+  "runtimeSource": "browser/runtime.json",
+  "networkScope": "Browser asset requests were loopback only; offline editing/import/export and CLI replay made zero unexpected requests under the harness guards. No new public Trading API/RPC acquisition or public transaction performed. npm ci installed locked root dependencies. Browser runtime was reused, not downloaded.",
+  "automatedTestFailures": [],
+  "warnings": [
+    "npm emits an existing Unknown env config http-proxy deprecation warning; commands exited 0."
+  ],
+  "visualReview": {
+    "reviewedScreenshots": [
+      "browser/outcome/desktop-protection-gap-comparison.png",
+      "browser/outcome/mobile-protection-gap-comparison.png"
+    ],
+    "finding": "Four independent output values and the signed differences are legible, with raw integers retained. DENY and VIOLATION remain explicit. Mobile wraps long quantities; comparison table uses the existing horizontal scrolling layout."
+  },
+  "readOnlyDiscoveryErrors": [
+    {
+      "activity": "Prior QA runtime inventory",
+      "error": "AttributeError: list object has no attribute items while projecting a prior runtime-source-comparison.json array as a mapping. Corrected by focused runtime discovery; no test command or source changed."
+    },
+    {
+      "activity": "Historical result summary lookup",
+      "error": "FileNotFoundError for guessed historical/browser/summary.json. Actual harness writes workspace-results.json; read successfully afterward. No test rerun or source changed."
+    }
+  ]
+}

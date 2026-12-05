@@ -1,0 +1,3 @@
+# Candidate proof attempt 01
+
+Source 578900fb658a086c35884779f27ed30217d8fbc3, [run 47300941548](https://github.com/denchik37/aftercheck/actions/runs/47300941548), job 144932026915. Offline tests failed because strict JSON produces null-prototype objects and the comparison used prototype-sensitive deep equality. The value bytes shown in the failure agree. Live collection, grant admission and offline live-capture replay were skipped, so no public RPC or Trading API dispatch was made. This is a tooling failure, not a pool runtime mismatch. Retain the original log. Attempt 02 uses canonical exact-value comparisons and tests replay through the actual restricted parser. Its separate branch has the same unused allocation; no spent grant is reset.

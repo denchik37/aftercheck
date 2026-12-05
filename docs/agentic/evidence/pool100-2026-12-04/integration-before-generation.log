@@ -1,0 +1,244 @@
+﻿2026-12-04T08:57:12.8862310Z Current runner version: '2.338.2'
+2026-12-04T08:57:12.8894388Z ##[group]Runner Image Provisioner
+2026-12-04T08:57:12.8895387Z Hosted Compute Agent
+2026-12-04T08:57:12.8896246Z Version: 20261111.635
+2026-12-04T08:57:12.8897041Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T08:57:12.8898049Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T08:57:12.8898956Z Worker ID: {22ec5cc1-ee21-4fd3-9d0c-aba2e9d692aa}
+2026-12-04T08:57:12.8899820Z Region: northcentralus
+2026-12-04T08:57:12.8900619Z Cloud: Azure
+2026-12-04T08:57:12.8901293Z ##[endgroup]
+2026-12-04T08:57:12.8903239Z ##[group]Operating System
+2026-12-04T08:57:12.8904095Z Ubuntu
+2026-12-04T08:57:12.8904746Z 26.04.1
+2026-12-04T08:57:12.8905951Z LTS
+2026-12-04T08:57:12.8906605Z ##[endgroup]
+2026-12-04T08:57:12.8907383Z ##[group]Runner Image
+2026-12-04T08:57:12.8908225Z Image: ubuntu-26.04
+2026-12-04T08:57:12.8908925Z Version: 20261129.15.1
+2026-12-04T08:57:12.8910502Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-04T08:57:12.8912348Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-04T08:57:12.8913778Z ##[endgroup]
+2026-12-04T08:57:12.8915078Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T08:57:12.8917834Z Contents: read
+2026-12-04T08:57:12.8918586Z Metadata: read
+2026-12-04T08:57:12.8919427Z ##[endgroup]
+2026-12-04T08:57:12.8921890Z Secret source: Actions
+2026-12-04T08:57:12.8923370Z Cache mode: write
+2026-12-04T08:57:12.8924466Z Prepare workflow directory
+2026-12-04T08:57:12.9330221Z Prepare all required actions
+2026-12-04T08:57:12.9411454Z Getting action download info
+2026-12-04T08:57:13.1430041Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-04T08:57:13.2391509Z Download action repository 'actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444' (SHA:a0853c24544627f65ddf259abe73b1d18a591444)
+2026-12-04T08:57:13.3181368Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T08:57:13.5388299Z Complete job name: test
+2026-12-04T08:57:13.6430183Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-04T08:57:13.6431960Z with:
+2026-12-04T08:57:13.6432485Z   persist-credentials: false
+2026-12-04T08:57:13.6433351Z   repository: denchik37/aftercheck
+2026-12-04T08:57:13.6437927Z   token: ***
+2026-12-04T08:57:13.6438440Z   ssh-strict: true
+2026-12-04T08:57:13.6438965Z   ssh-user: git
+2026-12-04T08:57:13.6439533Z   clean: true
+2026-12-04T08:57:13.6440067Z   sparse-checkout-cone-mode: true
+2026-12-04T08:57:13.6440675Z   fetch-depth: 1
+2026-12-04T08:57:13.6441181Z   fetch-tags: false
+2026-12-04T08:57:13.6441703Z   show-progress: true
+2026-12-04T08:57:13.6442225Z   lfs: false
+2026-12-04T08:57:13.6442718Z   submodules: false
+2026-12-04T08:57:13.6443494Z   set-safe-directory: true
+2026-12-04T08:57:13.6444099Z   allow-unsafe-pr-checkout: false
+2026-12-04T08:57:13.6445041Z ##[endgroup]
+2026-12-04T08:57:13.9253090Z Syncing repository: denchik37/aftercheck
+2026-12-04T08:57:13.9256256Z ##[group]Getting Git version info
+2026-12-04T08:57:13.9257736Z Working directory is '/home/runner/work/aftercheck/aftercheck'
+2026-12-04T08:57:13.9259976Z [command]/usr/bin/git version
+2026-12-04T08:57:13.9261347Z git version 2.56.1
+2026-12-04T08:57:13.9264752Z ##[endgroup]
+2026-12-04T08:57:13.9273387Z Temporarily overriding HOME='/home/runner/work/_temp/945468b1-1d16-4443-ac2c-7f410c42885d' before making global git config changes
+2026-12-04T08:57:13.9276776Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T08:57:13.9280165Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aftercheck/aftercheck
+2026-12-04T08:57:13.9417586Z Deleting the contents of '/home/runner/work/aftercheck/aftercheck'
+2026-12-04T08:57:13.9445845Z ##[group]Initializing the repository
+2026-12-04T08:57:13.9448210Z [command]/usr/bin/git init /home/runner/work/aftercheck/aftercheck
+2026-12-04T08:57:13.9527960Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T08:57:13.9533236Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T08:57:13.9535235Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T08:57:13.9536813Z hint: call:
+2026-12-04T08:57:13.9537807Z hint:
+2026-12-04T08:57:13.9538951Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T08:57:13.9540300Z hint:
+2026-12-04T08:57:13.9541576Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T08:57:13.9543634Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T08:57:13.9545203Z hint:
+2026-12-04T08:57:13.9546191Z hint: 	git branch -m <name>
+2026-12-04T08:57:13.9547288Z hint:
+2026-12-04T08:57:13.9548687Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T08:57:13.9550960Z Initialized empty Git repository in /home/runner/work/aftercheck/aftercheck/.git/
+2026-12-04T08:57:13.9559333Z [command]/usr/bin/git remote add origin https://github.com/denchik37/aftercheck
+2026-12-04T08:57:13.9641412Z ##[endgroup]
+2026-12-04T08:57:13.9643169Z ##[group]Disabling automatic garbage collection
+2026-12-04T08:57:13.9648465Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T08:57:13.9701758Z ##[endgroup]
+2026-12-04T08:57:13.9706652Z ##[group]Setting up auth
+2026-12-04T08:57:13.9726488Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T08:57:13.9771939Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T08:57:14.0366715Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T08:57:14.0399869Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T08:57:14.0791495Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T08:57:14.0839617Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T08:57:14.1192426Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T08:57:14.1242288Z ##[endgroup]
+2026-12-04T08:57:14.1244308Z ##[group]Fetching the repository
+2026-12-04T08:57:14.1257227Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7db5baf4a1e0b849db47131d0fbaa0f5f58af2fa:refs/remotes/origin/verification/f1-pool100-integration
+2026-12-04T08:57:15.5876156Z From https://github.com/denchik37/aftercheck
+2026-12-04T08:57:15.5878779Z  * [new ref]         7db5baf4a1e0b849db47131d0fbaa0f5f58af2fa -> origin/verification/f1-pool100-integration
+2026-12-04T08:57:15.5901200Z ##[endgroup]
+2026-12-04T08:57:15.5903364Z ##[group]Determining the checkout info
+2026-12-04T08:57:15.5905492Z ##[endgroup]
+2026-12-04T08:57:15.5910237Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T08:57:15.5972312Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T08:57:15.6013146Z ##[group]Checking out the ref
+2026-12-04T08:57:15.6018342Z [command]/usr/bin/git checkout --progress --force -B verification/f1-pool100-integration refs/remotes/origin/verification/f1-pool100-integration
+2026-12-04T08:57:15.7247816Z Switched to a new branch 'verification/f1-pool100-integration'
+2026-12-04T08:57:15.7250730Z branch 'verification/f1-pool100-integration' set up to track 'origin/verification/f1-pool100-integration'.
+2026-12-04T08:57:15.7268039Z ##[endgroup]
+2026-12-04T08:57:15.7325824Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T08:57:15.7356516Z 7db5baf4a1e0b849db47131d0fbaa0f5f58af2fa
+2026-12-04T08:57:15.7369188Z ##[group]Removing auth
+2026-12-04T08:57:15.7374678Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T08:57:15.7413598Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T08:57:15.7754057Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T08:57:15.7785520Z http.https://github.com/.extraheader
+2026-12-04T08:57:15.7794338Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T08:57:15.7836497Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T08:57:15.8175292Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T08:57:15.8215116Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T08:57:15.8556405Z ##[endgroup]
+2026-12-04T08:57:15.9085204Z ##[group]Run actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+2026-12-04T08:57:15.9087078Z with:
+2026-12-04T08:57:15.9088155Z   node-version: 24
+2026-12-04T08:57:15.9089302Z   always-auth: false
+2026-12-04T08:57:15.9090493Z   check-latest: false
+2026-12-04T08:57:15.9100512Z   token: ***
+2026-12-04T08:57:15.9101708Z   package-manager-cache: true
+2026-12-04T08:57:15.9103093Z ##[endgroup]
+2026-12-04T08:57:16.0951958Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-04T08:57:16.0956541Z (node:2492) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T08:57:16.0957598Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T08:57:16.0959449Z ##[group]Environment details
+2026-12-04T08:57:16.6712511Z node: v24.22.3
+2026-12-04T08:57:16.6714093Z npm: 11.19.1
+2026-12-04T08:57:16.6714486Z yarn: 1.22.22
+2026-12-04T08:57:16.6716068Z ##[endgroup]
+2026-12-04T08:57:16.6907571Z ##[group]Run mkdir -p output
+2026-12-04T08:57:16.6908016Z [36;1mmkdir -p output[0m
+2026-12-04T08:57:16.6908433Z [36;1mgit rev-parse HEAD | tee output/source-revision.txt[0m
+2026-12-04T08:57:16.6908926Z [36;1mnode --version | tee output/node-version.txt[0m
+2026-12-04T08:57:16.6963295Z shell: /usr/bin/bash -e {0}
+2026-12-04T08:57:16.6963635Z ##[endgroup]
+2026-12-04T08:57:16.7130272Z 7db5baf4a1e0b849db47131d0fbaa0f5f58af2fa
+2026-12-04T08:57:16.7172227Z v24.22.3
+2026-12-04T08:57:16.7234225Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-04T08:57:16.7234754Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-04T08:57:16.7277512Z shell: /usr/bin/bash -e {0}
+2026-12-04T08:57:16.7277863Z ##[endgroup]
+2026-12-04T08:57:18.4421541Z 
+2026-12-04T08:57:18.4422612Z added 3 packages in 2s
+2026-12-04T08:57:18.4945414Z ##[group]Run set -o pipefail
+2026-12-04T08:57:18.4945809Z [36;1mset -o pipefail[0m
+2026-12-04T08:57:18.4946215Z [36;1mmkdir -p output/deployment "$RUNNER_TEMP/aftercheck-doctl"[0m
+2026-12-04T08:57:18.4946755Z [36;1mcurl --fail --silent --show-error --location --max-time 60 \[0m
+2026-12-04T08:57:18.4947487Z [36;1m  https://github.com/digitalocean/doctl/releases/download/v2.3.0/doctl-2.3.0-linux-amd64.tar.gz \[0m
+2026-12-04T08:57:18.4948182Z [36;1m  --output "$RUNNER_TEMP/aftercheck-doctl/doctl.tar.gz"[0m
+2026-12-04T08:57:18.4949055Z [36;1mecho "782f720843364bfe5e7eaffa561af7685987ec3658510faa64ec330c5ea87a3c  $RUNNER_TEMP/aftercheck-doctl/doctl.tar.gz" | sha256sum --check --strict[0m
+2026-12-04T08:57:18.4950067Z [36;1mtar -xzf "$RUNNER_TEMP/aftercheck-doctl/doctl.tar.gz" -C "$RUNNER_TEMP/aftercheck-doctl" doctl[0m
+2026-12-04T08:57:18.4950813Z [36;1m"$RUNNER_TEMP/aftercheck-doctl/doctl" apps spec validate .do/app.yaml --schema-only \[0m
+2026-12-04T08:57:18.4951704Z [36;1m  2>&1 | tee output/deployment/spec-schema-validation.log[0m
+2026-12-04T08:57:18.4995077Z shell: /usr/bin/bash -e {0}
+2026-12-04T08:57:18.4995436Z ##[endgroup]
+2026-12-04T08:57:18.7955123Z /home/runner/work/_temp/aftercheck-doctl/doctl.tar.gz: OK
+2026-12-04T08:57:19.0653977Z ingress:
+2026-12-04T08:57:19.0668889Z   rules:
+2026-12-04T08:57:19.0669999Z   - component:
+2026-12-04T08:57:19.0670499Z       name: inspector
+2026-12-04T08:57:19.0670933Z     match:
+2026-12-04T08:57:19.0671298Z       path:
+2026-12-04T08:57:19.0671702Z         prefix: /
+2026-12-04T08:57:19.0672097Z name: aftercheck
+2026-12-04T08:57:19.0672484Z static_sites:
+2026-12-04T08:57:19.0673163Z - environment_slug: html
+2026-12-04T08:57:19.0673624Z   github:
+2026-12-04T08:57:19.0674004Z     branch: main
+2026-12-04T08:57:19.0674452Z     repo: denchik37/aftercheck
+2026-12-04T08:57:19.0674995Z   index_document: inspector.html
+2026-12-04T08:57:19.0675525Z   name: inspector
+2026-12-04T08:57:19.0675908Z   output_dir: .
+2026-12-04T08:57:19.0676299Z   source_dir: web
+2026-12-04T08:57:19.0723538Z ##[group]Run set -o pipefail
+2026-12-04T08:57:19.0724002Z [36;1mset -o pipefail[0m
+2026-12-04T08:57:19.0724364Z [36;1mnpm run verify 2>&1 | tee output/verification.log[0m
+2026-12-04T08:57:19.0765544Z shell: /usr/bin/bash -e {0}
+2026-12-04T08:57:19.0765846Z ##[endgroup]
+2026-12-04T08:57:19.1945360Z 
+2026-12-04T08:57:19.1945984Z > aftercheck@0.2.0 verify
+2026-12-04T08:57:19.1946702Z > npm run typecheck && npm run check:browser && npm test
+2026-12-04T08:57:19.1947010Z 
+2026-12-04T08:57:19.3083341Z 
+2026-12-04T08:57:19.3084070Z > aftercheck@0.2.0 typecheck
+2026-12-04T08:57:19.3084664Z > tsc --noEmit
+2026-12-04T08:57:19.3084908Z 
+2026-12-04T08:57:21.6453719Z 
+2026-12-04T08:57:21.6454557Z > aftercheck@0.2.0 check:browser
+2026-12-04T08:57:21.6455421Z > node scripts/build-browser.mjs --check
+2026-12-04T08:57:21.6455827Z 
+2026-12-04T08:57:22.5889502Z file:///home/runner/work/aftercheck/aftercheck/scripts/build-browser.mjs:101
+2026-12-04T08:57:22.5891233Z if (failures.length) throw new Error(`Browser assets are stale or unreviewed: ${failures.join(', ')}`);
+2026-12-04T08:57:22.5892304Z                            ^
+2026-12-04T08:57:22.5892575Z 
+2026-12-04T08:57:22.5894733Z Error: Browser assets are stale or unreviewed: assets/outcome-deployments.js, assets/outcome-token-boundary.js, assets/outcome-feedback.js, assets/outcome-preflight-state.js, assets/outcome-reconcile.js, assets/browser-build.json
+2026-12-04T08:57:22.5897120Z     at file:///home/runner/work/aftercheck/aftercheck/scripts/build-browser.mjs:101:28
+2026-12-04T08:57:22.5898180Z     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-04T08:57:22.5898923Z     at async node:internal/modules/esm/loader:647:26
+2026-12-04T08:57:22.5899835Z     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+2026-12-04T08:57:22.5900490Z 
+2026-12-04T08:57:22.5900644Z Node.js v24.22.3
+2026-12-04T08:57:22.6272200Z ##[error]Process completed with exit code 1.
+2026-12-04T08:57:22.6411825Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-04T08:57:22.6412341Z with:
+2026-12-04T08:57:22.6412604Z   name: verification-47302019026-1
+2026-12-04T08:57:22.6413260Z   path: output/
+2026-12-04T08:57:22.6413520Z   if-no-files-found: error
+2026-12-04T08:57:22.6413804Z   retention-days: 30
+2026-12-04T08:57:22.6414072Z   compression-level: 6
+2026-12-04T08:57:22.6414339Z   overwrite: false
+2026-12-04T08:57:22.6414592Z   include-hidden-files: false
+2026-12-04T08:57:22.6414876Z ##[endgroup]
+2026-12-04T08:57:22.8390388Z (node:2616) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T08:57:22.8391382Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T08:57:22.8489371Z With the provided path, there will be 4 files uploaded
+2026-12-04T08:57:22.8495219Z Artifact name is valid!
+2026-12-04T08:57:22.8496127Z Root directory input is valid!
+2026-12-04T08:57:23.1218094Z Beginning upload of artifact content to blob storage
+2026-12-04T08:57:23.1474475Z (node:2616) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T08:57:23.2501449Z Uploaded bytes 1214
+2026-12-04T08:57:23.2851734Z Finished uploading artifact content to blob storage!
+2026-12-04T08:57:23.2853156Z SHA256 digest of uploaded artifact zip is 3fe759a0fc55e7d4987dc8a8dcd391c60346a53f3a148e90a1f5eb6382a7905d
+2026-12-04T08:57:23.2854664Z Finalizing artifact upload
+2026-12-04T08:57:23.6915881Z Artifact verification-47302019026-1.zip successfully finalized. Artifact ID 15825630275
+2026-12-04T08:57:23.6917570Z Artifact verification-47302019026-1 has been successfully uploaded! Final size is 1214 bytes. Artifact ID is 15825630275
+2026-12-04T08:57:23.6924258Z Artifact download URL: https://github.com/denchik37/aftercheck/actions/runs/47302019026/artifacts/15825630275
+2026-12-04T08:57:23.7169143Z Post job cleanup.
+2026-12-04T08:57:23.8176028Z [command]/usr/bin/git version
+2026-12-04T08:57:23.8225574Z git version 2.56.1
+2026-12-04T08:57:23.8274970Z Temporarily overriding HOME='/home/runner/work/_temp/60323d49-2479-4ae3-8170-bc29c14d4365' before making global git config changes
+2026-12-04T08:57:23.8276235Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T08:57:23.8281187Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aftercheck/aftercheck
+2026-12-04T08:57:23.8334667Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T08:57:23.8380690Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T08:57:23.8773591Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T08:57:23.8836926Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T08:57:23.9327038Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T08:57:23.9397226Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T08:57:24.0007795Z Cleaning up orphan processes
+2026-12-04T08:57:24.0481259Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

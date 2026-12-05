@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "aftercheck.verification-publication.v1",
+  "sourceCommit": "6c9246c1e20b3dc45c61b72f04702fbcef003c50",
+  "sourceTree": "e78c30de4b18515702417fede7b82429f4298708",
+  "description": "Selected byte-identical original outputs of the earlier independent clean-checkout run. README and this derived manifest are publication documentation, not original test outputs.",
+  "files": [
+    {
+      "path": "historical-browser/workspace-results.json",
+      "bytes": 55685,
+      "sha256": "fcb4cdfb604a02df813b111d114059d96a1c78e36b9ae79b2c9e4dc235b4311a"
+    },
+    {
+      "path": "metadata-suffix-Q5Xi5J/api-metadata-before-send.json",
+      "bytes": 1864,
+      "sha256": "0fcfb18d8d9959b98fca3ea0039f8e6748ba0f4f639fb8a59d5f6be74ed190f7"
+    },
+    {
+      "path": "metadata-suffix-Q5Xi5J/api-metadata-observed.json",
+      "bytes": 10168,
+      "sha256": "8276af7f1dcea224d0f2b89e79e3a92c6958356241a83094e8b4a9b56a6bc2aa"
+    },
+    {
+      "path": "metadata-suffix-Q5Xi5J/canonical-before-send.json",
+      "bytes": 1783,
+      "sha256": "d9c11b3b55dc670aa78625a0757f48695a7609dad614eb38770836459aa6a4c5"
+    },
+    {
+      "path": "metadata-suffix-Q5Xi5J/canonical-observed.json",
+      "bytes": 10087,
+      "sha256": "6f62e1233c90342097362eaafb56a665d22452478a4b5010bfeaa1b13fd7ac72"
+    },
+    {
+      "path": "metadata-suffix-Q5Xi5J/result.json",
+      "bytes": 5489,
+      "sha256": "d07ebd4fdd584ba622cf5fbf4722e4f74376ade04a2a3a6aca2203af4725ba0a"
+    },
+    {
+      "path": "metadata-suffix-Q5Xi5J/runtime-observations.json",
+      "bytes": 166641,
+      "sha256": "da87c77d26d6b782d58d9f5f94504a04002f593ab0e7892ba908ec3882a23c3e"
+    },
+    {
+      "path": "metadata-suffix-Q5Xi5J/runtime-source-comparison.json",
+      "bytes": 13796,
+      "sha256": "02945c65a4ad4f9cc372853ec39d7e888f69ed1f2d8d81af227a50ca6ae101c8"
+    },
+    {
+      "path": "public-runtime-proof.json",
+      "bytes": 19054,
+      "sha256": "2e01de798ce04b145cf49f19976610ae9312e93f05e2da62acc77473c4759d65"
+    },
+    {
+      "path": "public-signature-library-proof.json",
+      "bytes": 2376,
+      "sha256": "dbfb4288488ee13572abe15373b9ebdd6409971e75ca7a00aab13fbfa33899aa"
+    },
+    {
+      "path": "qa-summary.json",
+      "bytes": 1492,
+      "sha256": "69a2f55a187401c1325faa48181bd9a37f2fbf01262e8e3bd0eaab5dd539829b"
+    },
+    {
+      "path": "runtime-proof-tests.txt",
+      "bytes": 1609,
+      "sha256": "eb0900936b613b3dc03edd66771da30eea52876b9d7769aa0f748345ad0e38b9"
+    }
+  ]
+}

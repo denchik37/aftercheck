@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "aftercheck.clean-evm-verification.v1",
+  "source": "605f66881a5943be3421cd05993d93fed57492e8",
+  "tree": "3689d4488bbc1c982b169e5bdf13bd4514b838b1",
+  "workingTreeDirtyBefore": false,
+  "officialSourceReuse": "Existing unchanged pinned public Git checkout; compilation and nested package install run afresh",
+  "startedAt": "2026-12-03T22:42:18.785514+00:00",
+  "steps": [
+    {
+      "name": "install",
+      "command": [
+        "npm",
+        "ci",
+        "--prefix",
+        "scripts/outcome-local-evm",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "seconds": 1.522,
+      "log": "install.log",
+      "sha256": "5fd9ea790c6b0bb33d4ef02c1297a69940707c92ae8441ae25c67d0fd293b6e8"
+    },
+    {
+      "name": "setup",
+      "command": [
+        "node",
+        "scripts/outcome-local-evm/setup.mjs",
+        "--source",
+        "/workspace/scratch/15c0ad974438/aftercheck/scripts/outcome-local-evm/output/sources/universal-router"
+      ],
+      "exitCode": 0,
+      "seconds": 0.315,
+      "log": "setup.log",
+      "sha256": "a05cafffd429333ff2a92e989210274f47e4826637e5da38d1ed1ba6ea0d091c"
+    },
+    {
+      "name": "compile",
+      "command": [
+        "npm",
+        "run",
+        "compile",
+        "--prefix",
+        "scripts/outcome-local-evm"
+      ],
+      "exitCode": 0,
+      "seconds": 29.425,
+      "log": "compile.log",
+      "sha256": "6714093d1e57d849658be6ac307b850c5c8d5c938fdacd73f2084bdf3d891876"
+    },
+    {
+      "name": "compile-public-permit2",
+      "command": [
+        "node",
+        "scripts/outcome-local-evm/compile-public-permit2.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 29.776,
+      "log": "compile-public-permit2.log",
+      "sha256": "87e82882e7dfb3124665b511c873973414b84eeff32dec6c1a05a6372e05bba5"
+    },
+    {
+      "name": "compile-public-signature",
+      "command": [
+        "node",
+        "scripts/outcome-local-evm/compile-public-signature-checker.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 1.669,
+      "log": "compile-public-signature.log",
+      "sha256": "98f96daf29abdcec226cfd643766094da6127d13ccaa577fa3eeb7d6512165b0"
+    },
+    {
+      "name": "source-proof-tests",
+      "command": [
+        "node",
+        "--test",
+        "scripts/outcome-local-evm/runtime-proof.test.mjs",
+        "scripts/outcome-local-evm/public-runtime-proof.test.mjs",
+        "scripts/outcome-local-evm/public-signature-proof.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.569,
+      "log": "source-proof-tests.log",
+      "sha256": "d2dbc0b071d50f725c419b5e62dc9749db99a2c46ecd26ec2fd82008da7eb9b5"
+    },
+    {
+      "name": "clock-regression",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "scripts/outcome-local-evm/local-clock.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 5.637,
+      "log": "clock-regression.log",
+      "sha256": "8c44a9f97ac19d1f57877175db23e18a43655b35171f7408434f9b162ee6bc05"
+    },
+    {
+      "name": "four-original-operations",
+      "command": [
+        "npm",
+        "run",
+        "demo",
+        "--prefix",
+        "scripts/outcome-local-evm"
+      ],
+      "exitCode": 0,
+      "seconds": 10.905,
+      "log": "four-original-operations.log",
+      "sha256": "e5479dd6eb09e8f4628910a4e311f55ed697afc98b3bc2ec33539031c0d6affb"
+    },
+    {
+      "name": "protection-gap",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "scripts/outcome-local-evm/protection-gap.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 9.548,
+      "log": "protection-gap.log",
+      "sha256": "2a15a599430c32026240205129d4ef4f146cbe6427a7d4778db081fd1accdebc"
+    },
+    {
+      "name": "metadata-execution",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "scripts/outcome-local-evm/run-metadata-suffix.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 7.073,
+      "log": "metadata-execution.log",
+      "sha256": "2aa920e86fe61af0128d03e12e4633fbcf23b25560bc596be5e05cf6af441f2e"
+    }
+  ],
+  "status": "PASS",
+  "publicApiRequests": 0,
+  "publicRpcRequests": 0,
+  "finishedAt": "2026-12-03T22:43:55.235110+00:00",
+  "workingTreeDirtyAfter": false
+}

@@ -1,0 +1,112 @@
+{
+  "archive": "dev-attempt-01.tar.xz",
+  "archiveSha256": "4012dc5587613f5b50368bacb421f4c918f87e3b7d9ea0c74ede09982c995b20",
+  "fileCount": 26,
+  "files": {
+    "dev-attempt-01/capture/compiler-source-manifest.json": {
+      "bytes": 25495,
+      "sha256": "ccb276f37b9642c128b474747b65bd9eefce0d8e729023281c3163360cff3dd6"
+    },
+    "dev-attempt-01/capture/events-before-failure.json": {
+      "bytes": 1305,
+      "sha256": "ff64fce8123feb610fb02dead76aa4dfb89d2a7f85d4ddf9b105c9deb1ee515d"
+    },
+    "dev-attempt-01/capture/failure.json": {
+      "bytes": 5713,
+      "sha256": "1e996aba17c69900116a499a10235db7e5b149f6d4dee84dbe9da161f37d1aed"
+    },
+    "dev-attempt-01/capture/parameters-before-execution.json": {
+      "bytes": 527,
+      "sha256": "646109bdd3e378e1154b72bf49c4b614237fc08da00a2fe42b90326dc997a383"
+    },
+    "dev-attempt-01/capture/positive-control/actual-execution.json": {
+      "bytes": 25310,
+      "sha256": "47bebabbc7a82faaeba83e4fc5a78b8d26341e3598ea5252e0a35c28135ba585"
+    },
+    "dev-attempt-01/capture/positive-control/clock-before-send.json": {
+      "bytes": 402,
+      "sha256": "f7125db672ac7572be862793337b5f7b02aada1a9941cb55d564762ddeaf61fc"
+    },
+    "dev-attempt-01/capture/positive-control/execution-evidence.json": {
+      "bytes": 176580,
+      "sha256": "f7231c07b8b8d21ded2f08ae612027623b312d0915a105204fc0ee5def778dd0"
+    },
+    "dev-attempt-01/capture/positive-control/operation-before-quote.json": {
+      "bytes": 1807,
+      "sha256": "1295cfcda4e469570ff3245264042df89ea7578edca7a34f09f04df0bd7d73d0"
+    },
+    "dev-attempt-01/capture/positive-control/outcome-from-actual-run.json": {
+      "bytes": 5608,
+      "sha256": "1566a79ac2b8e2f744c9b99b6f5a2ce0d933c11a76828fe7603d9b445d0a9151"
+    },
+    "dev-attempt-01/capture/positive-control/preflight-before-send.json": {
+      "bytes": 7760,
+      "sha256": "6a46022a3d3504bb68093eb728b0fd5a07897fd7915e523c1bba7059317d94b2"
+    },
+    "dev-attempt-01/capture/positive-control/preflight-state-before-send.json": {
+      "bytes": 170776,
+      "sha256": "fd5a9b379acdbcc51f6207fc52ce2747650201b3b460574fec6679015ba58363"
+    },
+    "dev-attempt-01/capture/positive-control/prepared-before-send.json": {
+      "bytes": 2077,
+      "sha256": "8bb70d310068bed1dd86dba1a6af2bf8d7496241e5a9570e0559c1a07c5f40a2"
+    },
+    "dev-attempt-01/capture/positive-control/quote-before-send.json": {
+      "bytes": 3432,
+      "sha256": "de76743d34e12f53406aa8988c6d1095ed5c385cd7acaf640ced18e1ad3f4cac"
+    },
+    "dev-attempt-01/capture/positive-control/quoter-observation.json": {
+      "bytes": 1200,
+      "sha256": "ebee11b5254359ab9a7277a78be127d242560d0b010c72f16382237024e2266f"
+    },
+    "dev-attempt-01/capture/positive-control/quoter-request-before-read.json": {
+      "bytes": 624,
+      "sha256": "474baf7e44f376acf05b1cdd29d6f804b60f5bb463924b9266dd80b6ab18e3bd"
+    },
+    "dev-attempt-01/capture/positive-control/state-at-quote.json": {
+      "bytes": 7340,
+      "sha256": "0cb1e71bb5b76f01103761c1e28f23257fae83c23748ed40bda9c0e4c95073c3"
+    },
+    "dev-attempt-01/capture/qualification.json": {
+      "bytes": 1019,
+      "sha256": "847dfd31d85feb0c5d4da79bf4af061d37dad44f0cd398f72632fda702876334"
+    },
+    "dev-attempt-01/capture/runtime-observations.json": {
+      "bytes": 183374,
+      "sha256": "dabfe2ef2aba035eb669b4e462145a966ce4156f484350e9d8e7959261e61a2e"
+    },
+    "dev-attempt-01/capture/runtime-source-comparison.json": {
+      "bytes": 13781,
+      "sha256": "617880166af445a5e8655ac2c6a3afccc50b8471cb872baa1ff183f72538c962"
+    },
+    "dev-attempt-01/capture/setup-transactions.json": {
+      "bytes": 3300,
+      "sha256": "b3151bb38cac8a6cba7e228910bf0490d1a5b966b2cd48090617e08965968cb0"
+    },
+    "dev-attempt-01/capture/source-before.json": {
+      "bytes": 5182,
+      "sha256": "17c92827e6dc3f462b818b780b2fd9136fbbd714b43cdc6fc489f0ff58ada048"
+    },
+    "dev-attempt-01/file-hashes.json": {
+      "bytes": 2831,
+      "sha256": "2d755f0d327178e9e2925eb1679357d1ee5694ca092520ac6ab725e114431ed0"
+    },
+    "dev-attempt-01/source/local-amm-oracle.mjs": {
+      "bytes": 1867,
+      "sha256": "a70dd67ea66d02946447f46f8681e4141061325b40e66bd4c630e42487de2f84"
+    },
+    "dev-attempt-01/source/protection-gap.test.mjs": {
+      "bytes": 8732,
+      "sha256": "22561a2fac83e40c50c5f0881ca7111d37d4e0e0de85d8502dde234dc591406f"
+    },
+    "dev-attempt-01/source/run-protection-gap.mjs": {
+      "bytes": 31141,
+      "sha256": "400176ca8201e43f2b989735e6901b6a19688ae7fc3138ea8c2b247914b78bd4"
+    },
+    "dev-attempt-01/test.log": {
+      "bytes": 5245,
+      "sha256": "389fcc8550d2f921123fbbd1ec1f6f7619ebc69aba2e7735aa42780747fabddb"
+    }
+  },
+  "schemaVersion": "aftercheck.archive-file-map.v1"
+}

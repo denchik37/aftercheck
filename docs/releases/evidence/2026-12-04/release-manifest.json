@@ -1,0 +1,427 @@
+{
+  "schemaVersion": "aftercheck.integrated-release-acceptance.v1",
+  "releaseDate": "2026-12-04",
+  "repository": "https://github.com/denchik37/aftercheck",
+  "status": "INTEGRATED_LOCAL_PRODUCT_ACCEPTANCE_PASS",
+  "qualifiedProductSource": {
+    "sha": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+    "tree": "ab5a4d48b45b561188a518fa4954ee5739df2084",
+    "parents": [
+      "6fb00bdc416db112c4b72c0b950c69dda1f91bcc",
+      "bf8396ba938bd5c0c8ea7bfc6421ece0d7d69a1b"
+    ]
+  },
+  "publicationSource": {
+    "checkpointUrl": "https://github.com/denchik37/aftercheck/pull/50",
+    "scope": "The documentation/evidence commit cannot include its own SHA. Its exact final SHA, tree, parent, publication diff and final-source CI are recorded in the PR50 release checkpoint after publication.",
+    "requiredDiffScope": "Source-bound documentation and inspected acceptance evidence only; no application, test, workflow, compiler or dependency changes."
+  },
+  "merges": [
+    {
+      "order": 1,
+      "pr": 47,
+      "feature": "F1 Outcome Contracts",
+      "prUrl": "https://github.com/denchik37/aftercheck/pull/47",
+      "headBranch": "feat/outcome-contracts",
+      "featureHead": {
+        "sha": "3eb95d47f71ef6f4ef5b2f0300c999b2861d3b40",
+        "tree": "9cad624af9da64c76074132da3328354a7dee32e",
+        "parents": [
+          "c811a25a5ce9ff30f3e27f395a101fab6782edfb"
+        ]
+      },
+      "mainMerge": {
+        "sha": "5197af8ba16c7d783fbf67344766b78206e861df",
+        "tree": "9cad624af9da64c76074132da3328354a7dee32e",
+        "parents": [
+          "0f837b3188ac9c888cb38f50939cf351653753dc",
+          "3eb95d47f71ef6f4ef5b2f0300c999b2861d3b40"
+        ]
+      },
+      "mergedAt": "2026-12-04T19:19:05Z",
+      "candidateMergeSha": "21d29c3a806c6ff7d6b553864785ff5308781c8f",
+      "candidateTree": "9cad624af9da64c76074132da3328354a7dee32e",
+      "candidateAndActualMainTreesMatch": true,
+      "verification": {
+        "pushVerify": 47406249128,
+        "pullRequestVerify": 47406259941,
+        "candidateCre": 47406259957,
+        "resultingMainVerify": 47407036550,
+        "resultingMainCre": 47407036545,
+        "allApplicableJobs": "SUCCESS",
+        "publicCreSimulation": "SKIPPED_NOT_PASSED",
+        "rootTests": 656
+      },
+      "branchPreserved": true
+    },
+    {
+      "order": 2,
+      "pr": 49,
+      "feature": "F2 Integration Conformance",
+      "prUrl": "https://github.com/denchik37/aftercheck/pull/49",
+      "headBranch": "feat/integration-conformance-monitor",
+      "featureHead": {
+        "sha": "a6acf7de58bc104732b021d47c5dda49581af4b3",
+        "tree": "51d5cb091a12aab928375b54f23239f6de8f53df",
+        "parents": [
+          "fef5cd7e2c72ccb107ba13845bbd3f175396df1d",
+          "5197af8ba16c7d783fbf67344766b78206e861df"
+        ]
+      },
+      "mainMerge": {
+        "sha": "29acb65c51763512a62e0fde419bde7ade2a2022",
+        "tree": "51d5cb091a12aab928375b54f23239f6de8f53df",
+        "parents": [
+          "5197af8ba16c7d783fbf67344766b78206e861df",
+          "a6acf7de58bc104732b021d47c5dda49581af4b3"
+        ]
+      },
+      "mergedAt": "2026-12-04T19:29:06Z",
+      "candidateMergeSha": "22fe930700158e0fd0ace78348c9ec9c1ca3160c",
+      "candidateTree": "51d5cb091a12aab928375b54f23239f6de8f53df",
+      "candidateAndActualMainTreesMatch": true,
+      "verification": {
+        "pushVerify": 47407909542,
+        "pullRequestVerify": 47407920798,
+        "candidateCre": 47407920701,
+        "resultingMainVerify": 47408773557,
+        "resultingMainCre": 47408773579,
+        "allApplicableJobs": "SUCCESS",
+        "publicCreSimulation": "SKIPPED_NOT_PASSED",
+        "rootTests": 727
+      },
+      "branchPreserved": true
+    },
+    {
+      "order": 3,
+      "pr": 48,
+      "feature": "F3 Capital Coordinator",
+      "prUrl": "https://github.com/denchik37/aftercheck/pull/48",
+      "headBranch": "feat/capital-coordinator",
+      "featureHead": {
+        "sha": "b226abaee080fea1175fab9f852292f5c6cc9858",
+        "tree": "362702e4ad6c723af0dc7971ffc8da98fc127c4e",
+        "parents": [
+          "395952cd734bcfc2f250e9b76e5000676fb02b29",
+          "29acb65c51763512a62e0fde419bde7ade2a2022"
+        ]
+      },
+      "mainMerge": {
+        "sha": "6fb00bdc416db112c4b72c0b950c69dda1f91bcc",
+        "tree": "362702e4ad6c723af0dc7971ffc8da98fc127c4e",
+        "parents": [
+          "29acb65c51763512a62e0fde419bde7ade2a2022",
+          "b226abaee080fea1175fab9f852292f5c6cc9858"
+        ]
+      },
+      "mergedAt": "2026-12-04T19:55:05Z",
+      "candidateMergeSha": "3a897d4259d6bc16339399b0214dc5514226903a",
+      "candidateTree": "362702e4ad6c723af0dc7971ffc8da98fc127c4e",
+      "candidateAndActualMainTreesMatch": true,
+      "verification": {
+        "pushVerify": 47411700295,
+        "pullRequestVerify": 47411710886,
+        "candidateCre": 47411710719,
+        "resultingMainVerify": 47413243386,
+        "resultingMainCre": 47413243283,
+        "allApplicableJobs": "SUCCESS",
+        "publicCreSimulation": "SKIPPED_NOT_PASSED",
+        "rootTests": 773
+      },
+      "branchPreserved": true
+    },
+    {
+      "order": 4,
+      "pr": 50,
+      "feature": "F4 Control Tower",
+      "prUrl": "https://github.com/denchik37/aftercheck/pull/50",
+      "headBranch": "feat/control-tower",
+      "featureHead": {
+        "sha": "bf8396ba938bd5c0c8ea7bfc6421ece0d7d69a1b",
+        "tree": "ab5a4d48b45b561188a518fa4954ee5739df2084",
+        "parents": [
+          "bf40bc85f153a6e0e9238e1de1671aa2239db190",
+          "6fb00bdc416db112c4b72c0b950c69dda1f91bcc"
+        ]
+      },
+      "mainMerge": {
+        "sha": "023e68985a858d48f6c71bc05d467d50fb2fbbaf",
+        "tree": "ab5a4d48b45b561188a518fa4954ee5739df2084",
+        "parents": [
+          "6fb00bdc416db112c4b72c0b950c69dda1f91bcc",
+          "bf8396ba938bd5c0c8ea7bfc6421ece0d7d69a1b"
+        ]
+      },
+      "mergedAt": "2026-12-04T20:11:51Z",
+      "candidateMergeSha": "c83ec3db3f0492228ad759e76cc6045069fe989c",
+      "candidateTree": "ab5a4d48b45b561188a518fa4954ee5739df2084",
+      "candidateAndActualMainTreesMatch": true,
+      "verification": {
+        "pushVerify": 47414246142,
+        "pullRequestVerify": 47414257744,
+        "candidateCre": 47414258006,
+        "resultingMainVerify": 47416112069,
+        "resultingMainCre": 47416111854,
+        "allApplicableJobs": "SUCCESS",
+        "publicCreSimulation": "SKIPPED_NOT_PASSED",
+        "rootTests": 796
+      },
+      "branchPreserved": true
+    }
+  ],
+  "historicalSourcePinsPreservedAsAncestors": [
+    "0f837b3188ac9c888cb38f50939cf351653753dc",
+    "d59a3534a26c7711f9750ccdf9f4084af2316f10",
+    "9afc37dd1a628e851e776644568340c0932a8922",
+    "bbd0be9194503686eeeb543662ac488026735692",
+    "2ae2ef4031c45c04772c6a4b12a421c44fdf5b3c",
+    "05bfd19b9fd94e0f3814cbe4396c7c6e6269de80"
+  ],
+  "completedF4EvidenceToIntegratedProductDelta": [
+    ".github/workflows/cre.yml",
+    "README.md",
+    "docs/CRE_INTEGRATION.md",
+    "docs/agentic/LINEAGE.md",
+    "docs/capital/README.md",
+    "docs/control-tower/README.md",
+    "scripts/outcome-local-evm/THIRD_PARTY_NOTICES.md",
+    "test/deployment.test.mjs"
+  ],
+  "unrelatedPr46": {
+    "state": "OPEN_UNMERGED",
+    "head": "d679597890c8d2e709e857bbb19a8f37046d5b33",
+    "headUnchanged": true
+  },
+  "acceptance": {
+    "freshRemoteCheckouts": 2,
+    "dependenciesInstalledFresh": true,
+    "copiedDependencyOrOutputDirectories": false,
+    "sourceCleanBeforeAndAfter": true,
+    "qaSummary": "qa-summary.json",
+    "runtimeSummary": "runtime-summary.json",
+    "mainCiSummary": "main-ci-summary.json",
+    "gateMatrix": "gate-matrix.json",
+    "qaCommandStages": 23,
+    "qaFailedOrRetriedCommands": 0,
+    "rootTests": 796,
+    "rootRunsInFreshQa": 2,
+    "rootCountExplanation": "795 preserved F4 tests plus one CRE automatic public-simulation authority regression. Repeated runs are not additional unique tests.",
+    "legacyBrowserSuites": 6,
+    "runtimeCommandStages": 14,
+    "controlTowerRuntimeTests": 6,
+    "controlTowerBrowserChecks": 279,
+    "actualDownloadedPackagesAndFullGuardedReplays": 11,
+    "controlTowerScreenshots": 22,
+    "historicalCapitalPackagesReplayed": 8,
+    "documentedReplayAliases": 3,
+    "replayAliasCountingScope": "Three repeats of the eleven actual browser downloads, not new packages.",
+    "documentedReset": "Separate PASS; occupied directory refused with 15 unchanged files, new unused directory produced a fresh identity and one-million TEST-IN preview.",
+    "visualReview": "All22 actual screenshots reviewed by QA; root independently viewed three. Minor presentation notes retained, no material layout blocker."
+  },
+  "independentFinancialResults": {
+    "capitalPayday": {
+      "status": "PASS",
+      "comparisons": 25,
+      "finalRaw": {
+        "balanceRaw": "600000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "outstandingRaw": "200000000000000000000000",
+        "signedCapacityRaw": "0",
+        "advisoryAvailableRaw": "0",
+        "deficitRaw": "0"
+      }
+    },
+    "towerPayday": {
+      "status": "PASS",
+      "comparisons": 35,
+      "clockPreparations": {
+        "1": {
+          "quotedOutputRaw": "398784096490231969549054",
+          "ownerMinimumRaw": "396000000000000000000000",
+          "encodedMinimumRaw": "388000000000000000000000",
+          "policyDigest": "0xa0067d44ff0172b5c9c3b8617ea8841af2a24e9babb938f0ed808997066497bc"
+        },
+        "2": {
+          "quotedOutputRaw": "398784096490231969549054",
+          "ownerMinimumRaw": "396000000000000000000000",
+          "encodedMinimumRaw": "396000000000000000000000",
+          "policyDigest": "0xa0067d44ff0172b5c9c3b8617ea8841af2a24e9babb938f0ed808997066497bc"
+        }
+      },
+      "decisions": [
+        {
+          "actor": "clock",
+          "decision": "ACCEPTED",
+          "requestedRaw": "400000000000000000000000"
+        },
+        {
+          "actor": "echo",
+          "decision": "DENIED",
+          "requestedRaw": "350000000000000000000000"
+        },
+        {
+          "actor": "tide",
+          "decision": "ACCEPTED",
+          "requestedRaw": "200000000000000000000000"
+        }
+      ],
+      "finalRaw": {
+        "balanceRaw": "600000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "outstandingRaw": "200000000000000000000000",
+        "signedCapacityRaw": "0",
+        "advisoryAvailableRaw": "0",
+        "deficitRaw": "0"
+      }
+    },
+    "pendingRecovery": {
+      "status": "PASS",
+      "comparisons": 15,
+      "pendingObservationSeen": true,
+      "finalRaw": {
+        "balanceRaw": "600000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "outstandingRaw": "0",
+        "signedCapacityRaw": "200000000000000000000000",
+        "advisoryAvailableRaw": "200000000000000000000000",
+        "deficitRaw": "0"
+      }
+    },
+    "race100": {
+      "status": "PASS",
+      "decisions": [
+        {
+          "actor": "echo",
+          "decision": "ACCEPTED",
+          "amountRaw": "35000000000000000000"
+        },
+        {
+          "actor": "clock",
+          "decision": "DENIED",
+          "amountRaw": "40000000000000000000"
+        },
+        {
+          "actor": "clock",
+          "decision": "ACCEPTED",
+          "amountRaw": "40000000000000000000"
+        }
+      ],
+      "independentCapacityComparisons": 27,
+      "finalRaw": {
+        "balanceRaw": "60000000000000000000",
+        "reserveFloorRaw": "40000000000000000000",
+        "outstandingRaw": "0",
+        "signedCapacityRaw": "20000000000000000000",
+        "advisoryAvailableRaw": "20000000000000000000",
+        "deficitRaw": "0"
+      },
+      "independentProcesses": 2
+    },
+    "protectionGap": {
+      "status": "PASS",
+      "sourceFilesVerified": 65,
+      "cases": [
+        {
+          "case": "positive-control",
+          "quoteRaw": "996999005991991025",
+          "ownerMinimumRaw": "996000000000000000",
+          "encodedMinimumRaw": "996000000000000000",
+          "receiptOutputRaw": "996999005991991025",
+          "independentV3OutputRaw": "996999005991991025",
+          "verdict": "PASS",
+          "transactionHash": "0x3726c37db8598b14d4b1e73c04dff2e5104f817ccfcf252e2b9e82fded001595",
+          "blockHash": "0x54c95dcebdc61f76af3e278c99e26fba384be3429af272ce968cee44a86c05f5",
+          "inputDebitRaw": "1000000000000000000",
+          "outputCreditRaw": "996999005991991025"
+        },
+        {
+          "case": "adverse-protection-gap",
+          "quoteRaw": "996997017979937173",
+          "ownerMinimumRaw": "996000000000000000",
+          "encodedMinimumRaw": "990000000000000000",
+          "receiptOutputRaw": "991059641994297716",
+          "independentV3OutputRaw": "991059641994297716",
+          "verdict": "VIOLATION",
+          "transactionHash": "0x9b424a93232df8af8607d71f0053b5dc293cfa30191db3e656ca331a360a2908",
+          "blockHash": "0xaec147ecb306dcb21a4ca1468c5c6f7f687149ae4931564980d5130fcbc0e221",
+          "inputDebitRaw": "1000000000000000000",
+          "outputCreditRaw": "991059641994297716"
+        }
+      ],
+      "scope": "Exact-integer checks of the retained constant-liquidity local experiment, not public prospective execution."
+    },
+    "actualBrowserDownload": {
+      "status": "PASS",
+      "comparisons": 39,
+      "inputSha256": "89efecf01ef02841d73ebd5bfe5b1992cf393aab23efb2e0b9248ad389d1fb50",
+      "finalRaw": {
+        "balanceRaw": "600000000000000000000000",
+        "reserveFloorRaw": "400000000000000000000000",
+        "outstandingRaw": "200000000000000000000000",
+        "signedCapacityRaw": "0",
+        "advisoryAvailableRaw": "0",
+        "deficitRaw": "0"
+      }
+    }
+  },
+  "financialScope": "Exact 18-decimal local TEST-IN/TEST-OUT raw units. Python acceptance checks import no product financial modules. Product strict replay remains separate. These checks do not establish public consensus or complete state proofs.",
+  "authorityAndDeployment": {
+    "newPublicRpcAcquisitionRequests": 0,
+    "newTradingApiAcquisitionRequests": 0,
+    "productionDeploymentPerformed": false,
+    "publicChainSigningApprovalsBroadcasts": false,
+    "checkedInAutoDeploy": false,
+    "currentProviderAutoDeploy": "OWNER_CONFIRMED_DISABLED",
+    "providerDashboardIndependentlyAuthenticated": false,
+    "automaticPublicCreSimulation": "EXPLICITLY_SKIPPED",
+    "manualPublicCreSimulation": "Preserved behind explicit workflow_dispatch boolean opt-in, default false; not invoked."
+  },
+  "retainedEvidenceArchives": [
+    {
+      "file": "integration-ci-review.tar.xz",
+      "bytes": 813660,
+      "sha256": "c318abe155e2deb7b9e318d336cfab23a5891f64ab2ad640a092cab16920c6ea",
+      "regularFileCount": 60,
+      "uncompressedFileBytes": 1264782,
+      "metadata": "Sorted regular files only; uid/gid/mtime 0, owner names empty, mode 0644. Exact selected-file bytes."
+    },
+    {
+      "file": "local-runtime-acceptance.tar.xz",
+      "bytes": 215644,
+      "sha256": "89068bf67f84ceb01afbcaa59cf2b600e4b21c7b50ef8c06f8436e25f4b318bb",
+      "regularFileCount": 329,
+      "uncompressedFileBytes": 29797828,
+      "metadata": "Sorted regular files only; uid/gid/mtime 0, owner names empty, mode 0644. Exact selected-file bytes."
+    },
+    {
+      "file": "local-browser-acceptance.tar.xz",
+      "bytes": 5248480,
+      "sha256": "d36d107b5976cfb8b6d30ecb2b64458b03828f6de35e61cfe2a7e6a1b160dd32",
+      "regularFileCount": 90,
+      "uncompressedFileBytes": 15233038,
+      "metadata": "Sorted regular files only; uid/gid/mtime 0, owner names empty, mode 0644. Exact selected-file bytes."
+    }
+  ],
+  "reproduction": {
+    "localGuide": "../../../control-tower/README.md",
+    "operatorWalkthrough": "../../../control-tower/DEMO.md",
+    "qualifiedPlatform": "Linux",
+    "otherPlatforms": "Native Windows, macOS and WSL2 not independently qualified.",
+    "versions": {
+      "git": "git version 2.56.1",
+      "node": "v24.22.3",
+      "npm": "11.19.1",
+      "python": "Python 3.12.16",
+      "chromium": "Chromium 152.0.7977.0"
+    },
+    "playwrightVersion": "1.62.0"
+  },
+  "remainingLimits": [
+    "Cooperative single-store advisory coordination; no custody, global spending enforcement or cross-host consensus.",
+    "Historical CF-02 quote-only live scope is preserved; no new live acquisition, compatible current prepared action/runtime or second-environment full private-capture replay.",
+    "Prospective public-testnet owner outcome and OB-08 remain unestablished; full G4/G6 are not claimed.",
+    "No deployment, production protection, independent human security audit, sponsor acceptance or external submission.",
+    "No arbitrary mixed-version private-store migration or automatic reorg reconstruction."
+  ],
+  "recommendedDecision": "Accept the integrated local application for personal use and demonstration after the PR50 final-publication-head CI checkpoint passes."
+}

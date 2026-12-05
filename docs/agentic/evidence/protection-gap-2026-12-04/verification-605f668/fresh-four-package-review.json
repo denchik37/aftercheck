@@ -1,0 +1,163 @@
+{
+  "source": {
+    "commit": "605f66881a5943be3421cd05993d93fed57492e8",
+    "tree": "3689d4488bbc1c982b169e5bdf13bd4514b838b1",
+    "workingTreeDirty": false
+  },
+  "cases": [
+    {
+      "caseId": "accepted",
+      "preflight": "ALLOW_ADVISORY",
+      "binding": "MATCH",
+      "execution": "SUCCEEDED",
+      "support": "SUPPORTED",
+      "coverage": "COMPLETE",
+      "verdict": "PASS",
+      "inputRaw": "1000000000000000000",
+      "outputRaw": "996999005991991025",
+      "ownerOutputIncreaseRaw": "996999005991991025",
+      "independentOracle": {
+        "sqrtPriceBefore": "79228162514264337593543950336",
+        "sqrtPriceAfter": "79228083523865064300074843162",
+        "liquidityRaw": "1000000000000000000000000",
+        "afterFeeRaw": "997000000000000000"
+      },
+      "transactionHash": "0xb96cd0fa3b3390189596f25d9c1b1c5873c3deb361f1a50a526007d664abe61f",
+      "entireCapturedReportsEqual": true,
+      "originalInputsUnchanged": true,
+      "originalInputSha256": {
+        "operation-before-quote.json": "486cf98b7241fba158744e1a585fb5b5c7ecd3c27d1362b53c0c763d5ab242cd",
+        "quote-before-send.json": "afc28a656ba5017e2f67bfcf80030753f78d1592fcd4aa95c27f8c3a1e0d654c",
+        "prepared-before-send.json": "9741a20ed540f11817d211c1939b766a57412e808a586555ae2544fa5800c304",
+        "preflight-state-before-send.json": "b080e3702ca2fec875bd8928a237a318aedff1ffe39b3d8eef6258ecbd10dfb4",
+        "preflight-before-send.json": "bc8a7b472a413d2e6fc32267209e15dfe8d0999b57a3e7b1b1f99c106df6401a",
+        "execution-reference.json": "a01e916bc9a14af35341a660194a3756eb6a69561d820c086ed1fb4edac52c72",
+        "execution-evidence.json": "f80f34bfafa530aec8f4aa50d9cb244b4321d2cfb4eed419638b04746ab24d39",
+        "outcome.json": "ae96355fbd51dd0a464a515b18b10cde19ea06285b97858bf76a97f2e9a6138b",
+        "independent-expectations.json": "7654d9cd7edfc5bb8276f29120a8e3254f28a524aa57bdd93794e0a61038ea0d",
+        "experiment-before-send.json": "449d11d4d3d74ae5d6c6eceb7f7f46df7ee05cb2828dfa3bb158666f405711e7",
+        "raw-evidence.json": "8e41edd1e6586a4bd86a24a89bcea5c8b578f588120f4847120deb525e0456cd"
+      },
+      "offlineReplayExitCode": 0,
+      "exactCompletePackageByteParity": true,
+      "package": "fresh-packages/accepted/outcome-package.json",
+      "packageSha256": "8be3d194578123fb48079a151a3fd224dde60d666b0a21a3e18f714034d5a2e5"
+    },
+    {
+      "caseId": "policy-violation",
+      "preflight": "DENY",
+      "binding": "MATCH",
+      "execution": "SUCCEEDED",
+      "support": "SUPPORTED",
+      "coverage": "COMPLETE",
+      "verdict": "VIOLATION",
+      "inputRaw": "1000000000000000000",
+      "outputRaw": "996997017979937173",
+      "ownerOutputIncreaseRaw": "996997017979937173",
+      "independentOracle": {
+        "sqrtPriceBefore": "79228083523865064300074843162",
+        "sqrtPriceAfter": "79228004533623297548688638252",
+        "liquidityRaw": "1000000000000000000000000",
+        "afterFeeRaw": "997000000000000000"
+      },
+      "transactionHash": "0x3c7dfda8bad7e5c5e88ab353d763f71269bcf2220881628c0b1793315e1e7556",
+      "entireCapturedReportsEqual": true,
+      "originalInputsUnchanged": true,
+      "originalInputSha256": {
+        "operation-before-quote.json": "940617a9c74b155cb2fb2395be9dcb795fc2216b04843d0fb98cfe4fa91c7394",
+        "quote-before-send.json": "fd1d21aa023c3521ce613bb0b53f41e42e9d5d3210bbda641f509f7bb779b39d",
+        "prepared-before-send.json": "bc1016ff0c4c3fa717bbe14c6ec8a8b2cb942b87d948a3b08b5b512df2db306a",
+        "preflight-state-before-send.json": "4e222d48893253d10660de5cddcae234813f942d89aec18cf0a0f266f8e7fcea",
+        "preflight-before-send.json": "be4d982aa1187d4f08a19b4c07583276c2cd245c9412cee140c0482821d7b324",
+        "execution-reference.json": "99df7e3502870cc7c049443fe13334ee2dcfb496bb6fcfc90f599c2f62cbed44",
+        "execution-evidence.json": "14e25d70483324569a3533315986726488c2f5dbc6de08343632e5963e87bddd",
+        "outcome.json": "82e2112b484179f1a6f1c851d6bff2a4cd4f044e2dd44d6c3a7b96e3357f4e58",
+        "independent-expectations.json": "43a574d4ba00eb79a3d04545292489993a1ffae9bcedea1ea02206f47fc2ea3e",
+        "experiment-before-send.json": "9803a0a17aaf2c4c6733a505bc48792601cb083f3affc433ff05bfe8831e15cc",
+        "raw-evidence.json": "ac5aa2eb184d0af56027cece2eff85b0d3469162e6917af426cda9dbd97c3b5b"
+      },
+      "offlineReplayExitCode": 2,
+      "exactCompletePackageByteParity": true,
+      "package": "fresh-packages/policy-violation/outcome-package.json",
+      "packageSha256": "4f6635c2cd584f6653470a6038d93feb393a91edcf9efaea1ef94f26c1e27d0b"
+    },
+    {
+      "caseId": "execution-mismatch",
+      "preflight": "ALLOW_ADVISORY",
+      "binding": "MISMATCH",
+      "execution": "SUCCEEDED",
+      "support": "SUPPORTED",
+      "coverage": "COMPLETE",
+      "verdict": "UNKNOWN",
+      "inputRaw": "1000000000000000000",
+      "outputRaw": "996995029973829448",
+      "ownerOutputIncreaseRaw": "0",
+      "independentOracle": {
+        "sqrtPriceBefore": "79228004533623297548688638252",
+        "sqrtPriceAfter": "79227925543539036868284677298",
+        "liquidityRaw": "1000000000000000000000000",
+        "afterFeeRaw": "997000000000000000"
+      },
+      "transactionHash": "0xfd5b379937c00508b7b54bceb7ab3735483b2bb4decff8d6a9970dcfe0953a77",
+      "entireCapturedReportsEqual": true,
+      "originalInputsUnchanged": true,
+      "originalInputSha256": {
+        "operation-before-quote.json": "a5aafcfeeca71860c3e47bdf5a3cdb50542989ed09749ed80b27a2734dec9357",
+        "quote-before-send.json": "66f13a40b9954b25df7f1c333e894091eec95867c86ef2acf202429df52108e0",
+        "prepared-before-send.json": "bcab2ab220ec239e13ee42baf7f4e3b25c2db2356cf3177a68c69b57131d1b0c",
+        "preflight-state-before-send.json": "a0404e90ef6d7158a56b1e735e8e4fb80d2421bdfa703e739eb1807524cece63",
+        "preflight-before-send.json": "f27aa7c6cb5400ea9cbb94ba754279645135ad03253a9e3161741716debc8104",
+        "execution-reference.json": "831246030e8d996a527ce922009ce362e4f9301ea2346b3f1a4f3d2639b80abf",
+        "execution-evidence.json": "c8cc22bb6456829f9264523aab6cc32131a9723e467bf6bdcd37647528973a6e",
+        "outcome.json": "a77ddb900f91b2602e58f462bb08d53d8c4c8e6317551094ade8ed55c4621ccb",
+        "independent-expectations.json": "2e601c830be4f11bc1a94eed56a78bf559fa9d96da33b104a68cbbabe5fca202",
+        "experiment-before-send.json": "c076aa89d337564e9cc71aa6cbdc48abe9fad4305d4f316c312108a1769aef03",
+        "raw-evidence.json": "7571db5f5d84d5c3409777a3e89d1896bd35c964d7c75cbe90c5aa10dc89dda6"
+      },
+      "offlineReplayExitCode": 3,
+      "exactCompletePackageByteParity": true,
+      "package": "fresh-packages/execution-mismatch/outcome-package.json",
+      "packageSha256": "8c9c1ca3349d56191c8c4863f7d8e5e8642bc4006377e0023e226d55fe765277"
+    },
+    {
+      "caseId": "reserve-unknown",
+      "preflight": "UNKNOWN",
+      "binding": "MATCH",
+      "execution": "SUCCEEDED",
+      "support": "SUPPORTED",
+      "coverage": "PARTIAL",
+      "verdict": "UNKNOWN",
+      "inputRaw": "1000000000000000000",
+      "outputRaw": "996993041973667825",
+      "ownerOutputIncreaseRaw": "996993041973667825",
+      "independentOracle": {
+        "sqrtPriceBefore": "79227925543539036868284677298",
+        "sqrtPriceAfter": "79227846553612281787764180734",
+        "liquidityRaw": "1000000000000000000000000",
+        "afterFeeRaw": "997000000000000000"
+      },
+      "transactionHash": "0x44fb6b13ee7e84884f44212d0c05c08cad99d63a10304275b3f596d2210f3126",
+      "entireCapturedReportsEqual": true,
+      "originalInputsUnchanged": true,
+      "originalInputSha256": {
+        "operation-before-quote.json": "a773f7133d1d65d8b4471df93d67be342efc3bb70ad5061fa37be43af6468465",
+        "quote-before-send.json": "98cb49f19ba1fd8e32c9ffc0d1ffe458339c1c893741439665a1fe2f33ccb932",
+        "prepared-before-send.json": "e12eff30b28e46a3ccb4a6eec372ed5ebf39b81a09aa7b1a28a5d010ab280d49",
+        "preflight-state-before-send.json": "96d8dc2d2234059492c23db6fb09245e6d7624f5ff8a7691b1c08a4363af2c04",
+        "preflight-before-send.json": "b4ec78f736881028bf03596d99313d5e49527d27ac198f705179a464dca6bfdb",
+        "execution-reference.json": "7fcc8e0898d36b6006e296e61f9be7ee1570ebce99f068d4504fde72d7f3b674",
+        "execution-evidence.json": "ed142bafff75c678b17e2b7aba9d5edea1e6149e569878d95092f20388511b33",
+        "outcome.json": "fcbc9562c7f28b9cec949cc868a9fb11c47a0e048bea782540c19fee7772e092",
+        "independent-expectations.json": "7f34b92d5005124cf8945bd6ce6c0ac43965337d814ba1d25ee544f0a75d29e2",
+        "experiment-before-send.json": "b46b765e84f31e72d1776581d3a5eebaf74973a9ba504d9be6bc86bc759eeb1b",
+        "raw-evidence.json": "58ec4b53629e87a8e2305250f0d22001daa8e33faf6dc032a0c96957120420e7"
+      },
+      "offlineReplayExitCode": 3,
+      "exactCompletePackageByteParity": true,
+      "package": "fresh-packages/reserve-unknown/outcome-package.json",
+      "packageSha256": "2e1b94954a1a7e74edb48a967e4c4f9d9151f22323c9e6f41c3db8791d11c45d"
+    }
+  ],
+  "publicApiRequests": 0,
+  "publicRpcRequests": 0
+}

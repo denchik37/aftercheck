@@ -1,5 +1,10 @@
 # Windows PowerShell quickstart
 
+For the independently dated Outcome Contracts upgrade, use the
+[prospective-operation demo and PowerShell commands](agentic/DEMO.md) and
+[developer interface](agentic/OUTCOME_CONTRACTS.md). This guide continues to cover
+the preserved historical inspector.
+
 Get a historical Sepolia swap report working **offline first**, then optionally collect fresh read-only RPC observations. Use Windows PowerShell or PowerShell 7 in a normal, non-administrator terminal. Copy commands without a `PS>` prompt; run them in order and stop if a command fails.
 
 ## 1. Check Git and Node.js

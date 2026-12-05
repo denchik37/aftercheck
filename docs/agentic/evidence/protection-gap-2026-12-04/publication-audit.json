@@ -1,0 +1,81 @@
+{
+  "archiveMemberCount": 605,
+  "binaryImageInstances": 17,
+  "byteIdenticalReadableCopies": 11,
+  "captureManifestClosure": [
+    {
+      "attempt": 1,
+      "completeCaptureClosure": "No completed capture manifest was created after the failure; original failure data and outer file map are retained.",
+      "failureCaptureFiles": 21,
+      "manifestSha256": null
+    },
+    {
+      "attempt": 2,
+      "completeCaptureClosure": true,
+      "declaredFiles": 75,
+      "manifestSha256": "72a76d483bd2d9ed3db8f2975713324e3301d91eb3f921e0d1d3b0ec5e862efe"
+    },
+    {
+      "attempt": 3,
+      "completeCaptureClosure": true,
+      "declaredFiles": 77,
+      "manifestSha256": "f749b14bfcd22cabc87c517daa1c981f9ea241ef1710d5e4206755380bd88b8a"
+    }
+  ],
+  "credentialAndPrivateContextFindings": 0,
+  "limitations": [
+    "Pattern scans are not proof that all possible secrets or confidential facts are absent. Review also used the narrow permitted provenance and selected input directories.",
+    "Retained failure logs preserve their original transient Aftercheck workspace paths; these paths are not external dependencies or required execution locations.",
+    "The final clean-source capture, full regression, repository-wide publication review and final source-bound status are separate work."
+  ],
+  "safeArchiveClosure": [
+    {
+      "archive": "dev-attempt-01.tar.xz",
+      "exactFileMapClosure": true,
+      "members": 26,
+      "regularSafeRelativeEntriesOnly": true
+    },
+    {
+      "archive": "dev-attempt-02.tar.xz",
+      "exactFileMapClosure": true,
+      "members": 115,
+      "regularSafeRelativeEntriesOnly": true
+    },
+    {
+      "archive": "dev-attempt-03.tar.xz",
+      "exactFileMapClosure": true,
+      "members": 117,
+      "regularSafeRelativeEntriesOnly": true
+    },
+    {
+      "archive": "development-browser.tar.xz",
+      "exactFileMapClosure": true,
+      "members": 347,
+      "regularSafeRelativeEntriesOnly": true
+    }
+  ],
+  "scanCategories": [
+    "access_token",
+    "credential_literal",
+    "development_seed_phrase",
+    "pem_key",
+    "private_context_path",
+    "private_key_cli",
+    "private_key_constructor",
+    "private_owner_marker",
+    "secret_query",
+    "unredacted_key_heading",
+    "url_credentials"
+  ],
+  "scannedFileInstances": 623,
+  "schemaVersion": "aftercheck.publication-preservation-audit.v1",
+  "scope": "Only the explicitly selected disposable local-EVM attempts, already-shareable retained browser samples, original failure logs and offline reference-consumer output.",
+  "screenshots": "The three new financial-comparison screenshots were visually inspected in the actual browser run; all original screenshots are retained in its archive.",
+  "sourceReconstructionMatches": {
+    "attempt01": 50,
+    "attempt02": 50,
+    "attempt03": 50
+  },
+  "status": "CHECKED_SELECTED_ARTIFACTS",
+  "utf8TextInstances": 606
+}

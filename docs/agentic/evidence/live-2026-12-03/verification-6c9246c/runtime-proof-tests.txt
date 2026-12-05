@@ -1,0 +1,22 @@
+✔ constructed matching capture recomputes all public code/identity checks and retains synthetic provenance (24.664172ms)
+✔ proxy bytecode alone cannot qualify mutable USDC implementation (25.604149ms)
+✔ wrong chain, reorg, non-hash-bound read and state override are conflicts (24.893668ms)
+✔ wrong route, extra duplicate observations, changed compiler settings and malformed code cannot qualify (25.792883ms)
+✔ unavailable PublicNode read remains incomplete and its remote error text is never reflected (3.088325ms)
+✔ public Permit2 input and reproduced program remain independently pinned (5.211958ms)
+✔ qualification capture normalization retains rows and requires explicit provenance, schema and chain (1.990611ms)
+✔ linked library accepts only its explicit address relocation and precise metadata digest exception (2.38804ms)
+✔ wrong library address, executable mutation, malformed bytes and metadata format fail (6.877408ms)
+✔ library capture verifies canonical hash-bound identity without inventing public provenance (6.347139ms)
+✔ public router expectations bind Sepolia chain, contract and every deployment target while preserving local defaults (10.632469ms)
+✔ Permit2 domain changes with both chain and verifying address (4.251069ms)
+✔ compiled runtime comparison checks exact immutable words and every other byte (3.692086ms)
+✔ pool proof admits fee-500/spacing-10 only when explicitly selected and computes its independent liquidity bound (1.026297ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 395.722778

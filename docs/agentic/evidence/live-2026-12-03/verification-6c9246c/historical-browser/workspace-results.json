@@ -1,0 +1,1524 @@
+{
+  "schemaVersion": "aftercheck.browser-workspace-test.v1",
+  "result": "PASS",
+  "mode": "LOCAL_HTTP",
+  "startedAt": "2026-12-03T21:28:57.996428+00:00",
+  "providerIdentityVerified": false,
+  "checks": [
+    {
+      "device": "startup",
+      "case": "root serves reviewed HTML bytes",
+      "result": "PASS"
+    },
+    {
+      "device": "startup",
+      "case": "every reviewed public asset matches source byte-for-byte",
+      "result": "PASS"
+    },
+    {
+      "device": "startup",
+      "case": "internal source and upload routes remain inaccessible",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "invalid transaction hash cannot leave a PASS",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "unknown transaction offers an evidence import without RPC lookup",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "genuine retained evidence is validated and source-bound decimal amounts appear",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "human-readable PASS and actual downloaded package reproduce offline",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "stricter requirement changes only financial verdict and policy digest",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "zero reserve floor remains UNKNOWN without transaction-boundary proof",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "known violation keeps precedence over a separate unknown reserve",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "one-unit output and input comparisons, equality and exact zero",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "invalid policy clears stale verdict/download; rapid edits resolve to newest policy",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "delayed obsolete native-crypto evaluations cannot replace newer valid or invalid state",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "tabs expose semantics, keyboard focus, and inspectable transaction evidence",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "raw and user-supplied precision preserve raw requirements and policy digest",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "corrupt and wrong-transaction imports clear old results; valid local import recovers offline",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "malformed UTF-8 and oversized imports fail before evaluation or upload",
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "case": "zero policy requests, wallet access, uploads, page errors or persistent storage",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "invalid transaction hash cannot leave a PASS",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "unknown transaction offers an evidence import without RPC lookup",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "genuine retained evidence is validated and source-bound decimal amounts appear",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "human-readable PASS and actual downloaded package reproduce offline",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "stricter requirement changes only financial verdict and policy digest",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "zero reserve floor remains UNKNOWN without transaction-boundary proof",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "known violation keeps precedence over a separate unknown reserve",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "one-unit output and input comparisons, equality and exact zero",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "invalid policy clears stale verdict/download; rapid edits resolve to newest policy",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "delayed obsolete native-crypto evaluations cannot replace newer valid or invalid state",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "tabs expose semantics, keyboard focus, and inspectable transaction evidence",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "raw and user-supplied precision preserve raw requirements and policy digest",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "corrupt and wrong-transaction imports clear old results; valid local import recovers offline",
+      "result": "PASS"
+    },
+    {
+      "device": "mobile",
+      "case": "zero policy requests, wallet access, uploads, page errors or persistent storage",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "invalid transaction hash cannot leave a PASS",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "unknown transaction offers an evidence import without RPC lookup",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "genuine retained evidence is validated and source-bound decimal amounts appear",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "human-readable PASS and actual downloaded package reproduce offline",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "stricter requirement changes only financial verdict and policy digest",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "zero reserve floor remains UNKNOWN without transaction-boundary proof",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "known violation keeps precedence over a separate unknown reserve",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "one-unit output and input comparisons, equality and exact zero",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "invalid policy clears stale verdict/download; rapid edits resolve to newest policy",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "delayed obsolete native-crypto evaluations cannot replace newer valid or invalid state",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "tabs expose semantics, keyboard focus, and inspectable transaction evidence",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "raw and user-supplied precision preserve raw requirements and policy digest",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "corrupt and wrong-transaction imports clear old results; valid local import recovers offline",
+      "result": "PASS"
+    },
+    {
+      "device": "narrow",
+      "case": "zero policy requests, wallet access, uploads, page errors or persistent storage",
+      "result": "PASS"
+    }
+  ],
+  "http": [
+    {
+      "requestedUrl": "http://127.0.0.1:40973/",
+      "finalUrl": "http://127.0.0.1:40973/",
+      "status": 200,
+      "sha256": "9fc256d991cdfe5a1ad6833c9c15d5bbc2baa742f9dfcfde0fb1dae440efc935",
+      "bytes": 14674,
+      "headers": {
+        "content-type": "text/html",
+        "content-length": "14674",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/inspector.html",
+      "finalUrl": "http://127.0.0.1:40973/inspector.html",
+      "status": 200,
+      "sha256": "9fc256d991cdfe5a1ad6833c9c15d5bbc2baa742f9dfcfde0fb1dae440efc935",
+      "bytes": 14674,
+      "headers": {
+        "content-type": "text/html",
+        "content-length": "14674",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/workspace.css",
+      "finalUrl": "http://127.0.0.1:40973/workspace.css",
+      "status": 200,
+      "sha256": "baf186d2e7233b038005e6c2155a265fdda7db4385f2d6637c94662971a41e7c",
+      "bytes": 13036,
+      "headers": {
+        "content-type": "text/css",
+        "content-length": "13036",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/report-viewer.html",
+      "finalUrl": "http://127.0.0.1:40973/report-viewer.html",
+      "status": 200,
+      "sha256": "8fc5fef9b8ea2e52cd9448e1b5d32efc4c41f2f6b8f395260957031d5dcd958a",
+      "bytes": 55075,
+      "headers": {
+        "content-type": "text/html",
+        "content-length": "55075",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/browser-build.json",
+      "finalUrl": "http://127.0.0.1:40973/assets/browser-build.json",
+      "status": 200,
+      "sha256": "164a4f49d9bc4c5a7a1dca5797626e6a94b0013bbf6a6cf6dfbbbd8938de9a90",
+      "bytes": 7043,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "7043",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/evidence/sepolia.json",
+      "finalUrl": "http://127.0.0.1:40973/evidence/sepolia.json",
+      "status": 200,
+      "sha256": "d57013b097c323271d25a021f6244e79a00ec72853dd6aed0828f2a481fe0c36",
+      "bytes": 183990,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "183990",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/amounts.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/amounts.js",
+      "status": 200,
+      "sha256": "46bab14aaf901bc099893a3d497fcceea4a7738148ec32959d1d4bd7bf5cd21f",
+      "bytes": 2990,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "2990",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/browser-engine.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/browser-engine.js",
+      "status": 200,
+      "sha256": "658084991dc4afe05658582ef4efc82bc4379676820d32e248d225f5ccdff09d",
+      "bytes": 2725,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "2725",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/browser-export.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/browser-export.js",
+      "status": 200,
+      "sha256": "c228df9bc7503645c669f8b02e3c0d1beea72ac24a4c9e79891c8e365699d227",
+      "bytes": 8612,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "8612",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/browser-workspace.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/browser-workspace.js",
+      "status": 200,
+      "sha256": "19dd9fdd76e512e43ea05e156d5fff26c2144090a1c3b74c582742b271eb90d3",
+      "bytes": 37481,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "37481",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/evidence-core.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/evidence-core.js",
+      "status": 200,
+      "sha256": "53c20e5ac3bf40678dd7b61758b8f6237d5ed8d2c64d893bd18a0fe25b72da79",
+      "bytes": 8233,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "8233",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/json-codec.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/json-codec.js",
+      "status": 200,
+      "sha256": "e767ef7410cb7c866a4cb00ac36f557d556e24d9baa1619a1991d1a6af9b586f",
+      "bytes": 5320,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "5320",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/outcome-api-json.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/outcome-api-json.js",
+      "status": 200,
+      "sha256": "f9c392007f7e211fd56d65f5fa7c1d702f6f03776d60f67b80ba9ee0838501a7",
+      "bytes": 4198,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "4198",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/outcome-contracts.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/outcome-contracts.js",
+      "status": 200,
+      "sha256": "ff4931dc79121bba23f9fdffb5d2d382cdb9fd35b90600e1b08eb74e9211a6c7",
+      "bytes": 18283,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "18283",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/outcome-deployments.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/outcome-deployments.js",
+      "status": 200,
+      "sha256": "306a028eb647cedec651c174981e2f0b40b0c2e87b5c10c6e90d7d172bae8027",
+      "bytes": 4432,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "4432",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/outcome-engine.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/outcome-engine.js",
+      "status": 200,
+      "sha256": "daf49d5b75d4e11b0fcc6620169dfc845091205d7e059a239af2a6954c1806f2",
+      "bytes": 22598,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "22598",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/outcome-package.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/outcome-package.js",
+      "status": 200,
+      "sha256": "7e5c88a85e3912683193228cb103ddad6ea43630aa35b4637a3cff9ef8b3e5c3",
+      "bytes": 8442,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "8442",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/outcome-preflight-state.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/outcome-preflight-state.js",
+      "status": 200,
+      "sha256": "68a2d5e72ed61970d819d7b4eced9ff65ac1880e8ba27fbe350777f8dec3bfd5",
+      "bytes": 16218,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "16218",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/outcome-quote.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/outcome-quote.js",
+      "status": 200,
+      "sha256": "59ef74e85bdc1f07e141f7d0fea39c798f8c6f816d901fa433c3f028678e512f",
+      "bytes": 11483,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "11483",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/outcome-reconcile.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/outcome-reconcile.js",
+      "status": 200,
+      "sha256": "b3b07f8e4de87a085b319a30dbd09d2665a59dff04e6a539e1a403a44ba3daae",
+      "bytes": 34072,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "34072",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/outcome-router.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/outcome-router.js",
+      "status": 200,
+      "sha256": "635fc2c395ab7ae02b9ad20f13e3e96cae84f6a258f50cc1f9d3bba15dddb3eb",
+      "bytes": 9600,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "9600",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/outcome-token-boundary.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/outcome-token-boundary.js",
+      "status": 200,
+      "sha256": "1912b02f07642893289b51adc92267c492d38d6d51e9fa6734c482b9bf978b30",
+      "bytes": 12541,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "12541",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/outcome-workspace.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/outcome-workspace.js",
+      "status": 200,
+      "sha256": "a0a4845cb66d4e9c3e149eae8aa8c645f1d6d4bc4dd0e92020f826d9130e184f",
+      "bytes": 44448,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "44448",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/policy.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/policy.js",
+      "status": 200,
+      "sha256": "fc2f78db18b5d7a360e76fed564ac52ca92386e2a912970e43eb3041f88137ef",
+      "bytes": 1535,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "1535",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/report.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/report.js",
+      "status": 200,
+      "sha256": "82f0e84baa3eab1fc4e37e5ba339a259538dac0b011cb4850eeac7a297239f3c",
+      "bytes": 2219,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "2219",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/token-precision.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/token-precision.js",
+      "status": 200,
+      "sha256": "c098fe802696455c0ef706bf9039b7e76ca29488c8837793856c471d1e3e2a91",
+      "bytes": 3832,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "3832",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/uniswap.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/uniswap.js",
+      "status": 200,
+      "sha256": "0badd982e187b6d76145a95bc016f3b16c9cc7beca9a82dd6de9a69c3e7dd9ff",
+      "bytes": 24508,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "24508",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/values.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/values.js",
+      "status": 200,
+      "sha256": "0c3cbd1461709ae09a85007c210751015d4553e7a91013b669de430c8b0602c1",
+      "bytes": 1927,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "1927",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/assets/verify-core.js",
+      "finalUrl": "http://127.0.0.1:40973/assets/verify-core.js",
+      "status": 200,
+      "sha256": "5bd2da68f62e32447b4a3aef6918b84b33ea70b5c6d15845abfd5d508b91a0bc",
+      "bytes": 1347,
+      "headers": {
+        "content-type": "text/javascript",
+        "content-length": "1347",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/samples/pass.json",
+      "finalUrl": "http://127.0.0.1:40973/samples/pass.json",
+      "status": 200,
+      "sha256": "1e3c850acc01b3d5d49f5b4905240d7d6d2dd8095abf7013014e692336cbf5a9",
+      "bytes": 2869,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "2869",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/samples/input-cap-violation.json",
+      "finalUrl": "http://127.0.0.1:40973/samples/input-cap-violation.json",
+      "status": 200,
+      "sha256": "1d549dad72899765b2c212e4966556cc2b916dc9d5a01a9cb8458c3d46e24ccb",
+      "bytes": 2878,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "2878",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/samples/output-threshold-violation.json",
+      "finalUrl": "http://127.0.0.1:40973/samples/output-threshold-violation.json",
+      "status": 200,
+      "sha256": "b9d7a5278f59982045fd13222b808d12dbcf175b504b63642b67e0000f40b4fb",
+      "bytes": 2880,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "2880",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/samples/reserve-unknown.json",
+      "finalUrl": "http://127.0.0.1:40973/samples/reserve-unknown.json",
+      "status": 200,
+      "sha256": "801bf721ef114425ea73b86e5d93d872c1ade79c293dd177116571e42b4a077a",
+      "bytes": 3040,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "3040",
+        "last-modified": "Thu, 03 Dec 2026 21:27:43 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/.git/config",
+      "finalUrl": "http://127.0.0.1:40973/.git/config",
+      "status": 404,
+      "sha256": "860b53ed6ea6a0cf602fae632cfcd28dbcf637f85a8bee28d2ee9c6cc9081669",
+      "bytes": 335,
+      "headers": {
+        "content-type": "text/html;charset=utf-8",
+        "content-length": "335",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/.env",
+      "finalUrl": "http://127.0.0.1:40973/.env",
+      "status": 404,
+      "sha256": "860b53ed6ea6a0cf602fae632cfcd28dbcf637f85a8bee28d2ee9c6cc9081669",
+      "bytes": 335,
+      "headers": {
+        "content-type": "text/html;charset=utf-8",
+        "content-length": "335",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/package.json",
+      "finalUrl": "http://127.0.0.1:40973/package.json",
+      "status": 404,
+      "sha256": "860b53ed6ea6a0cf602fae632cfcd28dbcf637f85a8bee28d2ee9c6cc9081669",
+      "bytes": 335,
+      "headers": {
+        "content-type": "text/html;charset=utf-8",
+        "content-length": "335",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/src/verify.ts",
+      "finalUrl": "http://127.0.0.1:40973/src/verify.ts",
+      "status": 404,
+      "sha256": "860b53ed6ea6a0cf602fae632cfcd28dbcf637f85a8bee28d2ee9c6cc9081669",
+      "bytes": 335,
+      "headers": {
+        "content-type": "text/html;charset=utf-8",
+        "content-length": "335",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/scripts/build-browser.mjs",
+      "finalUrl": "http://127.0.0.1:40973/scripts/build-browser.mjs",
+      "status": 404,
+      "sha256": "860b53ed6ea6a0cf602fae632cfcd28dbcf637f85a8bee28d2ee9c6cc9081669",
+      "bytes": 335,
+      "headers": {
+        "content-type": "text/html;charset=utf-8",
+        "content-length": "335",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/docs/evidence/token-precision/manifest.json",
+      "finalUrl": "http://127.0.0.1:40973/docs/evidence/token-precision/manifest.json",
+      "status": 404,
+      "sha256": "860b53ed6ea6a0cf602fae632cfcd28dbcf637f85a8bee28d2ee9c6cc9081669",
+      "bytes": 335,
+      "headers": {
+        "content-type": "text/html;charset=utf-8",
+        "content-length": "335",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/api/upload",
+      "finalUrl": "http://127.0.0.1:40973/api/upload",
+      "status": 404,
+      "sha256": "860b53ed6ea6a0cf602fae632cfcd28dbcf637f85a8bee28d2ee9c6cc9081669",
+      "bytes": 335,
+      "headers": {
+        "content-type": "text/html;charset=utf-8",
+        "content-length": "335",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:40973/aftercheck-missing-route",
+      "finalUrl": "http://127.0.0.1:40973/aftercheck-missing-route",
+      "status": 404,
+      "sha256": "860b53ed6ea6a0cf602fae632cfcd28dbcf637f85a8bee28d2ee9c6cc9081669",
+      "bytes": 335,
+      "headers": {
+        "content-type": "text/html;charset=utf-8",
+        "content-length": "335",
+        "server": "SimpleHTTP/0.6 Python/3.12.16"
+      },
+      "setsCookie": false
+    }
+  ],
+  "screenshots": [
+    "desktop-landing.png",
+    "desktop-pass.png",
+    "desktop-export.png",
+    "desktop-output-violation.png",
+    "desktop-reserve-unknown.png",
+    "desktop-mixed-checks.png",
+    "desktop-evidence.png",
+    "desktop-custom-precision.png",
+    "desktop-import-recovered.png",
+    "mobile-landing.png",
+    "mobile-pass.png",
+    "mobile-export.png",
+    "mobile-output-violation.png",
+    "mobile-reserve-unknown.png",
+    "mobile-mixed-checks.png",
+    "mobile-evidence.png",
+    "mobile-custom-precision.png",
+    "mobile-import-recovered.png",
+    "narrow-landing.png",
+    "narrow-pass.png",
+    "narrow-export.png",
+    "narrow-output-violation.png",
+    "narrow-reserve-unknown.png",
+    "narrow-mixed-checks.png",
+    "narrow-evidence.png",
+    "narrow-custom-precision.png",
+    "narrow-import-recovered.png"
+  ],
+  "requests": [
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/workspace.css",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/browser-workspace.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/browser-engine.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/amounts.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/token-precision.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/browser-export.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/evidence-core.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/policy.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/verify-core.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/uniswap.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/report.js",
+      "method": "GET"
+    },
+    {
+      "device": "desktop",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/evidence/sepolia.json",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/workspace.css",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/browser-workspace.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/browser-engine.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/amounts.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/token-precision.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/browser-export.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/evidence-core.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/policy.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/verify-core.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/uniswap.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/report.js",
+      "method": "GET"
+    },
+    {
+      "device": "mobile",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/evidence/sepolia.json",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/workspace.css",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/browser-workspace.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/browser-engine.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/amounts.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/token-precision.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/browser-export.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/values.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/json-codec.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/evidence-core.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/policy.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/verify-core.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/uniswap.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/assets/report.js",
+      "method": "GET"
+    },
+    {
+      "device": "narrow",
+      "phase": "bootstrap",
+      "url": "http://127.0.0.1:40973/evidence/sepolia.json",
+      "method": "GET"
+    }
+  ],
+  "localEvaluationRequests": [],
+  "pageErrors": [],
+  "dialogs": [],
+  "replays": [
+    {
+      "device": "desktop",
+      "archive": "desktop-pass.zip",
+      "archiveSha256": "bd07bfabd87dfd99e0f02a08d3cdcc4ba6224290257e43531e03efd31ddefb33",
+      "reportSha256": "1e3c850acc01b3d5d49f5b4905240d7d6d2dd8095abf7013014e692336cbf5a9",
+      "exitCode": 0,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xad5807237c0f0c157b513bf3df554ecba13dcded0601d7540f0a836cc55fbc86",
+      "verdict": "PASS",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "999000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "desktop",
+      "archive": "desktop-output-violation.zip",
+      "archiveSha256": "19f3325b6b8b5f08d4936b0444b48ec4c7798e1295ff0d37618a9c17daf43c4a",
+      "reportSha256": "b9d7a5278f59982045fd13222b808d12dbcf175b504b63642b67e0000f40b4fb",
+      "exitCode": 2,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0x8c6541a8b31f22fa55ce4a806a4ec1f8c00145ab4719dc7261a77796c69f7940",
+      "verdict": "VIOLATION",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "1000000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "desktop",
+      "archive": "desktop-reserve-unknown.zip",
+      "archiveSha256": "9888b8b6fb9e7d0d363919e81f3d5c647046e3d98dd790021eaece7ca0334f71",
+      "reportSha256": "531f5f00542298251bd906e66a9212096678a8317ea36df3b31fb88e6220f8e6",
+      "exitCode": 3,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xdcdbe7a9034d8b187afa1ad93c2b567cbe1b79b68b23bf793cbebf3f8b334431",
+      "verdict": "UNKNOWN",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "999000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "reserveFloorRaw": "0",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "desktop",
+      "archive": "desktop-mixed.zip",
+      "archiveSha256": "f884ce770535f65ef2f76c09613108be131af7df4a30ad1bdf242beefeb2b431",
+      "reportSha256": "c5e55662f386051cd63da7e2d4b724826714bfd59ffa6049829896b8ac387766",
+      "exitCode": 2,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xe41cb8d2ae65bdf701e032ae13032bc7a0e19383ccc15400dc516745e0f9473a",
+      "verdict": "VIOLATION",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "1000000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "reserveFloorRaw": "0",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "desktop",
+      "archive": "desktop-raw-display.zip",
+      "archiveSha256": "635aa364edf7fea623a9bbf34f3d7e8aa63757bf3915d84866e4dc9bd0acd957",
+      "reportSha256": "1e3c850acc01b3d5d49f5b4905240d7d6d2dd8095abf7013014e692336cbf5a9",
+      "exitCode": 0,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xad5807237c0f0c157b513bf3df554ecba13dcded0601d7540f0a836cc55fbc86",
+      "verdict": "PASS",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "999000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "desktop",
+      "archive": "desktop-custom-display.zip",
+      "archiveSha256": "d39762e9651e4551c17f13432ebb9e54830d720e2532fefd6b80f23c04451f4b",
+      "reportSha256": "1e3c850acc01b3d5d49f5b4905240d7d6d2dd8095abf7013014e692336cbf5a9",
+      "exitCode": 0,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xad5807237c0f0c157b513bf3df554ecba13dcded0601d7540f0a836cc55fbc86",
+      "verdict": "PASS",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "999000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "mobile",
+      "archive": "mobile-pass.zip",
+      "archiveSha256": "bd07bfabd87dfd99e0f02a08d3cdcc4ba6224290257e43531e03efd31ddefb33",
+      "reportSha256": "1e3c850acc01b3d5d49f5b4905240d7d6d2dd8095abf7013014e692336cbf5a9",
+      "exitCode": 0,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xad5807237c0f0c157b513bf3df554ecba13dcded0601d7540f0a836cc55fbc86",
+      "verdict": "PASS",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "999000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "mobile",
+      "archive": "mobile-output-violation.zip",
+      "archiveSha256": "19f3325b6b8b5f08d4936b0444b48ec4c7798e1295ff0d37618a9c17daf43c4a",
+      "reportSha256": "b9d7a5278f59982045fd13222b808d12dbcf175b504b63642b67e0000f40b4fb",
+      "exitCode": 2,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0x8c6541a8b31f22fa55ce4a806a4ec1f8c00145ab4719dc7261a77796c69f7940",
+      "verdict": "VIOLATION",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "1000000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "mobile",
+      "archive": "mobile-reserve-unknown.zip",
+      "archiveSha256": "9888b8b6fb9e7d0d363919e81f3d5c647046e3d98dd790021eaece7ca0334f71",
+      "reportSha256": "531f5f00542298251bd906e66a9212096678a8317ea36df3b31fb88e6220f8e6",
+      "exitCode": 3,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xdcdbe7a9034d8b187afa1ad93c2b567cbe1b79b68b23bf793cbebf3f8b334431",
+      "verdict": "UNKNOWN",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "999000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "reserveFloorRaw": "0",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "mobile",
+      "archive": "mobile-mixed.zip",
+      "archiveSha256": "f884ce770535f65ef2f76c09613108be131af7df4a30ad1bdf242beefeb2b431",
+      "reportSha256": "c5e55662f386051cd63da7e2d4b724826714bfd59ffa6049829896b8ac387766",
+      "exitCode": 2,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xe41cb8d2ae65bdf701e032ae13032bc7a0e19383ccc15400dc516745e0f9473a",
+      "verdict": "VIOLATION",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "1000000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "reserveFloorRaw": "0",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "mobile",
+      "archive": "mobile-raw-display.zip",
+      "archiveSha256": "635aa364edf7fea623a9bbf34f3d7e8aa63757bf3915d84866e4dc9bd0acd957",
+      "reportSha256": "1e3c850acc01b3d5d49f5b4905240d7d6d2dd8095abf7013014e692336cbf5a9",
+      "exitCode": 0,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xad5807237c0f0c157b513bf3df554ecba13dcded0601d7540f0a836cc55fbc86",
+      "verdict": "PASS",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "999000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "mobile",
+      "archive": "mobile-custom-display.zip",
+      "archiveSha256": "d39762e9651e4551c17f13432ebb9e54830d720e2532fefd6b80f23c04451f4b",
+      "reportSha256": "1e3c850acc01b3d5d49f5b4905240d7d6d2dd8095abf7013014e692336cbf5a9",
+      "exitCode": 0,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xad5807237c0f0c157b513bf3df554ecba13dcded0601d7540f0a836cc55fbc86",
+      "verdict": "PASS",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "999000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "narrow",
+      "archive": "narrow-pass.zip",
+      "archiveSha256": "bd07bfabd87dfd99e0f02a08d3cdcc4ba6224290257e43531e03efd31ddefb33",
+      "reportSha256": "1e3c850acc01b3d5d49f5b4905240d7d6d2dd8095abf7013014e692336cbf5a9",
+      "exitCode": 0,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xad5807237c0f0c157b513bf3df554ecba13dcded0601d7540f0a836cc55fbc86",
+      "verdict": "PASS",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "999000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "narrow",
+      "archive": "narrow-output-violation.zip",
+      "archiveSha256": "19f3325b6b8b5f08d4936b0444b48ec4c7798e1295ff0d37618a9c17daf43c4a",
+      "reportSha256": "b9d7a5278f59982045fd13222b808d12dbcf175b504b63642b67e0000f40b4fb",
+      "exitCode": 2,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0x8c6541a8b31f22fa55ce4a806a4ec1f8c00145ab4719dc7261a77796c69f7940",
+      "verdict": "VIOLATION",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "1000000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "narrow",
+      "archive": "narrow-reserve-unknown.zip",
+      "archiveSha256": "9888b8b6fb9e7d0d363919e81f3d5c647046e3d98dd790021eaece7ca0334f71",
+      "reportSha256": "531f5f00542298251bd906e66a9212096678a8317ea36df3b31fb88e6220f8e6",
+      "exitCode": 3,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xdcdbe7a9034d8b187afa1ad93c2b567cbe1b79b68b23bf793cbebf3f8b334431",
+      "verdict": "UNKNOWN",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "999000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "reserveFloorRaw": "0",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "narrow",
+      "archive": "narrow-mixed.zip",
+      "archiveSha256": "f884ce770535f65ef2f76c09613108be131af7df4a30ad1bdf242beefeb2b431",
+      "reportSha256": "c5e55662f386051cd63da7e2d4b724826714bfd59ffa6049829896b8ac387766",
+      "exitCode": 2,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xe41cb8d2ae65bdf701e032ae13032bc7a0e19383ccc15400dc516745e0f9473a",
+      "verdict": "VIOLATION",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "1000000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "reserveFloorRaw": "0",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "narrow",
+      "archive": "narrow-raw-display.zip",
+      "archiveSha256": "635aa364edf7fea623a9bbf34f3d7e8aa63757bf3915d84866e4dc9bd0acd957",
+      "reportSha256": "1e3c850acc01b3d5d49f5b4905240d7d6d2dd8095abf7013014e692336cbf5a9",
+      "exitCode": 0,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xad5807237c0f0c157b513bf3df554ecba13dcded0601d7540f0a836cc55fbc86",
+      "verdict": "PASS",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "999000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    },
+    {
+      "device": "narrow",
+      "archive": "narrow-custom-display.zip",
+      "archiveSha256": "d39762e9651e4551c17f13432ebb9e54830d720e2532fefd6b80f23c04451f4b",
+      "reportSha256": "1e3c850acc01b3d5d49f5b4905240d7d6d2dd8095abf7013014e692336cbf5a9",
+      "exitCode": 0,
+      "evidenceDigest": "0x41c8cd52735e76a759e3d93103f4cd6a77d0630f09593e5c9ca0612794880093",
+      "policyDigest": "0xad5807237c0f0c157b513bf3df554ecba13dcded0601d7540f0a836cc55fbc86",
+      "verdict": "PASS",
+      "policy": {
+        "chainId": 11155111,
+        "expectedRecipient": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "maxInputRaw": "1000000000000000000",
+        "minReceivedRaw": "999000000000000000",
+        "owner": "0x3f82931394a11582e89366fb837e53d5d0baa62a",
+        "schemaVersion": "aftercheck.policy.v1",
+        "tokenIn": "0x0f47e03a0383396635846f8495003fc478b71bca",
+        "tokenOut": "0x9142fa65aaef921aea2127e88758adee0510a0f0"
+      },
+      "fullCanonicalParity": true,
+      "networkControl": "Node offline guard: fetch, HTTP, HTTPS, net and DNS disabled"
+    }
+  ],
+  "tls": [],
+  "sourceRevision": "6c9246c1e20b3dc45c61b72f04702fbcef003c50",
+  "workingTreeHasChanges": false,
+  "harnessSha256": "c4edfecde56c8714eba8c93c2e23103a6bcd6531d6ef5b6c724c5dbcac6caf35",
+  "sourceDigest": "21eb936e347aad97cf5471e4769dee761a89058260e19a6ef401779f94addda7",
+  "url": "http://127.0.0.1:40973/",
+  "browserVersion": "152.0.7977.0",
+  "checkCount": 46,
+  "finishedAt": "2026-12-03T21:29:19.287765+00:00"
+}

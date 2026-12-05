@@ -1,0 +1,546 @@
+{
+  "schemaVersion": "aftercheck.control-tower-ci-review.v1",
+  "reviewedAt": "2026-12-04T16:19:56.624939+00:00",
+  "repository": "denchik37/aftercheck",
+  "implementationSource": {
+    "commit": "2ae2ef4031c45c04772c6a4b12a421c44fdf5b3c",
+    "tree": "f1d3f632d5da2974ac5ed0c8930b203a01ab4f3a"
+  },
+  "pullRequestCheckout": {
+    "commit": "ede32e7509622683a66f6561b335b1844d4a1e43",
+    "tree": "f1d3f632d5da2974ac5ed0c8930b203a01ab4f3a",
+    "sameTreeAsImplementation": true,
+    "parents": [
+      "bbd0be9194503686eeeb543662ac488026735692",
+      "2ae2ef4031c45c04772c6a4b12a421c44fdf5b3c"
+    ]
+  },
+  "correctedRuns": [
+    {
+      "id": 47370729456,
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47370729456",
+      "event": "push",
+      "headSha": "2ae2ef4031c45c04772c6a4b12a421c44fdf5b3c",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 145172598998,
+          "name": "test",
+          "conclusion": "success",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47370729456/job/145172598998",
+          "stepConclusions": {
+            "success": 16
+          }
+        },
+        {
+          "id": 145174252720,
+          "name": "browser",
+          "conclusion": "success",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47370729456/job/145174252720",
+          "stepConclusions": {
+            "success": 15
+          }
+        },
+        {
+          "id": 145174252948,
+          "name": "outcome-evm",
+          "conclusion": "success",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47370729456/job/145174252948",
+          "stepConclusions": {
+            "success": 19
+          }
+        }
+      ]
+    },
+    {
+      "id": 47370743086,
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47370743086",
+      "event": "pull_request",
+      "headSha": "2ae2ef4031c45c04772c6a4b12a421c44fdf5b3c",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 145172648113,
+          "name": "test",
+          "conclusion": "success",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47370743086/job/145172648113",
+          "stepConclusions": {
+            "success": 16
+          }
+        },
+        {
+          "id": 145174662737,
+          "name": "outcome-evm",
+          "conclusion": "success",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47370743086/job/145174662737",
+          "stepConclusions": {
+            "success": 19
+          }
+        },
+        {
+          "id": 145174662764,
+          "name": "browser",
+          "conclusion": "success",
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47370743086/job/145174662764",
+          "stepConclusions": {
+            "success": 15
+          }
+        }
+      ]
+    }
+  ],
+  "rootTests": {
+    "145172598998": {
+      "tests": 795,
+      "pass": 795,
+      "fail": 0,
+      "skipped": 0
+    },
+    "145172648113": {
+      "tests": 795,
+      "pass": 795,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "controlTowerRuntimeTests": {
+    "145174252948": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0
+    },
+    "145174662737": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "controlTowerBrowser": [
+    {
+      "runId": 47370729456,
+      "artifactId": 15860270840,
+      "sourceRevision": "2ae2ef4031c45c04772c6a4b12a421c44fdf5b3c",
+      "workingTreeDirty": false,
+      "result": "PASS",
+      "checks": 279,
+      "downloadHashesVerified": 11,
+      "fullOfflineReplayRecords": 11,
+      "screenshots": 22,
+      "originalPath": "output/control-tower-browser/summary.json",
+      "sha256": "654ed92321880d54830a280a41dfd50a8c41cf7d37392b6c56beac7985162701"
+    },
+    {
+      "runId": 47370743086,
+      "artifactId": 15861830080,
+      "sourceRevision": "ede32e7509622683a66f6561b335b1844d4a1e43",
+      "workingTreeDirty": false,
+      "result": "PASS",
+      "checks": 279,
+      "downloadHashesVerified": 11,
+      "fullOfflineReplayRecords": 11,
+      "screenshots": 22,
+      "originalPath": "output/control-tower-browser/summary.json",
+      "sha256": "a230dd6270f63dff4a8707ffe90afc0c03ea9ff3e0a886bf27d31adf606ebcca"
+    }
+  ],
+  "browserAcceptancePerRun": {
+    "checks": 279,
+    "downloads": 11,
+    "fullOfflineReplays": 11,
+    "screenshots": 22,
+    "pageErrors": 0,
+    "blockedRequests": 0,
+    "publicRPCCalls": 0,
+    "tradingAPICalls": 0
+  },
+  "optionalCRE": {
+    "runId": 47370743130,
+    "url": "https://github.com/denchik37/aftercheck/actions/runs/47370743130",
+    "workflowConclusion": "success",
+    "checkoutCommit": "ede32e7509622683a66f6561b335b1844d4a1e43",
+    "compileJobId": 145172648012,
+    "compile": "SUCCESS",
+    "actualWASMBuild": true,
+    "retainedWASMBinary": false,
+    "wasmSHA256": "1e7cae2cb963e87b12efd6daa9bd7f2b4bbbf881f2ac24ee8376a36db787b91f",
+    "simulationJobId": 145172997063,
+    "simulation": "SKIPPED",
+    "skipReason": "Workflow condition github.event_name != 'pull_request' excludes this PR run.",
+    "authenticationAvailabilityChecked": false,
+    "officialSimulationExecuted": false
+  },
+  "priorFailedGate": {
+    "source": "943278508fb154d66215854c2b0fc24acd50ed74",
+    "runs": [
+      {
+        "id": 47369965291,
+        "url": "https://github.com/denchik37/aftercheck/actions/runs/47369965291",
+        "event": "push",
+        "headSha": "943278508fb154d66215854c2b0fc24acd50ed74",
+        "status": "completed",
+        "conclusion": "failure",
+        "jobs": [
+          {
+            "id": 145169903935,
+            "name": "test",
+            "conclusion": "failure",
+            "url": "https://github.com/denchik37/aftercheck/actions/runs/47369965291/job/145169903935",
+            "stepConclusions": {
+              "success": 9,
+              "failure": 1,
+              "skipped": 6
+            }
+          },
+          {
+            "id": 145171504898,
+            "name": "outcome-evm",
+            "conclusion": "skipped",
+            "url": "https://github.com/denchik37/aftercheck/actions/runs/47369965291/job/145171504898",
+            "stepConclusions": {}
+          },
+          {
+            "id": 145171504949,
+            "name": "browser",
+            "conclusion": "skipped",
+            "url": "https://github.com/denchik37/aftercheck/actions/runs/47369965291/job/145171504949",
+            "stepConclusions": {}
+          }
+        ]
+      },
+      {
+        "id": 47369976981,
+        "url": "https://github.com/denchik37/aftercheck/actions/runs/47369976981",
+        "event": "pull_request",
+        "headSha": "943278508fb154d66215854c2b0fc24acd50ed74",
+        "status": "completed",
+        "conclusion": "failure",
+        "jobs": [
+          {
+            "id": 145169924165,
+            "name": "test",
+            "conclusion": "failure",
+            "url": "https://github.com/denchik37/aftercheck/actions/runs/47369976981/job/145169924165",
+            "stepConclusions": {
+              "success": 9,
+              "failure": 1,
+              "skipped": 6
+            }
+          },
+          {
+            "id": 145171835152,
+            "name": "outcome-evm",
+            "conclusion": "skipped",
+            "url": "https://github.com/denchik37/aftercheck/actions/runs/47369976981/job/145171835152",
+            "stepConclusions": {}
+          },
+          {
+            "id": 145171836198,
+            "name": "browser",
+            "conclusion": "skipped",
+            "url": "https://github.com/denchik37/aftercheck/actions/runs/47369976981/job/145171836198",
+            "stepConclusions": {}
+          }
+        ]
+      }
+    ],
+    "tests": 783,
+    "pass": 782,
+    "fail": 1,
+    "classification": "ROOT_TEST_ISOLATION_DEPENDENCY_IMPORT_FAILURE",
+    "affectedTest": "test/control-tower-transport.test.mjs",
+    "errorCode": "ERR_MODULE_NOT_FOUND",
+    "missingPackage": "ethers",
+    "importedBy": "scripts/outcome-local-evm/capital-read.mjs",
+    "downstreamBrowserAndEVM": "SKIPPED",
+    "correction": "Remove redundant app/runtime import from root-only transport test; actual app command grammar remains covered by isolated application tests.",
+    "scope": "This diagnosis concerns the retained 943 root failures only."
+  },
+  "originalArtifacts": [
+    {
+      "artifactId": 15860270840,
+      "name": "outcome-evm-47370729456-1",
+      "workflowRunId": 47370729456,
+      "officialMetadataURL": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15860270840",
+      "officialDownloadEndpoint": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15860270840/zip",
+      "officialDigest": "sha256:7e3fbe0c277d2169ab51c7e6cac16e2821fba8930178d1ad795856f8fb8bdae2",
+      "originalZIPFilename": "outcome-evm-47370729456-1.zip",
+      "bytes": 12707633,
+      "computedSHA256": "7e3fbe0c277d2169ab51c7e6cac16e2821fba8930178d1ad795856f8fb8bdae2",
+      "sizeAndDigestMatch": true,
+      "zipCRC": "PASS",
+      "safeMemberPaths": true,
+      "symlinkMembers": 0,
+      "forbiddenPrivateDirectoryMembers": 0,
+      "memberCount": 329,
+      "expandedBytes": 35601932,
+      "securityScan": {
+        "knownCredentialValueHits": 0,
+        "privateMarkerHits": 0,
+        "signedDownloadURLHits": 0,
+        "githubTokenPatternHits": 0,
+        "parsedJSONDocuments": 282,
+        "sensitiveJSONKeyHits": 0,
+        "PNGFiles": 22
+      }
+    },
+    {
+      "artifactId": 15859241418,
+      "name": "verification-47370729456-1",
+      "workflowRunId": 47370729456,
+      "officialMetadataURL": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15859241418",
+      "officialDownloadEndpoint": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15859241418/zip",
+      "officialDigest": "sha256:150cd7ef6f5f683dee8e16abf738f0a045a590f5d81c86a7e607efa67a5c2fac",
+      "originalZIPFilename": "verification-47370729456-1.zip",
+      "bytes": 1689204,
+      "computedSHA256": "150cd7ef6f5f683dee8e16abf738f0a045a590f5d81c86a7e607efa67a5c2fac",
+      "sizeAndDigestMatch": true,
+      "zipCRC": "PASS",
+      "safeMemberPaths": true,
+      "symlinkMembers": 0,
+      "forbiddenPrivateDirectoryMembers": 0,
+      "memberCount": 137,
+      "expandedBytes": 6310322,
+      "securityScan": {
+        "knownCredentialValueHits": 0,
+        "privateMarkerHits": 0,
+        "signedDownloadURLHits": 0,
+        "githubTokenPatternHits": 0,
+        "parsedJSONDocuments": 93,
+        "sensitiveJSONKeyHits": 0
+      }
+    },
+    {
+      "artifactId": 15858078828,
+      "name": "browser-47370729456-1",
+      "workflowRunId": 47370729456,
+      "officialMetadataURL": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15858078828",
+      "officialDownloadEndpoint": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15858078828/zip",
+      "officialDigest": "sha256:4a3bc0d54e412b6c74d4316ca6541a7df1045f190b6ba9e3dba1331510d913cb",
+      "originalZIPFilename": "browser-47370729456-1.zip",
+      "bytes": 32422886,
+      "computedSHA256": "4a3bc0d54e412b6c74d4316ca6541a7df1045f190b6ba9e3dba1331510d913cb",
+      "sizeAndDigestMatch": true,
+      "zipCRC": "PASS",
+      "safeMemberPaths": true,
+      "symlinkMembers": 0,
+      "forbiddenPrivateDirectoryMembers": 0,
+      "memberCount": 724,
+      "expandedBytes": 66965869,
+      "securityScan": {
+        "knownCredentialValueHits": 0,
+        "privateMarkerHits": 0,
+        "signedDownloadURLHits": 0,
+        "githubTokenPatternHits": 0,
+        "parsedJSONDocuments": 448,
+        "sensitiveJSONKeyHits": 0,
+        "PNGFiles": 99
+      }
+    },
+    {
+      "artifactId": 15861830080,
+      "name": "outcome-evm-47370743086-1",
+      "workflowRunId": 47370743086,
+      "officialMetadataURL": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15861830080",
+      "officialDownloadEndpoint": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15861830080/zip",
+      "officialDigest": "sha256:f0aa00cbcf0c5491645fc87c3871b94dc1f9826ef2959c9c790dbae2efaa04ed",
+      "originalZIPFilename": "outcome-evm-47370743086-1.zip",
+      "bytes": 12704502,
+      "computedSHA256": "f0aa00cbcf0c5491645fc87c3871b94dc1f9826ef2959c9c790dbae2efaa04ed",
+      "sizeAndDigestMatch": true,
+      "zipCRC": "PASS",
+      "safeMemberPaths": true,
+      "symlinkMembers": 0,
+      "forbiddenPrivateDirectoryMembers": 0,
+      "memberCount": 329,
+      "expandedBytes": 35600368,
+      "securityScan": {
+        "knownCredentialValueHits": 0,
+        "privateMarkerHits": 0,
+        "signedDownloadURLHits": 0,
+        "githubTokenPatternHits": 0,
+        "parsedJSONDocuments": 282,
+        "sensitiveJSONKeyHits": 0,
+        "PNGFiles": 22
+      }
+    },
+    {
+      "artifactId": 15859416394,
+      "name": "browser-47370743086-1",
+      "workflowRunId": 47370743086,
+      "officialMetadataURL": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15859416394",
+      "officialDownloadEndpoint": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15859416394/zip",
+      "officialDigest": "sha256:5f8e1f9b0a9c1a7ab1349c023da2f83b754ff54b007cbe16bb9c6ba270d8e072",
+      "originalZIPFilename": "browser-47370743086-1.zip",
+      "bytes": 32422916,
+      "computedSHA256": "5f8e1f9b0a9c1a7ab1349c023da2f83b754ff54b007cbe16bb9c6ba270d8e072",
+      "sizeAndDigestMatch": true,
+      "zipCRC": "PASS",
+      "safeMemberPaths": true,
+      "symlinkMembers": 0,
+      "forbiddenPrivateDirectoryMembers": 0,
+      "memberCount": 724,
+      "expandedBytes": 66965873,
+      "securityScan": {
+        "knownCredentialValueHits": 0,
+        "privateMarkerHits": 0,
+        "signedDownloadURLHits": 0,
+        "githubTokenPatternHits": 0,
+        "parsedJSONDocuments": 448,
+        "sensitiveJSONKeyHits": 0,
+        "PNGFiles": 99
+      }
+    },
+    {
+      "artifactId": 15858503210,
+      "name": "verification-47370743086-1",
+      "workflowRunId": 47370743086,
+      "officialMetadataURL": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15858503210",
+      "officialDownloadEndpoint": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15858503210/zip",
+      "officialDigest": "sha256:ab601f446bc7ce6e9bf9fe650e23fb8f047f5ee2de0ef0f83be97e616f071fbc",
+      "originalZIPFilename": "verification-47370743086-1.zip",
+      "bytes": 1689285,
+      "computedSHA256": "ab601f446bc7ce6e9bf9fe650e23fb8f047f5ee2de0ef0f83be97e616f071fbc",
+      "sizeAndDigestMatch": true,
+      "zipCRC": "PASS",
+      "safeMemberPaths": true,
+      "symlinkMembers": 0,
+      "forbiddenPrivateDirectoryMembers": 0,
+      "memberCount": 137,
+      "expandedBytes": 6310362,
+      "securityScan": {
+        "knownCredentialValueHits": 0,
+        "privateMarkerHits": 0,
+        "signedDownloadURLHits": 0,
+        "githubTokenPatternHits": 0,
+        "parsedJSONDocuments": 93,
+        "sensitiveJSONKeyHits": 0
+      }
+    },
+    {
+      "artifactId": 15857718181,
+      "name": "verification-47369965291-1",
+      "workflowRunId": 47369965291,
+      "officialMetadataURL": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15857718181",
+      "officialDownloadEndpoint": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15857718181/zip",
+      "officialDigest": "sha256:917c54ef47a750d9533848bfab1624b2309aa771c06dba54de750b6ecfe19e83",
+      "originalZIPFilename": "verification-47369965291-1.zip",
+      "bytes": 29741,
+      "computedSHA256": "917c54ef47a750d9533848bfab1624b2309aa771c06dba54de750b6ecfe19e83",
+      "sizeAndDigestMatch": true,
+      "zipCRC": "PASS",
+      "safeMemberPaths": true,
+      "symlinkMembers": 0,
+      "forbiddenPrivateDirectoryMembers": 0,
+      "memberCount": 4,
+      "expandedBytes": 84966,
+      "securityScan": {
+        "knownCredentialValueHits": 0,
+        "privateMarkerHits": 0,
+        "signedDownloadURLHits": 0,
+        "githubTokenPatternHits": 0
+      }
+    },
+    {
+      "artifactId": 15858677373,
+      "name": "verification-47369976981-1",
+      "workflowRunId": 47369976981,
+      "officialMetadataURL": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15858677373",
+      "officialDownloadEndpoint": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15858677373/zip",
+      "officialDigest": "sha256:a901166de72b062d7fc53d833855635e42865fb425604bd3c901a5e6b05d04af",
+      "originalZIPFilename": "verification-47369976981-1.zip",
+      "bytes": 29790,
+      "computedSHA256": "a901166de72b062d7fc53d833855635e42865fb425604bd3c901a5e6b05d04af",
+      "sizeAndDigestMatch": true,
+      "zipCRC": "PASS",
+      "safeMemberPaths": true,
+      "symlinkMembers": 0,
+      "forbiddenPrivateDirectoryMembers": 0,
+      "memberCount": 4,
+      "expandedBytes": 84993,
+      "securityScan": {
+        "knownCredentialValueHits": 0,
+        "privateMarkerHits": 0,
+        "signedDownloadURLHits": 0,
+        "githubTokenPatternHits": 0
+      }
+    },
+    {
+      "artifactId": 15859425732,
+      "name": "cre-build-47370743130-1",
+      "workflowRunId": 47370743130,
+      "officialMetadataURL": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15859425732",
+      "officialDownloadEndpoint": "https://api.github.com/repos/denchik37/aftercheck/actions/artifacts/15859425732/zip",
+      "officialDigest": "sha256:188ad987deab9ca7d1cbf24ddc7c3760d26586baae0ccda5dca399102623ed6b",
+      "originalZIPFilename": "cre-build-47370743130-1.zip",
+      "bytes": 1351,
+      "computedSHA256": "188ad987deab9ca7d1cbf24ddc7c3760d26586baae0ccda5dca399102623ed6b",
+      "sizeAndDigestMatch": true,
+      "zipCRC": "PASS",
+      "safeMemberPaths": true,
+      "symlinkMembers": 0,
+      "forbiddenPrivateDirectoryMembers": 0,
+      "memberCount": 5,
+      "expandedBytes": 2105,
+      "securityScan": {
+        "knownCredentialValueHits": 0,
+        "privateMarkerHits": 0,
+        "signedDownloadURLHits": 0,
+        "githubTokenPatternHits": 0
+      }
+    }
+  ],
+  "originalArchiveCount": 9,
+  "originalArchiveBytes": 93697308,
+  "originalMemberCount": 2393,
+  "originalExpandedBytes": 217926790,
+  "originalMemberMedia": {
+    ".log": 129,
+    ".json": 1646,
+    ".txt": 149,
+    ".md": 170,
+    ".png": 242,
+    ".html": 20,
+    ".zip": 36,
+    ".sha256": 1
+  },
+  "securityReview": {
+    "knownLocalCredentialValuesCompared": 118,
+    "knownCredentialSourceCounts": {
+      "credentialDocuments": 117,
+      "startupDocuments": 1
+    },
+    "originalArtifactScan": {
+      "knownCredentialValueHits": 0,
+      "privateMarkerHits": 0,
+      "signedDownloadURLHits": 0,
+      "githubTokenPatternHits": 0,
+      "parsedJSONDocuments": 1646,
+      "sensitiveJSONKeyHits": 0,
+      "PNGFiles": 242
+    },
+    "remoteCISessionCredentialsRetainedForValueComparison": false,
+    "temporarySignedDownloadURLsPersisted": false,
+    "largeOriginalZIPsIncludedInReviewArchive": false,
+    "scope": "All archive members, retained decoded job logs and official metadata were scanned for known local credentials, selected private-context markers, sensitive JSON keys, signed download URLs, GitHub token patterns, private directories and PNG text/EXIF chunks. JSON parsing for key scanning is not a domain replay. Remote CI temporary credentials are unavailable after the test processes delete them; structural scans and reviewed upload allowlists provide additional evidence, not proof that every unknown secret is absent.",
+    "publicationScan": {
+      "knownCredentialValueHits": 0,
+      "privateMarkerHits": 0,
+      "signedDownloadURLHits": 0,
+      "githubTokenPatternHits": 0,
+      "parsedJSONDocuments": 37,
+      "sensitiveJSONKeyHits": 0
+    }
+  },
+  "claims": {
+    "actualLocalEVMExecution": true,
+    "independentCIReproduction": true,
+    "publicChainExecutionInThisCIRun": false,
+    "productionDeployment": false,
+    "securityAudit": false,
+    "CREOfficialSimulation": false
+  }
+}

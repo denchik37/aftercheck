@@ -1,0 +1,64 @@
+{
+  "archive": "historical-browser-images-02.tar.xz",
+  "archiveSha256": "343b47425c43874b09c7d3df53eb18cd3ca2e911175a5c24da120653ae713f66",
+  "fileCount": 7,
+  "files": {
+    "verification-605f668/historical/browser/desktop-pass.png": {
+      "bytes": 250585,
+      "original": {
+        "relativePath": "browser/desktop-pass.png",
+        "source": "external/historical"
+      },
+      "sha256": "e4f59b1cc8f8a48ebd55bc9709d0d3484c2a28820924eb948f34e857a1a4dca1"
+    },
+    "verification-605f668/historical/browser/desktop-reserve-unknown.png": {
+      "bytes": 265173,
+      "original": {
+        "relativePath": "browser/desktop-reserve-unknown.png",
+        "source": "external/historical"
+      },
+      "sha256": "5520308a5960f402aebba237cc959be2772e5cf63217186ce5c053fc2d359d08"
+    },
+    "verification-605f668/historical/browser/mobile-custom-precision.png": {
+      "bytes": 237257,
+      "original": {
+        "relativePath": "browser/mobile-custom-precision.png",
+        "source": "external/historical"
+      },
+      "sha256": "0c61aa09f1cb222f0987a698d0f17f248546f2743b9cd4c0e87ea962774e0251"
+    },
+    "verification-605f668/historical/browser/mobile-evidence.png": {
+      "bytes": 268876,
+      "original": {
+        "relativePath": "browser/mobile-evidence.png",
+        "source": "external/historical"
+      },
+      "sha256": "a2d81e806d1c81dc0090faee2f3c39fc39a94671c3b66f7eac202d530de5b174"
+    },
+    "verification-605f668/historical/browser/mobile-export.png": {
+      "bytes": 183647,
+      "original": {
+        "relativePath": "browser/mobile-export.png",
+        "source": "external/historical"
+      },
+      "sha256": "60421caf9bb6d200145a684e97ce907384ee1e95d1d63359d32654b6948dfc84"
+    },
+    "verification-605f668/historical/browser/mobile-import-recovered.png": {
+      "bytes": 232704,
+      "original": {
+        "relativePath": "browser/mobile-import-recovered.png",
+        "source": "external/historical"
+      },
+      "sha256": "a9c68d22152e8ea2ab9fab6d131d906be04db54bbafcb5f2d2f34c9d1ff0a6cc"
+    },
+    "verification-605f668/historical/browser/mobile-landing.png": {
+      "bytes": 188783,
+      "original": {
+        "relativePath": "browser/mobile-landing.png",
+        "source": "external/historical"
+      },
+      "sha256": "fbd54f3adeb6327884b1ef7c1ef8801c591101bb50537124c57267078b0f9e7b"
+    }
+  },
+  "schemaVersion": "aftercheck.archive-file-map.v1"
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "aftercheck.ci-artifact-review.v1",
+  "sourceRevision": "58c1e8942f89988621b42f688d215b5116d6b56b",
+  "artifactId": 15840124003,
+  "workflowRunId": 47334029098,
+  "archiveSha256": "037724da71288e2302cc0430d2618362a42387584e7bf58083bbf3f2cf9c4bd6",
+  "archiveBytes": 3881559,
+  "regularFiles": 246,
+  "capitalFiles": 55,
+  "uncompressedBytes": 15220053,
+  "archiveSafety": "PASS",
+  "privateDirectoryExclusions": "PASS",
+  "secretPatternFindings": 0,
+  "sourceUnchanged": true,
+  "scenarios": [
+    {
+      "scenario": "tomorrow-is-payday",
+      "packageDigest": "0x159cd3a11bdfaa7425238aac8b6190c41319cf329c746de1421b8cdba707df38",
+      "offlineReplay": "REPRODUCED",
+      "operationOfflineReplay": "REPRODUCED",
+      "publicRpcRequests": 0,
+      "publicTradingApiRequests": 0
+    },
+    {
+      "scenario": "independent-race-100",
+      "packageDigest": "0x4eca16f790943184fa0a39cdb50e0a0470cbcbab4d25c53f4322f067615541e8",
+      "offlineReplay": "REPRODUCED",
+      "operationOfflineReplay": "REPRODUCED",
+      "publicRpcRequests": 0,
+      "publicTradingApiRequests": 0
+    }
+  ],
+  "scope": "Inspected downloaded actual CI archive paths/bytes and recorded outputs. Local generated-token comparison is recorded separately; CI credentials are not accessible or included. No claim of an independent security audit."
+}

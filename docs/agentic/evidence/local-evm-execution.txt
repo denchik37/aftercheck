@@ -1,0 +1,11 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> aftercheck-outcome-local-evm@0.1.0 demo
+> node --disable-warning=ExperimentalWarning --experimental-strip-types run.mjs
+
+Official contracts deployed to disposable chain 31337; no public network used.
+accepted: ALLOW_ADVISORY -> MATCH/SUCCEEDED/PASS; tx 0x0ce0f821e58a728a315cc9a1628aefc295ec337e7e8611e0838f863dc0b855a2; exact input 1000000000000000000; actual output 996999005991991025; encoded minimum 990000000000000000; owner minimum 990000000000000000.
+policy-violation: DENY -> MATCH/SUCCEEDED/VIOLATION; tx 0xbaccb0903f7ded06b013546356a0ac273536e7c4fc7f5e99edeabb6665c8c058; exact input 1000000000000000000; actual output 996997017979937173; encoded minimum 990000000000000000; owner minimum 1000000000000000000.
+execution-mismatch: ALLOW_ADVISORY -> MISMATCH/SUCCEEDED/UNKNOWN; tx 0x2b585ea8b7d2f732346815e43fb2bcd21c8005fd36cd042af1692365fa0ec406; exact input 1000000000000000000; actual output 996995029973829448; encoded minimum 990000000000000000; owner minimum 990000000000000000.
+reserve-unknown: UNKNOWN -> MATCH/SUCCEEDED/UNKNOWN; tx 0xa55d65c46ab243c9f50624a046ce39939ae8a85ae66bfe0698832ffcbacf20d9; exact input 1000000000000000000; actual output 996993041973667825; encoded minimum 990000000000000000; owner minimum 990000000000000000.
+Four actual controlled swap executions retained. Shutdown removes the disposable chain.

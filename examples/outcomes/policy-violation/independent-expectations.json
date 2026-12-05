@@ -1,0 +1,28 @@
+{
+  "inputAmountRaw": "1000000000000000000",
+  "quotedOutputRaw": "996997017979937173",
+  "expectedOutputRaw": "996997017979937173",
+  "actualInputBalanceReductionRaw": "1000000000000000000",
+  "actualRecipientBalanceIncreaseRaw": "996997017979937173",
+  "actualOwnerOutputIncreaseRaw": "996997017979937173",
+  "before": {
+    "input": "997999999000000000000000000",
+    "ownerOutput": "998000000996999005991991025",
+    "actualRecipientOutput": "998000000996999005991991025"
+  },
+  "after": {
+    "input": "997999998000000000000000000",
+    "ownerOutput": "998000001993996023971928198",
+    "actualRecipientOutput": "998000001993996023971928198"
+  },
+  "arithmetic": {
+    "sqrtPriceBefore": "79228083523865064300074843162",
+    "sqrtPriceAfter": "79228004533623297548688638252",
+    "liquidity": "1000000000000000000000000",
+    "feePips": 3000,
+    "afterFeeRaw": "997000000000000000"
+  },
+  "encodedMinimumRaw": "990000000000000000",
+  "ownerMinimumRaw": "1000000000000000000",
+  "source": "Actual local balances plus an independent exact-in integer calculation; evaluator output is not the oracle."
+}
