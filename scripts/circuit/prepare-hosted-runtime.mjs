@@ -10,7 +10,7 @@ import {circuitRegistration,CIRCUIT_PRODUCTION_REDIRECT} from '../../src/circuit
 
 export const runtimeSources=Object.freeze([
   'bin/circuit.mjs',
-  'src/circuit/http.mjs','src/circuit/oauth.ts','src/circuit/registration.ts','src/circuit/server.mjs','src/circuit/service.mjs',
+  'src/circuit/http.mjs','src/circuit/hosted-shell.mjs','src/circuit/oauth.ts','src/circuit/registration.ts','src/circuit/server.mjs','src/circuit/service.mjs',
   'src/circuit/transport.ts','src/circuit/ledger.ts','src/circuit/sqlite-ledger.ts',
   'src/circuit/postgres-ledger.ts','src/circuit/ledger-transfer.ts',
   'src/circuit-contracts.ts','src/circuit-package.ts','src/json-codec.ts',
