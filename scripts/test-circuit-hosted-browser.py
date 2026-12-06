@@ -139,7 +139,7 @@ def main():
             stage = "native_shell"
             page.goto(origin + "/circuit#integrations")
             page.wait_for_url(clean_integration_url)
-            expect(page.locator("#verification-label")).to_have_text("Recomputed in this browser", timeout=50000)
+            expect(page.locator("#verification-label")).to_have_text("Evidence verified", timeout=50000)
             expect(page.locator("#circuit-access-code")).to_be_visible()
             binding = page.request.get(origin + "/circuit/circuit-shell.json").json()
             shell = page.request.get(origin + "/circuit/").body()
@@ -246,7 +246,7 @@ def main():
             root_mismatch["enabled"] = False
             public = context.new_page()
             public.goto(origin + "/#agents")
-            expect(public.locator("#verification-label")).to_have_text("Recomputed in this browser", timeout=50000)
+            expect(public.locator("#verification-label")).to_have_text("Evidence verified", timeout=50000)
             check("public_root_remains_replay_only", public.locator("[data-circuit-panel]").get_attribute("data-circuit-mode") == "replay")
             expect(public.locator("[data-circuit-agents]")).not_to_contain_text("Controlled paper observer")
             check("public_index_digest_unchanged", hashlib.sha256(public.request.get(origin + "/").body()).hexdigest() == binding["sourceIndex"]["sha256"])
