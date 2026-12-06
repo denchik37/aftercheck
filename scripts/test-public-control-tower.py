@@ -179,6 +179,15 @@ def main() -> int:
         expect(target_page.locator("#view-" + name)).to_be_visible(timeout=30000)
         check("navigation:" + name, target_page.locator("#view-" + name).is_visible())
 
+    def choose_stage(target_page, sequence):
+        # F6 keeps the original evidence checkpoints in a compact native
+        # Recorded history disclosure. Open that actual control when needed;
+        # all original raw-unit and replay assertions below remain unchanged.
+        button = target_page.locator('button[data-stage="' + str(sequence) + '"]')
+        if not button.is_visible():
+            target_page.locator('details:has(button[data-stage="' + str(sequence) + '"]) > summary').first.click()
+        button.click()
+
     def metrics(target_page):
         return {key: target_page.locator('[data-metric="' + key + '"]').get_attribute("data-raw")
                 for key in ("balance", "reserve", "commitments", "available")}
@@ -239,6 +248,13 @@ def main() -> int:
               and result.get("currentCapacityEstablished") is False
               and result.get("executionAuthorized") is False)
         return result
+
+    def archive_operation(target, identifier):
+        target.locator('.main-nav [data-view="evidence"]').click()
+        archive = target.locator('details.evidence-archive').first
+        if not archive.evaluate("el => el.open"):
+            archive.locator('summary').first.click()
+        target.locator(f'[data-operation="pkg:{identifier}"]').click()
 
     def browser_result(identifier: str):
         nonlocal stage
@@ -336,7 +352,7 @@ def main() -> int:
             check("tls_certificate_accepted", bool(details and details.get("protocol", "").startswith("TLS")))
             summary["tls"] = details
         expect(page.locator("#release-sha")).to_have_text(args.expected_revision, timeout=30000)
-        expect(page.locator("#public-mode")).to_contain_text(re.compile("RETAINED", re.I))
+        expect(page.locator('[data-workspace-mode="retained"] > summary')).to_have_text("Evidence details")
         check("clear_public_identity", "Control Tower" in page.title() and "Tomorrow Is Payday" in page.locator("body").inner_text())
         check("public_entry_has_no_authentication_form", page.locator('input[type="password"]').count() == 0)
         csp = response.headers.get("content-security-policy") or page.locator(
@@ -346,7 +362,11 @@ def main() -> int:
         summary["contentSecurityPolicy"] = csp
         view(page, "overview")
         initial_metrics = metrics(page)
-        check("test_units_visible", "TEST-IN" in page.locator("body").inner_text())
+        source = page.locator("details.workspace-source")
+        check("scope_stays_available_on_demand", not source.evaluate("el => el.open"))
+        source.locator("summary").click()
+        check("exact_source_test_units_visible", "TEST-IN" in source.inner_text() and "local EVM" in source.inner_text())
+        source.locator("summary").click()
         screenshot("desktop-initial-overview")
         checkpoint("entry_and_identity")
 
@@ -363,7 +383,7 @@ def main() -> int:
             "16": (600000, 400000, 200000, 0),
         }
         for sequence, quantities in stage_expectations.items():
-            page.locator('button[data-stage="' + sequence + '"]').click()
+            choose_stage(page, sequence)
             expected = dict(zip(("balance", "reserve", "commitments", "available"), map(raw, quantities)))
             for key, value in expected.items():
                 expect(page.locator('[data-metric="' + key + '"]')).to_have_attribute("data-raw", value, timeout=30000)
@@ -382,6 +402,9 @@ def main() -> int:
         view(page, "evidence")
         checkpoint("five_views_and_exact_financial_stages")
 
+        archive = page.locator('details.evidence-archive').first
+        if not archive.evaluate("el => el.open"):
+            archive.locator('summary').first.click()
         results = {}
         package_inputs = {}
         for item in entries:
@@ -450,10 +473,10 @@ def main() -> int:
         view(page, "operations")
         for identifier, sequence in (("clock-denied", "7"), ("clock-settled", "16"), ("adverse", None)):
             if sequence is not None:
-                page.locator('button[data-stage="' + sequence + '"]').click()
+                choose_stage(page, sequence)
                 expect(page.locator('button[data-stage="' + sequence + '"]')).to_have_attribute("aria-current", "step", timeout=60000)
             else:
-                page.locator("#operation-select").select_option("pkg:adverse")
+                archive_operation(page, "adverse")
             outcome = results[identifier]["result"]["outcome"]
             expect(page.locator('#operation-detail [data-dimension="policy-verdict"] .badge')).to_have_text(
                 re.compile("^" + outcome["verdict"] + "$", re.I), timeout=60000)
@@ -476,7 +499,7 @@ def main() -> int:
         expect(fault_page.locator("#release-sha")).to_have_text(args.expected_revision)
         view(fault_page, "operations")
         picker = fault_page.locator("#operation-select")
-        picker.select_option("pkg:clock-settled")
+        archive_operation(fault_page, "clock-settled")
         verdict_badge = fault_page.locator('#operation-detail [data-dimension="policy-verdict"] .badge')
         expect(verdict_badge).to_have_text(re.compile(r"^PASS$", re.I), timeout=60000)
         fault_entry = next(item for item in entries if item["id"] == "adverse")
@@ -497,7 +520,7 @@ def main() -> int:
             route.fulfill(status=200, content_type="application/json", body=fault_body)
 
         fault_context.route(fault_url, altered_package_response)
-        picker.select_option("pkg:adverse")
+        archive_operation(fault_page, "adverse")
         expect(fault_page.locator("#replay-status")).to_have_attribute("data-state", "rejected", timeout=60000)
         expect(fault_page.locator("#replay-status")).to_contain_text("PUBLIC_PACKAGE_HASH_MISMATCH")
         expect(picker).to_have_value("pkg:adverse")
@@ -509,9 +532,9 @@ def main() -> int:
         fault_page.screenshot(path=str(fault_capture), full_page=True, animations="disabled")
         summary["screenshots"].append({"file": fault_capture.name, "sha256": sha256(fault_capture.read_bytes())})
         fault_context.unroute(fault_url, altered_package_response)
-        picker.select_option("pkg:clock-settled")
+        archive_operation(fault_page, "clock-settled")
         expect(verdict_badge).to_have_text(re.compile(r"^PASS$", re.I), timeout=60000)
-        picker.select_option("pkg:adverse")
+        archive_operation(fault_page, "adverse")
         expect(verdict_badge).to_have_text(re.compile(r"^VIOLATION$", re.I), timeout=60000)
         expect(fault_page.locator("#replay-status")).to_have_attribute("data-state", "reproduced")
         check("operation_selection_recovers_after_delivery_fault", True)
@@ -557,11 +580,11 @@ def main() -> int:
         other.goto(origin + "/?acceptance=" + args.expected_revision, wait_until="networkidle")
         expect(other.locator("#release-sha")).to_have_text(args.expected_revision)
         view(other, "overview")
-        other.locator('button[data-stage="16"]').click()
+        choose_stage(other, 16)
         expect(other.locator('[data-metric="balance"]')).to_have_attribute("data-raw", raw(600000), timeout=30000)
         other_before = metrics(other)
         view(page, "overview")
-        page.locator('button[data-stage="5"]').click()
+        choose_stage(page, 5)
         expect(page.locator('[data-metric="balance"]')).to_have_attribute("data-raw", raw(1000000))
         check("visitor_selection_does_not_change_other_context", metrics(other) == other_before)
         page.locator("#reset-view").click()
@@ -579,7 +602,7 @@ def main() -> int:
 
         # Responsive Operations screenshots must contain real prepared and
         # observed values, rather than only the empty pre-preparation state.
-        page.locator('button[data-stage="16"]').click()
+        choose_stage(page, 16)
         expect(page.locator('button[data-stage="16"]')).to_have_attribute("aria-current", "step", timeout=60000)
         for width, label in ((1440, "desktop"), (390, "mobile"), (320, "narrow")):
             page.set_viewport_size({"width": width, "height": 1000 if width == 1440 else 844})
@@ -702,6 +725,47 @@ def main() -> int:
         check("all_application_requests_read_only", all(r["method"] in ("GET", "HEAD") for r in summary["requests"]))
         check("no_browser_page_errors", not summary["pageErrors"])
         check("no_missing_public_assets", not summary["resourceFailures"])
+        # Preserve the inherited assertion/download counts above. F6 native
+        # workspace acceptance runs independently and keeps its own complete
+        # summary, screenshots and three shortcut reproductions (a subset of
+        # the fourteen original packages already verified by this suite).
+        summary["inheritedResult"] = "PASS"
+        summary["inheritedFinishedAt"] = datetime.now(timezone.utc).isoformat()
+        stage = "f6_treasury_workspace_acceptance"
+        browser.close()
+        browser = None
+        playwright.stop()
+        playwright = None
+        if server is not None:
+            server.shutdown()
+            server.server_close()
+            server = None
+        workspace_out = out / "workspace"
+        workspace_command = [sys.executable, str(ROOT / "scripts/test-treasury-workspace.py"),
+            "--expected-revision", args.expected_revision, "--out", str(workspace_out)]
+        if args.chromium:
+            workspace_command += ["--chromium", args.chromium]
+        if args.url:
+            workspace_command += ["--url", args.url]
+        elif dirty:
+            # Existing local development acceptance permits a dirty checkout;
+            # pass that scope explicitly. Actual HTTPS acceptance never does.
+            workspace_command += ["--allow-dirty"]
+        with (out / "workspace.stdout.log").open("wb") as stdout, (out / "workspace.stderr.log").open("wb") as stderr:
+            completed = subprocess.run(workspace_command, cwd=ROOT, stdout=stdout, stderr=stderr, timeout=600)
+        workspace_summary_path = workspace_out / "summary.json"
+        workspace_bytes = workspace_summary_path.read_bytes()
+        workspace_summary = json.loads(workspace_bytes)
+        summary["workspaceAcceptance"] = {"result": workspace_summary.get("result"),
+            "returnCode": completed.returncode, "summary": "workspace/summary.json",
+            "summarySha256": hashlib.sha256(workspace_bytes).hexdigest(),
+            "sourceRevision": workspace_summary.get("sourceRevision"),
+            "checks": len(workspace_summary.get("checks", [])),
+            "shortcutDownloads": len(workspace_summary.get("downloads", [])),
+            "shortcutReplays": len(workspace_summary.get("replays", [])),
+            "countingScope": "Separate F6 assertions; shortcut originals are a subset of the inherited fourteen."}
+        if completed.returncode != 0 or workspace_summary.get("result") != "PASS":
+            raise RuntimeError("WORKSPACE_ACCEPTANCE_FAILED")
         summary["result"] = "PASS"
         return 0
     except Exception as error:

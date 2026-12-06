@@ -8,6 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'none'; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <title>Control Tower — Aftercheck</title>
   <link rel="stylesheet" href="./control-tower.css">
+  <link rel="stylesheet" href="./treasury-workspace.css">
   <link rel="stylesheet" href="./circuit-panel.css">
   <script type="module" src="./circuit-panel.js"></script>
   <script type="module" src="./control-tower.js"></script>
@@ -34,7 +35,7 @@
   <div id="app-shell" class="app-shell" hidden>
     <aside class="sidebar" aria-label="Workspace navigation">
       <a class="wordmark" href="./control-tower.html"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>Control Tower<small>BUILT ON AFTERCHECK</small></span></a>
-      <div class="workspace-label"><span class="workspace-avatar" aria-hidden="true">T</span><div>Demo treasury<small>Tomorrow Is Payday</small></div><span class="workspace-dot" aria-hidden="true"></span></div>
+      <div class="workspace-label"><span class="workspace-avatar" aria-hidden="true">T</span><div>My treasury<small>Tomorrow Is Payday</small></div><span class="workspace-dot" aria-hidden="true"></span></div>
       <p class="nav-caption">WORKSPACE</p>
       <nav class="main-nav" aria-label="Control Tower views">
         <button type="button" class="nav-item" data-view="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span>Overview</button>
@@ -48,14 +49,14 @@
       <div class="sidebar-bottom"><div class="sidebar-note"><span class="status-dot" aria-hidden="true"></span><div>Cooperative coordination<small>Advisory · no wallet access</small></div></div><div class="other-workspaces"><a href="./inspector.html">Transaction inspector <span aria-hidden="true">→</span></a><a href="./outcomes.html">Outcome Contracts <span aria-hidden="true">→</span></a></div><p>Many agents. One treasury.<br>One mandate.</p></div>
     </aside>
     <div class="main-column">
-      <header class="topbar"><div class="breadcrumbs"><span>Demo treasury</span><span aria-hidden="true">/</span><strong id="breadcrumb-view">Overview</strong></div><div class="topbar-actions"><span id="connection-state" class="connection-label"><span class="status-dot" aria-hidden="true"></span>Local connection</span><button id="refresh-state" class="button compact" type="button">Refresh view</button></div></header>
+      <header class="topbar"><div class="breadcrumbs"><span>My treasury</span><span aria-hidden="true">/</span><strong id="breadcrumb-view">Overview</strong></div><div class="topbar-actions"><span id="connection-state" class="connection-label"><span class="status-dot" aria-hidden="true"></span>Local connection</span><button id="refresh-state" class="button compact" type="button">Refresh view</button></div></header>
       <div class="environment-bar"><span class="badge neutral">LOCAL EVM</span><span id="environment-label">Disposable test assets · illustrative business records</span><button class="text-button" type="button" data-action="show-identity">View identity <span aria-hidden="true">→</span></button></div>
       <main id="workspace" tabindex="-1">
         <div id="global-message" class="message" role="status" hidden></div>
         <div id="uncertain-command" class="notice warning" hidden><div><strong>The response was interrupted.</strong><p>The command may have committed. Recover this exact request to check authoritative state.</p></div><button id="recover-command" class="button" type="button">Recover request</button></div>
 
         <section id="view-overview" class="view" aria-labelledby="overview-title">
-          <div class="page-heading"><div><p class="eyebrow">TREASURY OVERVIEW</p><h1 id="overview-title">Tomorrow Is Payday<span class="title-period">.</span></h1><p>Your obligations come first. See what every strategy is committing.</p></div><div class="heading-actions"><span id="overview-lane-status" class="badge neutral">Not activated</span><button id="overview-primary" class="button primary" type="button" data-action="review-mandate">Review mandate <span aria-hidden="true">→</span></button></div></div>
+          <div class="page-heading"><div><h1 id="overview-title">Tomorrow Is Payday<span class="title-period">.</span></h1><p>Keep tomorrow's obligations funded while compatible strategies pursue opportunities.</p></div><div class="heading-actions"><span id="overview-lane-status" class="badge neutral">Not activated</span><button id="overview-primary" class="button primary" type="button" hidden data-action="review-mandate">Review mandate <span aria-hidden="true">→</span></button></div></div>
           <div id="capital-metrics" class="metrics" aria-label="Treasury capital"></div>
           <div id="capital-attention" class="attention-stack"></div>
           <div class="overview-columns">
@@ -64,7 +65,7 @@
           </div>
           <section aria-labelledby="overview-agents-title"><div class="section-heading"><div><p class="eyebrow">THREE REFERENCE STRATEGIES</p><h2 id="overview-agents-title">Independent plans. Shared capital.</h2></div><button class="text-button" data-view="agents" type="button">Manage agents <span aria-hidden="true">→</span></button></div><div id="overview-agents" class="agents-grid"></div></section>
           <section id="overview-compatibility" class="compatibility-summary panel"></section>
-          <div class="scope-footer"><span>Illustrative obligations in qualified local test assets. No dollar valuation.</span><span id="state-stamp">Waiting for authoritative state</span></div>
+          <div class="scope-footer"><span id="state-stamp">Waiting for authoritative state</span></div>
         </section>
 
         <section id="view-mandate" class="view" aria-labelledby="mandate-title" hidden>
@@ -76,14 +77,16 @@
         </section>
 
         <section id="view-agents" class="view" aria-labelledby="agents-title" hidden>
-          <div class="page-heading"><div><p class="eyebrow">COOPERATING REFERENCE STRATEGIES</p><h1 id="agents-title">Three plans. One mandate.</h1><p>Each client evaluates its own trigger, prepares an action, and asks the same coordinator.</p></div><div class="heading-actions"><button class="button" id="register-operations" data-action="register-operations" type="button">Register owner policies</button><button class="button primary" id="run-all-agents" data-action="run-agents" type="button">Run agents <span aria-hidden="true">→</span></button></div></div>
-          <div id="proposal-demand" class="proposal-demand"></div><div id="agent-cards" class="agents-grid detailed"></div>
+          <div class="page-heading"><div><p class="eyebrow">STRATEGIES CONNECTED TO THIS TREASURY</p><h1 id="agents-title">Three plans. One mandate.</h1><p>Review each fixed assignment, register its owner policy, and follow the actual client response.</p></div><div class="heading-actions"><button class="button" id="register-operations" data-action="register-operations" type="button">Register selected strategies</button><button class="button primary" id="run-all-agents" data-action="run-agents" type="button">Run agents <span aria-hidden="true">→</span></button></div></div>
+          <section id="strategy-onboarding" class="panel" aria-label="Strategy registration and local agent connection" data-workspace-onboarding></section>
+          <div id="proposal-demand" class="proposal-demand" hidden></div><div id="agent-cards" class="agents-grid detailed"></div>
           <section class="panel"><div class="panel-heading"><div><span class="eyebrow">CLIENT FEEDBACK</span><h2>Actual responses, with their reasons</h2></div></div><div id="agent-feedback"></div></section>
           <div class="notice"><span class="notice-mark" aria-hidden="true">i</span><div><strong>Run agents evaluates and coordinates proposals.</strong><p>Signing and submission belong to the separate disposable local executor. A hold or favorable preflight grants no execution authority.</p></div></div>
         <div data-circuit-agents></div>
         </section>
 
         <section id="view-operations" class="view" aria-labelledby="operations-title" hidden>
+          <div id="operation-return" class="form-actions" hidden><button class="text-button" type="button" data-action="return-context">← Return to previous workspace</button></div>
           <div class="page-heading"><div><p class="eyebrow">OUTCOME CONTRACTS</p><h1 id="operations-title">Intent. Action. Outcome.</h1><p>Compare what the owner required, what the call allowed, and what the evidence establishes.</p></div><div class="heading-actions"><label class="select-label" for="operation-select">Operation<select id="operation-select"></select></label></div></div>
           <div id="operation-detail"></div>
         <div data-circuit-operations></div>
@@ -98,7 +101,7 @@ npm run replay:capital -- capital-package.json output/capital-replay</pre><p cla
         </section>
       <section id="view-integrations" class="view" aria-label="External agent integrations" hidden><div class="page-heading"><div><p class="eyebrow">BRING YOUR OWN AGENT</p><h1>Keep your strategy.</h1><p>Connect through CLI, Python, TypeScript or local MCP. Explore the seven financial capabilities and actual retained responses.</p></div><a class="button primary" href="./developers.html">Open developer workspace →</a></div><div data-circuit-panel data-circuit-mode="local"></div></section>
       </main>
-      <footer class="app-footer"><span>Control Tower <span class="footer-dot">·</span> Built on Aftercheck</span><span>Local demonstration · Not audited</span></footer>
+      <footer class="app-footer"><span>Control Tower <span class="footer-dot">·</span> Built on Aftercheck</span></footer>
     </div>
   </div>
   <dialog id="detail-dialog"><div class="dialog-heading"><h2 id="detail-title">Evidence detail</h2><button id="close-detail" class="button compact" type="button" aria-label="Close detail">Close ×</button></div><div id="detail-content"></div></dialog>

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {mkdir, mkdtemp, writeFile, readFile} from 'node:fs/promises';
 import {createContext, Script} from 'node:vm';
+import {createTreasuryWorkspace, createLocalOperationPresentation, arrangePreparationHistory} from '../../web/treasury-workspace.js';
 import {resolve, join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createTowerApp, parseTowerCommand} from '../../src/control-tower/app.mjs';
@@ -83,8 +84,15 @@ test('native preparation presentation preserves active versus historical provena
     assert(boundary>0);
     const slots=new Map(),node=id=>{if(!slots.has(id))slots.set(id,{textContent:'',replaceChildren(child){this.child=child;},showModal(){this.open=true;},
       set innerHTML(_value){throw new Error('Untrusted detail must use textContent');}});return slots.get(id);};
-    const context=createContext({document:{getElementById:node,createElement:tag=>({tag,textContent:''})}});
-    new Script(browserSource.slice(0,boundary)+'\nglobalThis.renderOperation=operationHtml;globalThis.renderDetail=showDetail;').runInContext(context);
+    // Load the actual shared ES module, then evaluate the real pre-bootstrap
+    // browser source with its imports bound to the same functions. This keeps
+    // the original escaped HTML and textContent assertions over production code.
+    const moduleImport = "import {createTreasuryWorkspace,createLocalOperationPresentation,arrangePreparationHistory} from './treasury-workspace.js';";
+    const preBootstrap = browserSource.slice(0,boundary);
+    assert.equal(preBootstrap.split(moduleImport).length,2);
+    const context=createContext({createTreasuryWorkspace,createLocalOperationPresentation,arrangePreparationHistory,
+      document:{getElementById:node,createElement:tag=>({tag,textContent:''})}});
+    new Script(preBootstrap.replace(moduleImport,'')+'\nglobalThis.renderOperation=operationHtml;globalThis.renderDetail=showDetail;').runInContext(context);
     const injection='<img src=x onerror="untrusted()"><script>untrusted()</script>';
     const hostile={...active,preparationSource:{...active.preparationSource,source:{component:injection,version:injection}}};
     const rendered=context.renderOperation(hostile);

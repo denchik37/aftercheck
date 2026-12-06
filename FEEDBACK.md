@@ -98,6 +98,32 @@ API defect or evidence that official strategy execution was run unchanged.
 Implementation, exact qualified source and evidence:
 [Agent Skill release record](docs/agent-skill/RELEASE.md).
 
+### Scheduled Clock composition — 6 December 2026
+
+F6 adapts the official DCA guidance's daily cadence, idempotency and persistent
+strategy state around the existing independent consumer. Two actual independent
+wakes compete for one strategy-local claim; the winner consumes the existing
+financial tools, including real denial and fresh preparation. An advisory hold
+does not increment a completed-buy cursor. Handoff, receipt observation and
+qualified snapshot settlement remain distinct, and an unresolved request is
+retained for operator review rather than retried as another trade.
+
+The implementation reuses the supported disposable local Uniswap path. It does
+not execute the official Trading API workflow unchanged. A new Codex runtime
+attempt again failed before a model turn; no model-driven financial integration
+is claimed. Echo's leader event remains fictional and Tide remains the fixed
+reference allocation operation. See the [complete composition contract,
+source attribution and executable qualifier](docs/agent-skill/F6_COMPOSITION.md).
+Development-run results are not release acceptance; use the qualifier's actual
+source identity and `exactSourceQualified` field for that distinction.
+
+The useful integration lesson is to separate a strategy's scheduling cursor
+from an authoritative shared-capital commitment and its eventual settlement.
+Official composition examples could expose these lifecycle boundaries directly,
+including a safe wait result for uncertain transport or pending execution.
+This is engineering feedback from an adapted local workflow, not an upstream
+defect report, unchanged official-bot qualification or a new form submission.
+
 ## Integration
 
 Aftercheck implements read-only inspection of an existing Ethereum Sepolia transaction that directly calls Uniswap v3 SwapRouter02 `exactInputSingle`. The adapter decodes calldata, checks the official router and factory, binds the selected pool through historical RPC observations, and reconciles its Swap event with the two ERC-20 Transfer events. It compares those receipt-emitted amounts with a separately supplied retrospective policy.

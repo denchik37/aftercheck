@@ -45,6 +45,7 @@ function add(path,binding=null,sourcePath='web/'+path){
 }
 const fixed=[
   'index.html','public-demo.js','public-demo.css','public-replay-worker.js','control-tower.css',
+  'public-experience.js','treasury-workspace.js','treasury-workspace.css',
   'circuit-panel.js','circuit-panel.css','circuit-replay-worker.js',
   'developers.html','developers.css','developers.js',
   'inspector.html','workspace.css','outcomes.html','outcomes.css','report-viewer.html',

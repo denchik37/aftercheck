@@ -16,6 +16,16 @@ Control Tower delivery never targets the historical app. Inspect the new site's
 `release.json` and the matching external acceptance record for its actual source
 and verified scope. The local operator application remains available.
 
+**F6 workspace candidate — 6 December 2026:** this source adds a persistent
+Alex-first treasury context, state-qualified attention, scoped strategy
+onboarding, contextual operation history and three direct verification paths.
+It also adds one narrow scheduled Clock composition using official Uniswap
+guidance and the existing independent financial consumer. Read the
+[workspace contract and qualification commands](docs/control-tower/F6_WORKSPACE.md)
+and [composition scope](docs/agent-skill/F6_COMPOSITION.md). This candidate's
+source does not establish that the revised public experience is deployed;
+publication remains subject to exact-source owner review and external acceptance.
+
 ## Product entry points
 
 | Component | Use it for | Start here |
@@ -65,6 +75,10 @@ This is an implemented integration under qualification. Controlled tests do not
 establish genuine Circuit access, Paper activity or a hosted deployment. The
 current partner response cannot establish exact prepared-action verification,
 a financial-policy PASS or a shared-capital reservation.
+
+Circuit hosted qualification is parked for F6. Its existing adapter, controlled
+tests, evidence and runtime preparation remain available as optional platform
+work; they are outside the primary Uniswap treasury demonstration.
 
 Start with the [local and hosting runbook](docs/circuit/DEPLOYMENT.md),
 [exact-source readiness and CI-01–CI-18 acceptance](docs/circuit/READINESS.md),

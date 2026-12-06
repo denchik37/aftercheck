@@ -14,6 +14,13 @@ fresh replacement, commit handoff, observe a separately executed transaction,
 reconcile its snapshot and independently replay downloaded evidence. The
 application has no signing, approval or broadcast command.
 
+The [F6 workspace](F6_WORKSPACE.md) keeps the accepted position and the next
+state-qualified action visible across these views. Agents exposes genuine
+owner-scoped registration and connection instructions for the three supported
+reference strategies. Completed registration collapses into an inspectable
+disclosure. The public retained workspace uses the same presentation vocabulary;
+its controls select and verify history rather than operating this local service.
+
 [Operator click-through](DEMO.md) · [Architecture and transport](ARCHITECTURE.md) ·
 [Security and limits](SECURITY.md) · [Acceptance](ACCEPTANCE.md) ·
 [Readiness and gate scope](READINESS.md) · [Source and evidence index](EVIDENCE.md) ·

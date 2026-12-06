@@ -56,6 +56,8 @@ const PUBLIC_FILES = Object.freeze([
   'developer-guides/hummingbot.md',
   'developer-guides/condor.md',
   'developer-guides/mcp.md',
+  'treasury-workspace.js',
+  'treasury-workspace.css',
   'circuit-panel.js',
   'circuit-panel.css',
   'circuit-replay-worker.js',

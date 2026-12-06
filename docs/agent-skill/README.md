@@ -6,6 +6,13 @@ Control Tower gives cooperating strategies seven local tools for an owner-approv
 
 [Skill](../../.agents/skills/control-tower/SKILL.md) · [Tool contract](../../.agents/skills/control-tower/references/tool-contract.md) · [Acceptance matrix](ACCEPTANCE.md) · [Public sources and decisions](SOURCES.md) · [Submission and recording](SUBMISSION.md)
 
+The additive [F6 scheduled Clock composition](F6_COMPOSITION.md) provides one
+owner-registered daily-UTC cycle with durable client state, independent wake
+exclusion, retained pending work and qualified-settlement observation. It uses
+this same seven-tool interface and deterministic consumer. Its adapted local
+Uniswap workflow and blocked external-model-host qualification are explicitly
+separate from unchanged official Trading API execution.
+
 ## Qualified scope
 
 The supported runtime is **a standalone deterministic strategy consumer invoking a local JSON CLI in separate OS processes**, on Linux with Node 24.22.3/npm 11.19.1. Skill metadata and installation follow the Agent Skills convention and current Codex `.agents/skills` discovery location. That packaging claim is distinct from verified external LLM execution.

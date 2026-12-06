@@ -153,7 +153,7 @@ def main():
             integration_url = origin + ("/circuit/#integrations" if args.public_directory else "/circuit")
             page.goto(integration_url)
             if args.public_directory:
-                expect(page.locator("#verification-label")).to_have_text("Recomputed in this browser", timeout=50000)
+                expect(page.locator("#verification-label")).to_have_text("Evidence verified", timeout=50000)
             expect(page.locator("#circuit-access-code")).to_be_visible()
             check("no_provider_requests_before_login", fixture.command("stats")["calls"] == 0)
             page.locator("#circuit-access-code").fill(fixture.ready["accessCode"])
