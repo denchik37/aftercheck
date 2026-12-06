@@ -274,6 +274,13 @@ def main():
             '[data-metric="available"] .metric-label', '[data-workspace-context]',
             '.workspace-attention h2', '.workspace-attention p', '.workspace-attention .primary',
             '.main-nav [aria-current="page"]']
+        # The concise workspace keeps exact source/context in a native disclosure.
+        # Open it for the original contrast measurement; restore the initial state.
+        source_disclosure = target.locator("details.workspace-source")
+        was_open = source_disclosure.evaluate("el => el.open")
+        if not was_open:
+            source_disclosure.locator("summary").click()
+        expect(target.locator("[data-workspace-context]")).to_be_visible()
         # Measure the actual settled design colors. A native navigation action
         # can briefly be midway through the existing finite color transition.
         target.evaluate("""async selectors => {
@@ -297,6 +304,9 @@ def main():
             return {selector,color:css.color,backgroundRGB:bg,ratio:(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05)};
           }).filter(Boolean);
         }""", selectors)
+        if not was_open:
+            source_disclosure.locator("summary").click()
+        check("context_disclosure_state_restored:" + name, source_disclosure.evaluate("el => el.open") == was_open)
         summary["criticalTextContrast"].append({"context": name, "afterFiniteTransitions": True, "records": records})
         check("critical_financial_and_navigation_text_contrast:" + name,
               len(records) == len(selectors) and all(record["ratio"] >= 4.5 for record in records))
