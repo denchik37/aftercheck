@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "aftercheck.upstream-strategy-source.v1",
+  "repository": "https://github.com/hummingbot/hummingbot",
+  "revision": "1fe83f7e78c380e5a6057d7eeac1e9abeabd8578",
+  "release": "v2.12.0",
+  "releaseCommitDate": "2026-01-27",
+  "path": "scripts/amm_trade_example.py",
+  "class": "DEXTrade",
+  "sha256": "6203da1faf57c57cd4830c0d6d9a54dcbfd0c64435aefd284cf2b0aec95f0faa",
+  "license": "Apache-2.0",
+  "licenseSha256": "f0dd03c14db3dfbce03c166645f88fda96599ad1a5d217fddb49134de8c72a29",
+  "qualification": "UPSTREAM_STRATEGY_LOGIC_WITH_ADAPTED_RUNTIME_AND_EXECUTION_BOUNDARY",
+  "preserved": ["entire DEXTrade class", "strict price-threshold comparisons", "one-shot and in-progress guards", "check interval", "retry after placement exception", "fixed base-token amount"],
+  "adapted": ["framework logging and connector base port", "operator configuration represented as immutable dataclass", "market quote and capital feedback via Control Tower Python SDK", "no Gateway execution or fabricated order success", "single operation pause after advisory admission"],
+  "notQualified": ["full Hummingbot client", "native Gateway signing/broadcast", "CEX execution", "recurring executor lifecycle", "public-chain execution"]
+}

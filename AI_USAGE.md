@@ -362,3 +362,24 @@ reproduction establishes the mechanism without claiming an original trace.
 Financial checks, execution authority and failed-transaction handling remain
 unchanged. This is AI-assisted implementation and peer review, not an external
 human security audit.
+
+## Open agent interoperability — 6 December 2026
+
+ChatGPT assisted with source-level Hummingbot/Gateway/Condor feasibility review,
+the optional local MCP adapter, thin Python and TypeScript clients, strict
+transport boundaries, external strategy/routine adapters, concurrent capital
+qualification, offline evidence replay, developer documentation and publication
+review. Parallel AI tasks reviewed transport security, upstream strategy
+provenance and the actual Condor routine component. The owner supplied the
+product direction and authorized local implementation, isolated test execution
+and reviewed repository delivery.
+
+The upstream Hummingbot strategy is retained verbatim at its recorded revision
+with its Apache-2.0 notice. The adapter substitutes its local connector/runtime
+ports; it does not claim original authorship of the strategy or a full native
+Hummingbot installation. Condor routine execution and journaling use pinned
+upstream source under its MIT license. Actual execution remains in the existing
+separate disposable executor. These are AI-assisted implementation and peer
+checks, not an independent human audit. Source-bound results, development
+failures, unsupported Gateway preparation and the blocked model-host startup
+are recorded in [the integration documentation](docs/open-agents/README.md).

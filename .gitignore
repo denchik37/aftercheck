@@ -8,6 +8,7 @@ build/
 *.log
 .DS_Store
 __pycache__/
+*.egg-info/
 integrations/cre/workflow/config.json
 integrations/cre/workflow/build/
 integrations/cre/workflow/*.wasm

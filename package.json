@@ -35,6 +35,8 @@
     "demo:agent-skill": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/agent-skill/demo.mjs",
     "test:agent-skill": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-concurrency=1 scripts/agent-skill/adapter.test.mjs scripts/agent-skill/demo.test.mjs",
     "test:agent-skill:browser": "python3 scripts/agent-skill/browser.py",
+    "demo:open-agents": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs",
+    "test:open-agents": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/open-agent-*.test.mjs",
     "tower": "node --disable-warning=ExperimentalWarning --experimental-strip-types bin/control-tower.mjs",
     "tower:setup": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/control-tower/setup.mjs",
     "tower:execute": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/control-tower/executor.mjs",

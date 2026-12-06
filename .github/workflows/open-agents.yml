@@ -1,0 +1,73 @@
+name: Open agent interoperability
+on:
+  push:
+    branches: [feat/open-agent-interoperability]
+  pull_request:
+    paths:
+      - 'src/agent-tools/**'
+      - 'sdks/**'
+      - 'integrations/mcp/**'
+      - 'examples/hummingbot/**'
+      - 'examples/condor/**'
+      - 'scripts/open-agents/**'
+      - 'docs/open-agents/**'
+      - 'test/open-agent-*.test.mjs'
+      - '.github/workflows/open-agents.yml'
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned local dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm --prefix integrations/mcp ci --ignore-scripts --no-audit --no-fund
+          npm --prefix scripts/outcome-local-evm ci --ignore-scripts --no-audit --no-fund
+          npm --prefix scripts/outcome-local-evm run setup
+          npm --prefix scripts/outcome-local-evm run compile
+          python3 -m venv "$RUNNER_TEMP/aftercheck-condor-python"
+          "$RUNNER_TEMP/aftercheck-condor-python/bin/pip" install -r examples/condor/requirements.txt
+          "$RUNNER_TEMP/aftercheck-condor-python/bin/pip" install ./sdks/python
+          git clone https://github.com/hummingbot/condor.git "$RUNNER_TEMP/aftercheck-condor"
+          git -C "$RUNNER_TEMP/aftercheck-condor" checkout --detach 2d8f563667eaa1dcadc7ed7848a29a10d095df54
+      - name: Qualify strict clients and actual MCP protocol
+        run: |
+          node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/open-agent-*.test.mjs
+          npm --prefix integrations/mcp test
+          npm --prefix integrations/mcp run test:evm
+          python3 -m unittest discover -s examples/hummingbot -p 'test_*.py' -v
+          "$RUNNER_TEMP/aftercheck-condor-python/bin/python" -m unittest discover -s examples/condor -p 'test_*.py' -v
+      - name: Run actual upstream adoption, four-transport parity and independent contention
+        run: |
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs \
+            --output "$RUNNER_TEMP/aftercheck-open-agents" \
+            --condor-root "$RUNNER_TEMP/aftercheck-condor" \
+            --condor-python "$RUNNER_TEMP/aftercheck-condor-python/bin/python"
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/installed-clients.mjs \
+            --python "$RUNNER_TEMP/aftercheck-condor-python/bin/python" \
+            --output "$RUNNER_TEMP/aftercheck-open-agents/evidence/installed-clients.json"
+          python3 scripts/open-agents/offline-replay.py --node "$(command -v node)" --evidence "$RUNNER_TEMP/aftercheck-open-agents/evidence"
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/tamper.mjs "$RUNNER_TEMP/aftercheck-open-agents/evidence"
+      - name: Inspect and retain only explicit sanitized evidence
+        if: always()
+        run: |
+          node scripts/open-agents/review-evidence.mjs "$RUNNER_TEMP/aftercheck-open-agents/evidence" output/open-agents-reviewed
+      - name: Upload reviewed qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: open-agents-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/open-agents-reviewed/
+          if-no-files-found: warn
+          retention-days: 30

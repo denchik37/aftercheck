@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aftercheck-local-client"
+version = "0.1.0"
+description = "Thin scoped Python binding of the Control Tower JSON CLI"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aftercheck_client = ["py.typed"]
