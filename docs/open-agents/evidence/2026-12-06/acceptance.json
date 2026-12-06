@@ -1,0 +1,2815 @@
+{
+  "schemaVersion": "aftercheck.open-agents-acceptance.v1",
+  "recordedDate": "2026-12-06",
+  "qualification": "SCOPED_LOCAL_ADOPTION",
+  "repository": "https://github.com/denchik37/aftercheck",
+  "pullRequest": "https://github.com/denchik37/aftercheck/pull/58",
+  "sources": {
+    "baseline": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+    "functional": {
+      "sha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "tree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "cleanRun": true
+    },
+    "testCorrection": {
+      "sha": "992d9d41d47a8016ddfcfaf3e95a5c26edcb6147",
+      "tree": "fefb10767fae755dd876399267320cc04c96ec45",
+      "functionalCodeChanged": false,
+      "changedFiles": [
+        "test/open-agent-client.test.mjs"
+      ]
+    }
+  },
+  "release": {
+    "merge": "OWNER_AND_ACTUAL_F6_COMPATIBILITY_REVIEW_PENDING",
+    "deployment": "NOT_PERFORMED",
+    "remoteCoordinator": "NOT_IMPLEMENTED"
+  },
+  "environment": {
+    "profile": "Controlled local Linux qualification",
+    "node": "24.x (development runtime 24.22.3)",
+    "python": "3.12 (development runtime 3.12.16)",
+    "chainKind": "LOCAL_EVM",
+    "chainId": 31337,
+    "accountAssets": "Disposable generated local account and fictional 18-decimal TEST assets",
+    "network": "Loopback local acquisition/execution; portable replay separately blocks kernel network entry points",
+    "trust": "Cooperative local processes under one OS account",
+    "signingAuthority": "Existing separate disposable executor after operator handoff; never any of the seven financial tools",
+    "publicChainExecution": false,
+    "modelDrivenInvocationQualified": false
+  },
+  "upstreamPins": {
+    "hummingbot_strategy": {
+      "repository": "https://github.com/hummingbot/hummingbot",
+      "revision": "1fe83f7e78c380e5a6057d7eeac1e9abeabd8578",
+      "version": "v2.12.0",
+      "license": "Apache-2.0",
+      "source": "scripts/amm_trade_example.py",
+      "manifest": "examples/hummingbot/provenance.json",
+      "scope": "Entire retained DEXTrade class with adapted local framework/connector ports; not a full Hummingbot runtime.",
+      "immutableSourceUrl": "https://github.com/hummingbot/hummingbot/tree/1fe83f7e78c380e5a6057d7eeac1e9abeabd8578"
+    },
+    "hummingbot_current": {
+      "repository": "https://github.com/hummingbot/hummingbot",
+      "revision": "3351adad0a09f6a57a202219d3e52fe794672421",
+      "version": "v2.18.0",
+      "license": "Apache-2.0",
+      "manifest": "docs/open-agents/hummingbot-source-manifest.json",
+      "scope": "Source review of current controllers, executors, risk/accounting and Gateway connector.",
+      "immutableSourceUrl": "https://github.com/hummingbot/hummingbot/tree/3351adad0a09f6a57a202219d3e52fe794672421"
+    },
+    "gateway": {
+      "repository": "https://github.com/hummingbot/gateway",
+      "revision": "72d3938bd5aee723c9ce607813f572b6444d34d9",
+      "version": "2.18.0",
+      "license": "Apache-2.0",
+      "manifest": "docs/open-agents/hummingbot-source-manifest.json",
+      "scope": "Reviewed quote/executeQuote/executeSwap and cache semantics; not executed.",
+      "immutableSourceUrl": "https://github.com/hummingbot/gateway/tree/72d3938bd5aee723c9ce607813f572b6444d34d9"
+    },
+    "condor": {
+      "repository": "https://github.com/hummingbot/condor",
+      "revision": "2d8f563667eaa1dcadc7ed7848a29a10d095df54",
+      "tree": "809b51cbd664c81509e2da0314ccda6372c426b3",
+      "packageVersion": "0.1.0",
+      "license": "MIT",
+      "manifest": "examples/condor/upstream.json",
+      "scope": "Actual RoutineStore.execute and JournalManager, with normal exact-source consent and narrowed discovery.",
+      "immutableSourceUrl": "https://github.com/hummingbot/condor/tree/2d8f563667eaa1dcadc7ed7848a29a10d095df54"
+    },
+    "condor_docs": {
+      "repository": "https://github.com/hummingbot/condor-docs",
+      "revision": "34ba45f8c04b26a84a2d8b725aac83b01f3c9aa5",
+      "tree": "99ff480e3d55701b536b8e55b93f77d85811f686",
+      "manifest": "examples/condor/upstream.json",
+      "scope": "Reviewed documentation; runtime findings take priority over stale documentation statements.",
+      "immutableSourceUrl": "https://github.com/hummingbot/condor-docs/tree/34ba45f8c04b26a84a2d8b725aac83b01f3c9aa5"
+    },
+    "mcp_ts": {
+      "repository": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "revision": "951fe5603a7ec0b2dcb6a0b95d92cd86f93ad9e5",
+      "version": "2.4.0",
+      "license": "Apache-2.0 transition with retained MIT contribution notices and documentation terms",
+      "manifest": "integrations/mcp/DEPENDENCIES.json",
+      "scope": "Official independently running client and server; protocol eras 2026-07-28 and 2025-11-25.",
+      "immutableSourceUrl": "https://github.com/modelcontextprotocol/typescript-sdk/tree/951fe5603a7ec0b2dcb6a0b95d92cd86f93ad9e5"
+    },
+    "mcp_python": {
+      "package": "mcp",
+      "version": "2.2.0",
+      "license": "MIT",
+      "manifest": "examples/condor/requirements.txt",
+      "scope": "Official Python MCP client, matching the reviewed Condor lockfile version; minimal component dependency set."
+    },
+    "local_uniswap": {
+      "repository": "https://github.com/Uniswap/universal-router",
+      "revision": "802fe4c18f47300e0f183e2a42e9146ec2ea9fc3",
+      "profile": "uniswap-universal-router-2.1.2-v3-single-exact-in",
+      "manifest": "scripts/outcome-local-evm/setup.mjs",
+      "notices": "scripts/outcome-local-evm/THIRD_PARTY_NOTICES.md",
+      "scope": "Existing disposable local EVM implementation and separately pinned dependencies; inherited F1/F2 qualification.",
+      "immutableSourceUrl": "https://github.com/Uniswap/universal-router/tree/802fe4c18f47300e0f183e2a42e9146ec2ea9fc3"
+    },
+    "codex_host": {
+      "product": "Codex CLI",
+      "version": "0.172.0-alpha.2",
+      "manifest": "docs/open-agents/evidence/development-codex.json",
+      "scope": "Bounded existing-ChatGPT-auth startup attempt only; failed before model or MCP events."
+    }
+  },
+  "ciRuns": {
+    "functional_interop_push": {
+      "workflow": "Open agent interoperability",
+      "runId": 47589615351,
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "conclusion": "success",
+      "artifactId": 15961274437,
+      "artifactZipSha256": "3736499aaa234d6486fe6aaf34f3d69ff541e89035e881471665613538e1b50e",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47589615351"
+    },
+    "functional_interop_pr": {
+      "workflow": "Open agent interoperability",
+      "runId": 47589637534,
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47589637534"
+    },
+    "initial_verify_push": {
+      "workflow": "Verify",
+      "runId": 47589615293,
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "conclusion": "failure",
+      "expectedAcceptance": false,
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47589615293"
+    },
+    "initial_verify_pr": {
+      "workflow": "Verify",
+      "runId": 47589637546,
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "conclusion": "failure",
+      "expectedAcceptance": false,
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47589637546"
+    },
+    "corrected_verify_push": {
+      "workflow": "Verify",
+      "runId": 47590422925,
+      "sourceSha": "992d9d41d47a8016ddfcfaf3e95a5c26edcb6147",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47590422925"
+    },
+    "corrected_interop_push": {
+      "workflow": "Open agent interoperability",
+      "runId": 47590422829,
+      "sourceSha": "992d9d41d47a8016ddfcfaf3e95a5c26edcb6147",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47590422829"
+    },
+    "corrected_interop_pr": {
+      "workflow": "Open agent interoperability",
+      "runId": 47590426957,
+      "sourceSha": "992d9d41d47a8016ddfcfaf3e95a5c26edcb6147",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47590426957"
+    }
+  },
+  "evidenceArchives": [
+    {
+      "file": "local-originals.tar.xz",
+      "bytes": 114276,
+      "sha256": "529b9e4cb94bd7b431d2bf0255741333e2c03c7ca67938e2d9aa18d46753b537"
+    },
+    {
+      "file": "ci-originals.tar.xz",
+      "bytes": 95904,
+      "sha256": "fb5d7f4bbf27ee911510b50ba4fd786654708638a782ddcd0d924761e73dc054"
+    }
+  ],
+  "evidenceInterpretation": "Original local and CI captures use separate disposable environments. They are historical observations, not current capacity, consensus/state proofs or source authentication. Journals describe participation; F1/F3 replay establishes scoped financial results.",
+  "financialScenario": {
+    "environment": "Disposable LOCAL_EVM, chainId 31337. Each experiment has its own recorded instance/environment identity and canonical lane; common local addresses alone do not identify a shared pool.",
+    "assets": "Fictional 18-decimal TEST-IN and TEST-OUT contracts from the pinned local harness; raw integer strings are authoritative.",
+    "initialBalanceRaw": "1000000000000000000000000",
+    "reserveFloorRaw": "400000000000000000000000",
+    "initialAdvisoryAvailableRaw": "600000000000000000000000",
+    "clockRequestedDebitRaw": "400000000000000000000000",
+    "echoRequestedDebitRaw": "350000000000000000000000",
+    "tideRequestedDebitRaw": "200000000000000000000000",
+    "aggregateDistinctDemandRaw": "950000000000000000000000",
+    "ownerMinimumOutputRaw": "396000000000000000000000",
+    "initialEncodedMinimumOutputRaw": "388000000000000000000000",
+    "protectionGapRaw": "8000000000000000000000",
+    "orderedFinalExpected": {
+      "balanceRaw": "600000000000000000000000",
+      "reserveFloorRaw": "400000000000000000000000",
+      "outstandingRaw": "200000000000000000000000",
+      "advisoryAvailableRaw": "0"
+    },
+    "raceExpectation": "No prescribed winner; sum of accepted unique operation debit bounds must be positive and at most 600000000000000000000000, with the canonical balance counted once."
+  },
+  "actualOrderedOutcome": {
+    "binding": "MATCH",
+    "verdict": "PASS",
+    "transactionHash": "0x4bfb01adb1a6f11bb59218642742dde2e8924c53bb17b70909b17e9be87f0994",
+    "actualInputDebitRaw": "400000000000000000000000",
+    "actualOutputCreditRaw": "398784096490231969549054"
+  },
+  "actualFinalCapacity": {
+    "advisoryAvailableRaw": "0",
+    "balanceRaw": "600000000000000000000000",
+    "conservativeDoubleCountingPossible": false,
+    "deficitRaw": "0",
+    "outstandingRaw": "200000000000000000000000",
+    "reserveFloorRaw": "400000000000000000000000",
+    "signedCapacityRaw": "0"
+  },
+  "actualLocalRace": {
+    "acceptedActors": [
+      "echo",
+      "tide"
+    ],
+    "acceptedRaw": "550000000000000000000000",
+    "winnerPrescribed": false
+  },
+  "localVerification": {
+    "schemaVersion": "aftercheck.open-agents-local-verification.v1",
+    "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+    "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+    "sourceDirty": false,
+    "environment": {
+      "platform": "linux",
+      "architecture": "x64",
+      "node": "v24.22.3",
+      "python": "3.12.16"
+    },
+    "records": [
+      {
+        "id": "root-verify",
+        "command": "npm run verify",
+        "exitCode": 0,
+        "tests": 997,
+        "passed": 996,
+        "failed": 0,
+        "skipped": 1,
+        "originalLogBytes": 109884,
+        "originalLogSha256": "4754c552481c6c5c690bbb729d37a3ee86c6a9dcf736e3a3fac0fc3c9d8a8dd6",
+        "originalLogPublic": false
+      },
+      {
+        "id": "mcp-evm",
+        "command": "npm --prefix integrations/mcp run test:evm",
+        "exitCode": 0,
+        "tests": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0,
+        "originalLogBytes": 1685,
+        "originalLogSha256": "975cf32a6ae72a0f3b7737237c54ceea09afb2b980527bc42a3dedbd2a0ea2bd",
+        "originalLogPublic": false
+      },
+      {
+        "id": "mcp-unit",
+        "command": "npm --prefix integrations/mcp test",
+        "exitCode": 0,
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "originalLogBytes": 781,
+        "originalLogSha256": "1e955ac87f3ca28150129ae117f7e77807418c1e83f665b5c4209e93f3a495dc",
+        "originalLogPublic": false
+      },
+      {
+        "id": "hummingbot-unit",
+        "command": "python3 -m unittest discover -s examples/hummingbot -p 'test_*.py'",
+        "exitCode": 0,
+        "tests": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0,
+        "originalLogBytes": 106,
+        "originalLogSha256": "40ca486838d221c325895202ea121c5971fc2f6911a6dac3a4c81e3511c0952a",
+        "originalLogPublic": false
+      },
+      {
+        "id": "condor-unit",
+        "command": "python3 -m unittest discover -s examples/condor -p 'test_*.py'",
+        "exitCode": 0,
+        "tests": 13,
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0,
+        "originalLogBytes": 112,
+        "originalLogSha256": "1b54e7bd3e4f0557cdf06d1076b6ef63ce21d6c17ecec62d2881ac93eafe1fed",
+        "originalLogPublic": false
+      }
+    ],
+    "skipMeaning": "One Windows-only unsupported-platform constructor assertion is skipped on Linux; Linux process tests execute."
+  },
+  "failureHistoryFile": "development-history.json",
+  "securityCoverageFile": "../../SECURITY_COVERAGE.md",
+  "gates": [
+    {
+      "id": "OA-01",
+      "title": "Repository baseline and parallel-work compatibility",
+      "status": "Blocked",
+      "qualifiedScope": "Public baseline and additive code boundary established; unavailable parallel F6 candidate is not compatibility-qualified.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [],
+      "testCommands": [
+        {
+          "id": "source_review",
+          "command": "git rev-parse HEAD && git rev-parse HEAD^{tree} && git status --porcelain && git diff --stat a6183dd896b7eca25a5e6b21909c95efb169f3fc 7f3415a8bf212e90cedc4dca38956ae4ff65a669"
+        },
+        {
+          "id": "root_regression",
+          "command": "npm run verify"
+        },
+        {
+          "id": "agent_skill_regression",
+          "command": "npm run test:agent-skill"
+        }
+      ],
+      "independentExpectations": [
+        "Confirm exact candidate SHA/tree and clean checkout.",
+        "Preserve public baseline and compare actual trees before cross-workstream merge.",
+        "Do not infer compatibility with an inaccessible private candidate."
+      ],
+      "observedResult": {
+        "baselineSha": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+        "baselineRootTests": {
+          "passed": 984,
+          "failed": 0
+        },
+        "candidateCheckoutObservedClean": true,
+        "parallelF6Comparison": "Not performed; candidate was inaccessible.",
+        "cleanFunctionalSourceVerify": {
+          "passed": 996,
+          "failed": 0,
+          "skipped": 1
+        },
+        "correctedDeliverySource": "992d9d41d47a8016ddfcfaf3e95a5c26edcb6147",
+        "correctedDeliveryCi": "Verify and Open agent interoperability push workflows completed successfully at the corrected delivery source."
+      },
+      "evidence": [
+        {
+          "file": "docs/open-agents/ARCHITECTURE.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/ARCHITECTURE.md",
+          "bytes": 5837,
+          "sha256": "19beec83bfb8d8e0d720f323be34de573baf2e6e436bd03b05342b605d8dbe96",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/HANDOFF.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/HANDOFF.md",
+          "bytes": 4960,
+          "sha256": "fa9b159ef4e29550b2368772a6b7913d45e11fc2d89920f8d6056ffcf5838b74",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [],
+      "inheritedGates": [
+        "G0",
+        "G6",
+        "CT",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Private F6 compatibility cannot be accepted from the public-main diff alone."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": false,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": [
+        {
+          "scope": "Public-main baseline inspection",
+          "status": "Verified controlled"
+        },
+        {
+          "scope": "Private F6 tree and integrated behavior",
+          "status": "Blocked"
+        }
+      ]
+    },
+    {
+      "id": "OA-02",
+      "title": "Upstream feasibility, versions and existing responsibilities",
+      "status": "Verified controlled",
+      "qualifiedScope": "Immutable source and license review plus executed bounded components, with native/full-runtime limits explicit.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python"
+      ],
+      "testCommands": [
+        {
+          "id": "condor_source",
+          "command": "git -C \"$CONDOR_ROOT\" rev-parse HEAD && git -C \"$CONDOR_ROOT\" status --porcelain --untracked-files=no"
+        },
+        {
+          "id": "condor_dependencies",
+          "command": "\"$CONDOR_PYTHON\" -m pip check"
+        },
+        {
+          "id": "hummingbot_unit",
+          "command": "python3 -m unittest discover -s examples/hummingbot -p 'test_*.py' -v"
+        },
+        {
+          "id": "condor_unit",
+          "command": "\"$CONDOR_PYTHON\" -m unittest discover -s examples/condor -p \"test_*.py\" -v"
+        },
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        }
+      ],
+      "independentExpectations": [
+        "Retain upstream strategy identity and distinguish current-source review from historical selected strategy.",
+        "Identify native wallet/account, risk, executor and accounting responsibilities.",
+        "Use genuine supported upstream components and retain applicable notices."
+      ],
+      "observedResult": {
+        "hummingbotStrategy": "Pinned v2.12 DEXTrade because the inspected current v2.18 tree no longer contains that script.",
+        "condor": "Actual RoutineStore and JournalManager with reviewed extension.",
+        "gateway": "Source-only preparation/execution review.",
+        "manifestChecks": "18 Condor source files, 5 documentation files and Hummingbot/Gateway source identities matched their pins; MCP lock/version/license identities reviewed.",
+        "dependencyClosure": "30 exact Condor requirements plus pip in the executed environment; compatibility check passed."
+      },
+      "evidence": [
+        {
+          "file": "local-originals/hummingbot-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2121450,
+          "sha256": "4631c5d1f0e7e09dad05c8e9fb210ed30371f650a4e66cf291b995f0d0329b63",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/condor-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 448221,
+          "sha256": "ae8801da974e32d94649aa17c3a9f0433c26246ff5c94168f67e7a8dfc3b0cef",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/HUMMINGBOT.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/HUMMINGBOT.md",
+          "bytes": 17453,
+          "sha256": "a9f487a273bb1af6d064cff6eee5f4191a972bcc6c4232d65a34e81bfb496b34",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/CONDOR.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/CONDOR.md",
+          "bytes": 14540,
+          "sha256": "9e447830d4bfe554e6bba4b87ca81c298f2c51377de9fc543acc6ac696a9b40a",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/hummingbot-source-manifest.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/hummingbot-source-manifest.json",
+          "bytes": 5545,
+          "sha256": "2dee0bf9c77f5d64b24eeeb37cf3ef9fdf33730206ec1953a97002d6f5f20b60",
+          "sourceBound": true
+        },
+        {
+          "file": "examples/condor/upstream.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/examples/condor/upstream.json",
+          "bytes": 3758,
+          "sha256": "bb7e248413290140d7373db6ada6ce9ac25210fbd180c7914127689afd647522",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [
+        "DEV-HUMMINGBOT-FRAMEWORK",
+        "DEV-CONDOR"
+      ],
+      "inheritedGates": [
+        "G0",
+        "G1",
+        "CF",
+        "IN"
+      ],
+      "remainingLimitations": [
+        "Neither full Hummingbot/Condor installation nor native Gateway execution was qualified.",
+        "Source findings do not establish operation of arbitrary configured controllers, wallets or CEX accounts."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-03",
+      "title": "Canonical v1 contract and compatibility",
+      "status": "Verified controlled",
+      "qualifiedScope": "Seven unchanged request/response semantics projected through four access paths.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "new_clients",
+          "command": "npm run test:open-agents"
+        },
+        {
+          "id": "mcp_unit",
+          "command": "npm --prefix integrations/mcp test"
+        },
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        },
+        {
+          "id": "agent_skill_regression",
+          "command": "npm run test:agent-skill"
+        }
+      ],
+      "independentExpectations": [
+        "Keep request/response v1 and exactly seven tool names.",
+        "Reject extra actor, amount, policy, account, endpoint, path or calldata fields.",
+        "All adapters reach existing invokeAgentTool and F1/F3 authority.",
+        "No adapter duplicates a policy verdict or reservation balance."
+      ],
+      "observedResult": {
+        "schemaVersion": "aftercheck.agent-tool-request.v1 / aftercheck.agent-tool-response.v1",
+        "interfaceVersion": "1",
+        "tools": 7,
+        "financialCoreChanged": false,
+        "schemaAndParserParity": "Passed focused tests and earlier four-transport financial conformance."
+      },
+      "evidence": [
+        {
+          "file": "local-originals/conformance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 6150,
+          "sha256": "85470b7ca2d38c4152614aa6b0a14fc2be806c3c3314030b8e9a6ac271a52722",
+          "sourceBound": true
+        },
+        {
+          "file": "src/agent-tools/contract.mjs",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/src/agent-tools/contract.mjs",
+          "bytes": 2544,
+          "sha256": "1bb6ee48ab5b288b30c5990eb813b72280f61a4762cb4459aeac88bfb2450b4f",
+          "sourceBound": true
+        },
+        {
+          "file": "src/agent-tools/schemas.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/src/agent-tools/schemas.json",
+          "bytes": 13091,
+          "sha256": "ba4c50f1952547be54701029c37e000797a99233a106d039a1e3249903d9244a",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/ARCHITECTURE.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/ARCHITECTURE.md",
+          "bytes": 5837,
+          "sha256": "19beec83bfb8d8e0d720f323be34de573baf2e6e436bd03b05342b605d8dbe96",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [],
+      "inheritedGates": [
+        "G1",
+        "OB",
+        "CF",
+        "CR",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "The supported surface remains owner-registered fixed-size assigned operations.",
+        "No unrestricted external proposal registration or arbitrary prepared-action ingestion was added."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-04",
+      "title": "Existing JSON CLI behavior and regression",
+      "status": "Verified controlled",
+      "qualifiedScope": "Existing JSON CLI remains a first-class transport and reference for canonical behavior.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "root_regression",
+          "command": "npm run verify"
+        },
+        {
+          "id": "agent_skill_regression",
+          "command": "npm run test:agent-skill"
+        },
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        }
+      ],
+      "independentExpectations": [
+        "One bounded request produces one canonical response without optional MCP/Python installation.",
+        "Original F1/F3 interpreter and durable idempotency remain authoritative.",
+        "Unavailable or malformed requests remain fail-closed."
+      ],
+      "observedResult": {
+        "readParity": "Five read operations compared across CLI, Python, TypeScript and MCP.",
+        "mutationParticipation": "CLI created the canonical shared hold and observed cross-transport historical duplicates.",
+        "baselineRegression": "Existing baseline984 passed; clean functional source996 passed/1 Windows-only skip; initial root-only CI failure and test correction retained separately.",
+        "cleanFunctionalRootVerify": {
+          "passed": 996,
+          "failed": 0,
+          "skipped": 1,
+          "scope": "Local run with the full installed qualification environment; this does not erase the root-only CI fixture failures."
+        }
+      },
+      "evidence": [
+        {
+          "file": "local-originals/conformance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 6150,
+          "sha256": "85470b7ca2d38c4152614aa6b0a14fc2be806c3c3314030b8e9a6ac271a52722",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/conformance-capital-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 630466,
+          "sha256": "4f975aa1fbd5e5e0862acdbd4e7a1eccc659b33caf361b060483ed94567f0ad5",
+          "sourceBound": true
+        },
+        {
+          "file": "bin/control-tower-agent.mjs",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/bin/control-tower-agent.mjs",
+          "bytes": 1197,
+          "sha256": "3f488aa641c550097432b1b1f70a676973455e691f0ce1ca14366a6120e7f2e9",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [
+        "CI-ROOT-ONLY-OPTIONAL-RUNTIME"
+      ],
+      "inheritedGates": [
+        "G2",
+        "G3",
+        "Agent Skill",
+        "OB",
+        "CR"
+      ],
+      "remainingLimitations": [
+        "Current controlled interoperability does not qualify every older public-chain or deployment path anew."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-05",
+      "title": "Real local MCP transport",
+      "status": "Verified controlled",
+      "qualifiedScope": "Official MCP client/server processes communicating over bounded local stdio.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "mcp_unit",
+          "command": "npm --prefix integrations/mcp test"
+        },
+        {
+          "id": "mcp_evm",
+          "command": "npm --prefix integrations/mcp run test:evm"
+        },
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        }
+      ],
+      "independentExpectations": [
+        "Discover exactly seven tools in both supported protocol eras.",
+        "Preserve canonical response text and structured content.",
+        "Treat valid financial DENIED as a normal result and malformed/unauthorized input as REJECTED.",
+        "Cancellation and process loss must not silently retry or release a commitment."
+      ],
+      "observedResult": {
+        "sdk": "Official TypeScript 2.4.0",
+        "protocolVersions": [
+          "2026-07-28",
+          "2025-11-25"
+        ],
+        "actualFinancialFlow": "Protection-gap denial, owner-floor re-preparation, accepted 400000 TEST-IN hold and independent 350000 refusal.",
+        "modelInvocation": false,
+        "actualMcpTests": {
+          "passed": 10,
+          "failed": 0
+        },
+        "sourceBinding": "Original separate MCP qualification/transcript included in local-originals/mcp/."
+      },
+      "evidence": [
+        {
+          "file": "local-originals/conformance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 6150,
+          "sha256": "85470b7ca2d38c4152614aa6b0a14fc2be806c3c3314030b8e9a6ac271a52722",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/tide-transports.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 129371,
+          "sha256": "303b2b53119ee4a60016de7a4ffa4781486476e2cf8185d1f233c8a42198f502",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/condor-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 448221,
+          "sha256": "ae8801da974e32d94649aa17c3a9f0433c26246ff5c94168f67e7a8dfc3b0cef",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/MCP.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/MCP.md",
+          "bytes": 10166,
+          "sha256": "4e886fba431bb50a1f67c4fed17b94f4d8c66e6e91ec5c2603b8e5892d41a885",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/mcp/qualification.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2829,
+          "sha256": "9fcde0a153a0ae425437505e5cd1518d81b11a909397ce38b6f530085b62ab26",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/mcp/transcript.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2236777,
+          "sha256": "b8a8855608151b9ea47604d4fe9ffbc00361e3ddd777957423ad814a1790d0e6",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [
+        "DEV-MCP"
+      ],
+      "inheritedGates": [
+        "G2",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Local stdio under one trusted OS account only; remote tenancy/authentication is unsupported.",
+        "Official protocol calls do not establish a model-host invocation."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-06",
+      "title": "Python client and installed distribution",
+      "status": "Verified controlled",
+      "qualifiedScope": "Standard-library subprocess client, source-based adoption and separately installed-package qualification.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "new_clients",
+          "command": "npm run test:open-agents"
+        },
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        },
+        {
+          "id": "installed_clients",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/installed-clients.mjs --python \"$CONDOR_PYTHON\" --output \"$EVIDENCE_DIR/installed-clients.json\""
+        }
+      ],
+      "independentExpectations": [
+        "Preserve exact integer strings and canonical financial objects.",
+        "Validate input/output, bind trusted paths once and retain uncertainty on failed mutations.",
+        "Import the installed package in an isolated external working directory and prove installed bytes match reviewed source."
+      ],
+      "observedResult": {
+        "actualUse": "Hummingbot DEXTrade calls through the Python client; four-transport conformance includes Python.",
+        "installedPackage": "aftercheck-local-client 0.1.0 used with Python -I in a virtual environment and an external working directory.",
+        "installedBehavior": "Actual accepted shared hold followed by TypeScript historical duplicate; no swap execution requested by installed-client smoke."
+      },
+      "evidence": [
+        {
+          "file": "local-originals/installed-clients.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 12618,
+          "sha256": "64c671e27b0389e275500852e980b4084977afdda907a02dbb7a2dac658b116f",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/hummingbot-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2121450,
+          "sha256": "4631c5d1f0e7e09dad05c8e9fb210ed30371f650a4e66cf291b995f0d0329b63",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/conformance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 6150,
+          "sha256": "85470b7ca2d38c4152614aa6b0a14fc2be806c3c3314030b8e9a6ac271a52722",
+          "sourceBound": true
+        },
+        {
+          "file": "sdks/python/README.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/sdks/python/README.md",
+          "bytes": 3207,
+          "sha256": "7bc80c29059ac821a8f8d1a00d0b2c96774d0224a57f6e36065451870ad3decd",
+          "sourceBound": true
+        },
+        {
+          "file": "sdks/python/pyproject.toml",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/sdks/python/pyproject.toml",
+          "bytes": 399,
+          "sha256": "5fba9521fa53698a32fa85c9f2ec119727863e8b057c2c8c6e2fe5c265bce451",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [],
+      "inheritedGates": [
+        "G2",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Linux/Node 24/Python 3.12 is the qualified profile.",
+        "Native Windows SDK dispatch is rejected; Linux runs skip the Windows-specific assertion.",
+        "The installed client still requires a reviewed local Aftercheck checkout and trusted binding."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-07",
+      "title": "TypeScript client and installed distribution",
+      "status": "Verified controlled",
+      "qualifiedScope": "Typed local JSON-CLI client, actual cross-transport operations and separate packed-package use.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "mcp_ts",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "new_clients",
+          "command": "npm run test:open-agents"
+        },
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        },
+        {
+          "id": "installed_clients",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/installed-clients.mjs --python \"$CONDOR_PYTHON\" --output \"$EVIDENCE_DIR/installed-clients.json\""
+        }
+      ],
+      "independentExpectations": [
+        "Use fixed entry points and canonical schemas without a separate financial engine.",
+        "Preserve raw quantities and reject invalid/favorable malformed responses.",
+        "Install the actual local tarball offline and resolve its bare package import from an external project."
+      ],
+      "observedResult": {
+        "actualUse": "Owner-floor preparation, shared conformance and an independent contention participant.",
+        "installedPackage": "@aftercheck/local-client 0.1.0 packed locally and installed with scripts disabled; installed bytes matched the checkout.",
+        "crossInstalledSemantics": "Preparation through TypeScript, accepted hold through Python, duplicate through TypeScript remained historical and caused no second hold."
+      },
+      "evidence": [
+        {
+          "file": "local-originals/installed-clients.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 12618,
+          "sha256": "64c671e27b0389e275500852e980b4084977afdda907a02dbb7a2dac658b116f",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/tide-transports.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 129371,
+          "sha256": "303b2b53119ee4a60016de7a4ffa4781486476e2cf8185d1f233c8a42198f502",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/conformance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 6150,
+          "sha256": "85470b7ca2d38c4152614aa6b0a14fc2be806c3c3314030b8e9a6ac271a52722",
+          "sourceBound": true
+        },
+        {
+          "file": "sdks/typescript/README.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/sdks/typescript/README.md",
+          "bytes": 3308,
+          "sha256": "d6b82df267237791328da5e6e0ad5e3c5c474ed05ae0d3c7ca4cbeff20e540fc",
+          "sourceBound": true
+        },
+        {
+          "file": "sdks/typescript/package.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/sdks/typescript/package.json",
+          "bytes": 369,
+          "sha256": "f1543070ff61ef5b64434b429725c1a15426bac049c1a9094da0e4270ed29c0b",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [],
+      "inheritedGates": [
+        "G2",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "No npm registry publication was performed.",
+        "Linux local subprocess profile only; no remote coordinator or wallet capability."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-08",
+      "title": "Cross-transport meaning and idempotency",
+      "status": "Verified controlled",
+      "qualifiedScope": "Equivalent normalized financial reads and one authoritative effect across CLI/Python/TypeScript/MCP.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        },
+        {
+          "id": "mcp_evm",
+          "command": "npm --prefix integrations/mcp run test:evm"
+        },
+        {
+          "id": "installed_clients",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/installed-clients.mjs --python \"$CONDOR_PYTHON\" --output \"$EVIDENCE_DIR/installed-clients.json\""
+        }
+      ],
+      "independentExpectations": [
+        "Compare five canonical read operations after validating and normalizing only permitted invocation-time metadata.",
+        "The same actor/key/payload through another transport returns HISTORICAL_ONLY with the original result.",
+        "Changed payload conflicts, stale revision refuses, and restart preserves the same reservation."
+      ],
+      "observedResult": {
+        "readToolsCompared": 5,
+        "transportCount": 4,
+        "proposalAndHoldIdempotency": "FOUR_TRANSPORTS_ONE_EFFECT",
+        "changedPayload": "AGENT_IDEMPOTENCY_CONFLICT",
+        "staleRevision": "STALE_LANE_REVISION",
+        "persistedReservationCount": 1,
+        "restartPreserved": true
+      },
+      "evidence": [
+        {
+          "file": "local-originals/conformance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 6150,
+          "sha256": "85470b7ca2d38c4152614aa6b0a14fc2be806c3c3314030b8e9a6ac271a52722",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/conformance-capital-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 630466,
+          "sha256": "4f975aa1fbd5e5e0862acdbd4e7a1eccc659b33caf361b060483ed94567f0ad5",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/installed-clients.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 12618,
+          "sha256": "64c671e27b0389e275500852e980b4084977afdda907a02dbb7a2dac658b116f",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [
+        "DEV-PARITY-CLOCK"
+      ],
+      "inheritedGates": [
+        "CR",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Invocation time/digest differences are explicitly normalized after assertion; financial fields are not normalized away.",
+        "Historical responses do not renew approval or establish current capacity."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-09",
+      "title": "Assignment, authority and one common capital lane",
+      "status": "Verified controlled",
+      "qualifiedScope": "Operator-issued local assignment and immutable scope across each client session.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "new_clients",
+          "command": "npm run test:open-agents"
+        },
+        {
+          "id": "mcp_unit",
+          "command": "npm --prefix integrations/mcp test"
+        },
+        {
+          "id": "mcp_evm",
+          "command": "npm --prefix integrations/mcp run test:evm"
+        },
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        }
+      ],
+      "independentExpectations": [
+        "Reject caller-selected actor, operation, lane, account, profile, credentials or filesystem/endpoint changes.",
+        "A controller label or transport instance must not create another balance for the same environment/account/asset.",
+        "Current and historical identities must remain consistent; no response grants execution authority."
+      ],
+      "observedResult": {
+        "bindingSource": "Existing AGENT credential and registered operation validated by the authoritative runtime.",
+        "actualMcpInjection": "Forbidden arguments and wrong credential/actor setup rejected without financial mutation.",
+        "responseFixtures": "Both SDKs reject partial identities and conflicting historical environments; persistent clients reject identity changes.",
+        "actualSharedLane": "Ordered participants and independent race participants each use one canonical lane within their own experiment."
+      },
+      "evidence": [
+        {
+          "file": "local-originals/conformance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 6150,
+          "sha256": "85470b7ca2d38c4152614aa6b0a14fc2be806c3c3314030b8e9a6ac271a52722",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/adoption.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 4489,
+          "sha256": "a7e6ded888f948836bf30c156b7fb9f4cd9814e3ef4186898345049ef4bf9401",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/contention.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 23121,
+          "sha256": "37bc9f77233cd5f89f52e4e139e771b66b1c158f5f14150a34fe385ad24e3570",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/SECURITY.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/SECURITY.md",
+          "bytes": 7696,
+          "sha256": "03d12b3bfdcd0847751937b95f4dd0d9f65c40bfe616e37848259ef1dd99672a",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [],
+      "inheritedGates": [
+        "OB",
+        "CF",
+        "CR",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Cooperative same-OS trust does not isolate malicious processes that can read one another's files.",
+        "Actual account/environment/profile semantics inherit the existing F1/F3 validators; new account models are unqualified."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-10",
+      "title": "Genuine upstream strategy decision logic",
+      "status": "Verified controlled",
+      "qualifiedScope": "Actual retained Hummingbot DEXTrade class with adapted local runtime and connector ports.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "hummingbot_unit",
+          "command": "python3 -m unittest discover -s examples/hummingbot -p 'test_*.py' -v"
+        },
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        }
+      ],
+      "independentExpectations": [
+        "Retain byte-exact upstream source/license and run the entire original class.",
+        "Show both no-trigger and actual placement-decision cases using a genuine quote.",
+        "Preserve threshold, scheduling, in-progress and placement-exception behavior.",
+        "Never fabricate order completion or claim native Hummingbot/Gateway execution."
+      ],
+      "observedResult": {
+        "decisionSource": "Retained DEXTrade class, not the reference consumer renamed.",
+        "noTrigger": "Target 0.5 produced no ACTUAL_UPSTREAM_PLACEMENT_DECISION and no capital hold.",
+        "trigger": "Target 1 triggered the original placement path, consumed financial feedback and paused after advisory admission.",
+        "strategyClaimedExecution": false,
+        "gatewayInvoked": false
+      },
+      "evidence": [
+        {
+          "file": "local-originals/hummingbot-no-trigger.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 913159,
+          "sha256": "c6f8d3f6f853b72a5fbc208ddd122f3a1d7f4dfd320bf5476a4ba2605eb57e0a",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/hummingbot-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2121450,
+          "sha256": "4631c5d1f0e7e09dad05c8e9fb210ed30371f650a4e66cf291b995f0d0329b63",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/adoption.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 4489,
+          "sha256": "a7e6ded888f948836bf30c156b7fb9f4cd9814e3ef4186898345049ef4bf9401",
+          "sourceBound": true
+        },
+        {
+          "file": "examples/hummingbot/provenance.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/examples/hummingbot/provenance.json",
+          "bytes": 1234,
+          "sha256": "08dd209b7461442473824b65a1de6347019d087ad032576c3d947d6f40b3193a",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/HUMMINGBOT.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/HUMMINGBOT.md",
+          "bytes": 17453,
+          "sha256": "a9f487a273bb1af6d064cff6eee5f4191a972bcc6c4232d65a34e81bfb496b34",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [
+        "DEV-HUMMINGBOT-FRAMEWORK"
+      ],
+      "inheritedGates": [
+        "G3",
+        "IN",
+        "CT"
+      ],
+      "remainingLimitations": [
+        "Framework base/configuration and connector ports are adapted.",
+        "Full compiled Hummingbot runtime and native Gateway are unqualified.",
+        "One fixed assigned operation; recurring or multi-leg strategy support is excluded."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-11",
+      "title": "External consumers act on real financial feedback",
+      "status": "Verified controlled",
+      "qualifiedScope": "Upstream strategy and Condor component consume canonical decisions and retain owner policy.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "condor",
+        "mcp_python",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "hummingbot_unit",
+          "command": "python3 -m unittest discover -s examples/hummingbot -p 'test_*.py' -v"
+        },
+        {
+          "id": "condor_unit",
+          "command": "\"$CONDOR_PYTHON\" -m unittest discover -s examples/condor -p \"test_*.py\" -v"
+        },
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        }
+      ],
+      "independentExpectations": [
+        "A favorable quote must not hide an encoded owner-floor shortfall.",
+        "A protection-gap refusal causes a bounded deferral followed by fresh owner-floor preparation.",
+        "Insufficient capital causes a wait rather than resizing, another account, signing or automatic mutation retry.",
+        "Unknown/historical/malformed responses cannot authorize handoff."
+      ],
+      "observedResult": {
+        "hummingbot": "Real DENY / PROTECTION_GAP followed through its original exception/retry scheduling, unchanged 396000 TEST-OUT floor, then an accepted 400000 TEST-IN hold.",
+        "condor": "Real 350000 request was denied with only 200000 available; native journal recorded WAIT_INSUFFICIENT_CAPITAL.",
+        "fixtureBoundary": "Unknown, historical, error-flag conflict and unavailable follow-up interpretation additionally tested as fixtures."
+      },
+      "evidence": [
+        {
+          "file": "local-originals/hummingbot-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2121450,
+          "sha256": "4631c5d1f0e7e09dad05c8e9fb210ed30371f650a4e66cf291b995f0d0329b63",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/gap-outcome-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 191283,
+          "sha256": "2ea7ee878dece774bb34829370995332ea85a8265d03470fecd452ab47bffc13",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/condor-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 448221,
+          "sha256": "ae8801da974e32d94649aa17c3a9f0433c26246ff5c94168f67e7a8dfc3b0cef",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/condor-journal.md",
+          "archive": "local-originals.tar.xz",
+          "bytes": 566,
+          "sha256": "b1d539f2bf81d88b52286d8787c8d67686e91f7379da4d90e2c16af826101163",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/adoption.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 4489,
+          "sha256": "a7e6ded888f948836bf30c156b7fb9f4cd9814e3ef4186898345049ef4bf9401",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [],
+      "inheritedGates": [
+        "OB",
+        "CR",
+        "IN",
+        "CT"
+      ],
+      "remainingLimitations": [
+        "The deterministic Condor interpretation is an Aftercheck-authored extension; no model reasoning is inferred.",
+        "Accepted advisory cooperation still waits for separate operator handoff."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-12",
+      "title": "Independent cross-transport contention",
+      "status": "Verified controlled",
+      "qualifiedScope": "Separate process-barrier experiment with actual Hummingbot/Python, official MCP and TypeScript clients.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "mcp_ts",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        }
+      ],
+      "independentExpectations": [
+        "Release three distinct prepared processes together into one real capital lane.",
+        "Demand totals 950000 against 600000 advisory capacity; do not prescribe a winner.",
+        "Accepted unique-operation debit sum cannot exceed capacity and must match canonical outstanding capital.",
+        "Restart and cross-transport duplicate preserve the same state without a second hold."
+      ],
+      "observedResult": {
+        "independentProcesses": 3,
+        "participants": [
+          "Hummingbot DEXTrade through Python",
+          "Official MCP client",
+          "TypeScript client"
+        ],
+        "restartAndDuplicate": "Preserved canonical capacity; duplicate was HISTORICAL_ONLY.",
+        "winnerIsExpectedValue": false,
+        "cleanFunctionalRace": {
+          "acceptedActors": [
+            "echo",
+            "tide"
+          ],
+          "acceptedRaw": "550000000000000000000000",
+          "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+          "winnerPrescribed": false
+        },
+        "actualCapacity": {
+          "advisoryAvailableRaw": "50000000000000000000000",
+          "balanceRaw": "1000000000000000000000000",
+          "conservativeDoubleCountingPossible": false,
+          "deficitRaw": "0",
+          "outstandingRaw": "550000000000000000000000",
+          "reserveFloorRaw": "400000000000000000000000",
+          "signedCapacityRaw": "50000000000000000000000"
+        }
+      },
+      "evidence": [
+        {
+          "file": "local-originals/contention.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 23121,
+          "sha256": "37bc9f77233cd5f89f52e4e139e771b66b1c158f5f14150a34fe385ad24e3570",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/race-participants.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2689957,
+          "sha256": "e5d5db37690b888a9cb76051279eaed63ba21779820a2c5c96d48fae5cd25bf9",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/race-capital-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 1034903,
+          "sha256": "fb161250ebb241cee11fc9d35a8ac21975da596d1ce34d8cce5e3b309d989fb9",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [
+        "DEV-DYNAMIC-IMPORT"
+      ],
+      "inheritedGates": [
+        "CR",
+        "IN",
+        "CT"
+      ],
+      "remainingLimitations": [
+        "The simultaneous race uses a distinct local EVM/lane from the ordered demonstration.",
+        "Condor itself is in the ordered scenario; the race MCP participant is an official client, not relabeled Condor."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-13",
+      "title": "Externally prepared exact-action ingestion",
+      "status": "Unsupported",
+      "qualifiedScope": "Native Gateway Path B is source-qualified as missing the required external immutable envelope; Path A is the implemented fallback.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "gateway",
+        "hummingbot_current",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "source_review",
+          "command": "git rev-parse HEAD && git rev-parse HEAD^{tree} && git status --porcelain && git diff --stat a6183dd896b7eca25a5e6b21909c95efb169f3fc 7f3415a8bf212e90cedc4dca38956ae4ff65a669"
+        },
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        }
+      ],
+      "independentExpectations": [
+        "Require complete immutable account/chain/target/calldata/value and raw debit/protection identity before accepting an external action.",
+        "Do not equate a quote UUID or requested amount with exact action binding.",
+        "Fail closed on unsupported routes, command streams or execution-time reconstruction."
+      ],
+      "observedResult": {
+        "gatewayQuote": "Public router response exposes an ID and numeric estimates; target/calldata/value remain in process cache.",
+        "executeQuote": "Uses cached call material while wallet/network arguments and execution nonce/gas are separate.",
+        "executeSwap": "Obtains a fresh quote at execution.",
+        "pathBImplemented": false,
+        "fallback": "Path A genuinely lets the external strategy trigger its existing assigned supported operation; local preparation is acquired by Aftercheck."
+      },
+      "evidence": [
+        {
+          "file": "local-originals/hummingbot-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2121450,
+          "sha256": "4631c5d1f0e7e09dad05c8e9fb210ed30371f650a4e66cf291b995f0d0329b63",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/HUMMINGBOT.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/HUMMINGBOT.md",
+          "bytes": 17453,
+          "sha256": "a9f487a273bb1af6d064cff6eee5f4191a972bcc6c4232d65a34e81bfb496b34",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/ARCHITECTURE.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/ARCHITECTURE.md",
+          "bytes": 5837,
+          "sha256": "19beec83bfb8d8e0d720f323be34de573baf2e6e436bd03b05342b605d8dbe96",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [],
+      "inheritedGates": [
+        "OB",
+        "CF",
+        "IN"
+      ],
+      "remainingLimitations": [
+        "Unsupported is not a passed exact-external-preparation gate.",
+        "Arbitrary calldata, new routes/accounts and native Gateway signing remain excluded.",
+        "A future exact-envelope interface and matching profile qualification are required before Path B."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": false,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": [
+        {
+          "scope": "Existing assigned-operation Path A",
+          "status": "Verified controlled"
+        },
+        {
+          "scope": "Native Gateway exact-action Path B",
+          "status": "Unsupported"
+        }
+      ]
+    },
+    {
+      "id": "OA-14",
+      "title": "Separate execution, observation and settlement",
+      "status": "Verified controlled",
+      "qualifiedScope": "Existing disposable external executor acts after durable operator handoff; canonical F1/F3 settles the supported effect.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        },
+        {
+          "id": "agent_skill_regression",
+          "command": "npm run test:agent-skill"
+        },
+        {
+          "id": "tower_regression",
+          "command": "npm run test:tower"
+        }
+      ],
+      "independentExpectations": [
+        "Only the separate authorized executor signs/broadcasts the qualified local action.",
+        "Actual input debit equals 400000 TEST-IN and output matches the independently established local expectation.",
+        "Receipt and observation alone leave the commitment counted.",
+        "After accepted snapshot reconciliation, close the incorporated hold without a second debit."
+      ],
+      "observedResult": {
+        "binding": "MATCH",
+        "outcomeVerdict": "PASS",
+        "actualInputDebitRaw": "400000000000000000000000",
+        "holdAfterObservation": "SETTLED_AWAITING_SNAPSHOT",
+        "finalCapacity": {
+          "balanceRaw": "600000000000000000000000",
+          "reserveFloorRaw": "400000000000000000000000",
+          "outstandingRaw": "200000000000000000000000",
+          "advisoryAvailableRaw": "0"
+        },
+        "executionAuthorizedByAdapter": false,
+        "executor": "Existing separate disposable local executor, not Hummingbot or Condor.",
+        "actualOutputCreditRaw": "398784096490231969549054",
+        "observationFinality": "LOCAL_EVM_NO_CONSENSUS_FINALITY"
+      },
+      "evidence": [
+        {
+          "file": "local-originals/execution.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 1787,
+          "sha256": "612297c561cc1d92ec93a2bb92504a94bb4f721e4e620aebbbddeb83ec87a33b",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/outcome-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 373563,
+          "sha256": "edfd96c27e607c6227a946e762546c83f28fee9da21de674a1b2b33da4878af8",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/capital-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2735638,
+          "sha256": "268eb2cdda6c67fb6ec0ee2e7a63ae8346fd6767f6dc748cdfe8443416356cbc",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/adoption.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 4489,
+          "sha256": "a7e6ded888f948836bf30c156b7fb9f4cd9814e3ef4186898345049ef4bf9401",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [],
+      "inheritedGates": [
+        "OB",
+        "CF",
+        "CR",
+        "CT",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Controlled local execution only; no public-chain/live wallet execution.",
+        "Receipt evidence is not a universal state proof; qualification remains limited to the supported transaction/action profile."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-15",
+      "title": "Actual Condor routine and tool integration",
+      "status": "Verified against actual upstream runtime",
+      "qualifiedScope": "Pinned upstream RoutineStore.execute and JournalManager run the reviewed deterministic financial routine.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "condor",
+        "condor_docs",
+        "mcp_python",
+        "mcp_ts",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "condor_source",
+          "command": "git -C \"$CONDOR_ROOT\" rev-parse HEAD && git -C \"$CONDOR_ROOT\" status --porcelain --untracked-files=no"
+        },
+        {
+          "id": "condor_dependencies",
+          "command": "\"$CONDOR_PYTHON\" -m pip check"
+        },
+        {
+          "id": "condor_unit",
+          "command": "\"$CONDOR_PYTHON\" -m unittest discover -s examples/condor -p \"test_*.py\" -v"
+        },
+        {
+          "id": "condor_component",
+          "command": "\"$CONDOR_PYTHON\" examples/condor/qualify.py --condor-root \"$CONDOR_ROOT\" --aftercheck-root \"$AFTERCHECK_ROOT\" --node \"$NODE_EXECUTABLE\" --config \"$ECHO_BINDING\" --output \"$FRESH_CONDOR_OUTPUT\" --prefix oa-condor-echo --expect WAIT_INSUFFICIENT_CAPITAL"
+        },
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        }
+      ],
+      "independentExpectations": [
+        "Unapproved routine discovery must refuse the source; exact-source consent then allows only the reviewed extension.",
+        "Execute through the real upstream task/result lifecycle and record the actual choice in its native journal.",
+        "Discover exactly seven financial tools, maintain assignment identity and preserve canonical text/structured agreement.",
+        "Consume a real refusal without native trading/executor tools, model credentials or owner-policy change."
+      ],
+      "observedResult": {
+        "upstreamComponents": [
+          "RoutineStore.execute",
+          "JournalManager"
+        ],
+        "discoveryAdaptation": "Only the reviewed routine directory is mounted; upstream guarded execution and result storage remain in use.",
+        "actualFinancialCalls": 8,
+        "actualDecision": "DENIED / INSUFFICIENT_CAPITAL",
+        "actualBehavior": "WAIT_INSUFFICIENT_CAPITAL",
+        "nativeJournalVerified": true,
+        "condorUnitTests": {
+          "passed": 13,
+          "failed": 0
+        },
+        "protocol": "2025-11-25",
+        "modelInvocation": false,
+        "nativeTradingToolsMounted": false
+      },
+      "evidence": [
+        {
+          "file": "local-originals/condor-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 448221,
+          "sha256": "ae8801da974e32d94649aa17c3a9f0433c26246ff5c94168f67e7a8dfc3b0cef",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/condor-journal.md",
+          "archive": "local-originals.tar.xz",
+          "bytes": 566,
+          "sha256": "b1d539f2bf81d88b52286d8787c8d67686e91f7379da4d90e2c16af826101163",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/adoption.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 4489,
+          "sha256": "a7e6ded888f948836bf30c156b7fb9f4cd9814e3ef4186898345049ef4bf9401",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/CONDOR.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/CONDOR.md",
+          "bytes": 14540,
+          "sha256": "9e447830d4bfe554e6bba4b87ca81c298f2c51377de9fc543acc6ac696a9b40a",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/evidence/development-condor.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/evidence/development-condor.json",
+          "bytes": 6645,
+          "sha256": "9538f84b46aa8d8b0f1ced01c68cfd6437b011dfafd06fbec089d7e53e3d8872",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [
+        "DEV-CONDOR"
+      ],
+      "inheritedGates": [
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "This is a deterministic component qualification, not full Condor strategy-loop or model-agent qualification.",
+        "Condor-specific process-kill/cancellation behavior was not separately fault-injected; shared MCP cancellation and kill coverage is a different evidence scope.",
+        "One assigned operation only; multi-action executors are excluded."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-16",
+      "title": "Named model-driven Condor cooperation",
+      "status": "Blocked",
+      "qualifiedScope": "No model-driven Condor turn is established; alternate bounded Codex host startup failed before a model or MCP event.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "condor",
+        "codex_host"
+      ],
+      "testCommands": [
+        {
+          "id": "host_help",
+          "command": "codex --version && codex login status && codex exec --help"
+        },
+        {
+          "id": "host_probe",
+          "command": "codex --no-daemon -a never exec --ephemeral --ignore-user-config --sandbox read-only --skip-git-repo-check --strict-config --json -C \"$FRESH_EMPTY_DIR\" [reviewed inline MCP allowlist and feature restrictions] [sanitized read-only prompt]"
+        }
+      ],
+      "independentExpectations": [
+        "Require a named real Condor/model session, actual tools and journal evidence before claiming model cooperation.",
+        "Use only already authorized access and costs; exclude unrestricted native execution.",
+        "A scripted client or deterministic routine cannot substitute for a model turn."
+      ],
+      "observedResult": {
+        "condorModelTurnQualified": false,
+        "alternateHost": "Codex CLI 0.172.0-alpha.2 with existing ChatGPT login",
+        "alternateHostOutcome": "Read-only runtime state prevented in-process app-server initialization.",
+        "exitCode": 1,
+        "elapsedSeconds": 5.926,
+        "modelToolEventsObserved": 0,
+        "controls": "Fresh empty directory; ephemeral, ignore-user-config, read-only sandbox; read-only MCP allowlist; no trust bypass, credential copying or home substitution.",
+        "distinction": "Codex startup failure is a separate host observation, not an exercised Condor model-startup failure."
+      },
+      "evidence": [
+        {
+          "file": "docs/open-agents/evidence/development-codex.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/evidence/development-codex.json",
+          "bytes": 3618,
+          "sha256": "e15155bdf53f84e38def4429aa6862513334b830e54bd1bd2d9debaa3f3f16f5",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/CONDOR.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/CONDOR.md",
+          "bytes": 14540,
+          "sha256": "9e447830d4bfe554e6bba4b87ca81c298f2c51377de9fc543acc6ac696a9b40a",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [
+        "DEV-CODEX-HOST"
+      ],
+      "inheritedGates": [
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "A supported bounded model host/Condor model configuration remains unavailable in this run.",
+        "Any future new credential, paid provider or spending-enabled configuration needs separate authority.",
+        "The host-probe command is a documentary template; its reviewed inline controls are in the retained summary and must not be omitted."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": false,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": [
+        {
+          "scope": "Deterministic Condor component",
+          "status": "Verified against actual upstream runtime"
+        },
+        {
+          "scope": "Named model-driven Condor session",
+          "status": "Blocked"
+        },
+        {
+          "scope": "Public-chain or new paid model resources",
+          "status": "Not authorized"
+        }
+      ]
+    },
+    {
+      "id": "OA-17",
+      "title": "Portable original evidence and independent offline replay",
+      "status": "Verified controlled",
+      "qualifiedScope": "Original F1/F3 packages replay independently with Linux kernel networking denied.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        },
+        {
+          "id": "offline_replay",
+          "command": "python3 scripts/open-agents/offline-replay.py --node \"$NODE_EXECUTABLE\" --evidence \"$EVIDENCE_DIR\""
+        },
+        {
+          "id": "tamper",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/tamper.mjs \"$EVIDENCE_DIR\""
+        }
+      ],
+      "independentExpectations": [
+        "Export original financial inputs, not report-only summaries.",
+        "Recompute gap, successful outcome and capital histories at retained evaluation time.",
+        "Deny IPv4/IPv6/Unix sockets and io_uring network entry points in separate processes with read-only filesystem access.",
+        "Offline replay creates no reservation and grants no execution authority."
+      ],
+      "observedResult": {
+        "packagesReproduced": 5,
+        "files": [
+          "gap-outcome-package.json",
+          "outcome-package.json",
+          "capital-package.json",
+          "race-capital-package.json",
+          "conformance-capital-package.json"
+        ],
+        "status": "REPRODUCED",
+        "network": "LINUX_SECCOMP_SOCKET_AND_IO_URING_DENIED",
+        "socketProbes": "IPv4 / IPv6 / Unix denied",
+        "historicalOnly": true,
+        "createsReservation": false,
+        "executionAuthorized": false
+      },
+      "evidence": [
+        {
+          "file": "local-originals/kernel-replay.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2214,
+          "sha256": "8dffa72028b958ed6f170c133fe8d80c4aa58e40da22f835b049801bfe33e66c",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/gap-outcome-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 191283,
+          "sha256": "2ea7ee878dece774bb34829370995332ea85a8265d03470fecd452ab47bffc13",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/outcome-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 373563,
+          "sha256": "edfd96c27e607c6227a946e762546c83f28fee9da21de674a1b2b33da4878af8",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/capital-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2735638,
+          "sha256": "268eb2cdda6c67fb6ec0ee2e7a63ae8346fd6767f6dc748cdfe8443416356cbc",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/race-capital-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 1034903,
+          "sha256": "fb161250ebb241cee11fc9d35a8ac21975da596d1ce34d8cce5e3b309d989fb9",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/conformance-capital-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 630466,
+          "sha256": "4f975aa1fbd5e5e0862acdbd4e7a1eccc659b33caf361b060483ed94567f0ad5",
+          "sourceBound": true
+        },
+        {
+          "file": "scripts/open-agents/offline-replay.py",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/scripts/open-agents/offline-replay.py",
+          "bytes": 2819,
+          "sha256": "bccd610cc0d75faed1269f628dbaf82b4c68561c452eac0765e3d8f20d4adf6a",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [],
+      "inheritedGates": [
+        "G4",
+        "OB",
+        "CF",
+        "CR",
+        "IN"
+      ],
+      "remainingLimitations": [
+        "Offline reproducibility does not establish current capital or live chain state.",
+        "Runtime journals are provenance observations and do not replace portable financial packages."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-18",
+      "title": "Adversarial, crash and recovery boundaries",
+      "status": "Verified controlled",
+      "qualifiedScope": "Focused Linux transport/client/process tests, actual MCP fault cases and inherited canonical financial rejection tests.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "mcp_ts",
+        "mcp_python",
+        "condor",
+        "hummingbot_strategy",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "new_clients",
+          "command": "npm run test:open-agents"
+        },
+        {
+          "id": "mcp_unit",
+          "command": "npm --prefix integrations/mcp test"
+        },
+        {
+          "id": "mcp_evm",
+          "command": "npm --prefix integrations/mcp run test:evm"
+        },
+        {
+          "id": "condor_unit",
+          "command": "\"$CONDOR_PYTHON\" -m unittest discover -s examples/condor -p \"test_*.py\" -v"
+        },
+        {
+          "id": "hummingbot_unit",
+          "command": "python3 -m unittest discover -s examples/hummingbot -p 'test_*.py' -v"
+        },
+        {
+          "id": "tamper",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/tamper.mjs \"$EVIDENCE_DIR\""
+        },
+        {
+          "id": "root_regression",
+          "command": "npm run verify"
+        }
+      ],
+      "independentExpectations": [
+        "Reject malformed/duplicate/unsafe JSON, oversized frames, precision loss, identity conflict and unauthorized arguments.",
+        "Unknown, stale, historical or missing evidence cannot become favorable approval.",
+        "Cancellation/kill must preserve committed or uncertain state without automatic retry.",
+        "Bounded deadlines must remain effective when descendants keep pipes open after the leader exits.",
+        "Rehashed favorable reports and capital results must fail independent replay."
+      ],
+      "observedResult": {
+        "latestObservedFocusedClientRun": {
+          "tests": 13,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 1,
+          "skipScope": "Native-Windows assertion skipped on Linux; Linux process tests executed."
+        },
+        "actualMcpFaults": [
+          "Canceled committed preparation recovered as historical after restart.",
+          "Hard-killed started request remained AGENT_COMMIT_UNCERTAIN without reacquisition.",
+          "Malformed/oversized frames caused no lane mutation."
+        ],
+        "tamperCases": 6,
+        "tamperOutcomes": [
+          "Report-only and fully rehashed favorable claims rejected.",
+          "Missing execution remained UNKNOWN.",
+          "Unknown selector remained DENY / UNKNOWN.",
+          "Conflicting execution chain rejected.",
+          "Fully rehashed capital denial-to-acceptance rejected."
+        ],
+        "coreFinancialCoverage": "Inherited existing outcome/capital/conformance tests under npm run verify; the matrix does not relabel fixture tests as real provider or hostile-tenant proof.",
+        "dependencyFailureCorrectionSource": "992d9d41d47a8016ddfcfaf3e95a5c26edcb6147"
+      },
+      "evidence": [
+        {
+          "file": "local-originals/tamper-qualification.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 717,
+          "sha256": "74dcd75d4d07cc122c5cb36a0d1a87497d29884a7a0f295680603e92e91db5ac",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/conformance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 6150,
+          "sha256": "85470b7ca2d38c4152614aa6b0a14fc2be806c3c3314030b8e9a6ac271a52722",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/contention.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 23121,
+          "sha256": "37bc9f77233cd5f89f52e4e139e771b66b1c158f5f14150a34fe385ad24e3570",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/SECURITY.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/SECURITY.md",
+          "bytes": 7696,
+          "sha256": "03d12b3bfdcd0847751937b95f4dd0d9f65c40bfe616e37848259ef1dd99672a",
+          "sourceBound": true
+        },
+        {
+          "file": "test/open-agent-process.test.mjs",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/test/open-agent-process.test.mjs",
+          "bytes": 2407,
+          "sha256": "9bdd552d0e7d0a1e5c9e9cf15f56d13daa8b277488e6930d2958e90fbf68bc35",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/mcp/qualification.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2829,
+          "sha256": "9fcde0a153a0ae425437505e5cd1518d81b11a909397ce38b6f530085b62ab26",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/mcp/transcript.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2236777,
+          "sha256": "b8a8855608151b9ea47604d4fe9ffbc00361e3ddd777957423ad814a1790d0e6",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [
+        "DEV-MCP",
+        "DEV-DYNAMIC-IMPORT",
+        "CI-ROOT-ONLY-OPTIONAL-RUNTIME"
+      ],
+      "inheritedGates": [
+        "G2",
+        "G3",
+        "OB",
+        "CF",
+        "CR",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "No independent audit or adversarial same-OS tenant-isolation claim.",
+        "Protocol-level cancellation/kill evidence is not a Condor process-kill experiment."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-19",
+      "title": "Developer onboarding and clean-source reproduction",
+      "status": "Verified controlled",
+      "qualifiedScope": "Executable Linux onboarding, installed-client smoke, clean functional-source qualification and corrected-delivery CI demonstrated.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "condor",
+        "mcp_python",
+        "mcp_ts",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "condor_dependencies",
+          "command": "\"$CONDOR_PYTHON\" -m pip check"
+        },
+        {
+          "id": "new_clients",
+          "command": "npm run test:open-agents"
+        },
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        },
+        {
+          "id": "installed_clients",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/installed-clients.mjs --python \"$CONDOR_PYTHON\" --output \"$EVIDENCE_DIR/installed-clients.json\""
+        },
+        {
+          "id": "offline_replay",
+          "command": "python3 scripts/open-agents/offline-replay.py --node \"$NODE_EXECUTABLE\" --evidence \"$EVIDENCE_DIR\""
+        },
+        {
+          "id": "publication",
+          "command": "node scripts/open-agents/review-evidence.mjs \"$EVIDENCE_DIR\" \"$REVIEWED_DIR\""
+        }
+      ],
+      "independentExpectations": [
+        "Use a clean published source checkout, Node 24, Python 3.12 and pinned optional dependencies.",
+        "Requirements plus pinned Condor source must suffice without hidden packages or credentials.",
+        "Install local SDK distributions outside the checkout and exercise real shared state.",
+        "Keep private bindings/stores out of artifact directories and use fresh output directories."
+      ],
+      "observedResult": {
+        "documentation": "Developer guide, per-SDK guides and standalone Hummingbot/Condor commands are present.",
+        "minimalCondorEnvironment": "Exactly the 30 requirements plus pip; versions and dependency closure checked.",
+        "installedClientRun": "Actual isolated Python installed-package import and bare TypeScript tarball import from an external project passed.",
+        "workflow": "Pinned setup-python action selects 3.12; optional MCP and EVM dependencies installed from separate locks.",
+        "finalCleanCandidateRun": "Completed successfully at clean functional source7f3415a; original19-file capture plus publication review, separate MCP capture and installed-client results retained with digests."
+      },
+      "evidence": [
+        {
+          "file": "local-originals/installed-clients.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 12618,
+          "sha256": "64c671e27b0389e275500852e980b4084977afdda907a02dbb7a2dac658b116f",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/acceptance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 35924,
+          "sha256": "308ca12846da7f3bd5f65ac02947cf036bc283ce90d9539acb39565fd9e08308",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/kernel-replay.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2214,
+          "sha256": "8dffa72028b958ed6f170c133fe8d80c4aa58e40da22f835b049801bfe33e66c",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/publication-review.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 3576,
+          "sha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/README.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/README.md",
+          "bytes": 11473,
+          "sha256": "9da2e0de681c563e1b4145180e012b7fcd21b744af99c3f0a47140ae7ffb192e",
+          "sourceBound": true
+        },
+        {
+          "file": ".github/workflows/open-agents.yml",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/.github/workflows/open-agents.yml",
+          "bytes": 3838,
+          "sha256": "1be6a27896eb00b69281bb43fef6d2ae0cec462ceb6d2b02f09792998ecda0f7",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [
+        "CI-ROOT-ONLY-OPTIONAL-RUNTIME"
+      ],
+      "inheritedGates": [
+        "G5",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Linux only; no public package registry, remote service or hosted coordinator.",
+        "Earlier dirty-tree runs remain development history; the clean 7f3415a result and later test-only delivery 992d9d4 must stay separately identified."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-20",
+      "title": "Preserve existing financial, product and Circuit behavior",
+      "status": "Blocked",
+      "qualifiedScope": "Public baseline preservation is supported; complete private F6 compatibility remains unavailable.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "source_review",
+          "command": "git rev-parse HEAD && git rev-parse HEAD^{tree} && git status --porcelain && git diff --stat a6183dd896b7eca25a5e6b21909c95efb169f3fc 7f3415a8bf212e90cedc4dca38956ae4ff65a669"
+        },
+        {
+          "id": "root_regression",
+          "command": "npm run verify"
+        },
+        {
+          "id": "agent_skill_regression",
+          "command": "npm run test:agent-skill"
+        },
+        {
+          "id": "tower_regression",
+          "command": "npm run test:tower"
+        },
+        {
+          "id": "public_regression",
+          "command": "npm run test:public"
+        },
+        {
+          "id": "circuit_regression",
+          "command": "npm run test:circuit"
+        }
+      ],
+      "independentExpectations": [
+        "Keep original inspector, F1/F2/F3 semantics, Agent Skill and Circuit paths intact.",
+        "Do not alter public deployment/release refs or reinterpret prior evidence.",
+        "Run applicable original regressions and integrate only against an inspected actual F6 tree."
+      ],
+      "observedResult": {
+        "codeBoundary": "Additive transports/SDKs/examples/tests/docs and navigation/aliases; existing financial implementation and public app/browser assets unchanged.",
+        "privateF6Compatibility": "Pending access and actual comparison.",
+        "deployment": "No product deployment or release-ref move established by this matrix.",
+        "cleanFunctionalRootVerify": {
+          "passed": 996,
+          "failed": 0,
+          "skipped": 1
+        },
+        "initialRootCi": "Two optional-ethers test expectations failed; corrected by the isolated test-only delivery commit. See preserved failure ledger and corrected CI refs.",
+        "correctedDeliveryCi": "Existing full Verify completed: test, browser and outcome-evm successful; public delivery skipped."
+      },
+      "evidence": [
+        {
+          "file": "docs/open-agents/HANDOFF.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/HANDOFF.md",
+          "bytes": 4960,
+          "sha256": "fa9b159ef4e29550b2368772a6b7913d45e11fc2d89920f8d6056ffcf5838b74",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/ARCHITECTURE.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/ARCHITECTURE.md",
+          "bytes": 5837,
+          "sha256": "19beec83bfb8d8e0d720f323be34de573baf2e6e436bd03b05342b605d8dbe96",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [
+        "CI-ROOT-ONLY-OPTIONAL-RUNTIME"
+      ],
+      "inheritedGates": [
+        "G0",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "OB",
+        "CF",
+        "CR",
+        "IN",
+        "CT",
+        "Agent Skill",
+        "Circuit"
+      ],
+      "remainingLimitations": [
+        "A public-main preservation result cannot certify an inaccessible parallel F6 candidate."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": false,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": [
+        {
+          "scope": "Existing public baseline code preservation",
+          "status": "Verified controlled"
+        },
+        {
+          "scope": "Private F6 integrated candidate",
+          "status": "Blocked"
+        }
+      ]
+    },
+    {
+      "id": "OA-21",
+      "title": "Source-bound licensing and publication review",
+      "status": "Verified controlled",
+      "qualifiedScope": "Candidate source/dependency review and evidence-publication gate are in place; final artifact/CI binding awaits root.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host"
+      ],
+      "testCommands": [
+        {
+          "id": "source_review",
+          "command": "git rev-parse HEAD && git rev-parse HEAD^{tree} && git status --porcelain && git diff --stat a6183dd896b7eca25a5e6b21909c95efb169f3fc 7f3415a8bf212e90cedc4dca38956ae4ff65a669"
+        },
+        {
+          "id": "new_clients",
+          "command": "npm run test:open-agents"
+        },
+        {
+          "id": "publication",
+          "command": "node scripts/open-agents/review-evidence.mjs \"$EVIDENCE_DIR\" \"$REVIEWED_DIR\""
+        }
+      ],
+      "independentExpectations": [
+        "Retain source notices, truthful component provenance and actual failure history.",
+        "Exclude private instructions, credentials, runtime directories, actual private paths and unrelated context.",
+        "Accept only explicit bounded regular files; check the whole set before publication and preserve original bytes.",
+        "Bind reviewed code, CI and evidence to the exact source SHA/tree; never treat partial artifacts as full acceptance."
+      ],
+      "observedResult": {
+        "sourceReview": "Reviewed tracked diff, added files, provenance/license manifests and public-safe Condor/Codex extracts.",
+        "hummingbotNotices": "Retained byte-exact strategy and Apache license; selected upstream tree has no NOTICE file.",
+        "condorAndMcp": "Unmodified external checkout/package notices retained; minimal dependencies and MCP license transition documented.",
+        "hostSummary": "No actual runtime paths or credential material included.",
+        "publicationGate": "Allowlist, file/size/UTF-8/symlink checks, sensitive fields/patterns, check-all-before-rename and partial-evidence status tested.",
+        "candidateCode": "Functional source and test-only correction are separately pinned; publication changes are documentation/evidence only.",
+        "initialInteropCiArtifactReview": "Downloaded artifact15961274437; ZIP digest and all20 original member digests verified; all original member bytes retained in ci-originals.tar.xz.",
+        "artifactIntegrity": "All local/CI archive members checked against the exact manifests; original financial bytes preserved."
+      },
+      "evidence": [
+        {
+          "file": "local-originals/publication-review.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 3576,
+          "sha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/SECURITY.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/SECURITY.md",
+          "bytes": 7696,
+          "sha256": "03d12b3bfdcd0847751937b95f4dd0d9f65c40bfe616e37848259ef1dd99672a",
+          "sourceBound": true
+        },
+        {
+          "file": "examples/hummingbot/provenance.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/examples/hummingbot/provenance.json",
+          "bytes": 1234,
+          "sha256": "08dd209b7461442473824b65a1de6347019d087ad032576c3d947d6f40b3193a",
+          "sourceBound": true
+        },
+        {
+          "file": "examples/condor/upstream.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/examples/condor/upstream.json",
+          "bytes": 3758,
+          "sha256": "bb7e248413290140d7373db6ada6ce9ac25210fbd180c7914127689afd647522",
+          "sourceBound": true
+        },
+        {
+          "file": "integrations/mcp/DEPENDENCIES.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/integrations/mcp/DEPENDENCIES.json",
+          "bytes": 3922,
+          "sha256": "a2c76b6f90fc0f02ba6f3ba69786ce8a89bdca672c16cb41eda1031cb625c143",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/evidence/development-condor.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/evidence/development-condor.json",
+          "bytes": 6645,
+          "sha256": "9538f84b46aa8d8b0f1ced01c68cfd6437b011dfafd06fbec089d7e53e3d8872",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/evidence/development-codex.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/evidence/development-codex.json",
+          "bytes": 3618,
+          "sha256": "e15155bdf53f84e38def4429aa6862513334b830e54bd1bd2d9debaa3f3f16f5",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [
+        "DEV-HUMMINGBOT-FRAMEWORK",
+        "DEV-CONDOR",
+        "DEV-MCP",
+        "DEV-PARITY-CLOCK",
+        "DEV-DYNAMIC-IMPORT",
+        "DEV-CODEX-HOST",
+        "CI-ROOT-ONLY-OPTIONAL-RUNTIME"
+      ],
+      "inheritedGates": [
+        "G6"
+      ],
+      "remainingLimitations": [
+        "String scanning supports manual review; it is not proof of absence of every secret or lawful provenance.",
+        "No npm/PyPI registry publication, upstream submission or provider endorsement."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": []
+    },
+    {
+      "id": "OA-22",
+      "title": "Supported adoption capability and remaining scope",
+      "status": "Verified controlled",
+      "qualifiedScope": "Reviewed Path A adoption package with explicit transport, strategy, runtime, financial and authority boundaries.",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "gateway",
+        "condor",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap"
+      ],
+      "testCommands": [
+        {
+          "id": "adoption_harness",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$OUTPUT_DIR\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\""
+        },
+        {
+          "id": "installed_clients",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/installed-clients.mjs --python \"$CONDOR_PYTHON\" --output \"$EVIDENCE_DIR/installed-clients.json\""
+        },
+        {
+          "id": "offline_replay",
+          "command": "python3 scripts/open-agents/offline-replay.py --node \"$NODE_EXECUTABLE\" --evidence \"$EVIDENCE_DIR\""
+        },
+        {
+          "id": "source_review",
+          "command": "git rev-parse HEAD && git rev-parse HEAD^{tree} && git status --porcelain && git diff --stat a6183dd896b7eca25a5e6b21909c95efb169f3fc 7f3415a8bf212e90cedc4dca38956ae4ff65a669"
+        }
+      ],
+      "independentExpectations": [
+        "State the maximum demonstrated scope without promoting component success into full platform support.",
+        "Show substitutability of reference CLI, retained external strategy and another transport without a new financial engine.",
+        "Name blocked/unsupported work and a concrete adoption roadmap.",
+        "Do not describe advisory holds as spending enforcement or claim model/live execution without evidence."
+      ],
+      "observedResult": {
+        "implemented": "Local CLI/MCP/Python/TypeScript financial access; actual DEXTrade class adoption with adapted ports; actual deterministic Condor routine/journal.",
+        "substitutability": "Reference CLI participates in conformance, Hummingbot supplies the independent strategy decision, and TypeScript/MCP supply additional participants while F1/F3 and settlement remain unchanged.",
+        "financialQualification": "Controlled local quote, protection-gap refusal, constructive re-preparation, capital cooperation, separate execution/settlement and independent replay.",
+        "roadmap": "Prioritized Uniswap AI DCA, native Gateway exact-action seam, Condor model session and AgentKit action provider; other opportunities remain conditional."
+      },
+      "evidence": [
+        {
+          "file": "local-originals/acceptance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 35924,
+          "sha256": "308ca12846da7f3bd5f65ac02947cf036bc283ce90d9539acb39565fd9e08308",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/adoption.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 4489,
+          "sha256": "a7e6ded888f948836bf30c156b7fb9f4cd9814e3ef4186898345049ef4bf9401",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/contention.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 23121,
+          "sha256": "37bc9f77233cd5f89f52e4e139e771b66b1c158f5f14150a34fe385ad24e3570",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/installed-clients.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 12618,
+          "sha256": "64c671e27b0389e275500852e980b4084977afdda907a02dbb7a2dac658b116f",
+          "sourceBound": true
+        },
+        {
+          "file": "local-originals/kernel-replay.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2214,
+          "sha256": "8dffa72028b958ed6f170c133fe8d80c4aa58e40da22f835b049801bfe33e66c",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/README.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/README.md",
+          "bytes": 11473,
+          "sha256": "9da2e0de681c563e1b4145180e012b7fcd21b744af99c3f0a47140ae7ffb192e",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/HANDOFF.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/HANDOFF.md",
+          "bytes": 4960,
+          "sha256": "fa9b159ef4e29550b2368772a6b7913d45e11fc2d89920f8d6056ffcf5838b74",
+          "sourceBound": true
+        },
+        {
+          "file": "docs/open-agents/ROADMAP.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/7f3415a8bf212e90cedc4dca38956ae4ff65a669/docs/open-agents/ROADMAP.md",
+          "bytes": 10134,
+          "sha256": "7b862630181b0d1aa6a20b22eeaa4be3571ac88097f9195f41a3e58d3539d7a0",
+          "sourceBound": true
+        }
+      ],
+      "applicableCiRefs": [
+        "functional_interop_push",
+        "corrected_verify_push",
+        "corrected_interop_push",
+        "corrected_interop_pr"
+      ],
+      "failureHistoryRef": [],
+      "inheritedGates": [
+        "G5",
+        "G6",
+        "IN",
+        "CT",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Gateway Path B unsupported.",
+        "Named model-driven Condor cooperation blocked.",
+        "Private F6 compatibility pending.",
+        "One assigned supported operation per decision; no arbitrary action registration, multi-action executor profile, hostile tenancy, public-chain spending or production protection."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+      },
+      "subscopes": [
+        {
+          "scope": "Path A controlled local adoption",
+          "status": "Verified controlled"
+        },
+        {
+          "scope": "Gateway Path B",
+          "status": "Unsupported"
+        },
+        {
+          "scope": "Named model-driven Condor turn",
+          "status": "Blocked"
+        },
+        {
+          "scope": "Private F6 compatibility",
+          "status": "Blocked"
+        },
+        {
+          "scope": "New paid resources and public-chain spending",
+          "status": "Not authorized"
+        }
+      ]
+    }
+  ],
+  "commandVariables": {
+    "AFTERCHECK_ROOT": "Reviewed absolute checkout path",
+    "NODE_EXECUTABLE": "Trusted absolute Node 24 executable",
+    "CONDOR_ROOT": "Unmodified pinned Condor checkout",
+    "CONDOR_PYTHON": "Python 3.12 virtual-environment interpreter installed from requirements plus local SDK where needed",
+    "OUTPUT_DIR": "Fresh output directory",
+    "EVIDENCE_DIR": "Explicit portable evidence subdirectory",
+    "REVIEWED_DIR": "Fresh destination for reviewed artifacts",
+    "ECHO_BINDING": "Trusted local operator binding for Echo; never an agent argument",
+    "FRESH_CONDOR_OUTPUT": "Fresh private component output directory",
+    "FRESH_EMPTY_DIR": "New empty host probe working directory"
+  },
+  "ciCaptureUtc": "2026-12-06T01:07:10Z",
+  "deliveryReview": "Scoped local implementation accepted; final merge requires actual F6 comparison and owner approval."
+}

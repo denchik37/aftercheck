@@ -76,6 +76,11 @@ SDK distributions include the existing Aftercheck MIT license. npm/PyPI registry
 publication, upstream submissions and provider endorsement are outside this
 delivery.
 
+Existing compiled protocol evidence retains the separately applicable
+[Uniswap/Permit2 harness notices](../../scripts/outcome-local-evm/THIRD_PARTY_NOTICES.md)
+and corresponding pinned public source, including Universal Router's
+GPL-3.0-or-later terms. Aftercheck's MIT license does not relicense those inputs.
+
 The workflow installs lockfile dependencies with lifecycle scripts disabled.
 The existing isolated EVM setup/compilation is then invoked explicitly. Condor's
 minimal Python component dependencies are separately pinned; this is not a

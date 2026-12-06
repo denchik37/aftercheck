@@ -17,6 +17,9 @@ onchain spending restriction.
 [Python SDK](../../sdks/python/README.md) · [TypeScript SDK](../../sdks/typescript/README.md) ·
 [Security review](SECURITY.md) · [Compatibility handoff and demonstration](HANDOFF.md)
 
+See the [source-bound acceptance report](ACCEPTANCE.md) for the actual financial
+results, gate matrix, CI history and original replayable evidence archives.
+
 ## The integration contract
 
 Use the existing request schema `aftercheck.agent-tool-request.v1`, response
@@ -56,6 +59,10 @@ npm --prefix scripts/outcome-local-evm run compile
 The setup uses pinned public protocol source. It creates a fresh loopback local
 EVM and disposable test identities when the demonstration runs. It does not
 connect an owner's wallet or use a public chain.
+
+Installing a thin SDK alone does not install this financial runtime. Complete
+the runtime prerequisites before calling tools; startup dependency failures
+produce sanitized client errors without current financial data.
 
 For a manually managed session, follow the existing
 [Control Tower operator guide](../control-tower/README.md): start the disposable

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "aftercheck.open-agents-ci-archive.v1",
+  "runId": 47589615351,
+  "artifactId": 15961274437,
+  "originalZipSha256": "3736499aaa234d6486fe6aaf34f3d69ff541e89035e881471665613538e1b50e",
+  "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+  "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+  "archive": {
+    "file": "ci-originals.tar.xz",
+    "bytes": 95904,
+    "sha256": "fb5d7f4bbf27ee911510b50ba4fd786654708638a782ddcd0d924761e73dc054"
+  },
+  "files": [
+    {
+      "file": "acceptance.json",
+      "bytes": 35935,
+      "sha256": "0b90edcb990f3e2792f56921a1bb134b6478c00af5baaa5eb6a9df6d7b5f4098"
+    },
+    {
+      "file": "adoption.json",
+      "bytes": 4489,
+      "sha256": "0596aec442847c4ea6e247a0f073e3b7a0332c83570c3648ae19fd776310aeb9"
+    },
+    {
+      "file": "capital-package.json",
+      "bytes": 2735522,
+      "sha256": "39cba6fcd396d2d7631f48aa76bc0dd4cc1585288becd1d3e8b1acbd518d3372"
+    },
+    {
+      "file": "condor-journal.md",
+      "bytes": 566,
+      "sha256": "4441905fcf4403d0da9b80035049f69bf9da97e14784dec62c9db67b3b2819fc"
+    },
+    {
+      "file": "condor-run.json",
+      "bytes": 448324,
+      "sha256": "35fbc306f977c19722356b97598275f69c9617cf814ceffc150e7756f6747121"
+    },
+    {
+      "file": "conformance-capital-package.json",
+      "bytes": 630466,
+      "sha256": "9e727f3148ccb08273dea7c321dfe7100d4915e9fc6688d7f29010567026977d"
+    },
+    {
+      "file": "conformance.json",
+      "bytes": 6150,
+      "sha256": "839b67aeff3a74b0b36a58837f8d29b1bee8000651c99652713c62919876f84f"
+    },
+    {
+      "file": "contention.json",
+      "bytes": 23132,
+      "sha256": "7d5426d58393a2f5bb4927fb59c6ab7840a1df36cda8bc5c96e3b4d30345f8b1"
+    },
+    {
+      "file": "execution.json",
+      "bytes": 1787,
+      "sha256": "0ec9be6efd87ffbe7ce59d677303b9e7da7e49482aeefc0b3615deb1b175cd22"
+    },
+    {
+      "file": "gap-outcome-package.json",
+      "bytes": 191283,
+      "sha256": "6b3fcf6d6b8cb5518ac18fbafb5e315248d40f1c3e1a96ce02aa4876de9dd0dd"
+    },
+    {
+      "file": "hummingbot-no-trigger.json",
+      "bytes": 913170,
+      "sha256": "a64d9be2f91d61167036a029166473b77143e33636a8e189ceffb96f258f28ae"
+    },
+    {
+      "file": "hummingbot-run.json",
+      "bytes": 2121469,
+      "sha256": "7d6bc594241fc376729850f0f252c79c02fef401a18cb612fc4f07b8f99f5791"
+    },
+    {
+      "file": "installed-clients.json",
+      "bytes": 12618,
+      "sha256": "0e46f008baf0510c9053656a15857edcc08bea2c3fa73ff217614530c49fc2bd"
+    },
+    {
+      "file": "kernel-replay.json",
+      "bytes": 2214,
+      "sha256": "6c0d0712a0112a8bcd77c26f77a7a82cd271ce5b04e4857308c30f63c264b1a2"
+    },
+    {
+      "file": "outcome-package.json",
+      "bytes": 373563,
+      "sha256": "4e5a33da9d3db98cdd277db090d04bfa3419f1483ffe5a7536d711f5fbaf8e4c"
+    },
+    {
+      "file": "publication-review.json",
+      "bytes": 3576,
+      "sha256": "8ace3f5ac09d1638091dd4ffcbde03f1aa11194c9f517dcb82afb27d9de7bb61"
+    },
+    {
+      "file": "race-capital-package.json",
+      "bytes": 1034903,
+      "sha256": "10a32a15595f9becb3181fd4c2f37593578bd26e3cf730c5c3d835374c1c5473"
+    },
+    {
+      "file": "race-participants.json",
+      "bytes": 2622307,
+      "sha256": "7c0bf4d2210e474e3ed8ef6cce90274a751a28692931b815ae1d9f9708d00ea7"
+    },
+    {
+      "file": "tamper-qualification.json",
+      "bytes": 717,
+      "sha256": "74dcd75d4d07cc122c5cb36a0d1a87497d29884a7a0f295680603e92e91db5ac"
+    },
+    {
+      "file": "tide-transports.json",
+      "bytes": 129465,
+      "sha256": "332f7d3b28785c9e5fa3076fdf080aec8476a91ef03b8c1f1221ea576ebd6c5b"
+    }
+  ],
+  "meaning": "All 20 original CI artifact members retained byte-exact; archive container metadata normalized. Separate environments from local-originals."
+}

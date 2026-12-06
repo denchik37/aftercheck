@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "aftercheck.open-agents-evidence-manifest.v1",
+  "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+  "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+  "archive": {
+    "file": "local-originals.tar.xz",
+    "bytes": 114276,
+    "sha256": "529b9e4cb94bd7b431d2bf0255741333e2c03c7ca67938e2d9aa18d46753b537"
+  },
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 3086,
+      "sha256": "0c9a440d91cd04288137db21e6bb1a299f34f6ac6372965ff9072058e8034d4d"
+    },
+    {
+      "file": "acceptance.json",
+      "bytes": 35924,
+      "sha256": "308ca12846da7f3bd5f65ac02947cf036bc283ce90d9539acb39565fd9e08308"
+    },
+    {
+      "file": "adoption.json",
+      "bytes": 4489,
+      "sha256": "a7e6ded888f948836bf30c156b7fb9f4cd9814e3ef4186898345049ef4bf9401"
+    },
+    {
+      "file": "capital-package.json",
+      "bytes": 2735638,
+      "sha256": "268eb2cdda6c67fb6ec0ee2e7a63ae8346fd6767f6dc748cdfe8443416356cbc"
+    },
+    {
+      "file": "condor-journal.md",
+      "bytes": 566,
+      "sha256": "b1d539f2bf81d88b52286d8787c8d67686e91f7379da4d90e2c16af826101163"
+    },
+    {
+      "file": "condor-run.json",
+      "bytes": 448221,
+      "sha256": "ae8801da974e32d94649aa17c3a9f0433c26246ff5c94168f67e7a8dfc3b0cef"
+    },
+    {
+      "file": "conformance-capital-package.json",
+      "bytes": 630466,
+      "sha256": "4f975aa1fbd5e5e0862acdbd4e7a1eccc659b33caf361b060483ed94567f0ad5"
+    },
+    {
+      "file": "conformance.json",
+      "bytes": 6150,
+      "sha256": "85470b7ca2d38c4152614aa6b0a14fc2be806c3c3314030b8e9a6ac271a52722"
+    },
+    {
+      "file": "contention.json",
+      "bytes": 23121,
+      "sha256": "37bc9f77233cd5f89f52e4e139e771b66b1c158f5f14150a34fe385ad24e3570"
+    },
+    {
+      "file": "execution.json",
+      "bytes": 1787,
+      "sha256": "612297c561cc1d92ec93a2bb92504a94bb4f721e4e620aebbbddeb83ec87a33b"
+    },
+    {
+      "file": "gap-outcome-package.json",
+      "bytes": 191283,
+      "sha256": "2ea7ee878dece774bb34829370995332ea85a8265d03470fecd452ab47bffc13"
+    },
+    {
+      "file": "hummingbot-no-trigger.json",
+      "bytes": 913159,
+      "sha256": "c6f8d3f6f853b72a5fbc208ddd122f3a1d7f4dfd320bf5476a4ba2605eb57e0a"
+    },
+    {
+      "file": "hummingbot-run.json",
+      "bytes": 2121450,
+      "sha256": "4631c5d1f0e7e09dad05c8e9fb210ed30371f650a4e66cf291b995f0d0329b63"
+    },
+    {
+      "file": "installed-clients.json",
+      "bytes": 12618,
+      "sha256": "64c671e27b0389e275500852e980b4084977afdda907a02dbb7a2dac658b116f"
+    },
+    {
+      "file": "kernel-replay.json",
+      "bytes": 2214,
+      "sha256": "8dffa72028b958ed6f170c133fe8d80c4aa58e40da22f835b049801bfe33e66c"
+    },
+    {
+      "file": "mcp/qualification.json",
+      "bytes": 2829,
+      "sha256": "9fcde0a153a0ae425437505e5cd1518d81b11a909397ce38b6f530085b62ab26"
+    },
+    {
+      "file": "mcp/transcript.json",
+      "bytes": 2236777,
+      "sha256": "b8a8855608151b9ea47604d4fe9ffbc00361e3ddd777957423ad814a1790d0e6"
+    },
+    {
+      "file": "outcome-package.json",
+      "bytes": 373563,
+      "sha256": "edfd96c27e607c6227a946e762546c83f28fee9da21de674a1b2b33da4878af8"
+    },
+    {
+      "file": "publication-review.json",
+      "bytes": 3576,
+      "sha256": "18bd9dc5501acc3ad82eb89b9d754c74bbba280f2eea6542bc0eb4a16c18852a"
+    },
+    {
+      "file": "race-capital-package.json",
+      "bytes": 1034903,
+      "sha256": "fb161250ebb241cee11fc9d35a8ac21975da596d1ce34d8cce5e3b309d989fb9"
+    },
+    {
+      "file": "race-participants.json",
+      "bytes": 2689957,
+      "sha256": "e5d5db37690b888a9cb76051279eaed63ba21779820a2c5c96d48fae5cd25bf9"
+    },
+    {
+      "file": "tamper-qualification.json",
+      "bytes": 717,
+      "sha256": "74dcd75d4d07cc122c5cb36a0d1a87497d29884a7a0f295680603e92e91db5ac"
+    },
+    {
+      "file": "tide-transports.json",
+      "bytes": 129371,
+      "sha256": "303b2b53119ee4a60016de7a4ffa4781486476e2cf8185d1f233c8a42198f502"
+    },
+    {
+      "file": "verification.json",
+      "bytes": 2298,
+      "sha256": "17a92ea341465f0ad9dd8f228b255801a4a998679f532dde6cbf7e361084ff26"
+    }
+  ],
+  "sha256sumsSha256": "af5707d1e3154dc3124ae8795b4447a8b57ccf1ff7712df241f520bcef5cbd89"
+}
