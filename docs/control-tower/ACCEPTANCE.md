@@ -6,6 +6,11 @@ the source revision, working-tree status, results and artifact hashes in the
 accompanying readiness/evidence record for that claim. The combined baseline is
 recorded separately in [PLAN.md](PLAN.md).
 
+The additive [F6 workspace acceptance matrix](F6_WORKSPACE.md#acceptance) maps
+UX-01–UX-12, AG-01–AG-03 and REL-01–REL-02 to these inherited gates. It does not
+replace financial or transport acceptance. Its actual run records must identify
+the tested commit, clean/dirty status, environment, expectations and evidence.
+
 The supported exercise uses a disposable local EVM, qualified plain 18-decimal
 test tokens and fictional operator obligations. No new public RPC request,
 Trading API acquisition, hosted deployment or public-chain execution is needed

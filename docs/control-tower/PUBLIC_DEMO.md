@@ -18,34 +18,46 @@ external acceptance identities are recorded in the
 source SHA in Control Tower's `release.json` with its corresponding acceptance
 record. A successful provider build alone is not complete financial acceptance.
 
-## A short judge journey
+## A short workspace journey
 
 1. Open Overview. The initial recorded mandate preserves 400,000 TEST-IN from an
    accepted 1,000,000 balance, leaving 600,000 for strategies. All amounts are
    disposable test-token units. Payroll, suppliers and buffer are fictional.
-2. Select **Protection gap**, or **Explore the findings**. Clock's original
+2. Use **Review recorded mandate**, then **Inspect recorded strategy scope**.
+   From Agents, select **Inspect Clock's preparation**. Clock's original
    quote satisfies the owner requirement, but the prepared call permits output
    8,000 TEST-OUT below it. The original advisory DENY remains in the history.
-3. Select **Fresh preparation**, then **Echo refused** and **Tide admitted**.
+3. Use **Follow recorded fresh preparation**, then follow the attention actions
+   for Echo and Tide within the native Agents workspace.
    An operator requested fresh preparation under the unchanged owner policy.
    Clock holds 400,000; Echo's 350,000 request is refused against 200,000 remaining;
    Tide's 200,000 request fits. The three distinct requests total 950,000.
-4. Open **A successful transaction can violate policy**. This recomputes the
+4. Open **Compare a separate adverse execution**. This recomputes the
    separate actual adverse experiment. Its matching successful transaction meets
    encoded protection but violates the stricter owner minimum. It never replaces
    the canonical Clock operation. The isolated test explicitly overrode denial;
    ordinary cooperating clients do not do so.
-5. Return to the recorded canonical run. **Outcome observed** still retains
-   Clock's full hold. **Settlement reconciled** adopts the qualified 600,000
+5. Use the contextual return to the same treasury checkpoint, then follow
+   **Inspect recorded handoff** and **Inspect recorded execution**. The receipt
+   still retains Clock's full hold. **Review recorded reconciliation** adopts the qualified 600,000
    balance, closes only Clock's incorporated hold, retains Tide's 200,000 and
    leaves zero capacity after the 400,000 reserve.
-6. Open Evidence. Download an original package and select **Verify now**, or
+6. Open Evidence. The three questions link directly to the original operation,
+   capital and conformance packages. Select **Recompute this finding**, or
    import the downloaded file. Download the complete recomputation and compare
    it with an independent offline command-line replay.
 
 The guide selects actual original checkpoints; no timer, animation or new label
 manufactures agent activity. Every displayed financial quantity comes from the
 shared evaluators. UI code only formats canonical raw-unit integer strings.
+The persistent summary remains attached to Alex's treasury during a separate
+case inspection. **Recorded history** below the views exposes all eight original
+checkpoints for advanced inspection. Refresh and browser back/forward restore
+the selected view, checkpoint, operation and return context. **Reset viewing**
+returns this tab to the opening record and never resets an actual ledger.
+
+This describes the F6 source candidate. Compare the served source with its
+acceptance record before assuming the revised controls are publicly deployed.
 
 ## What is interactive
 

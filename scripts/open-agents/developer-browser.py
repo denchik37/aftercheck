@@ -110,7 +110,13 @@ def main() -> int:
             expect(page.locator("#reference")).to_be_visible()
             expect(page.get_by_role("heading", level=1)).to_contain_text("Keep your strategy")
             check("seven_capabilities", page.locator("[data-tool]").count() == 7)
+            scope = page.locator("details.developer-boundary")
+            check("scope_is_available_on_demand", scope.count() == 1 and not scope.evaluate("el => el.open"))
+            scope.locator("summary").click()
             check("scope_label", "No live financial session" in page.inner_text("body"))
+            scope.locator("summary").click()
+            page.evaluate("window.scrollTo(0, 0)")
+            check("no_redundant_environment_banner", page.locator(".environment-bar").count() == 0)
             screenshot("developers-desktop")
 
             for path in ["cli", "python", "typescript", "mcp"]:

@@ -69,6 +69,21 @@ def main():
         fixture = module.Fixture(revision, args.public_directory.resolve())
         origin = fixture.ready["url"]
         integration_url = origin + "/circuit/#integrations"
+        def clean_integration_url(value):
+            parsed = urlsplit(str(value))
+            view, separator, context = parsed.fragment.partition("?")
+            if (parsed.scheme + "://" + parsed.netloc != origin or parsed.path != "/circuit/"
+                    or parsed.query or view != "integrations"):
+                return False
+            if not separator:
+                return True
+            try:
+                parameters = parse_qs(context, keep_blank_values=True, strict_parsing=True)
+            except ValueError:
+                return False
+            # The retained shell may finish restoring its default context
+            # before the connected provider panel finishes rendering.
+            return parameters == {"at": ["5"], "op": ["op:clock"]}
         authorization = {}
         root_assets = {"/" + entry["path"] for entry in release["files"]} | {"/release.json"}
         root_mismatch = {"enabled": True, "paths": []}
@@ -118,12 +133,12 @@ def main():
                 fixture.command("challenge", authorization["code_challenge"])
                 callback = origin + "/circuit/linked?" + urlencode({"code": "synthetic-code", "state": authorization["state"], "iss": "https://api.circuit.org"})
                 page.goto(callback)
-                page.wait_for_url(integration_url)
+                page.wait_for_url(clean_integration_url)
                 expect(page.get_by_role("heading", name="Circuit connected", exact=True)).to_be_visible(timeout=50000)
 
             stage = "native_shell"
             page.goto(origin + "/circuit#integrations")
-            page.wait_for_url(integration_url)
+            page.wait_for_url(clean_integration_url)
             expect(page.locator("#verification-label")).to_have_text("Recomputed in this browser", timeout=50000)
             expect(page.locator("#circuit-access-code")).to_be_visible()
             binding = page.request.get(origin + "/circuit/circuit-shell.json").json()
@@ -137,7 +152,8 @@ def main():
             check("no_provider_requests_before_login", fixture.command("stats")["calls"] == 0)
             login()
             link()
-            check("clean_callback_and_two_controlled_upstream_requests", page.url == integration_url and fixture.command("stats")["calls"] == 2)
+            check("clean_callback_and_two_controlled_upstream_requests",
+                  clean_integration_url(page.url) and fixture.command("stats")["calls"] == 2)
 
             stage = "bounded_controlled_paper"
             page.locator("[data-circuit-start]").click()

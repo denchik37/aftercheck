@@ -16,17 +16,24 @@ const assets = names.map(path => {
 });
 const totalBytes = assets.reduce((total, asset) => total + asset.bytes, 0);
 if (totalBytes > 120_000) throw new Error('Control Tower assets exceed the separate 120,000-byte budget');
+const sharedNames=['web/treasury-workspace.js','web/treasury-workspace.css'];
+const sharedAssets=sharedNames.map(path=>{const file=new URL(path,root),info=lstatSync(file),bytes=readFileSync(file);
+  if(!info.isFile()||info.isSymbolicLink()||/https?:\/\/|sourceMappingURL|@import\b/.test(bytes.toString('utf8')))throw new Error('Unexpected shared workspace asset');
+  return {path,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};});
+if(sharedAssets.reduce((n,a)=>n+a.bytes,0)>60_000)throw new Error('Shared workspace assets exceed the reviewed 60,000-byte additive presentation budget');
 const js = readFileSync(new URL(names[2], root), 'utf8');
 const tree = ts.createSourceFile(fileURLToPath(new URL(names[2], root)), js, ts.ScriptTarget.ES2022, true, ts.ScriptKind.JS);
 const forbidden = new Set(['eval', 'Function', 'require', 'process', 'Buffer', 'WebSocket', 'EventSource',
   'XMLHttpRequest', 'localStorage', 'sessionStorage', 'indexedDB', 'ethereum']);
 function inspect(node) {
-  if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node) ||
+  if (ts.isImportDeclaration(node) && !(ts.isStringLiteral(node.moduleSpecifier)&&node.moduleSpecifier.text==='./treasury-workspace.js'))throw new Error('Control Tower import is outside the reviewed shared presentation module');
+  if (ts.isExportDeclaration(node) ||
       (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword)) throw new Error('Control Tower browser must stay dependency-free');
   if (ts.isIdentifier(node) && forbidden.has(node.text)) throw new Error('Unexpected browser capability: ' + node.text);
   ts.forEachChild(node, inspect);
 }
 inspect(tree);
+inspect(ts.createSourceFile('treasury-workspace.js',readFileSync(new URL(sharedNames[0],root),'utf8'),ts.ScriptTarget.ES2022,true,ts.ScriptKind.JS));
 const developerNames=['web/developers.html','web/developers.css','web/developers.js'];
 const developerAssets=developerNames.map(path=>{
   const file=new URL(path,root),info=lstatSync(file),bytes=readFileSync(file);
@@ -38,4 +45,5 @@ if(developerTotal>70_000)throw new Error('Developer reference code exceeds 70,00
 inspect(ts.createSourceFile(fileURLToPath(new URL(developerNames[2],root)),readFileSync(new URL(developerNames[2],root),'utf8'),ts.ScriptTarget.ES2022,true,ts.ScriptKind.JS));
 execFileSync(process.execPath,[fileURLToPath(new URL('scripts/build-developer-reference.mjs',root)),'--check'],{cwd:fileURLToPath(root),stdio:'pipe'});
 console.log(JSON.stringify({schemaVersion: 'aftercheck.control-tower-assets.v1', totalBytes, maximumBytes: 120_000,
-  browserCoreBudget: 330_000, assets,developerReference:{totalBytes:developerTotal,maximumBytes:70_000,assets:developerAssets}}, null, 2));
+  browserCoreBudget: 330_000, assets,sharedAssets,sharedMaximumBytes:60_000,
+  developerReference:{totalBytes:developerTotal,maximumBytes:70_000,assets:developerAssets}}, null, 2));

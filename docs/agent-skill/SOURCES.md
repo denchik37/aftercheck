@@ -1,5 +1,34 @@
 # Agent Skill: public sources and integration decisions
 
+## F6 source refresh — 6 December 2026
+
+A fresh official GitHub default-branch lookup again resolved
+`Uniswap/uniswap-ai` to `989dbafd07009769826f8692fe09b2cb2f686a24`.
+The official catalog and Trading Tools announcement were reopened; the four
+skill versions and execution/state distinctions below remain applicable.
+The source files were fetched at that exact revision. Relevant Git blob IDs:
+
+| File | Git blob SHA |
+| --- | --- |
+| `dca-bot/SKILL.md` | `624bc92495cb9834e9734b211ec239f7e027e6d8` |
+| `copy-trade/SKILL.md` | `12dca20c838a63f3423cd3397e56b53b3dad68d5` |
+| `index-bot/SKILL.md` | `417fbe35c27d7b38287e6ae927051891cacdbac3` |
+| `swap-integration/SKILL.md` | `1afbfcb8fb0e52336411649767c6c1d49827af28` |
+| `references/execution-model.md` | `788f2afa8f0c4432bec9fd588426ef62fbc4fd6b` |
+| `references/strategy-state.md` | `0cbc69b4289ccca6a3d6656bc37b45b5906bd414` |
+
+The new [single-cycle Clock composition](F6_COMPOSITION.md) uses the upstream
+daily-period pattern and the existing independently invoked financial consumer.
+It explicitly substitutes Aftercheck's qualified local acquisition/assessment
+and separate owner execution for the official strategy's Trading API/host-signing
+flow. It is an adapted local workflow, not execution of an unchanged official
+bot. External LLM skill loading remains unqualified after the fresh bounded
+Codex process failed during app-server initialization, before a model turn.
+Actual composition results require their own recorded source, environment and
+evidence; the historical F5 record below is not fresh F6 qualification.
+
+## Historical F5 review — 5 December 2026
+
 **Reviewed: 5 December 2026.** This register records source inspection, not proof
 that a third-party agent was executed. Release-specific commands, results and
 evidence belong in the F5 acceptance record. Public documentation can change;

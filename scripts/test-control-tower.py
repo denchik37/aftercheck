@@ -24,7 +24,7 @@ import time
 import traceback
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import sync_playwright, expect
 
@@ -107,8 +107,13 @@ def main() -> int:
     downloads.mkdir(exist_ok=True)
     source = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip())
+    exercised_sources = ["scripts/test-control-tower.py", "web/control-tower.html", "web/control-tower.js",
+        "web/control-tower.css", "web/treasury-workspace.js", "web/treasury-workspace.css",
+        "src/control-tower/app.mjs", "src/control-tower/server.mjs"]
+    source_hashes = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in exercised_sources}
     summary = {"schemaVersion": "aftercheck.control-tower-browser.v1", "sourceRevision": source,
                "workingTreeDirty": dirty, "startedAt": datetime.now(timezone.utc).isoformat(),
+               "exercisedSourceSha256": source_hashes,
                "result": "FAIL", "checks": [], "checkpoints": [], "requests": [], "blockedRequests": [],
                "pageErrors": [], "downloads": [], "screenshots": [], "publicRpcRequests": 0,
                "publicTradingApiRequests": 0, "executionSource": "SEPARATE_EXPLICIT_LOCAL_EXECUTOR",
@@ -127,12 +132,28 @@ def main() -> int:
         summary["checks"].append({"name": name, **facts})
 
     def checkpoint(name: str, state: dict):
+        workspace(name)
         summary["checkpoints"].append({"name": name, "laneRevision": state["revision"],
             "authoringRevision": state["authoringRevision"], "laneStatus": state["capital"]["status"],
             "capacity": state["capital"].get("capacity"),
             "commitments": [{"actorId": o["actorId"], "state": (o.get("reservation") or {}).get("state")}
                             for o in state["operations"]]})
         print(json.dumps({"checkpoint": name, "checks": len(summary["checks"])}), flush=True)
+
+    def workspace(name: str):
+        # F6 changes presentation, not the authority of this authenticated
+        # disposable-local runtime. Assert the shared native workspace as part
+        # of the actual command lifecycle rather than using a mock local page.
+        check("f6_local_operating_mode:" + name,
+              page.locator('.workspace-context-line [data-workspace-mode="local"]').is_visible())
+        check("f6_persistent_treasury_summary:" + name,
+              page.locator('[data-workspace-summary]').is_visible())
+        for key in ("balance", "reserve", "commitments", "available"):
+            metric = page.locator('[data-metric="' + key + '"]')
+            check("f6_one_authoritative_summary:" + name + ":" + key,
+                  metric.count() == 1 and metric.locator('xpath=ancestor::*[@data-workspace-summary]').count() == 1)
+        check("f6_local_attention_surface:" + name,
+              page.locator('[data-workspace-attention]').is_visible())
 
     def get_state():
         response = page.context.request.get(origin + "/api/state")
@@ -145,6 +166,7 @@ def main() -> int:
     def view(name: str):
         page.locator('.main-nav [data-view="' + name + '"]').click()
         page.locator("#view-" + name).wait_for(state="visible")
+        workspace("view-" + name)
 
     def command(selector: str, success: bool = True):
         nonlocal stage
@@ -201,6 +223,13 @@ def main() -> int:
             check("metric:" + key, page.locator('[data-metric="' + key + '"]').get_attribute("data-raw") == value,
                   expectedRaw=value)
 
+    def allocation(name: str, expected: dict[str, str], balance: str):
+        actual = page.locator('[data-workspace-segment]').evaluate_all(
+            "items => Object.fromEntries(items.map(el => [el.dataset.workspaceSegment, el.dataset.raw]))")
+        check("f6_independent_local_partition:" + name, actual == expected, expectedRaw=expected)
+        check("f6_partition_matches_accepted_balance:" + name,
+              sum(int(value) for value in actual.values()) == int(balance))
+
     def screenshot(name: str):
         # Close the ordinary transient toast and reset the real page scroll;
         # full-page captures should not freeze a sticky notice over headings.
@@ -210,10 +239,21 @@ def main() -> int:
         page.evaluate("() => scrollTo(0, 0)")
         check("viewport_no_horizontal_overflow:" + name,
               not page.evaluate("document.documentElement.scrollWidth > innerWidth"))
+        check("f6_topbar_wrapping_stays_inside_its_surface:" + name, page.locator('.topbar').evaluate("""el => {
+          const box=el.getBoundingClientRect();return Array.from(el.children).every(child=>{
+            const r=child.getBoundingClientRect();return !child.getClientRects().length || (r.top>=box.top-1 && r.bottom<=box.bottom+1);
+          });
+        }"""))
         check("access_code_absent_from_screenshot:" + name, page.locator("#access-code").input_value() == "")
         path = out / (name + ".png")
         page.screenshot(path=str(path), full_page=True, animations="disabled")
         summary["screenshots"].append(path.name)
+        if name in {"desktop-initial", "desktop-agents", "desktop-qualified-ready-after-reassessment",
+                    "desktop-final-overview", "mobile-final-overview", "narrow-final-overview",
+                    "mobile-final-agents", "narrow-final-agents"}:
+            viewport_path = out / (name + "-viewport.png")
+            page.screenshot(path=str(viewport_path), full_page=False, animations="disabled")
+            summary["screenshots"].append(viewport_path.name)
 
     def login(access_code: str):
         page.goto(origin + "/", wait_until="networkidle")
@@ -302,10 +342,20 @@ def main() -> int:
                   and initial["identity"]["chainId"] == 31337
                   and initial["identity"]["inputAsset"]["decimals"] == 18)
             check("initial_mandate_is_not_activated", initial["capital"].get("mandate") is None)
+            workspace("initial-draft")
             metrics({"balance": raw(1000000), "reserve": "", "available": ""})
             screenshot("desktop-initial")
 
-            view("mandate")
+            page.locator('[data-workspace-action="review-mandate"]').click()
+            expect(page.locator("#view-mandate")).to_be_visible()
+            workspace("attention-review-mandate")
+            before_dirty_commands = len([r for r in summary["requests"] if r["path"] == "/api/command"])
+            page.locator("#obligation-payroll-amount").fill("250001")
+            page.locator('[data-workspace-action="review-draft"]').click()
+            expect(page.locator("#global-message")).to_contain_text(re.compile("save or discard", re.I))
+            check("f6_unsaved_attention_review_is_explained_without_command",
+                  len([r for r in summary["requests"] if r["path"] == "/api/command"]) == before_dirty_commands)
+            page.locator("#obligation-payroll-amount").fill("250000")
             initial_draft = initial["authoring"]["draft"]["id"]
             for name, value in [("negative", "-1"), ("excess_precision", "1.0000000000000000001"),
                                 ("uint256_overflow", "9" * 79)]:
@@ -327,19 +377,27 @@ def main() -> int:
             check("mixed_denomination_rejected", mismatch["status"] >= 400)
             unsupported = api_command("EXECUTE_TRANSACTION")
             check("application_has_no_execution_command", unsupported["status"] >= 400)
-            command("#review-draft")
+            command('[data-workspace-action="review-draft"]')
             reviewed = get_state()
             check("review_exact_reserve_independent", reviewed["authoring"]["review"]["policy"]["reserveFloorRaw"] == raw(400000))
             check("review_does_not_activate", reviewed["capital"].get("mandate") is None)
-            activated = command("#activate-mandate")
+            activated = command('[data-workspace-action="activate-mandate"]')
             check("mandate_activation_snapshot_accepted", activated["reasonCode"] == "MANDATE_ACTIVE_SNAPSHOT_ACCEPTED")
             active = get_state()
             policy_id = active["capital"]["mandate"]["id"]
             metrics({"balance": raw(1000000), "reserve": raw(400000), "commitments": "0", "available": raw(600000)})
+            allocation("active", {"reserve": raw(400000), "available": raw(600000)}, raw(1000000))
             screenshot("desktop-mandate")
             checkpoint("mandate_active", active)
 
-            view("agents")
+            page.locator('[data-workspace-action="strategies"]').click()
+            expect(page.locator("#view-agents")).to_be_visible()
+            workspace("attention-strategy-registration")
+            check("f6_registration_exposes_only_three_supported_actors",
+                  page.locator('[data-registration-actor]').evaluate_all("items => items.map(el => el.dataset.registrationActor)") == ["clock", "echo", "tide"])
+            check("f6_registration_is_scoped_and_explicit",
+                  all(text in page.locator("#strategy-onboarding").inner_text()
+                      for text in ["400,000", "396,000", "350,000", "346,500", "200,000", "198,000"]))
             command("#register-operations")
             registered = get_state()
             check("three_prospective_unquoted_operations", len(registered["operations"]) == 3 and
@@ -366,8 +424,18 @@ def main() -> int:
                 check("gap_four_value_card:" + key, page.locator('#operation-detail [data-comparison="' + key + '"]').get_attribute("data-raw") == amount)
             screenshot("desktop-current-protection-gap")
 
+            # Scoped inspection returns to the native strategy workspace.
             view("agents")
-            clock_result = command("#reprepare-clock")
+            origin_agents_url = page.url
+            page.locator('#agent-cards [data-agent="clock"] [data-operation]').click()
+            expect(page.locator("#view-operations")).to_be_visible()
+            check("f6_inspection_retains_selected_operation", page.locator("#operation-select").input_value() == clock_id)
+            page.locator('[data-action="return-context"]').click()
+            expect(page.locator("#view-agents")).to_be_visible()
+            check("f6_inspection_returns_to_origin", page.url == origin_agents_url)
+
+            view("agents")
+            clock_result = command('[data-workspace-action="reprepare-agent"][data-workspace-actor="clock"]')
             check("fresh_preparation_actual_clock_hold", clock_result["result"]["decision"]["decision"] == "ACCEPTED")
             state = get_state()
             clock = next(o for o in state["operations"] if o["actorId"] == "clock")
@@ -406,6 +474,28 @@ def main() -> int:
             metrics({"balance": raw(1000000), "reserve": raw(400000), "commitments": raw(600000), "available": "0"})
             screenshot("desktop-agents")
             checkpoint("competing_agents_evaluated", state)
+
+            # A normal refresh and browser history movement preserve the real
+            # existing lane and commitments. They are viewing operations, not
+            # a local-ledger reset or a new strategy command.
+            agents_url = page.url
+            pre_refresh_revision = state["revision"]
+            page.reload(wait_until="networkidle")
+            page.locator("#app-shell").wait_for(state="visible")
+            wait_idle()
+            check("f6_refresh_preserves_native_destination", page.url == agents_url
+                  and page.locator("#view-agents").is_visible())
+            check("f6_refresh_preserves_actual_lane", get_state()["revision"] == pre_refresh_revision)
+            metrics({"balance": raw(1000000), "reserve": raw(400000), "commitments": raw(600000), "available": "0"})
+            view("mandate")
+            mandate_url = page.url
+            page.go_back()
+            expect(page.locator("#view-agents")).to_be_visible()
+            check("f6_local_browser_back_restores_context", page.url == agents_url)
+            page.go_forward()
+            expect(page.locator("#view-mandate")).to_be_visible()
+            check("f6_local_browser_forward_restores_context", page.url == mandate_url)
+            check("f6_local_navigation_does_not_mutate_lane", get_state()["revision"] == pre_refresh_revision)
 
             # Changed drafts remain drafts while existing commitments prevent a
             # new activation. Active obligations continue to describe old policy.
@@ -528,19 +618,39 @@ def main() -> int:
                   and all(f["code"] not in ["OBSERVATION_TIME_CONFLICT", "OUTCOME_AFTER_COMPARISON_CONTEXT"] for f in current_f2["findings"]))
             check("observation_not_premature_release", observed_clock["reservation"]["state"] == "SETTLED_AWAITING_SNAPSHOT")
             metrics({"balance": raw(1000000), "commitments": raw(600000), "available": "0"})
+            allocation("receipt-held", {"reserve": raw(400000), "clock": raw(400000),
+                       "tide": raw(200000), "available": "0"}, raw(1000000))
+            check("f6_receipt_does_not_create_favorable_readiness", page.locator('[data-workspace-ready]').count() == 0)
             command("#reconcile-snapshot")
             final = get_state()
             final_clock = next(o for o in final["operations"] if o["actorId"] == "clock")
             check("settlement_closed_by_qualified_fresh_snapshot", final_clock["reservation"]["state"] == "CLOSED_SETTLED")
             metrics({"balance": raw(600000), "reserve": raw(400000), "commitments": raw(200000), "available": "0"})
+            allocation("settled", {"reserve": raw(400000), "tide": raw(200000), "available": "0"}, raw(600000))
             check("visible_four_values_after_settlement", page.locator('#operation-detail [data-comparison="ownerMinimum"]').get_attribute("data-raw") == raw(396000)
                   and page.locator('#operation-detail [data-comparison="observedOutput"]').get_attribute("data-raw") == executed["actualOutputCreditRaw"])
+            check("f6_early_waiting_echo_never_reuses_old_favorable_readiness",
+                  page.locator('[data-workspace-ready]').count() == 0)
             screenshot("desktop-settled-operation")
             view("agents")
             settled_card = page.locator('#agent-cards [data-agent="clock"]')
             check("settled_clock_card_does_not_offer_new_handoff", "Settled" in settled_card.inner_text()
                   and "Await separate operator handoff" not in settled_card.inner_text())
             checkpoint("qualified_settlement_complete", final)
+
+            # The earlier adversarial paused run deliberately replaced Echo's
+            # full result with an early WAITING response. Only a fresh actual
+            # assessment may restore the missing denial qualification.
+            echo_reassessed = command("#run-echo")
+            check("f6_actual_echo_reassessment_still_denied",
+                  echo_reassessed["result"]["decision"]["decision"] == "DENIED"
+                  and echo_reassessed["result"]["decision"]["reasonCode"] == "INSUFFICIENT_CAPITAL")
+            final = get_state()
+            metrics({"balance": raw(600000), "reserve": raw(400000), "commitments": raw(200000), "available": "0"})
+            check("f6_ready_follows_complete_current_actual_context",
+                  page.locator('[data-workspace-ready]').count() == 1
+                  and "No payments were executed" in page.locator('[data-workspace-attention]').inner_text())
+            screenshot("desktop-qualified-ready-after-reassessment")
 
             view("evidence")
             page.locator("#export-operation").select_option(clock_id)
@@ -591,11 +701,23 @@ def main() -> int:
                 "unsupported": ("conformance", "UNSUPPORTED"), "incompatible": ("conformance", "INCOMPATIBLE"),
                 "prerequisite": ("conformance", "UNKNOWN"), "unavailable": ("conformance", "UNKNOWN")}
             for sample_id, (kind, expected_verdict) in samples.items():
+                stage = "retained_sample:" + sample_id
                 page.locator("#sample-select").select_option(sample_id)
+                # Exercise the actual polling refresh path between selection
+                # and submission; it must not reset to the previous sample.
+                with page.expect_response(lambda r: urlsplit(r.url).path == "/api/state"):
+                    page.locator("#refresh-state").click()
+                wait_idle()
+                check("f6_pending_sample_selection_survives_refresh:" + sample_id,
+                      page.locator("#sample-select").input_value() == sample_id)
                 with page.expect_response(lambda r: urlsplit(r.url).path == "/api/sample", timeout=60000) as loaded:
                     page.locator("#open-sample").click()
+                check("retained_sample_exact_request:" + sample_id,
+                      parse_qs(urlsplit(loaded.value.url).query).get("id") == [sample_id]
+                      and loaded.value.status == 200)
                 sample = loaded.value.json()
-                page.locator('#sample-detail [data-export="sample"]').wait_for()
+                check("retained_sample_exact_kind:" + sample_id, sample.get("kind") == kind)
+                page.locator('#sample-detail [data-export="sample"][data-operation-id="' + sample_id + '"]').wait_for()
                 if kind == "operation":
                     check("retained_outcome:" + sample_id, sample["outcome"]["verdict"] == expected_verdict)
                     if sample_id == "protection-gap":
@@ -650,6 +772,10 @@ def main() -> int:
             expect(page.locator("#connection-state")).to_contain_text("Connection unavailable")
             check("unavailable_display_preserves_last_known_exposure", page.locator('[data-metric="commitments"]').get_attribute("data-raw") == raw(200000)
                   and "Existing exposure has not been released" in page.locator("#global-message").inner_text())
+            check("f6_unavailable_context_clears_readiness_and_actions",
+                  page.locator('[data-workspace-ready]').count() == 0
+                  and page.locator('[data-workspace-action]:enabled').count() == 0
+                  and "unavailable" in page.locator('[data-workspace-attention]').inner_text().lower())
 
             # These accepted display fixtures must use each request's actual
             # source identity and evaluatedAt. A previously captured body can
@@ -761,6 +887,8 @@ def main() -> int:
             check("no_external_browser_requests", not summary["blockedRequests"])
             check("no_browser_page_errors", not summary["pageErrors"])
             check("final_lane_unchanged_by_import_or_display_tests", get_state()["revision"] == final["revision"])
+            check("exercised_sources_unchanged_during_browser_run",
+                  source_hashes == {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in exercised_sources})
             summary["finalFinancialExpectation"] = {"balanceRaw": raw(600000), "reserveFloorRaw": raw(400000),
                                                     "outstandingRaw": raw(200000), "advisoryAvailableRaw": "0"}
             summary["result"] = "PASS"
