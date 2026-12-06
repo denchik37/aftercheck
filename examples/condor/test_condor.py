@@ -5,7 +5,8 @@ import json
 import unittest
 from types import SimpleNamespace
 
-from condor_control_tower import ScopedMcp, financial_action, run_workflow, strict_json, validate_response
+from condor_control_tower import (ScopedMcp, financial_action, run_workflow, strict_json,
+                                 validate_response, negotiate_capabilities, observed_lifecycle)
 
 
 class FinancialFeedbackTest(unittest.TestCase):
@@ -85,6 +86,30 @@ class FinancialFeedbackTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_response(candidate, "assess_and_reserve")
 
+    def test_gateway_capability_is_versioned_syntax_not_financial_admission(self):
+        extension = {"supported": True, "argument": "preparation", "value": "NATIVE_GATEWAY_V1",
+                     "envelopeSchema": "aftercheck.gateway-preparation.v1",
+                     "provenance": "PRODUCER_CLAIM_INDEPENDENTLY_ASSESSED"}
+        response = {"data": {"extensions": {"nativeGatewayPreparation": extension}}}
+        negotiation = negotiate_capabilities(response)
+        self.assertFalse(negotiation["capabilityIsFinancialAdmission"])
+        self.assertEqual(negotiation["nativeGatewayPreparation"], "ADVERTISED_V1_INDEPENDENT_ASSESSMENT_REQUIRED")
+        for field in ("argument", "value", "envelopeSchema", "provenance"):
+            candidate = copy.deepcopy(response)
+            candidate["data"]["extensions"]["nativeGatewayPreparation"][field] = "UNKNOWN"
+            with self.assertRaisesRegex(ValueError, "CONDOR_CAPABILITY_EXTENSION"):
+                negotiate_capabilities(candidate)
+        self.assertEqual(negotiate_capabilities({"data": {}})["nativeGatewayPreparation"], "NOT_ADVERTISED")
+
+    def test_receipt_or_pass_cannot_release_an_observed_commitment(self):
+        response = {"status": "CURRENT", "data": {"reservations": [{"state": "SETTLED_AWAITING_SNAPSHOT"}],
+                     "feedback": {"assessment": {"outcome": {"execution": "SUCCEEDED", "verdict": "PASS"}}}}}
+        self.assertEqual(observed_lifecycle(response), "WAIT_FOR_CANONICAL_SNAPSHOT")
+        response["data"]["reservations"][0]["state"] = "DISPUTED"
+        self.assertEqual(observed_lifecycle(response), "WAIT_FOR_OPERATOR_REVIEW")
+        response["data"]["reservations"][0]["state"] = "AUTO_RELEASE_AFTER_TTL"
+        self.assertEqual(observed_lifecycle(response), "WAIT_FOR_OPERATOR_REVIEW")
+
 
 class WorkflowBoundaryTest(unittest.IsolatedAsyncioTestCase):
     def response(self, tool, data=None, status="CURRENT"):
@@ -156,6 +181,57 @@ class WorkflowBoundaryTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(result["status"], "WAITING")
             self.assertEqual(client.calls.count("assess_and_reserve"), 1)
             self.assertEqual(len(client.calls), len(expected))
+
+    async def test_resume_and_existing_attempt_are_read_only_and_keep_owner_policy(self):
+        policy = "0x" + "b" * 64
+        feedback = {"references": {"policyDigest": policy, "preparedRef": "0x" + "c" * 64},
+                    "comparison": {"ownerMinimum": {"amountRaw": "500"}},
+                    "assessment": {"outcome": {"verdict": "PASS", "execution": "SUCCEEDED"}}}
+        for resume in (True, False):
+            for change in (None, "lane", "journal"):
+                expected = [self.response("get_capabilities"),
+                            self.response("get_mandate", {"policyDigest": policy, "ownerPolicy": {"minOutputRaw": "500"}}),
+                            self.response("get_capacity"),
+                            self.response("get_operation_status", {"feedback": feedback,
+                                "reservations": [{"state": "SETTLED_AWAITING_SNAPSHOT"}],
+                                "attempt": {"handoffRecorded": True}}),
+                            self.response("get_evidence", {"historicalOnly": True})]
+                if change == "lane":
+                    expected[-1]["laneRevision"] += 1
+                if change == "journal":
+                    expected[-1]["journalHead"] = "0x" + "f" * 64
+
+                class Client:
+                    transcript = []
+
+                    def __init__(self):
+                        self.calls = []
+
+                    async def call(self, tool, arguments=None):
+                        value = expected[len(self.calls)]
+                        self.calls.append(tool)
+                        if tool in {"propose_swap", "assess_and_reserve"} or value["tool"] != tool:
+                            raise AssertionError("Existing operation must not mutate on resume")
+                        return value
+
+                class Journal:
+                    tick_count = 0
+
+                    def append_action(self, *args, **kwargs):
+                        pass
+
+                    def record_tick(self, *args, **kwargs):
+                        pass
+
+                    def write_state(self, *args, **kwargs):
+                        pass
+
+                client = Client()
+                result = await run_workflow(client, "resume-test", Journal(), resume=resume)
+                self.assertEqual(result["action"], "WAIT_FOR_CURRENT_STATUS" if change else "WAIT_FOR_CANONICAL_SNAPSHOT")
+                self.assertEqual(result["ownerMinimumRaw"], "500")
+                self.assertFalse(result["executionAuthorized"])
+                self.assertEqual(client.calls, [row["tool"] for row in expected])
 
 
 if __name__ == "__main__":

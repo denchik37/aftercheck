@@ -54,9 +54,11 @@ class RecordingClient:
         if tool not in READS | {"propose_swap", "assess_and_reserve"}:
             raise ValueError("HUMMINGBOT_TOOL_NOT_ALLOWED")
         started = time.time_ns() // 1_000_000
-        response = getattr(self.client, tool)(**arguments)
         request_arguments = {"".join([part if index == 0 else part.title() for index, part in enumerate(key.split("_"))]): value
                              for key, value in arguments.items()}
+        response = (self.client.call(tool, request_arguments)
+                    if tool == "propose_swap" and arguments.get("preparation") == "NATIVE_GATEWAY_V1"
+                    else getattr(self.client, tool)(**arguments))
         self.transcript.append({"request": {"schemaVersion": "aftercheck.agent-tool-request.v1", "tool": tool,
                                             "arguments": request_arguments}, "response": response,
                                 "consumerProcessId": os.getpid(), "startedAtMs": started,
@@ -79,7 +81,7 @@ class FinancialConnector:
     evaluate its price trigger. Proposal creation reserves nothing. place_order
     consumes F1/F3 decisions and always defers actual execution to the operator.
     """
-    def __init__(self, client, mandate, prefix, *, mode="workflow", barrier=False):
+    def __init__(self, client, mandate, prefix, *, mode="workflow", barrier=False, preparation_provider=None):
         self.client, self.mandate, self.prefix = client, mandate, prefix
         self.mode, self.barrier = mode, barrier
         self.intent = mandate["data"]["intent"]
@@ -98,6 +100,7 @@ class FinancialConnector:
         self.needs_refresh = False
         self.admitted = False
         self.reason = "NO_STRATEGY_DECISION"
+        self.preparation_provider = preparation_provider
 
     def _references(self, suffix):
         status = self.client.call("get_operation_status")
@@ -125,8 +128,9 @@ class FinancialConnector:
             raise FinancialDeferral("HUMMINGBOT_PENDING_EXTERNAL_HANDOFF")
         if self.prepared is None or self.needs_refresh:
             refresh = self.needs_refresh
-            response = self.client.call("propose_swap", **self._references("-floor" if refresh else "-default"),
-                                        preparation="OWNER_FLOOR" if refresh else "DEFAULT")
+            preparation = (self.preparation_provider(refresh) if self.preparation_provider else
+                           {"preparation": "OWNER_FLOOR" if refresh else "DEFAULT"})
+            response = self.client.call("propose_swap", **self._references("-floor" if refresh else "-default"), **preparation)
             if (response["status"] != "CURRENT" or response.get("data", {}).get("result", {}).get("decision") != "ACCEPTED" or
                     response["data"].get("preparationCommitted") is not True):
                 self.reason = response.get("reasonCode", response.get("data", {}).get("result", {}).get("reasonCode", "PREPARATION_UNAVAILABLE"))
@@ -193,7 +197,8 @@ class FinancialConnector:
                 raise FinancialDeferral("HUMMINGBOT_DENIAL_NOT_ESTABLISHED")
             self.gap_evidence = self._evidence()
             comparison = self.feedback["comparison"]
-            self.actions.append({"action": "REQUEST_FRESH_OWNER_FLOOR_PREPARATION", "reasonCode": "PROTECTION_GAP",
+            self.actions.append({"action": "REQUEST_FRESH_NATIVE_GATEWAY_PREPARATION" if self.preparation_provider else
+                                 "REQUEST_FRESH_OWNER_FLOOR_PREPARATION", "reasonCode": "PROTECTION_GAP",
                                  "ownerMinimumRaw": comparison["ownerMinimum"]["amountRaw"],
                                  "encodedMinimumRaw": comparison["effectiveEncodedMinimum"]["amountRaw"],
                                  "protectionGapRaw": comparison["protectionGap"]["amountRaw"],
@@ -231,7 +236,8 @@ class FinancialConnector:
         raise FinancialDeferral("HUMMINGBOT_PENDING_EXTERNAL_HANDOFF" if self.admitted else "HUMMINGBOT_CAPITAL_WAIT")
 
 
-async def run(client, *, prefix, mode="workflow", barrier=False, target="1"):
+async def run(client, *, prefix, mode="workflow", barrier=False, target="1", preparation_provider=None,
+              strategy_factory=None):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,43}", prefix) or mode not in ("workflow", "prepare", "inspect"):
         raise ValueError("HUMMINGBOT_CONSUMER_ARGUMENTS")
     if not isinstance(target, str) or not re.fullmatch(r"(?:0|[1-9][0-9]{0,30})(?:\.[0-9]{1,36})?", target):
@@ -251,7 +257,8 @@ async def run(client, *, prefix, mode="workflow", barrier=False, target="1"):
         raise ValueError("HUMMINGBOT_UNSUPPORTED_ASSIGNMENT")
     recording.call("get_capacity")
     initial = recording.call("get_operation_status")
-    connector = FinancialConnector(recording, mandate, prefix, mode=mode, barrier=barrier)
+    connector = FinancialConnector(recording, mandate, prefix, mode=mode, barrier=barrier,
+                                   preparation_provider=preparation_provider)
     config = StrategyConfig(connector="control-tower/assigned-local", trading_pair="TESTIN-TESTOUT",
                             target_price=Decimal(target), trigger_above=False, is_buy=False,
                             amount=units(intent["amountInRaw"]), check_interval=1)
@@ -260,20 +267,28 @@ async def run(client, *, prefix, mode="workflow", barrier=False, target="1"):
         task = asyncio.create_task(coro)
         tasks.append(task)
         return task
-    strategy = load_strategy_class(schedule=schedule)({config.connector: connector}, config)
+    strategy = (strategy_factory(connector, config) if strategy_factory else
+                load_strategy_class(schedule=schedule)({config.connector: connector}, config))
+    async def tick():
+        before = asyncio.all_tasks()
+        strategy.on_tick()
+        if strategy_factory:
+            # The genuine upstream async utility schedules the native task. Wait
+            # for that task through asyncio without replacing the utility.
+            await asyncio.gather(*(asyncio.all_tasks() - before))
+        else:
+            await asyncio.gather(*tasks)
     states = [{"checkpoint": "INITIAL", **strategy_state(strategy)}]
     # Existing commitments are observed only; do not turn process restart into
     # another proposal or a duplicate attempt. Lifecycle strings are projected
     # by the authoritative runtime; the adapter conservatively pauses on any.
     existing = initial.get("data", {}).get("reservations", []) if initial["status"] == "CURRENT" else []
     if mode != "inspect" and not existing and initial["status"] == "CURRENT":
-        strategy.on_tick()
-        await asyncio.gather(*tasks)
+        await tick()
         states.append({"checkpoint": "FIRST_UPSTREAM_TICK", **strategy_state(strategy)})
         if connector.needs_refresh:
             await asyncio.sleep(config.check_interval + 0.02)
-            strategy.on_tick()
-            await asyncio.gather(*tasks)
+            await tick()
             states.append({"checkpoint": "FRESH_PREPARATION_UPSTREAM_TICK", **strategy_state(strategy)})
     elif existing:
         connector.reason = "EXISTING_COMMITMENT_REQUIRES_OPERATOR"

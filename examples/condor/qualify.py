@@ -54,8 +54,29 @@ async def execute(args):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,39}", args.prefix):
         raise ValueError("CONDOR_PREFIX")
     output.mkdir(mode=0o700, exist_ok=False)
-    runtime = output / "runtime"
-    runtime.mkdir(mode=0o700)
+    from condor_control_tower import strict_json
+    extensions = {name: sha256(Path(__file__).with_name(name))
+                  for name in ("routine.py", "condor_control_tower.py")}
+    runtime_binding = {"schemaVersion": "aftercheck.condor-runtime-binding.v1",
+                       "bindingSha256": sha256(binding), "prefix": args.prefix,
+                       "upstreamCommit": UPSTREAM_SHA, "extensionSha256": extensions}
+    previous_journal_sha = None
+    prior_policy = None
+    if args.resume_from:
+        if not args.resume:
+            raise ValueError("CONDOR_RESUME_MODE_REQUIRED")
+        runtime = Path(args.resume_from).resolve(strict=True) / "runtime"
+        prior = strict_json((runtime / "aftercheck-binding.json").read_text(encoding="utf-8"))
+        if prior.get("binding") != runtime_binding:
+            raise ValueError("CONDOR_RESUME_ASSIGNMENT_OR_SOURCE_CHANGED")
+        prior_policy = prior.get("policy")
+        if not isinstance(prior_policy, dict):
+            raise ValueError("CONDOR_RESUME_PRIOR_RUN_INCOMPLETE")
+        previous_journal_sha = sha256(runtime / "agents/control_tower/loops/cooperate/sessions" / args.prefix / "journal.md")
+    else:
+        runtime = output / "runtime"
+        runtime.mkdir(mode=0o700)
+        (runtime / "aftercheck-binding.json").write_text(json.dumps({"binding": runtime_binding, "policy": None}) + "\n")
 
     # Keep model/exchange credentials and proxy state out of the upstream
     # component and the child MCP process. This is a cooperative local boundary,
@@ -78,17 +99,26 @@ async def execute(args):
     from routines.base import discover_routines_from_path
 
     routine_dir = runtime / "agents/control_tower/routines"
-    routine_dir.mkdir(parents=True, mode=0o700)
+    routine_dir.mkdir(parents=True, mode=0o700, exist_ok=bool(args.resume_from))
     source = Path(__file__).with_name("routine.py")
     installed = routine_dir / "cooperate.py"
-    shutil.copyfile(source, installed)
+    if args.resume_from:
+        if sha256(installed) != sha256(source):
+            raise ValueError("CONDOR_RESUME_INSTALLED_SOURCE_CHANGED")
+    else:
+        shutil.copyfile(source, installed)
     text = installed.read_text(encoding="utf-8")
     # Use Condor's normal content-bound consent path for the exact local
     # extension this qualification command installs and the owner authorized.
-    code_trust.arm("control_tower")
-    if discover_routines_from_path(routine_dir, agent_slug="control_tower"):
-        raise ValueError("CONDOR_CODE_TRUST_NOT_ENFORCED")
-    allowed_digest = code_trust.allow("control_tower", "cooperate", text)
+    if args.resume_from:
+        if not code_trust.is_armed("control_tower") or not code_trust.allowed("control_tower", "cooperate", text):
+            raise ValueError("CONDOR_RESUME_SOURCE_NOT_APPROVED")
+        allowed_digest = code_trust.digest_of(text)
+    else:
+        code_trust.arm("control_tower")
+        if discover_routines_from_path(routine_dir, agent_slug="control_tower"):
+            raise ValueError("CONDOR_CODE_TRUST_NOT_ENFORCED")
+        allowed_digest = code_trust.allow("control_tower", "cooperate", text)
 
     class ScopedRoutineStore(RoutineStore):
         """Narrow discovery to this reviewed extension; execution is upstream."""
@@ -99,7 +129,7 @@ async def execute(args):
             return discover_routines_from_path(routine_dir, agent_slug="control_tower").get(name)
 
     store = ScopedRoutineStore()
-    instance_id = await store.execute("cooperate", {"prefix": args.prefix},
+    instance_id = await store.execute("cooperate", {"prefix": args.prefix, "resume": args.resume},
                                       server_name="", user_id=0, agent="control_tower")
     # Await the real task registered by RoutineStore.execute. No replacement
     # executor, mocked journal or synthetic financial response is installed.
@@ -108,8 +138,11 @@ async def execute(args):
     result = store.get_result(instance_id)
     if instance is None or instance["status"] != "completed" or result is None:
         raise RuntimeError("CONDOR_RUNTIME_FAILED")
-    from condor_control_tower import strict_json
     cooperation = strict_json(result.text)
+    policy = {key: cooperation[key] for key in ("policyDigest", "ownerMinimumRaw")}
+    if prior_policy is not None and policy != prior_policy:
+        raise ValueError("CONDOR_RESUME_OWNER_POLICY_CHANGED")
+    (runtime / "aftercheck-binding.json").write_text(json.dumps({"binding": runtime_binding, "policy": policy}) + "\n")
     if args.expect and cooperation["action"] != args.expect:
         raise RuntimeError("CONDOR_UNEXPECTED_FINANCIAL_ACTION")
     journal_path = runtime / "agents/control_tower/loops/cooperate/sessions" / args.prefix / "journal.md"
@@ -131,7 +164,12 @@ async def execute(args):
                    "aftercheckWorkingTreeDirty": bool(git(root, "status", "--porcelain")),
                    "extensionFiles": {p.name: sha256(p) for p in sorted(Path(__file__).parent.glob("*.py"))},
                    "upstreamFiles": {p: sha256(upstream / p) for p in UPSTREAM_FILES}},
-        "codeTrust": {"unapprovedDiscoveryRefused": True, "allowedExactSourceSha256": allowed_digest},
+        "codeTrust": {"unapprovedDiscoveryRefused": True if not args.resume_from else None,
+                      "priorExactSourceApprovalReused": bool(args.resume_from), "allowedExactSourceSha256": allowed_digest},
+        "resume": {"readOnlyRequested": args.resume, "nativeJournalReused": bool(args.resume_from),
+                   "previousJournalSha256": previous_journal_sha, "ownerPolicyUnchanged": prior_policy is not None and policy == prior_policy,
+                   "financialMutationCalls": sum(row["request"]["tool"] in {"propose_swap", "assess_and_reserve"}
+                                                 for row in cooperation["transcript"])},
         "routine": {key: instance.get(key) for key in ["routine_name", "status", "run_count", "last_duration", "error"]},
         "cooperation": cooperation, "journalSha256": sha256(output / "journal.md"),
         "limits": ["No LLM turn", "No native Gateway execution", "Cooperative same-OS trust",
@@ -154,8 +192,12 @@ def main():
     parser.add_argument("--config", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--prefix", default="condor")
+    parser.add_argument("--resume", action="store_true", help="Read and journal current lifecycle only; never propose or reserve")
+    parser.add_argument("--resume-from", help="Reuse the original run's private runtime and native journal; same assignment and prefix required")
     parser.add_argument("--expect", choices=["AWAIT_SEPARATE_OPERATOR_HANDOFF", "WAIT_INSUFFICIENT_CAPITAL",
-                                             "WAIT_FOR_CURRENT_STATUS", "WAIT_FOR_OPERATOR_REVIEW"])
+                                             "WAIT_FOR_CURRENT_STATUS", "WAIT_FOR_OPERATOR_REVIEW",
+                                             "WAIT_FOR_OPERATOR_HANDOFF", "WAIT_FOR_EXECUTION_OBSERVATION",
+                                             "WAIT_FOR_CANONICAL_SNAPSHOT", "OBSERVED_SETTLEMENT_CLOSED", "OBSERVED_UNUSED_CLOSED"])
     args = parser.parse_args()
     try:
         asyncio.run(execute(args))

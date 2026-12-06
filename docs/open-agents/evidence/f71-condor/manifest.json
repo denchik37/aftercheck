@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "aftercheck.condor-f71-development-manifest.v1",
+  "classification": "DEVELOPMENT_COMPONENT_EVIDENCE_NOT_FINAL_HEAD_ACCEPTANCE",
+  "sourceBinding": "Original files retain base SHA, dirty status, actual extension/upstream hashes and harness hash where present; complete working tree was not pinned at run start. Final integrated acceptance must use a clean source revision.",
+  "files": [
+    {
+      "name": "capital-package.json",
+      "sha256": "271c395f8a3a763340025fdf84897806d57a56fef6cbe549ea16f28547265f7e",
+      "bytes": 1582946
+    },
+    {
+      "name": "closed-condor-run.json",
+      "sha256": "70cebb0cafe9c2b3fb47fe5302a7f575565eafdf4043cb5398f98e992e4a9b77",
+      "bytes": 510280
+    },
+    {
+      "name": "closed-journal.md",
+      "sha256": "acc45cc80b1898d2e48572c4f3447d2597a7d31ff2be108d1405b4e4ec838cf1",
+      "bytes": 2405
+    },
+    {
+      "name": "condor-lifecycle.json",
+      "sha256": "c9e74bfe8906a02218dd4ce4f2fd5a4e9c3a91118282aae3033a6d8c17fd395e",
+      "bytes": 5202
+    },
+    {
+      "name": "execution.json",
+      "sha256": "7cd13a06a7a35526f560296b2cbc3dec362f970fcf010c6bd61d0740faca9e82",
+      "bytes": 1787
+    },
+    {
+      "name": "handoff-condor-run.json",
+      "sha256": "2d16635e7711b556efe51b01e21d5c7596464fd6f8bb35bac4854ebc3a073768",
+      "bytes": 300036
+    },
+    {
+      "name": "handoff-journal.md",
+      "sha256": "8e79147f2a67c465db031c4711e4c489d2b5d746f72aaeb6d709f1ff9fdfbb75",
+      "bytes": 1666
+    },
+    {
+      "name": "held-condor-run.json",
+      "sha256": "05fa44af1aef040dbde112a42762472f01fe1a59fdc382c3a506ccd12b85c6a6",
+      "bytes": 298083
+    },
+    {
+      "name": "held-journal.md",
+      "sha256": "029e2a55dfa20b8d4c6baae9381455526ad4c27148087f6671c33cce723fff79",
+      "bytes": 1280
+    },
+    {
+      "name": "initial-condor-run.json",
+      "sha256": "4e9aaddc27c4e6e368330372c3a8ce41a19c6dbd74fcfc20a5ae854b58dba6dd",
+      "bytes": 795059
+    },
+    {
+      "name": "initial-journal.md",
+      "sha256": "e6b42743553d70bbd3a3d0df51fcfacbed0c368fc36e46714490d269202aeb68",
+      "bytes": 920
+    },
+    {
+      "name": "lifecycle-key-collision.json",
+      "sha256": "46e08846a01746db23b739b2fdee8ddc81a609466a91668efaae1586aa9084bb",
+      "bytes": 559
+    },
+    {
+      "name": "model-startup-earlier.json",
+      "sha256": "355cab3416c7e529c32a135a6f17f08df8532ea44c62abc31ea07848285dc72a",
+      "bytes": 1847
+    },
+    {
+      "name": "model-startup-exploration.json",
+      "sha256": "127c239abde06c71ed982706d6090570f9df84cb1b230a0b0355aaba2c8e9505",
+      "bytes": 247
+    },
+    {
+      "name": "model-startup-journal.md",
+      "sha256": "9fda947c1ee2a8fa54bb9f1531afe754bfacd2e10ec53074473e06bf24d9d126",
+      "bytes": 396
+    },
+    {
+      "name": "model-startup.json",
+      "sha256": "0cb932dc251653752e746015ce690a3c4ca2949208dc2fe7084d6e60e2e60a9a",
+      "bytes": 1917
+    },
+    {
+      "name": "observed-condor-run.json",
+      "sha256": "76549e9d69a28de9256cf809f36c5490b889f88e83bcb18baf514dce4225c16d",
+      "bytes": 509959
+    },
+    {
+      "name": "observed-journal.md",
+      "sha256": "ed40e8a4a96558e74b21dec1be4f29850cdb9601406c2562701ed5e18d00252e",
+      "bytes": 2036
+    },
+    {
+      "name": "outcome-package.json",
+      "sha256": "df710d786d9ae225b3cb3f2f92d4b4b4e70099e38c25258e8740ba504fccce48",
+      "bytes": 373562
+    }
+  ],
+  "archive": {
+    "name": "originals.tar.xz",
+    "sha256": "89c01c5ca4ee3ace000e965f5d8fe058bc63a44bf3529fdbbacc6e32626f21a1",
+    "bytes": 57516,
+    "members": 20,
+    "metadata": "Archive uid/gid/mtime normalized; original member bytes retained unchanged."
+  }
+}

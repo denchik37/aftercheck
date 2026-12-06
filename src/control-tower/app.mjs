@@ -13,6 +13,7 @@ import {createConformanceBaseline} from '../conformance-baseline.ts';
 import {observeOutcome} from '../conformance-observation.ts';
 import {exportConformancePackage} from '../conformance-package.ts';
 import {compatibilityView} from '../conformance-presentation.ts';
+import {parseGatewayPreparation, GATEWAY_QUOTE_SCHEMA} from '../gateway-preparation.ts';
 import {TowerAuthoringStore, TOWER_ACTORS} from './authoring.ts';
 import {openTowerRuntime} from './runtime.mjs';
 import {towerSamples} from './samples.mjs';
@@ -37,6 +38,17 @@ export function parseTowerCommand(input) {
   return parseJson(canonicalJson(c),64_000);
 }
 function safeError(error) {return /^(TOWER|CAPITAL|OUTCOME)_[A-Z0-9_]{1,100}$/.test(error?.message) ? error.message : 'TOWER_COMMAND_REJECTED';}
+function preparationSource(record) {
+  try {
+    const body=parseJson(record.quote?.responseText??'null',64_000);
+    if(body?.schemaVersion!==GATEWAY_QUOTE_SCHEMA)return null;
+    const prepared=parseGatewayPreparation(body.externalPreparation);
+    return {classification:'PRODUCER_RECORDED_PROVENANCE',source:prepared.source,
+      captureId:prepared.captureId,digest:prepared.digest,capturedAt:prepared.capturedAt,
+      transaction:prepared.transaction,authenticityEstablishedByDigest:false,
+      executionAuthority:'SEPARATE_EXTERNAL_EXECUTOR'};
+  } catch {return null;}
+}
 export async function replayInSeparateProcess(kind,input) {
   if(!['operation','capital','conformance'].includes(kind))throw new Error('TOWER_PACKAGE_KIND');
   const text=typeof input==='string'?input:canonicalJson(input);parseJson(text,8_000_000);
@@ -86,10 +98,11 @@ export async function createTowerApp(sessionDirectory) {
         if(!historyCache.has(snapshot.digest))historyCache.set(snapshot.digest,await operationFeedback(snapshot.record));
         return {snapshotDigest:snapshot.digest,quoteRevision:snapshot.record.quote?.revision??null,
           evaluatedAt:snapshot.record.evaluatedAt,currentPrepared:snapshot.record.prepared.digest===o.feedback.references.preparedDigest,
-          feedback:historyCache.get(snapshot.digest)};
+          feedback:historyCache.get(snapshot.digest),preparationSource:preparationSource(snapshot.record)};
       }));
       return {operationId:o.operationId,actorId:o.actorId,journalHead:o.journalHead,feedback:o.feedback,
-        reservation:o.hold,provenance:'CURRENT_LOCAL_SESSION',history};
+        reservation:o.hold,provenance:'CURRENT_LOCAL_SESSION',history,
+        preparationSource:preparationSource((await projectOperationJournal(o.journal)).active.record)};
     }));
     const agents=raw.agents.map(a=>({actorId:a.actorId,strategy:a.actorId.toUpperCase(),amountInRaw:a.requestedInputRaw,ownerMinimumRaw:a.ownerMinimumRaw,
       trigger:a.latestResult?.result?.strategy??a.latestResult?.result?.trigger??null,result:a.latestResult?.result??null,resultContext:a.latestResult?{startedAt:a.latestResult.startedAt,completedAt:a.latestResult.completedAt,

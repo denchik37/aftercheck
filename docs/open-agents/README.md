@@ -12,6 +12,8 @@ integration for test assets. The public website remains retained-evidence
 replay. A reservation is advisory coordination, never signing permission or an
 onchain spending restriction.
 
+[First real response](QUICKSTART.md) · [Seven capabilities](CAPABILITIES.md) ·
+[Native Gateway path](GATEWAY.md) · [Product and developer walkthroughs](DEMO.md) ·
 [Architecture](ARCHITECTURE.md) · [Hummingbot source and adoption](HUMMINGBOT.md) ·
 [Condor runtime qualification](CONDOR.md) · [MCP protocol and SDK](MCP.md) ·
 [Python SDK](../../sdks/python/README.md) · [TypeScript SDK](../../sdks/typescript/README.md) ·
@@ -28,12 +30,19 @@ Use the existing request schema `aftercheck.agent-tool-request.v1`, response
 [original contract](../../.agents/skills/control-tower/references/tool-contract.md)
 define exact arguments. Extra fields are rejected.
 
+Open **Developers** in the application for the native interactive reference.
+It includes four transport paths, canonical schemas and source-bound original
+responses. The optional `NATIVE_GATEWAY_V1` proposal mode imports an exact
+external preparation within the same owner assignment. Discover the extension
+first and follow the Gateway guide's exact supported profile. It creates no
+second financial authority and gives no signing or broadcast permission.
+
 | Tool | Purpose | Changes financial workflow state? |
 | --- | --- | --- |
 | `get_capabilities` | Read assigned scope and supported versions | No |
 | `get_mandate` | Read frozen owner policy and shared mandate projection | No |
 | `get_capacity` | Observe the actual common lane | No reservation |
-| `propose_swap` | Obtain and record supported assigned preparation | Yes |
+| `propose_swap` | Obtain or import a supported exact assigned preparation | Yes |
 | `assess_and_reserve` | Request atomic advisory capital admission | Yes |
 | `get_operation_status` | Read current findings and own commitment lifecycle | No |
 | `get_evidence` | Retrieve the assigned operation's portable F1 evidence | No |
@@ -143,7 +152,7 @@ listener, wallet tool, shell tool or generic HTTP/filesystem operation.
 | Receipt success or F1 `PASS` | Does not itself release a capital commitment |
 | `CLOSED_SETTLED` after accepted snapshot | Supported executed effect incorporated without double debit |
 
-## Reproduce the actual adoption experiment
+## Reproduce the original F7 assigned-operation experiment
 
 The experiment runs the preserved upstream Hummingbot decision logic, actual
 Condor routine/journal and independent CLI/Python/TypeScript/MCP processes. The
@@ -188,9 +197,12 @@ existing separate executor then performs the accepted first operation, and F3
 retains its hold until the canonical snapshot incorporates the debit.
 
 These are 18-decimal TEST-IN/TEST-OUT quantities, not stablecoins or dollars.
-The Hummingbot strategy does not claim it executed an order. The Condor result
-is a deterministic upstream component invocation, not an LLM turn. Native
-Gateway execution is unqualified.
+The original Hummingbot strategy does not claim it executed an order. The Condor
+result is a deterministic upstream component invocation, not an LLM turn. This
+retained F7 experiment did not invoke native Gateway. The later exact-action
+path has a separate source-bound run and scope in [the Gateway guide](GATEWAY.md)
+and the current acceptance report; its results must not be spliced into this
+older experiment.
 
 ## Independent replay and compatibility checklist
 
@@ -210,11 +222,11 @@ restricted processes and adversarial tampering checks.
 | Observed | Clearly classified provider/history observation | Existing separate Circuit path retained |
 | Assessment-aware | Assigned supported proposal and actual F1 findings | CLI/MCP/Python/TypeScript; Hummingbot/Condor adapters |
 | Capital-cooperating | One actual lane, atomic admission and consumed feedback | Disposable local EVM, actual independent processes |
-| Outcome-bound | Exact preparation, durable handoff, external execution, observation and settlement | Existing separate disposable executor; not native Gateway |
+| Outcome-bound | Exact preparation, durable handoff, external execution, observation and settlement | Existing separate disposable executor; native preparation scope is separately qualified in the Gateway guide |
 
 A future developer should establish a supported account/profile, exact action
 evidence, genuine shared spendable pool, feedback consumption and per-action
 lifecycle before claiming a deeper integration profile. New accounts, arbitrary
-amounts/calldata, multi-action executors, remote tenancy and production wallets
+amounts, unreviewed calldata, multi-action executors, remote tenancy and production wallets
 require additional interfaces and qualification. See the acceptance record for
 the source-bound achieved and blocked gates.

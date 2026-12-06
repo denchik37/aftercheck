@@ -109,8 +109,297 @@
                 "type": "string",
                 "enum": [
                   "DEFAULT",
-                  "OWNER_FLOOR"
+                  "OWNER_FLOOR",
+                  "NATIVE_GATEWAY_V1"
                 ]
+              },
+              "externalPreparation": {
+                "type": "object",
+                "properties": {
+                  "schemaVersion": {
+                    "const": "aftercheck.gateway-preparation.v1"
+                  },
+                  "captureId": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$",
+                    "minLength": 1,
+                    "maxLength": 96
+                  },
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "const": "HUMMINGBOT_GATEWAY_COMPONENT"
+                      },
+                      "version": {
+                        "const": "2.18.0"
+                      },
+                      "commit": {
+                        "const": "72d3938bd5aee723c9ce607813f572b6444d34d9"
+                      },
+                      "component": {
+                        "const": "UniversalRouterService.getQuote"
+                      },
+                      "routerSdkVersion": {
+                        "const": "5.10.0"
+                      },
+                      "routerSdkCommandVersion": {
+                        "const": "2.1.1"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "version",
+                      "commit",
+                      "component",
+                      "routerSdkVersion",
+                      "routerSdkCommandVersion"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "operationId": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$",
+                    "minLength": 1,
+                    "maxLength": 96
+                  },
+                  "policyDigest": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-f]{64}$",
+                    "minLength": 66,
+                    "maxLength": 66
+                  },
+                  "intentDigest": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-f]{64}$",
+                    "minLength": 66,
+                    "maxLength": 66
+                  },
+                  "environment": {
+                    "type": "object",
+                    "properties": {
+                      "schemaVersion": {
+                        "const": "aftercheck.environment.v1"
+                      },
+                      "kind": {
+                        "const": "LOCAL_EVM"
+                      },
+                      "chainId": {
+                        "const": 31337
+                      },
+                      "genesisHash": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{64}$",
+                        "minLength": 66,
+                        "maxLength": 66
+                      },
+                      "instanceId": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$",
+                        "minLength": 1,
+                        "maxLength": 96
+                      },
+                      "forkOrigin": {
+                        "const": null
+                      }
+                    },
+                    "required": [
+                      "schemaVersion",
+                      "kind",
+                      "chainId",
+                      "genesisHash",
+                      "instanceId",
+                      "forkOrigin"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "capturedAt": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 253402300799
+                  },
+                  "quote": {
+                    "type": "object",
+                    "properties": {
+                      "block": {
+                        "type": "object",
+                        "properties": {
+                          "hash": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{64}$",
+                            "minLength": 66,
+                            "maxLength": 66
+                          },
+                          "number": {
+                            "type": "string",
+                            "pattern": "^0x(0|[1-9a-f][0-9a-f]{0,63})$",
+                            "minLength": 3,
+                            "maxLength": 66
+                          },
+                          "timestamp": {
+                            "type": "string",
+                            "pattern": "^0x(0|[1-9a-f][0-9a-f]{0,63})$",
+                            "minLength": 3,
+                            "maxLength": 66
+                          }
+                        },
+                        "required": [
+                          "hash",
+                          "number",
+                          "timestamp"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "tokenIn": {
+                        "type": "object",
+                        "properties": {
+                          "address": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$",
+                            "minLength": 42,
+                            "maxLength": 42
+                          },
+                          "decimals": {
+                            "const": 18
+                          }
+                        },
+                        "required": [
+                          "address",
+                          "decimals"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "tokenOut": {
+                        "type": "object",
+                        "properties": {
+                          "address": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$",
+                            "minLength": 42,
+                            "maxLength": 42
+                          },
+                          "decimals": {
+                            "const": 18
+                          }
+                        },
+                        "required": [
+                          "address",
+                          "decimals"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "amountInRaw": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]{0,77}$",
+                        "minLength": 1,
+                        "maxLength": 78
+                      },
+                      "amountOutRaw": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]{0,77}$",
+                        "minLength": 1,
+                        "maxLength": 78
+                      },
+                      "pool": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{40}$",
+                        "minLength": 42,
+                        "maxLength": 42
+                      },
+                      "fee": {
+                        "enum": [
+                          100,
+                          500,
+                          3000,
+                          10000
+                        ]
+                      },
+                      "slippageBps": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000
+                      },
+                      "deadline": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]{0,77}$",
+                        "minLength": 1,
+                        "maxLength": 78
+                      }
+                    },
+                    "required": [
+                      "block",
+                      "tokenIn",
+                      "tokenOut",
+                      "amountInRaw",
+                      "amountOutRaw",
+                      "pool",
+                      "fee",
+                      "slippageBps",
+                      "deadline"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "transaction": {
+                    "type": "object",
+                    "properties": {
+                      "chainId": {
+                        "const": 31337
+                      },
+                      "from": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{40}$",
+                        "minLength": 42,
+                        "maxLength": 42
+                      },
+                      "to": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{40}$",
+                        "minLength": 42,
+                        "maxLength": 42
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "^(0|[1-9][0-9]{0,77})$",
+                        "minLength": 1,
+                        "maxLength": 78
+                      },
+                      "data": {
+                        "type": "string",
+                        "pattern": "^0x(?:[0-9a-f]{2}){1,2048}$",
+                        "minLength": 4,
+                        "maxLength": 4098
+                      }
+                    },
+                    "required": [
+                      "chainId",
+                      "from",
+                      "to",
+                      "value",
+                      "data"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "digest": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-f]{64}$",
+                    "minLength": 66,
+                    "maxLength": 66
+                  }
+                },
+                "required": [
+                  "schemaVersion",
+                  "captureId",
+                  "source",
+                  "operationId",
+                  "policyDigest",
+                  "intentDigest",
+                  "environment",
+                  "capturedAt",
+                  "quote",
+                  "transaction",
+                  "digest"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -119,7 +408,366 @@
               "expectedJournalHead",
               "preparation"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "idempotencyKey": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+                  },
+                  "expectedLaneRevision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740990
+                  },
+                  "expectedJournalHead": {
+                    "type": "string",
+                    "minLength": 66,
+                    "maxLength": 66,
+                    "pattern": "^0x[0-9a-f]{64}$"
+                  },
+                  "preparation": {
+                    "type": "string",
+                    "enum": [
+                      "DEFAULT",
+                      "OWNER_FLOOR"
+                    ]
+                  }
+                },
+                "required": [
+                  "idempotencyKey",
+                  "expectedLaneRevision",
+                  "expectedJournalHead",
+                  "preparation"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "idempotencyKey": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+                  },
+                  "expectedLaneRevision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740990
+                  },
+                  "expectedJournalHead": {
+                    "type": "string",
+                    "minLength": 66,
+                    "maxLength": 66,
+                    "pattern": "^0x[0-9a-f]{64}$"
+                  },
+                  "preparation": {
+                    "const": "NATIVE_GATEWAY_V1"
+                  },
+                  "externalPreparation": {
+                    "type": "object",
+                    "properties": {
+                      "schemaVersion": {
+                        "const": "aftercheck.gateway-preparation.v1"
+                      },
+                      "captureId": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$",
+                        "minLength": 1,
+                        "maxLength": 96
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "HUMMINGBOT_GATEWAY_COMPONENT"
+                          },
+                          "version": {
+                            "const": "2.18.0"
+                          },
+                          "commit": {
+                            "const": "72d3938bd5aee723c9ce607813f572b6444d34d9"
+                          },
+                          "component": {
+                            "const": "UniversalRouterService.getQuote"
+                          },
+                          "routerSdkVersion": {
+                            "const": "5.10.0"
+                          },
+                          "routerSdkCommandVersion": {
+                            "const": "2.1.1"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "version",
+                          "commit",
+                          "component",
+                          "routerSdkVersion",
+                          "routerSdkCommandVersion"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "operationId": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$",
+                        "minLength": 1,
+                        "maxLength": 96
+                      },
+                      "policyDigest": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{64}$",
+                        "minLength": 66,
+                        "maxLength": 66
+                      },
+                      "intentDigest": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{64}$",
+                        "minLength": 66,
+                        "maxLength": 66
+                      },
+                      "environment": {
+                        "type": "object",
+                        "properties": {
+                          "schemaVersion": {
+                            "const": "aftercheck.environment.v1"
+                          },
+                          "kind": {
+                            "const": "LOCAL_EVM"
+                          },
+                          "chainId": {
+                            "const": 31337
+                          },
+                          "genesisHash": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{64}$",
+                            "minLength": 66,
+                            "maxLength": 66
+                          },
+                          "instanceId": {
+                            "type": "string",
+                            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$",
+                            "minLength": 1,
+                            "maxLength": 96
+                          },
+                          "forkOrigin": {
+                            "const": null
+                          }
+                        },
+                        "required": [
+                          "schemaVersion",
+                          "kind",
+                          "chainId",
+                          "genesisHash",
+                          "instanceId",
+                          "forkOrigin"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "capturedAt": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 253402300799
+                      },
+                      "quote": {
+                        "type": "object",
+                        "properties": {
+                          "block": {
+                            "type": "object",
+                            "properties": {
+                              "hash": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$",
+                                "minLength": 66,
+                                "maxLength": 66
+                              },
+                              "number": {
+                                "type": "string",
+                                "pattern": "^0x(0|[1-9a-f][0-9a-f]{0,63})$",
+                                "minLength": 3,
+                                "maxLength": 66
+                              },
+                              "timestamp": {
+                                "type": "string",
+                                "pattern": "^0x(0|[1-9a-f][0-9a-f]{0,63})$",
+                                "minLength": 3,
+                                "maxLength": 66
+                              }
+                            },
+                            "required": [
+                              "hash",
+                              "number",
+                              "timestamp"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "tokenIn": {
+                            "type": "object",
+                            "properties": {
+                              "address": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{40}$",
+                                "minLength": 42,
+                                "maxLength": 42
+                              },
+                              "decimals": {
+                                "const": 18
+                              }
+                            },
+                            "required": [
+                              "address",
+                              "decimals"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "tokenOut": {
+                            "type": "object",
+                            "properties": {
+                              "address": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{40}$",
+                                "minLength": 42,
+                                "maxLength": 42
+                              },
+                              "decimals": {
+                                "const": 18
+                              }
+                            },
+                            "required": [
+                              "address",
+                              "decimals"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "amountInRaw": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,77}$",
+                            "minLength": 1,
+                            "maxLength": 78
+                          },
+                          "amountOutRaw": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,77}$",
+                            "minLength": 1,
+                            "maxLength": 78
+                          },
+                          "pool": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$",
+                            "minLength": 42,
+                            "maxLength": 42
+                          },
+                          "fee": {
+                            "enum": [
+                              100,
+                              500,
+                              3000,
+                              10000
+                            ]
+                          },
+                          "slippageBps": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10000
+                          },
+                          "deadline": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,77}$",
+                            "minLength": 1,
+                            "maxLength": 78
+                          }
+                        },
+                        "required": [
+                          "block",
+                          "tokenIn",
+                          "tokenOut",
+                          "amountInRaw",
+                          "amountOutRaw",
+                          "pool",
+                          "fee",
+                          "slippageBps",
+                          "deadline"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "transaction": {
+                        "type": "object",
+                        "properties": {
+                          "chainId": {
+                            "const": 31337
+                          },
+                          "from": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$",
+                            "minLength": 42,
+                            "maxLength": 42
+                          },
+                          "to": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$",
+                            "minLength": 42,
+                            "maxLength": 42
+                          },
+                          "value": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,77})$",
+                            "minLength": 1,
+                            "maxLength": 78
+                          },
+                          "data": {
+                            "type": "string",
+                            "pattern": "^0x(?:[0-9a-f]{2}){1,2048}$",
+                            "minLength": 4,
+                            "maxLength": 4098
+                          }
+                        },
+                        "required": [
+                          "chainId",
+                          "from",
+                          "to",
+                          "value",
+                          "data"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "digest": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{64}$",
+                        "minLength": 66,
+                        "maxLength": 66
+                      }
+                    },
+                    "required": [
+                      "schemaVersion",
+                      "captureId",
+                      "source",
+                      "operationId",
+                      "policyDigest",
+                      "intentDigest",
+                      "environment",
+                      "capturedAt",
+                      "quote",
+                      "transaction",
+                      "digest"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "idempotencyKey",
+                  "expectedLaneRevision",
+                  "expectedJournalHead",
+                  "preparation",
+                  "externalPreparation"
+                ],
+                "additionalProperties": false
+              }
+            ]
           }
         },
         "required": [
@@ -356,7 +1004,7 @@
       }
     },
     "propose_swap": {
-      "description": "Record a fresh supported preparation for the existing fixed-size assigned operation. DEFAULT or OWNER_FLOOR preserves the frozen owner policy. Changes authoritative state. Never retry automatically after timeout or cancellation; inspect current status. No signing, approval or broadcast.",
+      "description": "Prepare the assigned fixed-size operation using DEFAULT or OWNER_FLOOR. After capability negotiation, NATIVE_GATEWAY_V1 imports a complete bounded externalPreparation envelope without rewriting its bytes. The same financial authority independently assesses all paths. Recording a preparation is not a reservation or execution permission. Never automatically retry uncertain mutations.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -381,8 +1029,297 @@
             "type": "string",
             "enum": [
               "DEFAULT",
-              "OWNER_FLOOR"
+              "OWNER_FLOOR",
+              "NATIVE_GATEWAY_V1"
             ]
+          },
+          "externalPreparation": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "const": "aftercheck.gateway-preparation.v1"
+              },
+              "captureId": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "HUMMINGBOT_GATEWAY_COMPONENT"
+                  },
+                  "version": {
+                    "const": "2.18.0"
+                  },
+                  "commit": {
+                    "const": "72d3938bd5aee723c9ce607813f572b6444d34d9"
+                  },
+                  "component": {
+                    "const": "UniversalRouterService.getQuote"
+                  },
+                  "routerSdkVersion": {
+                    "const": "5.10.0"
+                  },
+                  "routerSdkCommandVersion": {
+                    "const": "2.1.1"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "version",
+                  "commit",
+                  "component",
+                  "routerSdkVersion",
+                  "routerSdkCommandVersion"
+                ],
+                "additionalProperties": false
+              },
+              "operationId": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "policyDigest": {
+                "type": "string",
+                "pattern": "^0x[0-9a-f]{64}$",
+                "minLength": 66,
+                "maxLength": 66
+              },
+              "intentDigest": {
+                "type": "string",
+                "pattern": "^0x[0-9a-f]{64}$",
+                "minLength": 66,
+                "maxLength": 66
+              },
+              "environment": {
+                "type": "object",
+                "properties": {
+                  "schemaVersion": {
+                    "const": "aftercheck.environment.v1"
+                  },
+                  "kind": {
+                    "const": "LOCAL_EVM"
+                  },
+                  "chainId": {
+                    "const": 31337
+                  },
+                  "genesisHash": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-f]{64}$",
+                    "minLength": 66,
+                    "maxLength": 66
+                  },
+                  "instanceId": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$",
+                    "minLength": 1,
+                    "maxLength": 96
+                  },
+                  "forkOrigin": {
+                    "const": null
+                  }
+                },
+                "required": [
+                  "schemaVersion",
+                  "kind",
+                  "chainId",
+                  "genesisHash",
+                  "instanceId",
+                  "forkOrigin"
+                ],
+                "additionalProperties": false
+              },
+              "capturedAt": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 253402300799
+              },
+              "quote": {
+                "type": "object",
+                "properties": {
+                  "block": {
+                    "type": "object",
+                    "properties": {
+                      "hash": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{64}$",
+                        "minLength": 66,
+                        "maxLength": 66
+                      },
+                      "number": {
+                        "type": "string",
+                        "pattern": "^0x(0|[1-9a-f][0-9a-f]{0,63})$",
+                        "minLength": 3,
+                        "maxLength": 66
+                      },
+                      "timestamp": {
+                        "type": "string",
+                        "pattern": "^0x(0|[1-9a-f][0-9a-f]{0,63})$",
+                        "minLength": 3,
+                        "maxLength": 66
+                      }
+                    },
+                    "required": [
+                      "hash",
+                      "number",
+                      "timestamp"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "tokenIn": {
+                    "type": "object",
+                    "properties": {
+                      "address": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{40}$",
+                        "minLength": 42,
+                        "maxLength": 42
+                      },
+                      "decimals": {
+                        "const": 18
+                      }
+                    },
+                    "required": [
+                      "address",
+                      "decimals"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "tokenOut": {
+                    "type": "object",
+                    "properties": {
+                      "address": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{40}$",
+                        "minLength": 42,
+                        "maxLength": 42
+                      },
+                      "decimals": {
+                        "const": 18
+                      }
+                    },
+                    "required": [
+                      "address",
+                      "decimals"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "amountInRaw": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]{0,77}$",
+                    "minLength": 1,
+                    "maxLength": 78
+                  },
+                  "amountOutRaw": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]{0,77}$",
+                    "minLength": 1,
+                    "maxLength": 78
+                  },
+                  "pool": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-f]{40}$",
+                    "minLength": 42,
+                    "maxLength": 42
+                  },
+                  "fee": {
+                    "enum": [
+                      100,
+                      500,
+                      3000,
+                      10000
+                    ]
+                  },
+                  "slippageBps": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  },
+                  "deadline": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]{0,77}$",
+                    "minLength": 1,
+                    "maxLength": 78
+                  }
+                },
+                "required": [
+                  "block",
+                  "tokenIn",
+                  "tokenOut",
+                  "amountInRaw",
+                  "amountOutRaw",
+                  "pool",
+                  "fee",
+                  "slippageBps",
+                  "deadline"
+                ],
+                "additionalProperties": false
+              },
+              "transaction": {
+                "type": "object",
+                "properties": {
+                  "chainId": {
+                    "const": 31337
+                  },
+                  "from": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-f]{40}$",
+                    "minLength": 42,
+                    "maxLength": 42
+                  },
+                  "to": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-f]{40}$",
+                    "minLength": 42,
+                    "maxLength": 42
+                  },
+                  "value": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,77})$",
+                    "minLength": 1,
+                    "maxLength": 78
+                  },
+                  "data": {
+                    "type": "string",
+                    "pattern": "^0x(?:[0-9a-f]{2}){1,2048}$",
+                    "minLength": 4,
+                    "maxLength": 4098
+                  }
+                },
+                "required": [
+                  "chainId",
+                  "from",
+                  "to",
+                  "value",
+                  "data"
+                ],
+                "additionalProperties": false
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^0x[0-9a-f]{64}$",
+                "minLength": 66,
+                "maxLength": 66
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "captureId",
+              "source",
+              "operationId",
+              "policyDigest",
+              "intentDigest",
+              "environment",
+              "capturedAt",
+              "quote",
+              "transaction",
+              "digest"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -391,7 +1328,366 @@
           "expectedJournalHead",
           "preparation"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "idempotencyKey": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+              },
+              "expectedLaneRevision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740990
+              },
+              "expectedJournalHead": {
+                "type": "string",
+                "minLength": 66,
+                "maxLength": 66,
+                "pattern": "^0x[0-9a-f]{64}$"
+              },
+              "preparation": {
+                "type": "string",
+                "enum": [
+                  "DEFAULT",
+                  "OWNER_FLOOR"
+                ]
+              }
+            },
+            "required": [
+              "idempotencyKey",
+              "expectedLaneRevision",
+              "expectedJournalHead",
+              "preparation"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "idempotencyKey": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+              },
+              "expectedLaneRevision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740990
+              },
+              "expectedJournalHead": {
+                "type": "string",
+                "minLength": 66,
+                "maxLength": 66,
+                "pattern": "^0x[0-9a-f]{64}$"
+              },
+              "preparation": {
+                "const": "NATIVE_GATEWAY_V1"
+              },
+              "externalPreparation": {
+                "type": "object",
+                "properties": {
+                  "schemaVersion": {
+                    "const": "aftercheck.gateway-preparation.v1"
+                  },
+                  "captureId": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$",
+                    "minLength": 1,
+                    "maxLength": 96
+                  },
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "const": "HUMMINGBOT_GATEWAY_COMPONENT"
+                      },
+                      "version": {
+                        "const": "2.18.0"
+                      },
+                      "commit": {
+                        "const": "72d3938bd5aee723c9ce607813f572b6444d34d9"
+                      },
+                      "component": {
+                        "const": "UniversalRouterService.getQuote"
+                      },
+                      "routerSdkVersion": {
+                        "const": "5.10.0"
+                      },
+                      "routerSdkCommandVersion": {
+                        "const": "2.1.1"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "version",
+                      "commit",
+                      "component",
+                      "routerSdkVersion",
+                      "routerSdkCommandVersion"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "operationId": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$",
+                    "minLength": 1,
+                    "maxLength": 96
+                  },
+                  "policyDigest": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-f]{64}$",
+                    "minLength": 66,
+                    "maxLength": 66
+                  },
+                  "intentDigest": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-f]{64}$",
+                    "minLength": 66,
+                    "maxLength": 66
+                  },
+                  "environment": {
+                    "type": "object",
+                    "properties": {
+                      "schemaVersion": {
+                        "const": "aftercheck.environment.v1"
+                      },
+                      "kind": {
+                        "const": "LOCAL_EVM"
+                      },
+                      "chainId": {
+                        "const": 31337
+                      },
+                      "genesisHash": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{64}$",
+                        "minLength": 66,
+                        "maxLength": 66
+                      },
+                      "instanceId": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$",
+                        "minLength": 1,
+                        "maxLength": 96
+                      },
+                      "forkOrigin": {
+                        "const": null
+                      }
+                    },
+                    "required": [
+                      "schemaVersion",
+                      "kind",
+                      "chainId",
+                      "genesisHash",
+                      "instanceId",
+                      "forkOrigin"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "capturedAt": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 253402300799
+                  },
+                  "quote": {
+                    "type": "object",
+                    "properties": {
+                      "block": {
+                        "type": "object",
+                        "properties": {
+                          "hash": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{64}$",
+                            "minLength": 66,
+                            "maxLength": 66
+                          },
+                          "number": {
+                            "type": "string",
+                            "pattern": "^0x(0|[1-9a-f][0-9a-f]{0,63})$",
+                            "minLength": 3,
+                            "maxLength": 66
+                          },
+                          "timestamp": {
+                            "type": "string",
+                            "pattern": "^0x(0|[1-9a-f][0-9a-f]{0,63})$",
+                            "minLength": 3,
+                            "maxLength": 66
+                          }
+                        },
+                        "required": [
+                          "hash",
+                          "number",
+                          "timestamp"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "tokenIn": {
+                        "type": "object",
+                        "properties": {
+                          "address": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$",
+                            "minLength": 42,
+                            "maxLength": 42
+                          },
+                          "decimals": {
+                            "const": 18
+                          }
+                        },
+                        "required": [
+                          "address",
+                          "decimals"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "tokenOut": {
+                        "type": "object",
+                        "properties": {
+                          "address": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$",
+                            "minLength": 42,
+                            "maxLength": 42
+                          },
+                          "decimals": {
+                            "const": 18
+                          }
+                        },
+                        "required": [
+                          "address",
+                          "decimals"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "amountInRaw": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]{0,77}$",
+                        "minLength": 1,
+                        "maxLength": 78
+                      },
+                      "amountOutRaw": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]{0,77}$",
+                        "minLength": 1,
+                        "maxLength": 78
+                      },
+                      "pool": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{40}$",
+                        "minLength": 42,
+                        "maxLength": 42
+                      },
+                      "fee": {
+                        "enum": [
+                          100,
+                          500,
+                          3000,
+                          10000
+                        ]
+                      },
+                      "slippageBps": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000
+                      },
+                      "deadline": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]{0,77}$",
+                        "minLength": 1,
+                        "maxLength": 78
+                      }
+                    },
+                    "required": [
+                      "block",
+                      "tokenIn",
+                      "tokenOut",
+                      "amountInRaw",
+                      "amountOutRaw",
+                      "pool",
+                      "fee",
+                      "slippageBps",
+                      "deadline"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "transaction": {
+                    "type": "object",
+                    "properties": {
+                      "chainId": {
+                        "const": 31337
+                      },
+                      "from": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{40}$",
+                        "minLength": 42,
+                        "maxLength": 42
+                      },
+                      "to": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{40}$",
+                        "minLength": 42,
+                        "maxLength": 42
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "^(0|[1-9][0-9]{0,77})$",
+                        "minLength": 1,
+                        "maxLength": 78
+                      },
+                      "data": {
+                        "type": "string",
+                        "pattern": "^0x(?:[0-9a-f]{2}){1,2048}$",
+                        "minLength": 4,
+                        "maxLength": 4098
+                      }
+                    },
+                    "required": [
+                      "chainId",
+                      "from",
+                      "to",
+                      "value",
+                      "data"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "digest": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-f]{64}$",
+                    "minLength": 66,
+                    "maxLength": 66
+                  }
+                },
+                "required": [
+                  "schemaVersion",
+                  "captureId",
+                  "source",
+                  "operationId",
+                  "policyDigest",
+                  "intentDigest",
+                  "environment",
+                  "capturedAt",
+                  "quote",
+                  "transaction",
+                  "digest"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "idempotencyKey",
+              "expectedLaneRevision",
+              "expectedJournalHead",
+              "preparation",
+              "externalPreparation"
+            ],
+            "additionalProperties": false
+          }
+        ]
       },
       "annotations": {
         "readOnlyHint": false,

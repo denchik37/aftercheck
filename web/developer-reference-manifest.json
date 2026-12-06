@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "aftercheck.developer-reference-build.v1",
+  "generatorSha256": "55d7fa37315512b68cb384522b1b9ab8582b037d9a90e6fb1ae2d0e981240118",
+  "retainedSource": {
+    "commit": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+    "archivePath": "docs/open-agents/evidence/2026-12-06/local-originals.tar.xz",
+    "archiveSha256": "529b9e4cb94bd7b431d2bf0255741333e2c03c7ca67938e2d9aa18d46753b537",
+    "members": [
+      {
+        "path": "local-originals/hummingbot-run.json",
+        "sha256": "4631c5d1f0e7e09dad05c8e9fb210ed30371f650a4e66cf291b995f0d0329b63"
+      },
+      {
+        "path": "local-originals/condor-run.json",
+        "sha256": "ae8801da974e32d94649aa17c3a9f0433c26246ff5c94168f67e7a8dfc3b0cef"
+      }
+    ]
+  },
+  "financialResponses": "ORIGINAL_RETAINED_VALUES_WITH_SOURCE_MEMBER_AND_INDEX",
+  "sources": [
+    {
+      "path": "docs/open-agents/evidence/2026-12-06/local-originals.tar.xz",
+      "sha256": "529b9e4cb94bd7b431d2bf0255741333e2c03c7ca67938e2d9aa18d46753b537"
+    },
+    {
+      "path": "src/agent-tools/schemas.json",
+      "sha256": "0e8765e4f4a0984a55e51dbe2376e850efc6f18fd130394e23a7d8bb8f13ecce"
+    },
+    {
+      "path": "docs/open-agents/QUICKSTART.md",
+      "sha256": "c958261545f6893a1a6f65dcaff4852d4d824d67ded87867df464cc075fa10ab"
+    },
+    {
+      "path": "docs/open-agents/CAPABILITIES.md",
+      "sha256": "c52cea3ed5f761bc1fcdc96a75efcfbe96ead0efee68bab05a62f1e872596050"
+    },
+    {
+      "path": "docs/open-agents/DEMO.md",
+      "sha256": "305ac84cfb3a6ad591639421a2470b3e044b4782bb9d710a1bd202ef5f73defe"
+    },
+    {
+      "path": "docs/open-agents/GATEWAY.md",
+      "sha256": "4b9fcbc27c31fb55979b95839d9fbf4f5eceb2375dd1a8611fb2b6f730483904"
+    },
+    {
+      "path": "docs/open-agents/HUMMINGBOT.md",
+      "sha256": "f2514959cbfb2d337340fca4fdc183729a2203c4633b5ebc5099f500b0596aa6"
+    },
+    {
+      "path": "docs/open-agents/CONDOR.md",
+      "sha256": "ed21edbe4e960d14dd6ef5006cf92f47efc3bd519348682d36ff22e1634e2452"
+    },
+    {
+      "path": "docs/open-agents/MCP.md",
+      "sha256": "f504fe54fa0c076a3d56dd2ed20d50ef3e8548eb8d3262963c28a66c3dc87d10"
+    }
+  ],
+  "assets": [
+    {
+      "path": "developer-reference.json",
+      "bytes": 444351,
+      "sha256": "c4cbf6eaf56ff5f8918f1a6c73905bb0b84eccc52d1f7fd81f091cc11664d8ad"
+    },
+    {
+      "path": "developer-schemas.json",
+      "bytes": 60462,
+      "sha256": "0e8765e4f4a0984a55e51dbe2376e850efc6f18fd130394e23a7d8bb8f13ecce"
+    },
+    {
+      "path": "developer-evidence/f7-originals.tar.xz",
+      "bytes": 114276,
+      "sha256": "529b9e4cb94bd7b431d2bf0255741333e2c03c7ca67938e2d9aa18d46753b537"
+    },
+    {
+      "path": "developer-guides/quickstart.md",
+      "bytes": 7266,
+      "sha256": "c958261545f6893a1a6f65dcaff4852d4d824d67ded87867df464cc075fa10ab"
+    },
+    {
+      "path": "developer-guides/capabilities.md",
+      "bytes": 7681,
+      "sha256": "c52cea3ed5f761bc1fcdc96a75efcfbe96ead0efee68bab05a62f1e872596050"
+    },
+    {
+      "path": "developer-guides/demo.md",
+      "bytes": 11254,
+      "sha256": "305ac84cfb3a6ad591639421a2470b3e044b4782bb9d710a1bd202ef5f73defe"
+    },
+    {
+      "path": "developer-guides/gateway.md",
+      "bytes": 23905,
+      "sha256": "4b9fcbc27c31fb55979b95839d9fbf4f5eceb2375dd1a8611fb2b6f730483904"
+    },
+    {
+      "path": "developer-guides/hummingbot.md",
+      "bytes": 19186,
+      "sha256": "f2514959cbfb2d337340fca4fdc183729a2203c4633b5ebc5099f500b0596aa6"
+    },
+    {
+      "path": "developer-guides/condor.md",
+      "bytes": 21713,
+      "sha256": "ed21edbe4e960d14dd6ef5006cf92f47efc3bd519348682d36ff22e1634e2452"
+    },
+    {
+      "path": "developer-guides/mcp.md",
+      "bytes": 10827,
+      "sha256": "f504fe54fa0c076a3d56dd2ed20d50ef3e8548eb8d3262963c28a66c3dc87d10"
+    }
+  ]
+}

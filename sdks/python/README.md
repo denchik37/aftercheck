@@ -46,6 +46,17 @@ if status['status'] == 'CURRENT':
 evidence = client.get_evidence()
 ```
 
+Native Gateway import uses the generic `client.call("propose_swap", arguments)`
+with `preparation="NATIVE_GATEWAY_V1"` and the complete captured
+`externalPreparation` object. The convenience `propose_swap()` method retains
+its original `DEFAULT` and `OWNER_FLOOR` signature. First negotiate the advertised
+extension, then read current lane and journal references, as shown in the
+[native Gateway guide](../../docs/open-agents/GATEWAY.md). Installing this thin
+client does not install Gateway or create an operator assignment. The optional
+`installed-clients.mjs --native-gateway` qualification checks real captures through
+an installed distribution under Python `-I`, including a historical duplicate
+from the TypeScript client, without a new reservation or swap.
+
 All constructor paths are trusted operator configuration. The explicit absolute
 Node executable prevents caller-provided shell commands. Each call uses an
 argument array, no shell, a minimal process environment, bounded UTF-8/JSON and

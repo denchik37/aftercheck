@@ -1,6 +1,14 @@
 # Hummingbot strategy adoption and Gateway feasibility
 
-## Selected integration
+## F7.1 native preparation and framework extension
+
+The [native Gateway guide](GATEWAY.md) describes the additive `NATIVE_GATEWAY_V1` preparation path and current reproduction. Genuine pinned Gateway `UniversalRouterService.getQuote` now reads the actual local V3 pool/Quoter and constructs the complete unsigned transaction. The new [`gateway_consumer.py`](../../examples/hummingbot/gateway_consumer.py) composes that native preparation with the unchanged DEXTrade decision and existing financial feedback/reservation behavior. The [acceptance record](ACCEPTANCE.md) binds achieved lifecycle claims to exact source and execution evidence.
+
+A deeper local qualification also built the pinned Hummingbot native extensions and directly imported DEXTrade with its actual Pydantic config, `ScriptStrategyBase`, compiled strategy/time/event bases, native `ConnectorBase` registration and original asynchronous utility. It consumed the actual protection-gap denial, requested a fresh native Gateway action and obtained an advisory 400,000 TEST-IN hold. `examples/hummingbot/native-runtime.json` and `native-requirements.txt` retain source/binary identities and the 122 installed distributions. The connector remains an explicit financial adapter; the interactive client, native exchange connector and native Gateway broadcaster were not started.
+
+The following sections retain the **original F7 checkpoint** and its source investigation. Its missing-extension import result and unsupported native Gateway result are historical evidence, preserved without rewriting the prior delivery. The F7.1 guide and current source-bound acceptance matrix supersede those baseline support rows for the newly implemented scope.
+
+## Original F7 selected integration
 
 The first adoption target is Hummingbot's existing **DEXTrade** strategy, retained from [`scripts/amm_trade_example.py` at v2.12.0](https://github.com/hummingbot/hummingbot/blob/1fe83f7e78c380e5a6057d7eeac1e9abeabd8578/scripts/amm_trade_example.py). Its investment decision is a fixed-size swap when the observed DEX price crosses a configured threshold. The entire original class runs unchanged, including the strict comparison, check interval, in-progress guard and retry behavior after placement failure.
 
@@ -22,7 +30,7 @@ The source investigation was performed on 6 December 2026. Branch names are disc
 
 There is a material documentation/source difference: the Gateway strategy page still advertises AMM Trade, but `scripts/amm_trade_example.py` is absent from the inspected v2.18.0 tree and development head `73dc12f6107bc41b6629f2c92201d0bc5a5219af`. The v2.12.0 file is therefore deliberately pinned as a historical released strategy, not presented as the current default script. A current alternative is [`BasicOrderExample`](https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/examples/basic_order_example.py): it emits a market-order executor when no executor is active and its interval has elapsed. DEXTrade was selected because its explicit one-swap threshold and exception path create the smaller adoption boundary.
 
-## Source-bound feasibility matrix
+## Original F7 source-bound feasibility matrix
 
 “Reviewed source” establishes what the inspected code does, not successful operation of a funded upstream installation. The local financial adoption harness supplies the executed F1/F3 evidence separately.
 

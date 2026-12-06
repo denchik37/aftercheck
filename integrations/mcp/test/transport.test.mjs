@@ -8,7 +8,7 @@ import {parseToolRequest, TOOLS} from '../../../src/agent-tools/contract.mjs';
 
 const schema = JSON.parse(await readFile(new URL('../../../src/agent-tools/schemas.json', import.meta.url), 'utf8'));
 
-test('shared seven-tool discovery excludes actor, account, credentials, calldata and paths', () => {
+test('shared seven-tool discovery preserves legacy calls and rejects unscoped top-level authority arguments', () => {
   assert.deepEqual(Object.keys(schema.tools), TOOLS);
   for (const [tool, spec] of Object.entries(schema.tools)) {
     assert.equal(spec.inputSchema.additionalProperties, false);

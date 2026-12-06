@@ -23,6 +23,12 @@ const sourceFiles = [
   'src/agent-tools/contract.mjs', 'src/agent-tools/response.mjs',
   'src/agent-tools/schemas.json', 'src/json-codec.ts',
 ];
+const nativeSourceFiles = ['src/agent-tools/runtime.mjs','src/gateway-preparation.ts',
+  'scripts/outcome-local-evm/gateway-import.mjs','integrations/gateway/capture.mjs',
+  'integrations/gateway/runtime.mjs','integrations/gateway/source.json',
+  'integrations/gateway/package.json','integrations/gateway/package-lock.json',
+  'integrations/gateway/upstream/universal-router.ts','integrations/gateway/upstream/quote-cache.ts',
+  'integrations/gateway/upstream/uniswap.contracts.ts'];
 
 // This file is written into the external temporary project. Its bare package
 // import must resolve there, and every financial call runs from that directory.
@@ -38,7 +44,7 @@ assert.equal(fileURLToPath(import.meta.resolve('@aftercheck/local-client')),
 const options = JSON.parse(readFileSync(0, 'utf8'));
 const client = new Client({aftercheckRoot: options.root, configFile: options.config,
   nodeExecutable: options.node});
-let responses;
+let responses, request;
 if (options.stage === 'PREPARE') {
   const capabilities = await client.get_capabilities();
   const status = await client.get_operation_status();
@@ -50,11 +56,26 @@ if (options.stage === 'PREPARE') {
   const duplicate = await client.assess_and_reserve(options.request.arguments);
   const capacity = await client.get_capacity();
   responses = {duplicate, capacity};
+} else if (options.stage === 'NATIVE_PREPARE') {
+  const capabilities = await client.get_capabilities();
+  assert.equal(capabilities.status, 'CURRENT');
+  assert.equal(capabilities.data.extensions.nativeGatewayPreparation.supported, true);
+  assert.equal(capabilities.data.extensions.nativeGatewayPreparation.value, 'NATIVE_GATEWAY_V1');
+  assert.equal(capabilities.data.extensions.nativeGatewayPreparation.broadcastProvidedByThisTool, false);
+  const status = await client.get_operation_status();
+  assert.equal(status.status, 'CURRENT');
+  request = {schemaVersion:'aftercheck.agent-tool-request.v1',tool:'propose_swap',arguments:{
+    idempotencyKey:options.requestKey,expectedLaneRevision:status.laneRevision,
+    expectedJournalHead:status.journalHead,preparation:'NATIVE_GATEWAY_V1',externalPreparation:options.envelope}};
+  const proposal = await client.propose_swap(request.arguments);
+  responses = {capabilities, status, proposal};
+} else if (options.stage === 'NATIVE_DUPLICATE') {
+  responses = {duplicate:await client.propose_swap(options.request.arguments)};
 } else {
   throw new Error('INSTALLED_CLIENTS_TYPESCRIPT_STAGE');
 }
 process.stdout.write(JSON.stringify({runtime: {node: process.version,
-  barePackageImport: true, externalWorkingDirectory: true}, responses}) + '\n');
+  barePackageImport: true, externalWorkingDirectory: true}, responses, ...(request ? {request} : {})}) + '\n');
 `;
 
 // -I disables environment/current-directory import paths. Metadata and module
@@ -102,12 +123,29 @@ if options['stage'] == 'HOLD':
     result['request'] = {'schemaVersion': 'aftercheck.agent-tool-request.v1',
                          'tool': 'assess_and_reserve', 'arguments': arguments}
     result['responses'] = {'capabilities': capabilities, 'status': status, 'hold': hold}
+elif options['stage'] == 'NATIVE_PREPARE':
+    client = Client(aftercheck_root=options['root'], config_file=options['config'], node_executable=options['node'])
+    capabilities = client.get_capabilities()
+    assert capabilities['status'] == 'CURRENT'
+    assert capabilities['data']['extensions']['nativeGatewayPreparation']['supported'] is True
+    assert capabilities['data']['extensions']['nativeGatewayPreparation']['value'] == 'NATIVE_GATEWAY_V1'
+    assert capabilities['data']['extensions']['nativeGatewayPreparation']['broadcastProvidedByThisTool'] is False
+    status = client.get_operation_status()
+    assert status['status'] == 'CURRENT'
+    arguments = {'idempotencyKey': options['requestKey'], 'expectedLaneRevision': status['laneRevision'],
+                 'expectedJournalHead': status['journalHead'], 'preparation': 'NATIVE_GATEWAY_V1',
+                 'externalPreparation': options['envelope']}
+    result['request'] = {'schemaVersion': 'aftercheck.agent-tool-request.v1', 'tool': 'propose_swap', 'arguments': arguments}
+    result['responses'] = {'capabilities': capabilities, 'status': status, 'proposal': client.call('propose_swap', arguments)}
+elif options['stage'] == 'NATIVE_DUPLICATE':
+    client = Client(aftercheck_root=options['root'], config_file=options['config'], node_executable=options['node'])
+    result['responses'] = {'duplicate': client.call('propose_swap', options['request']['arguments'])}
 elif options['stage'] != 'PROBE':
     raise ValueError('INSTALLED_CLIENTS_PYTHON_STAGE')
 print(json.dumps(result, separators=(',', ':'), allow_nan=False))
 `;
 
-const sourceManifest = async () => Promise.all(sourceFiles.map(async path => {
+const sourceManifest = async (nativeGateway=false) => Promise.all([...sourceFiles,...(nativeGateway?nativeSourceFiles:[])].map(async path => {
   const content = await readFile(join(root, path));
   return {path, bytes: content.length, sha256: sha256(content)};
 }));
@@ -139,9 +177,9 @@ async function verifyPythonSource(value) {
   }
 }
 
-export async function qualifyInstalledClients({pythonExecutable, outputFile}) {
+export async function qualifyInstalledClients({pythonExecutable, outputFile, nativeGateway=false}) {
   if (!isAbsolute(pythonExecutable) || !isAbsolute(outputFile) ||
-      !(await stat(pythonExecutable)).isFile()) throw new Error('INSTALLED_CLIENTS_USAGE');
+      !(await stat(pythonExecutable)).isFile() || typeof nativeGateway!=='boolean') throw new Error('INSTALLED_CLIENTS_USAGE');
   // A fresh report path preserves previous outcomes, including failed attempts.
   try {await stat(outputFile); throw new Error('INSTALLED_CLIENTS_OUTPUT_EXISTS');}
   catch (error) {if (error.code !== 'ENOENT') throw error;}
@@ -160,8 +198,9 @@ export async function qualifyInstalledClients({pythonExecutable, outputFile}) {
     report.source = {
       sha: execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim(),
       dirty: Boolean(execFileSync('git', ['status', '--porcelain'], {cwd: root, encoding: 'utf8'}).trim()),
-      files: await sourceManifest(),
+      files: await sourceManifest(nativeGateway),
     };
+    report.runners = {typescriptSha256:sha256(typescriptRunner),pythonSha256:sha256(pythonRunner)};
     for (const path of [project, packDirectory, cache]) await mkdir(path, {mode: 0o700});
     await writeFile(userConfig, '', {mode: 0o600});
     await writeFile(globalConfig, '', {mode: 0o600});
@@ -240,6 +279,64 @@ export async function qualifyInstalledClients({pythonExecutable, outputFile}) {
     const afterDuplicate = await scenario.runtime.readState();
     assert.equal(afterDuplicate.revision, afterHold.revision, 'INSTALLED_CLIENTS_DUPLICATE_REVISION');
     assert.deepEqual(afterDuplicate.reservations, afterHold.reservations, 'INSTALLED_CLIENTS_DUPLICATE_EFFECT');
+    const nativeResponses=[];
+    if(nativeGateway){
+      // Optional genuine producer qualification. The installed clients still
+      // contain no Gateway package or evaluator; they forward the exact envelope.
+      const {captureGatewayPreparation}=await import('../../integrations/gateway/capture.mjs');
+      const {projectOperationJournal}=await import('../../src/outcome-lineage.ts');
+      const nativeOptions={root,config:scenario.bindings.echo.configFile,node:process.execPath};
+      const captures=[],transcript=[];
+      report.nativeGateway={status:'IN_PROGRESS',scope:'INSTALLED_SDK_NATIVE_IMPORT_NO_SWAP_OR_NEW_RESERVATION',
+        actorId:'echo',laneId:hold.laneId,captures,transcript};
+      for(const [label,invoke,duplicateLabel,invokeDuplicate]of [
+        ['INSTALLED_TYPESCRIPT',runTs,'INSTALLED_PYTHON_ISOLATED',runPy],
+        ['INSTALLED_PYTHON_ISOLATED',runPy,'INSTALLED_TYPESCRIPT',runTs],
+      ]){
+        phase='NATIVE_CAPTURE_'+label;
+        const before=await scenario.runtime.readState(),operation=before.operations.find(row=>row.actorId==='echo');
+        const capture=await captureGatewayPreparation(scenario.runtime.configuration,(await projectOperationJournal(operation.journal)).active.record.operation,{slippageBps:50});
+        captures.push(capture);
+        phase='NATIVE_FORWARD_'+label;
+        const invoked=(await invoke({...nativeOptions,stage:'NATIVE_PREPARE',requestKey:'installed-native-'+captures.length,envelope:capture.envelope})).value;
+        if(label==='INSTALLED_PYTHON_ISOLATED')await verifyPythonSource(invoked);
+        transcript.push({transport:label,request:invoked.request,response:invoked.responses.proposal});
+        for(const [field,tool]of [['capabilities','get_capabilities'],['status','get_operation_status'],['proposal','propose_swap']])requireCurrent(invoked.responses[field],tool);
+        const response=invoked.responses.proposal;
+        assert.equal(response.actorId,'echo','INSTALLED_CLIENTS_NATIVE_ACTOR');
+        assert.equal(response.laneId,hold.laneId,'INSTALLED_CLIENTS_NATIVE_LANE');
+        assert.equal(response.data.preparationCommitted,true,'INSTALLED_CLIENTS_NATIVE_NOT_COMMITTED');
+        assert.equal(response.data.reservationCreated,false,'INSTALLED_CLIENTS_NATIVE_CREATED_HOLD');
+        assert.equal(response.data.feedback.assessment.preflight.decision,'ALLOW_ADVISORY','INSTALLED_CLIENTS_NATIVE_NOT_ALLOWED');
+        assert.equal(response.data.externalPreparation.digest,capture.envelope.digest,'INSTALLED_CLIENTS_NATIVE_DIGEST');
+        assert.equal(response.data.externalPreparation.broadcastPerformedByImport,false,'INSTALLED_CLIENTS_NATIVE_BROADCAST');
+        const after=await scenario.runtime.readState(),stored=after.operations.find(row=>row.actorId==='echo');
+        const record=(await projectOperationJournal(stored.journal)).active.record;
+        // The strict parser deliberately uses null-prototype objects. Compare
+        // complete canonical values across that boundary, including every byte.
+        assert.equal(canonicalJson(record.prepared.transaction),canonicalJson(capture.envelope.transaction),'INSTALLED_CLIENTS_NATIVE_BYTES_CHANGED');
+        assert.equal(canonicalJson(JSON.parse(record.quote.responseText).externalPreparation),canonicalJson(capture.envelope),'INSTALLED_CLIENTS_NATIVE_ENVELOPE_CHANGED');
+        assert.deepEqual(after.reservations,afterHold.reservations,'INSTALLED_CLIENTS_NATIVE_IMPORT_RESERVED');
+        nativeResponses.push(...Object.values(invoked.responses).map(value=>responseDigest(label,value)));
+        phase='NATIVE_DUPLICATE_'+duplicateLabel;
+        const repeatedNative=(await invokeDuplicate({...nativeOptions,stage:'NATIVE_DUPLICATE',request:invoked.request})).value;
+        if(duplicateLabel==='INSTALLED_PYTHON_ISOLATED')await verifyPythonSource(repeatedNative);
+        const historic=repeatedNative.responses.duplicate;
+        transcript.push({transport:duplicateLabel,request:invoked.request,response:historic});
+        assert.equal(historic.status,'HISTORICAL_ONLY','INSTALLED_CLIENTS_NATIVE_DUPLICATE_STATUS');
+        assert.equal(historic.data.automaticRetryAllowed,false,'INSTALLED_CLIENTS_NATIVE_DUPLICATE_RETRY');
+        assert.deepEqual(historic.data.historicalResponse,response,'INSTALLED_CLIENTS_NATIVE_DUPLICATE_RESPONSE');
+        const afterNativeDuplicate=await scenario.runtime.readState();
+        assert.equal(afterNativeDuplicate.revision,after.revision,'INSTALLED_CLIENTS_NATIVE_DUPLICATE_REVISION');
+        assert.deepEqual(afterNativeDuplicate.reservations,afterHold.reservations,'INSTALLED_CLIENTS_NATIVE_DUPLICATE_EFFECT');
+        nativeResponses.push(responseDigest(duplicateLabel,historic));
+      }
+      assert.notEqual(captures[0].envelope.captureId,captures[1].envelope.captureId,'INSTALLED_CLIENTS_NATIVE_CAPTURE_REUSED');
+      report.nativeGateway={status:'VERIFIED_CONTROLLED_NATIVE_ARGUMENT_FORWARDING',
+        scope:'INSTALLED_SDK_NATIVE_IMPORT_NO_SWAP_OR_NEW_RESERVATION',actorId:'echo',laneId:hold.laneId,
+        exactEnvelopesAndTransactionsPreserved:true,newReservationCount:0,swapExecuted:false,
+        crossTransportHistoricalDuplicatesPreserved:true,captures,transcript};
+    }
     const final = await scenario.runtime.state();
     assert.equal(final.view.capacity.balanceRaw, '1000000000000000000000000', 'INSTALLED_CLIENTS_BALANCE');
     assert.equal(final.view.capacity.reserveFloorRaw, '400000000000000000000000', 'INSTALLED_CLIENTS_OWNER_RESERVE');
@@ -260,14 +357,16 @@ export async function qualifyInstalledClients({pythonExecutable, outputFile}) {
       ...Object.values(typescript.responses).map(value => responseDigest('INSTALLED_TYPESCRIPT', value)),
       ...Object.values(python.responses).map(value => responseDigest('INSTALLED_PYTHON_ISOLATED', value)),
       ...Object.values(repeated.responses).map(value => responseDigest('INSTALLED_TYPESCRIPT', value)),
+      ...nativeResponses,
     ];
-    assert.deepEqual(await sourceManifest(), report.source.files, 'INSTALLED_CLIENTS_SOURCE_CHANGED_DURING_RUN');
+    assert.deepEqual(await sourceManifest(nativeGateway), report.source.files, 'INSTALLED_CLIENTS_SOURCE_CHANGED_DURING_RUN');
     report.status = 'VERIFIED_CONTROLLED';
   } catch (error) {
     failure = error;
     report.status = 'FAILED';
-    report.failure = {phase, code: /^[A-Z][A-Z0-9_]+$/.test(error.message)
-      ? error.message : 'INSTALLED_CLIENTS_QUALIFICATION_FAILED'};
+    const firstLine=String(error.message).split('\n',1)[0];
+    report.failure = {phase, code: /^[A-Z][A-Z0-9_]{0,159}$/.test(firstLine)
+      ? firstLine : 'INSTALLED_CLIENTS_QUALIFICATION_FAILED'};
   } finally {
     try {await scenario?.setup.close();}
     finally {
@@ -284,14 +383,15 @@ export async function qualifyInstalledClients({pythonExecutable, outputFile}) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const args = process.argv.slice(2), options = {};
-    for (let index = 0; index < args.length; index += 2) {
+    for (let index = 0; index < args.length; index++) {
       const name = args[index];
+      if(name==='--native-gateway'){if(options[name])throw new Error('INSTALLED_CLIENTS_USAGE');options[name]=true;continue;}
       if (!['--python', '--output'].includes(name) || !args[index + 1] || options[name])
         throw new Error('INSTALLED_CLIENTS_USAGE');
-      options[name] = args[index + 1];
+      options[name] = args[++index];
     }
     if (!options['--python'] || !options['--output']) throw new Error('INSTALLED_CLIENTS_USAGE');
-    const report = await qualifyInstalledClients({pythonExecutable: options['--python'], outputFile: resolve(options['--output'])});
+    const report = await qualifyInstalledClients({pythonExecutable: options['--python'], outputFile: resolve(options['--output']),nativeGateway:!!options['--native-gateway']});
     process.stdout.write(JSON.stringify(report) + '\n');
   } catch (error) {
     if (error.report) process.stdout.write(JSON.stringify(error.report) + '\n');

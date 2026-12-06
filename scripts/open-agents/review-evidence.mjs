@@ -14,6 +14,17 @@ export const EVIDENCE_FILES = Object.freeze([
   'gap-outcome-package.json', 'outcome-package.json', 'capital-package.json',
   'adoption.json', 'race-participants.json', 'race-capital-package.json',
   'contention.json', 'kernel-replay.json', 'tamper-qualification.json', 'installed-clients.json',
+  'hummingbot-gateway.json', 'gateway-gap-capture.json', 'gateway-fresh-capture.json',
+  'native-transport-parity.json', 'native-boundaries.json', 'native-uncertainty.json', 'race-gateway-capture.json',
+  'condor-held-run.json', 'condor-held-journal.md', 'condor-observed-run.json', 'condor-observed-journal.md',
+  'condor-settled-run.json', 'condor-settled-journal.md',
+  'gateway-cached-source.json', 'gateway-cached-import.json', 'gateway-cached-tide.json',
+  'gateway-cached-execution.json', 'gateway-cached-outcome-package.json',
+  'gateway-cached-capital-package.json', 'gateway-cached-adoption.json',
+  'gateway-executor-boundaries.json', 'gateway-executor-boundary-outcome-package.json',
+  'gateway-executor-boundary-capital-package.json',
+  'hummingbot-native-dependencies.json',
+  'first-read.json',
 ]);
 const root = resolve(import.meta.dirname, '../..');
 const digest = value => createHash('sha256').update(value).digest('hex');

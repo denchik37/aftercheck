@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Connect an existing strategy to Control Tower through CLI, Python, TypeScript or local MCP. Explore the seven financial capabilities and actual retained responses.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Developers — Control Tower</title>
+  <link rel="stylesheet" href="./control-tower.css">
+  <link rel="stylesheet" href="./developers.css">
+  <script type="module" src="./developers.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to developer reference</a>
+  <div class="app-shell developer-shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="wordmark" href="./control-tower.html"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>Control Tower<small>BUILT ON AFTERCHECK</small></span></a>
+      <div class="workspace-label"><span class="workspace-avatar" aria-hidden="true">&lt;/&gt;</span><div>Developer workspace<small>Bring your own strategy</small></div></div>
+      <p class="nav-caption">BUILD WITH CONTROL TOWER</p>
+      <nav class="main-nav" aria-label="Developer navigation">
+        <a class="nav-item" href="./control-tower.html"><span class="nav-icon" aria-hidden="true">▦</span>Treasury workspace</a>
+        <a class="nav-item" href="./developers.html" aria-current="page"><span class="nav-icon" aria-hidden="true">⌘</span>Developers</a>
+        <a class="nav-item" href="#connect"><span class="nav-icon" aria-hidden="true">↗</span>Choose your path</a>
+        <a class="nav-item" href="#capabilities"><span class="nav-icon" aria-hidden="true">≡</span>Seven capabilities</a>
+        <a class="nav-item" href="#compatibility"><span class="nav-icon" aria-hidden="true">◇</span>Integration depth</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-note"><span class="status-dot muted-dot" aria-hidden="true"></span><div>Retained reference<small>No live financial session</small></div></div><div class="other-workspaces"><a href="./inspector.html">Transaction inspector <span aria-hidden="true">→</span></a><a href="./outcomes.html">Outcome Contracts <span aria-hidden="true">→</span></a></div><p>Many agents. One treasury.<br>One mandate.</p></div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar"><div class="breadcrumbs"><span>Control Tower</span><span aria-hidden="true">/</span><strong>Developers</strong></div><a class="button compact" href="./developer-guides/quickstart.md" download>Download quickstart ↓</a></header>
+      <div class="environment-bar"><span class="badge neutral">INTEGRATION REFERENCE</span><span>Disposable local EVM · exact test-asset amounts · retained examples</span></div>
+      <main id="workspace" tabindex="-1">
+        <section class="developer-hero" aria-labelledby="developer-title">
+          <div><p class="eyebrow">BRING YOUR OWN AGENT</p><h1 id="developer-title">Keep your strategy.<br>Share one financial authority<span class="title-period">.</span></h1><p class="developer-lede">Let your agent discover its mandate, assess exact actions, coordinate capital and follow the evidence. Use the runtime you already have.</p><div class="form-actions"><a class="button primary" href="#connect">Get your first response <span aria-hidden="true">→</span></a><a class="text-button" href="#capabilities">Explore the seven capabilities ↓</a></div></div>
+          <div class="developer-contract"><span class="contract-kicker">ONE CONTRACT · FOUR TRANSPORTS</span><div class="transport-line"><span>CLI</span><span>Python</span><span>TypeScript</span><span>MCP</span></div><div class="contract-rule"></div><p>Frozen owner requirements.<br>One shared capital lane.<br>Independently replayable findings.</p><small>Signing and execution stay with your external system.</small></div>
+        </section>
+
+        <section id="connect" class="developer-section" aria-labelledby="connect-title">
+          <div class="section-heading"><div><p class="eyebrow">01 / CONNECT</p><h2 id="connect-title">Start with one real read.</h2><p class="help">The operator supplies a scoped assignment. A thin SDK connects to the reviewed local runtime.</p></div><span class="badge neutral">Linux · Node 24</span></div>
+          <div class="path-grid"><div class="panel path-panel"><div class="path-tabs" role="group" aria-label="Integration path"><button type="button" data-path="cli" aria-pressed="true">JSON CLI</button><button type="button" data-path="python" aria-pressed="false">Python</button><button type="button" data-path="typescript" aria-pressed="false">TypeScript</button><button type="button" data-path="mcp" aria-pressed="false">Local MCP</button></div><div id="path-content" aria-live="polite"></div></div><aside class="panel onboarding-note"><span class="step-circle">1</span><h3>Get an operator assignment</h3><p>The owner activates a mandate and registers a fixed operation. Your client receives its own trusted binding path.</p><span class="step-circle">2</span><h3>Check the actual scope</h3><p>Read capabilities, mandate, capacity and status. Confirm the environment, account, token contracts and profile.</p><span class="step-circle">3</span><h3>Use the financial result</h3><p>A recorded proposal is not a hold. An advisory hold grants no signing permission. An uncertain reply may have committed.</p><a class="text-button" href="./developer-guides/quickstart.md" download>Full setup and first-read guide ↓</a></aside></div>
+          <details class="panel first-read"><summary>No session yet? Run the disposable first-read demo</summary><p>After the root and EVM prerequisites in the quickstart, this command creates a new loopback test environment, activates an illustrative mandate and reads the real scoped contract. It closes the environment on completion. It places no swap or reservation.</p><pre id="first-read-command" class="developer-code">node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/first-read.mjs --output /tmp/aftercheck-first-read</pre><button class="button compact" type="button" data-copy="first-read-command">Copy command</button><p class="help">Choose a new output directory. Setup deploys disposable test contracts and approvals; it never uses an owner wallet or a public chain. Installation time is separate from the measured first response.</p></details>
+        </section>
+
+        <section id="capabilities" class="developer-section" aria-labelledby="capabilities-title">
+          <div class="section-heading"><div><p class="eyebrow">02 / THE FINANCIAL CONTRACT</p><h2 id="capabilities-title">Seven capabilities. One lifecycle.</h2><p class="help">Select a capability to inspect its current schema and an actual recorded request and response.</p></div><a class="text-button" href="./developer-schemas.json" download>Download canonical schemas ↓</a></div>
+          <div id="reference-load" class="notice" role="status">Loading the source-bound reference…</div>
+          <div id="reference" class="reference-grid" hidden><nav id="capability-list" class="capability-list" aria-label="Financial capabilities"></nav><article class="panel capability-panel"><div id="capability-detail"></div><div class="reference-tabs" role="group" aria-label="Reference content"><button type="button" data-reference="request" aria-pressed="true">Recorded request</button><button type="button" data-reference="response" aria-pressed="false">Actual response</button><button type="button" data-reference="schema" aria-pressed="false">Current schema</button></div><p id="reference-context" class="reference-context"></p><pre id="reference-code" class="developer-code" tabindex="0" aria-label="Selected JSON reference"></pre><div class="form-actions"><button class="button compact" type="button" data-copy="reference-code">Copy displayed JSON</button><button id="download-response" class="text-button" type="button">Download complete response ↓</button></div><details class="response-meaning"><summary>How to interpret this response</summary><div id="response-meaning"></div></details></article></div>
+          <div id="evidence-cases" class="evidence-cases" hidden></div>
+          <p id="reference-source" class="source-note"></p>
+        </section>
+
+        <section id="compatibility" class="developer-section" aria-labelledby="compatibility-title"><div class="section-heading"><div><p class="eyebrow">03 / ADOPTION DEPTH</p><h2 id="compatibility-title">Make a precise integration claim.</h2><p class="help">Each step needs its own evidence. A provider name or connected transport does not establish financial support.</p></div></div><div class="depth-grid"><article class="panel"><span class="depth-number">01</span><h3>Observed</h3><p>Supply clearly classified provider or transaction history. The evidence supports only the observation's declared scope.</p><small>No admission or exact execution binding.</small></article><article class="panel"><span class="depth-number">02</span><h3>Assessment-aware</h3><p>Supply a supported exact action for a frozen owner policy and consume the real financial feedback.</p><small>Favorable preflight is advisory.</small></article><article class="panel"><span class="depth-number">03</span><h3>Capital-cooperating</h3><p>Use the same account, asset and environment lane. Respect atomic reservations, denials and uncertainty.</p><small>Cooperation does not lock funds onchain.</small></article><article class="panel"><span class="depth-number">04</span><h3>Outcome-bound</h3><p>Preserve exact preparation, durable handoff, matching external execution, independent observation and snapshot settlement.</p><small>A successful receipt alone cannot close a hold.</small></article></div>
+          <div class="panel integration-paths"><div><span class="badge neutral">PATH A · ASSIGNED OPERATION</span><h3>Ask Control Tower to prepare</h3><p>CLI, Python, TypeScript and MCP all serve one owner-registered fixed-size local operation. Hummingbot and Condor keep their strategy or routine logic.</p></div><div><span id="gateway-badge" class="badge neutral">PATH B · NATIVE ACTION IMPORT</span><h3>Bring exact Gateway preparation</h3><p id="gateway-scope">Negotiate NATIVE_GATEWAY_V1 for a registered local single-hop V3 exact-input action. The Gateway guide records import and separate execution scope; independent financial checks still apply.</p></div></div>
+          <div class="guide-links"><a class="button" href="./developer-guides/capabilities.md" download>Capability and error guide ↓</a><a class="button" href="./developer-guides/demo.md" download>Recording walkthrough ↓</a><a class="button" href="./developer-evidence/f7-originals.tar.xz" download>Original F7 evidence archive ↓</a><a class="button" href="./developer-guides/gateway.md" download>Native Gateway guide ↓</a><a class="button" href="./developer-guides/hummingbot.md" download>Hummingbot adoption ↓</a><a class="button" href="./developer-guides/condor.md" download>Condor runtime scope ↓</a><a class="button" href="./developer-guides/mcp.md" download>MCP host guide ↓</a></div>
+        </section>
+        <section class="developer-boundary"><strong>This page is a reference to real recorded behavior.</strong><p>It creates no assignment, quote, hold or agent session. Local operation requires the reviewed financial runtime and an operator-issued binding. All token amounts shown are exact local TEST-IN / TEST-OUT quantities; no audit, production protection or provider endorsement is claimed.</p></section>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </main>
+      <footer class="app-footer"><span>Control Tower · Built on Aftercheck</span><a href="./control-tower.html">Return to treasury →</a><span>Developer reference · Retained local evidence</span></footer>
+    </div>
+  </div>
+  <noscript><p class="noscript">Enable JavaScript for the interactive reference. The <a href="./developer-guides/quickstart.md" download>quickstart</a>, <a href="./developer-schemas.json">schemas</a> and <a href="./developer-evidence/f7-originals.tar.xz" download>original evidence archive</a> remain available.</p></noscript>
+</body>
+</html>

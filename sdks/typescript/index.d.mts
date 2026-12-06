@@ -9,7 +9,22 @@ export interface MutationArguments {
   expectedLaneRevision: number;
   expectedJournalHead: Hash;
 }
-export interface ProposalArguments extends MutationArguments {preparation: 'DEFAULT' | 'OWNER_FLOOR'}
+export type ProposalArguments = MutationArguments & (
+  {preparation: 'DEFAULT' | 'OWNER_FLOOR'} |
+  {preparation: 'NATIVE_GATEWAY_V1'; externalPreparation: GatewayPreparation});
+/** Producer provenance remains untrusted; the assigned server independently
+ * checks the actual bytes and profile. Query capabilities before this variant. */
+export interface GatewayPreparation {
+  schemaVersion: 'aftercheck.gateway-preparation.v1'; captureId: string;
+  source: {kind: 'HUMMINGBOT_GATEWAY_COMPONENT'; version: '2.18.0'; commit: string;
+    component: 'UniversalRouterService.getQuote'; routerSdkVersion: '5.10.0'; routerSdkCommandVersion: '2.1.1'};
+  operationId: string; policyDigest: Hash; intentDigest: Hash;
+  environment: LocalEnvironment; capturedAt: number;
+  quote: {block: {hash: Hash; number: string; timestamp: string};
+    tokenIn: {address: string; decimals: 18}; tokenOut: {address: string; decimals: 18};
+    amountInRaw: RawUnits; amountOutRaw: RawUnits; pool: string; fee: number; slippageBps: number; deadline: string};
+  transaction: {chainId: 31337; from: string; to: string; value: RawUnits; data: string}; digest: Hash;
+}
 export interface LocalEnvironment {kind: 'LOCAL_EVM'; chainId: 31337; genesisHash: Hash; instanceId: string; [key: string]: Json}
 export interface Capacity {
   balanceRaw: RawUnits; reserveFloorRaw: RawUnits; outstandingRaw: RawUnits;

@@ -4,7 +4,7 @@
 
 The F7 integration uses **actual Condor routine execution and its native journal**, with an Aftercheck-authored routine calling the seven financial tools over local MCP. It is a deterministic runtime extension. It is not a Condor LLM turn, an upstream trading strategy, a full Condor installation, or a Gateway execution qualification.
 
-The financial authority remains the existing Aftercheck F1/F3 implementation. The routine receives one operator-issued binding and cannot select another account, actor, lane, operation, endpoint or policy through its arguments. Its only configurable routine argument is a bounded idempotency prefix. Financial quantities remain canonical raw-unit strings.
+The financial authority remains the existing Aftercheck F1/F3 implementation. The routine receives one operator-issued binding and cannot select another account, actor, lane, operation, endpoint or policy through its arguments. Its configurable routine arguments are a bounded idempotency prefix and a read-only resume flag. Financial quantities remain canonical raw-unit strings.
 
 | Source item | Pin / classification |
 | --- | --- |
@@ -98,7 +98,73 @@ Consumer interpretation tests run separately:
 output/condor-env/bin/python -m unittest discover -s examples/condor -p 'test_*.py' -v
 ```
 
-The 13 tests cover duplicate/unsafe JSON keys, exact quantity text, invalid revisions, incomplete identity, wrong authority/version/tool, stale/historical results, contradictory acceptance or MCP error flags, unavailable follow-up reads, unknown findings and text-based instruction injection. An unavailable read after admission produces a wait and no additional mutation. Unit tests alone are not Condor runtime acceptance; the actual MCP/routine evidence establishes that scope.
+The 16 tests cover duplicate/unsafe JSON keys, exact quantity text, invalid revisions, incomplete identity, wrong authority/version/tool, stale/historical results, contradictory acceptance or MCP error flags, unavailable follow-up reads, unknown findings, text-based instruction injection, versioned Gateway capability negotiation and read-only lifecycle continuation. An unavailable read after admission produces a wait and no additional mutation. A successful receipt or PASS cannot turn `SETTLED_AWAITING_SNAPSHOT` into release. Unit tests alone are not Condor runtime acceptance; the actual MCP/routine evidence establishes that scope.
+
+## F7.1: follow the actual operation across process restarts
+
+The routine now negotiates `get_capabilities.data.extensions.nativeGatewayPreparation` while retaining the same seven tools and interface version `1`. A recognized advertisement establishes the import syntax available at the authority. It does not establish support or admissibility of a particular Gateway action. The routine can follow an assigned operation prepared through either path because the common status and evidence preserve the actual preparation and attempt references.
+
+For an existing commitment or attempt, the normal cooperation routine automatically follows it without another proposal or reservation. `--resume` explicitly selects that read-only behavior even when there is no existing commitment. It makes five actual MCP reads: capabilities, mandate, capacity, operation status and evidence. It requires the capacity/status/evidence revisions and status/evidence journal heads to agree before interpreting the lifecycle. A changing state produces `WAIT_FOR_CURRENT_STATUS`; no automatic mutation retry follows.
+
+| Authoritative reservation state | Consumed action | Financial authority |
+| --- | --- | --- |
+| `HELD_UNHANDED` | `WAIT_FOR_OPERATOR_HANDOFF` | The separate operator decides handoff. |
+| `HANDOFF_STARTED`, `SUBMISSION_UNCERTAIN`, `PENDING` | `WAIT_FOR_EXECUTION_OBSERVATION` | Exposure remains outstanding. |
+| `SETTLED_AWAITING_SNAPSHOT` | `WAIT_FOR_CANONICAL_SNAPSHOT` | Receipt and outcome findings do not close the hold. |
+| `CLOSED_SETTLED` | `OBSERVED_SETTLEMENT_CLOSED` | The coordinator already adopted the qualifying snapshot. The routine does not settle it. |
+| `CLOSED_UNUSED` | `OBSERVED_UNUSED_CLOSED` | This is an observed unused closure, not proof of execution. |
+| Disputed, unknown, missing or conflicting state | `WAIT_FOR_OPERATOR_REVIEW` or `WAIT_FOR_CURRENT_STATUS` | No favorable inference. |
+
+Start a read-only follow using an owner-issued local assignment:
+
+```bash
+output/condor-env/bin/python examples/condor/qualify.py \
+  --condor-root "$(pwd)/output/condor-source" \
+  --aftercheck-root "$(pwd)" --node "$(node -p 'process.execPath')" \
+  --config "$(pwd)/output/local-session/agent-clock/binding.json" \
+  --output "$(pwd)/output/condor-follow-held" \
+  --prefix condor-follow --resume
+```
+
+After the separate operator has changed the actual lifecycle, run another invocation with a fresh evidence output directory and **the original output directory** as `--resume-from`:
+
+```bash
+output/condor-env/bin/python examples/condor/qualify.py \
+  --condor-root "$(pwd)/output/condor-source" \
+  --aftercheck-root "$(pwd)" --node "$(node -p 'process.execPath')" \
+  --config "$(pwd)/output/local-session/agent-clock/binding.json" \
+  --output "$(pwd)/output/condor-follow-observed" \
+  --prefix condor-follow --resume \
+  --resume-from "$(pwd)/output/condor-follow-held"
+```
+
+Continue to point later invocations to `condor-follow-held`, where the private persistent runtime was created. Intermediate output directories contain immutable evidence copies. The launcher checks the same assignment, prefix, upstream commit, extension sources and existing content-bound consent. It reuses Condor's actual journal, verifies the unchanged owner policy, and records the previous journal hash and before/after tick counts. Each invocation still runs through the upstream `RoutineStore.execute`; this is not a claim that the full Condor scheduling or agent engine has been qualified.
+
+### Independent component regression
+
+With the existing local EVM prerequisites and the minimal Condor environment installed, run:
+
+```bash
+node --disable-warning=ExperimentalWarning --experimental-strip-types \
+  examples/condor/lifecycle.mjs \
+  --condor-root "$(pwd)/output/condor-source" \
+  --python "$(pwd)/output/condor-env/bin/python" \
+  --output "$(pwd)/output/condor-lifecycle-evidence"
+```
+
+This command provisions its own disposable loopback EVM using the established local harness. Condor consumes a real protection-gap denial, requests a fresh owner-floor preparation and receives a 400,000 TEST-IN advisory hold. Four subsequent processes follow held, handed-off, observed-awaiting-snapshot and closed-settled states in the same native journal. Only the existing explicit local executor signs and submits. The final operation and capital packages are replayed with network access denied by the existing replay launcher.
+
+The expected final local values are 600,000 TEST-IN balance, 400,000 reserve, zero outstanding commitments and 200,000 available capacity. This is a separate single-participant component regression. It does not replace or splice into the integrated Gateway/Hummingbot/Condor/TypeScript demonstration. Its `nativeGatewayPreparationExercised` and `modelInvocation` claims remain `false`.
+
+## F7.1: actual Condor model-runtime startup attempt
+
+The pinned [Condor ACP client](https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/condor/acp/client.py) supports the Codex bridge and explicit MCP configuration. The [official Condor model guide](https://condor.hummingbot.org/llm-integration) describes this existing-login path. The investigation therefore exercised the real Condor `ACPClient.start` rather than relabeling a standalone Codex invocation.
+
+The retained [startup result](evidence/f71-condor/model-startup.json) and [native startup journal](evidence/f71-condor/model-startup-journal.md) record the actual attempt with `@agentclientprotocol/codex-acp` 2.13.0 and the existing authenticated `codex-cli 0.172.0-alpha.2`. The adapter used documented writable SQLite/log directories, read-only mode, no native trading or financial tools, and a deny-all permission callback. The Codex app-server returned `Read-only file system (os error 30)` before a model invocation. No model API key was passed; no authentication token was read or copied. This is a blocked startup result, not an OA-16 pass or a model prompt-injection test.
+
+The optional [model-runtime probe](../../examples/condor/probe_model_runtime.py) reproduces the startup boundary without sending a model prompt. See its [installation notes](../../examples/condor/model-runtime/README.md). A successful startup probe would establish readiness only. OA-16 additionally requires a named Condor model turn, model-selected scoped financial tool calls, consumption of an actual denial, and native journal/tool-event evidence.
+
+The remaining owner action is to provide an already authenticated host where this supported Condor-to-Codex startup succeeds, then run the scoped financial session there. Installing a new paid model account, copying credentials, changing authentication locations or weakening the host sandbox is not part of this qualification.
 
 ## Observed development qualification
 
@@ -116,4 +182,4 @@ This is the existing cooperative same-OS trust model. A malicious local process 
 
 No financial response signs, approves, broadcasts, creates a native executor, cancels a commitment or settles capital. The operator's established durable handoff and the separate disposable executor remain the only execution path in the F7 demonstration. A successful provider status cannot close a reservation or establish a financial PASS.
 
-The next step for a full model-driven Condor profile is a separately qualified named model/session using this same financial interface, with native execution capabilities excluded or individually constrained and each supported child action assessed. Remote MCP, multi-tenant service operation, real wallets, broader protocols, recurring executor lifecycles and native Gateway action binding require their own qualification. None follows from the local component result.
+The next step for a full model-driven Condor profile is a separately qualified named model/session using this same financial interface, with native execution capabilities excluded or individually constrained and each supported child action assessed. F7.1's independently assessed native Gateway import and separate adapted cached-execution experiment have their own scope in [GATEWAY.md](GATEWAY.md); they do not qualify Condor's direct native trading tools. Remote MCP, multi-tenant service operation, real wallets, broader protocols, recurring executor lifecycles and a Condor-native execution binding require their own qualification. None follows from the local routine result.

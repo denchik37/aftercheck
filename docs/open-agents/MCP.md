@@ -49,9 +49,19 @@ binding; changing client identity metadata cannot select another assignment.
 
 The financial request remains `aftercheck.agent-tool-request.v1`, response
 `aftercheck.agent-tool-response.v1`, interface version `1`. The common discovery
-schemas are in [`schemas.json`](../../src/agent-tools/schemas.json). The only
-mutation arguments are the existing idempotency key, expected lane revision,
-expected journal head, and, for proposals, `DEFAULT` or `OWNER_FLOOR` preparation.
+schemas are in [`schemas.json`](../../src/agent-tools/schemas.json). Every mutation
+uses the existing idempotency key, expected lane revision and expected journal
+head. Proposals preserve the `DEFAULT` and `OWNER_FLOOR` argument shapes.
+
+The additive `NATIVE_GATEWAY_V1` proposal mode also requires one bounded
+`externalPreparation` envelope. Negotiate it through
+`get_capabilities.data.extensions.nativeGatewayPreparation` and follow the
+[Gateway guide](GATEWAY.md). The envelope carries the actual unsigned target,
+calldata and value plus retained context; the common financial runtime checks
+them against the trusted assignment, exact environment and supported action.
+An actor, account, lane, endpoint, credential or profile cannot be independently
+selected through top-level financial arguments. The ordinary four-argument
+proposal contract and the seven tool names remain available unchanged.
 
 | Tool | Effect |
 | --- | --- |

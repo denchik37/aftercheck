@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "aftercheck.gateway-source.v1",
+  "repository": "https://github.com/hummingbot/gateway",
+  "revision": "72d3938bd5aee723c9ce607813f572b6444d34d9",
+  "version": "2.18.0",
+  "license": "Apache-2.0",
+  "files": {
+    "universal-router.ts": {
+      "path": "src/connectors/uniswap/universal-router.ts",
+      "sha256": "5cf9698c8cf89c537c035b8c5364cdc4f00780aa1e1cdc2f077053f9890a513e"
+    },
+    "uniswap.contracts.ts": {
+      "path": "src/connectors/uniswap/uniswap.contracts.ts",
+      "sha256": "d641196f7a41dbc0e0ce9ab7abf92be718ed71587a5ac034fae5f3e4ccf21221"
+    },
+    "quote-cache.ts": {
+      "path": "src/services/quote-cache.ts",
+      "sha256": "32a510de4593ce126a9fe845699d694044a7e628ab4ca1a4106321cd4b49626c"
+    },
+    "LICENSE": {
+      "path": "LICENSE",
+      "sha256": "2c6cefe56c039f3b8deca102f1a801d444f759682af5401e39245e2b67dd8820"
+    },
+    "executeQuote.ts": {
+      "path": "src/connectors/uniswap/router-routes/executeQuote.ts",
+      "sha256": "6938814b3304e21ff398fb3fdf154775c0086719d296be421b4bb669960c5dac"
+    },
+    "ethereum.ts": {
+      "path": "src/chains/ethereum/ethereum.ts",
+      "sha256": "300fd9c01a6ff04d6a1bce46a0046a545b8b6c0934252dcf5db0ef687260424a"
+    }
+  },
+  "upstreamLockSha256": "a9c759bcb3b41c2f7005048ab84456efd92f0f0a386bbddee7a6f244815089f9",
+  "scope": "Genuine retained preparation/cache/deployment modules. Separate optional execution-only module loads pinned executeQuote and original Ethereum confirmation helpers; full HTTP Gateway is not loaded."
+}

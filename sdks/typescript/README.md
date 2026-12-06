@@ -48,6 +48,17 @@ if (status.status === 'CURRENT') {
 }
 ```
 
+For native Gateway import, the same `client.propose_swap()` method accepts
+`preparation: 'NATIVE_GATEWAY_V1'` and `externalPreparation: envelope`, where
+`envelope` is the complete captured `GatewayPreparation` object. The exported
+`ProposalArguments` type separates this variant from `DEFAULT` and `OWNER_FLOOR`.
+First negotiate the advertised extension and read current lane and journal
+references, as shown in the [native Gateway guide](../../docs/open-agents/GATEWAY.md).
+The thin package contains no Gateway runtime or operator assignment. The optional
+`installed-clients.mjs --native-gateway` qualification installs an actual local
+tarball into a separate project, forwards real captures, and checks an exact
+historical duplicate through the installed Python client without a new hold or swap.
+
 Constructor paths and timeouts are trusted operator configuration; never put
 them in model tool arguments. Tool arguments cannot select another actor, lane,
 policy, amount, endpoint or command. `rawUnits('1000000000000000000')` returns

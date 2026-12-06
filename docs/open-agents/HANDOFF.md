@@ -2,19 +2,29 @@
 
 ## Compatibility boundary
 
-The interoperability branch extends public main
-`a6183dd896b7eca25a5e6b21909c95efb169f3fc`. Main and both accepted/deployed release
-refs still pointed to that source at the pre-publication recheck. No public
-parallel operator-experience branch or open PR was visible. Compatibility with
-an inaccessible candidate is therefore a pending review, not an asserted pass.
+The original F7 interoperability branch extended public main
+`a6183dd896b7eca25a5e6b21909c95efb169f3fc`. Its retained acceptance record left
+cross-workstream compatibility unresolved at that checkpoint. That historical
+record remains unchanged.
 
-The existing seven-tool request/response contract and F1/F2/F3 implementation
-remain unchanged. The additions occupy `integrations/mcp/`, `sdks/`,
-`examples/hummingbot/`, `examples/condor/`, `scripts/open-agents/`,
-`docs/open-agents/`, new strict response/schema files, focused tests and a separate
-CI workflow. Root navigation and npm command aliases are additive. No existing
-application view, browser asset, financial engine, Circuit implementation or
-release automation is modified.
+For this iteration, the existing repository and current Control Tower are the
+owner-confirmed integration baseline; there is no separate F6 candidate to wait
+for. OA-01/OA-20 depend on the actual combined source and applicable financial,
+operator, browser and release regressions. A lack of merge conflicts alone does
+not establish compatibility.
+
+The original F7 implementation preserved the existing seven-tool contract.
+F7.1 adds the explicit `NATIVE_GATEWAY_V1` proposal variant while preserving
+existing request shapes. The same F1 interpreter, F2 registry and F3 coordinator
+remain the financial authority. See [the Gateway guide](GATEWAY.md) for the exact
+import boundary and source-bound qualification.
+
+The native Developers entry adds path selection, the seven-capability reference,
+canonical schemas and retained actual responses. Local operation views expose
+recorded Gateway preparation provenance without treating a producer identifier
+or hash as authentication. The static release allowlist includes the reviewed
+developer assets; deployment and release promotion are separate actions. The
+existing Circuit surface and transaction inspector remain available.
 
 Before a cross-workstream merge, compare the actual candidate trees. Reuse any
 already implemented transport rather than retaining two versions. Confirm:
@@ -35,7 +45,11 @@ product deployment remain separate review decisions. The new workflow is a local
 qualification job and has read-only repository permissions; it has no deployment
 step. This work does not provide a hosted or remote financial coordinator.
 
-## Concise developer demonstration
+## Original F7 adoption demonstration
+
+These quantities describe the original source-bound F7 run. For the new native
+path and the concise 20–30 second product segment plus separate 60–90 second
+developer walkthrough, use [the recording storyboard](DEMO.md).
 
 Run the complete command sequence in [the developer guide](README.md). Use its
 actual generated files for the following narrative; do not reconstruct numbers
@@ -63,14 +77,14 @@ history.
 The upstream Hummingbot class retains its trigger, scheduling and error/retry
 logic. Its local runtime/connector ports are adapted, and it does not report a
 fake completed order. Condor contributes an actual deterministic routine and
-journal; no model-driven turn is established. Native Gateway preparation remains
-unsupported. A reservation is cooperative advice, never signing permission or
+journal; no model-driven turn is established by this older run. Native Gateway
+preparation was not exercised in it. A reservation is cooperative advice, never signing permission or
 an onchain spending restriction.
 
 ## Next small integration
 
 The ranked [roadmap](ROADMAP.md) recommends one-period Uniswap AI DCA composition
-through the same assigned-operation surface. A native Hummingbot/Gateway action
-envelope is the next deeper execution seam. Each adoption should establish its
+through the same assigned-operation surface. The native Hummingbot/Gateway action
+envelope is now a separate scoped path described in the Gateway guide. Each additional adoption should establish its
 own decision event, immutable action, genuine account/pool identity and feedback
 consumption before claiming shared-capital or outcome-bound support.

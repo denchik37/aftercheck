@@ -2,6 +2,14 @@
 
 Reviewed source: `7f3415a8bf212e90cedc4dca38956ae4ff65a669` (clean checkout at review), 6 December 2026.
 
+**Historical scope:** the original 45-category map and its CI correction below
+describe F7 at that source. Their statements that native Gateway ingestion was
+unsupported and that the F6 candidate was unavailable remain historical facts.
+The [F7.1 addendum](#f71-native-preparation-and-runtime-addendum) records the
+subsequent native import, runtime and compatibility work. Do not apply a
+historical interface limitation to the new negotiated native variant, or use a
+new development result to rewrite the old acceptance record.
+
 This is a read-only source-to-test mapping of the 45 requested categories. It identifies executable assertions and their actual evidence scope. It is not a new test execution report, an audit, or an assertion that every category was exercised against a live upstream framework. The clean qualification and CI records for this commit determine executed status. No repository code, financial engine, tests, or fixtures were changed for this review.
 
 ## Scope labels
@@ -69,7 +77,7 @@ The upstream Hummingbot strategy component and Condor deterministic routine have
 | --- | --- | --- | --- |
 | Invalid JSON and duplicate keys | `integrations/mcp/test/transport.test.mjs` — “strict MCP framing rejects ambiguous, invalid, oversized and lossy messages”; MCP “raw duplicate-key and oversized MCP frames cannot mutate the canonical lane”; `test/open-agent-client.test.mjs` — “OA-06 Python binding validates actual v1 contract, exact quantities and unavailable configuration” | New client / synthetic parser cases include malformed JSON, duplicate keys, invalid UTF-8, unsafe integers and NaN. New adapter / actual sends raw duplicate-key frames to the actual MCP server and checks no lane mutation. | No financial interpretation is inferred from a framing-unit fixture. |
 | Oversized payloads | Same MCP framing and actual raw-frame tests; `test/open-agent-client.test.mjs` — “OA-18 SDK process boundary sanitizes failures, bounds output/time and preserves mutation uncertainty”; inherited CLI “AS-09/16: strict CLI rejects arbitrary fields, imported commands, malformed JSON, oversized and invalid UTF-8 input” | Actual CLI rejects an 8,193-byte request; actual MCP rejects a 16,385-byte frame without mutation. Synthetic SDK fixture exceeds the 8 MB response bound and preserves mutation uncertainty. | These are bounded local protocol/process limits, not network denial-of-service qualification. |
-| Unexpected tool arguments | `test/open-agent-client.test.mjs` — “OA-03 canonical schema retains exactly seven v1 tool argument sets”; `integrations/mcp/test/transport.test.mjs` — “shared seven-tool discovery excludes actor, account, credentials, calldata and paths”; actual MCP “invalid tool arguments cannot change identity, lane, policy or execution authority” | New client / synthetic verifies exact required sets and rejects additional fields. New adapter / actual rejects identity, calldata, policy, path and execution additions without changing the lane. | Read tools accept no arguments; mutations accept only idempotency/current references and, for preparation, the reviewed preparation mode. |
+| Unexpected tool arguments | `test/open-agent-client.test.mjs` — “OA-03 canonical schema retains exactly seven v1 tool argument sets”; `integrations/mcp/test/transport.test.mjs` — “shared seven-tool discovery preserves legacy calls and rejects unscoped top-level authority arguments”; actual MCP “invalid tool arguments cannot change identity, lane, policy or execution authority” | New client / synthetic verifies exact required sets and rejects additional fields. New adapter / actual rejects unscoped top-level identity, calldata, policy, path and execution additions without changing the lane. | Read tools accept no arguments. Mutations use idempotency/current references; native proposal mode additionally carries the bounded exact-action envelope and independently validates its context. |
 | Malformed schemas | `test/open-agent-client.test.mjs` — “OA-18 strict response boundary rejects duplicate, imprecise, wrong identity and favorable malformed envelopes”; `test/open-agent-security.test.mjs` — “OA-18 partial identity and conflicting historical environment cannot cross the response boundary”; `test/outcome-contracts.test.mjs` — “Strict JSON rejects duplicate escaped keys, unsafe integer amounts and unknown schemas” | New client / synthetic rejects wrong interface versions, incomplete identities, malformed historical envelopes, null current data and imprecise metadata. Inherited financial / synthetic rejects unknown record schemas/fields. | No caller-supplied alternative schema can broaden the canonical interface. |
 | Unauthorized configuration access | Inherited actual CLI “AS-16: unsafe paths, symlinked and hardlinked credentials, and readable binding files fail closed”; actual MCP “invalid tool arguments cannot change identity, lane, policy or execution authority”; new SDK “OA-06 Python binding validates actual v1 contract, exact quantities and unavailable configuration” | Actual adapter checks private-file modes, symlinks/hardlinks, invalid bindings and missing configuration. Model/tool arguments cannot choose a configuration file. | This is trusted startup plus local private-file enforcement, not hostile same-user filesystem isolation. |
 | Credential disclosure through logs/errors | Inherited actual CLI “AS-02/03/15: discover authoritative mandate and capacity without leaking credentials” and “AS-04/05/06/12: genuine quote protection gap is denied with exact independent quantities and isolated evidence”; MCP unit “protocol errors retain standard code without echoing attacker-controlled text”; new SDK “OA-18 SDK process boundary sanitizes failures, bounds output/time and preserves mutation uncertainty” | Actual CLI compares responses against real disposable credential tokens/private paths. Synthetic protocol/CLI sentinels verify errors and SDK object serialization do not echo private text or raw stderr. | This is targeted error/export coverage; publication scanning is a separate gate. |
@@ -102,3 +110,110 @@ The initial root-only Verify run at this source failed two new client tests beca
 ## Review result
 
 All 45 requested categories have been mapped to concrete existing tests or qualification assertions. The financial categories reuse the existing F1/F2/F3 authority. The relevant fixed-profile identity and lane invariants are covered without pretending that unsupported native symbol/allocation import exists. The limitations above are scope boundaries, not claims of new production protection or adversarial multi-tenant isolation.
+
+## F7.1 native preparation and runtime addendum
+
+Recorded 6 December 2026 against the F7.1 working tree based on original F7 head
+`7332e9b21cbcf1db0cf9719f44d77e02026acad4`. This is an additive source-to-assertion
+review, not a declaration that all new assertions passed on a clean final
+commit. The final source manifest, qualification outputs and CI in
+[ACCEPTANCE.md](ACCEPTANCE.md) determine that status. The new
+[Condor component evidence](evidence/f71-condor/manifest.json) explicitly records
+its development scope and original bytes; the
+[Gateway development record](../../integrations/gateway/development.json)
+separates native preparation, cached execution and retained failures.
+
+### Additional scope labels
+
+- **Native preparation / actual:** pinned Gateway preparation/cache components
+  run against a fresh disposable local EVM. Original native action bytes and
+  read observations are retained. The local deployment/runtime adaptation is
+  declared; a full HTTP Gateway server is not implied.
+- **Native import / actual:** the complete native capture crosses the real
+  CLI, Python, TypeScript or MCP boundary and is independently assessed by the
+  existing financial authority.
+- **Native import / mutated capture:** an actual capture is changed and
+  rehashed for an adversarial test. The changed input is synthetic and is never
+  described as native Gateway output. The importer/process/store are actual.
+- **Native attachment / synthetic:** a unit fixture exercises strict parsing,
+  core interpretation, lineage or replay without native acquisition or a fresh
+  financial transaction.
+- **Native cached execution / actual adapted component:** retained Gateway
+  `executeQuote` and confirmation helpers run with fixed local ports and the
+  declared Permit2 address patch. A separate executor holds signing/broadcast
+  authority; the original cache and action bytes remain unchanged.
+- **Condor continuation / actual component:** the pinned native `RoutineStore`
+  and `JournalManager` execute the reviewed cooperation routine in real
+  invocations. Model inference and native trading tools are not implied.
+
+### New boundary and lifecycle assertions
+
+| Boundary or claim | Executable source and assertions | Evidence scope and limit |
+| --- | --- | --- |
+| Preserved seven-tool interface and negotiated extension | `test/native-gateway.test.mjs`: “OA-03 native proposal is additive, bounded, and generated from the runtime envelope schema”; existing schema/SDK parity assertions. `src/agent-tools/contract.mjs`, `gateway-schema.mjs` and `schemas.json` preserve legacy request forms and add the `NATIVE_GATEWAY_V1` envelope variant. | Native attachment / synthetic plus actual transport rows below. Capability advertisement is not admission. No new signing, registration, handoff or settlement tool exists. |
+| Complete envelope and closed authority fields | Native unit cases reject missing transaction/fields, quote-only input, unexpected keys, credential/authority injections and unsupported source claims. `gateway-checks.mjs::nativeConformance` includes `QUOTE_ONLY`, `SELF_DECLARED_PROFILE`, `CLAIMED_DEBIT`, `INSTRUCTION_INJECTION`, `ENDPOINT_INJECTION` and `OPERATION_SELECTION`. | Unit fixtures plus native import / mutated capture. The assigned actor, operation, lane and owner policy remain bound by trusted startup configuration. Producer source text and hashes are not authentication. |
+| Exact integer and token metadata handling | Native unit case “OA-18 exact integers reject floating values, loss of precision, overflow and metadata aliases”; live `WRONG_DECIMALS`, `FLOATING_AMOUNT`, `OVERFLOW` and `WRONG_TOKEN` cases. The importer independently reads token/pool metadata. | Native attachment / synthetic and native import / mutated capture. The admitted profile is the configured 18-decimal pair, not a general symbol resolver or arbitrary-decimal adapter. |
+| Assignment, account and environment binding | Native unit cases rehash changed operation/policy/intent, account and local instance. Live cases include `WRONG_SENDER`, `WRONG_CHAIN`, `OTHER_INSTANCE`, `OTHER_GENESIS`, `WRONG_ROUTER`, `WRONG_POOL` and `OPERATION_SELECTION`. The common journal independently rejects a conflicting native environment. | Native attachment / synthetic and native import / mutated capture. Same symbols or source pins cannot override contract/account/environment identity. No cross-network broadcast is needed to test rejection. |
+| Complete executable command semantics | Native unit case “OA-18 unsupported command, recipient and payer cannot inherit a native preparation claim” covers selector, appended bytes, recipient, allow-revert flag and payer. Live cases include `VALUE`, `SELECTOR` and `EXTRA_COMMAND_BYTES`. Existing decoder/profile tests remain the semantic authority. | Mutated command inputs, including mutations of a genuine native capture. The one admitted V3 exact-input action does not qualify every router command, multicall, Permit2 mode or SDK deployment version. |
+| Independent quote output and block freshness | The importer checks native quote output against the existing exact local Quoter observation and validates canonical block/time context. Live `FORGED_OUTPUT`, `BLOCK_CONFLICT` and `STALE_CAPTURE` cases; native unit rehash cases change deadline, pool, fee, block, amount and acquired-time relationships. | Native import / mutated capture plus synthetic correspondence fixtures. Missing, stale or conflicting data fails closed; a producer digest cannot turn it into PASS. The positive case retains actual native acquisition separately from its independent read. |
+| Capture identity and digest reuse | `nativeConformance` requires `AGENT_GATEWAY_CAPTURE_REUSED` for a fresh-key reuse, `AGENT_GATEWAY_CAPTURE_CONFLICT` for changed content under the same capture identity and `AGENT_GATEWAY_DIGEST_MISMATCH` for a corrupt digest. | Actual importer over real stored prior captures. A completed request duplicate is historical; a fresh key does not refresh the capture or establish current permission. |
+| Four transports, one mutation authority | `nativeConformance` acquires and imports a fresh native action through each CLI/Python/TypeScript/MCP path, requires current committed preparation and common preflight, then duplicates the original request through all four and compares the exact historical response. Changed payload under its original key conflicts. | Native preparation / actual and native import / actual. Requests share the canonical runtime; no SDK or provider constructs its own financial verdict. Fresh preparations are separate captures, not invented parity results. |
+| Rejection has no hidden financial mutation | Each of the 22 live rehashed mutation cases runs before any hold and asserts `REJECTED`, `executionAuthorized: false`, unchanged lane revision, unchanged operation records/journals and unchanged reservations. Stale revision separately requires `UNAVAILABLE` / `STALE_LANE_REVISION`. | Native import / mutated capture over a real local store. This avoids mistaking an outstanding-hold guard for proof that each new input boundary was validated. These are source assertions until the corresponding final execution record is attached. |
+| Native import cancellation and hard process loss | `gateway-checks.mjs::nativeUncertainty` blocks a real upstream read after STARTED. MCP cancellation leaves a completed mutation recoverable as historical; actual SIGKILL preserves STARTED uncertainty, unchanged operation head and no automatic reacquisition. Final outstanding capital remains zero. | Actual MCP/process/store experiment with a transparent local delayed-RPC port. It proves import response-loss behavior, not native transaction-broadcast crash recovery or a killed Condor model turn. |
+| Native protection-gap feedback and unchanged owner policy | `gateway-harness.mjs::adoption` consumes two genuine native captures in the real strategy integration: the first protection gap causes a wait; a fresh native preparation satisfies the unchanged owner floor. Native unit replay case “OA-13 protection gap remains DENY after producer hashes and favorable report claims are recomputed” rejects favorable tampering. | Native preparation/import / actual plus synthetic false-PASS mutation. The fresh action is newly produced by Gateway; the earlier bytes and policy are not silently rewritten. |
+| Shared capital, handoff and canonical settlement | `gateway-harness.mjs` checks native-prepared participation in the shared-lane race, exact accepted/refused quantities, separate handoff/execution, independent observation and snapshot closure. Actual Condor follow-up reads observe held, awaiting-snapshot and closed states. | Actual controlled local financial lifecycle. The receipt and observed PASS retain exposure until canonical reconciliation; competing holds and available capacity use the existing F3 engine. No new balance ledger is introduced. |
+| Optional adapted native cached execution | `gateway-cached-qualification.mjs` retains the same native cache through MCP import, reservation and handoff, executes original `executeQuote` through `cached-executor.mjs`, requires one exact dispatch and successful independent outcome/snapshot, preserves Tide's 200,000 TEST-IN hold and runs both offline replays. | Native cached execution / actual adapted component in a separate scenario. A development success is recorded; final clean-source acceptance must bind its original package. The Permit2 address patch and source hashes are explicit. No full HTTP server or public funded wallet is qualified. |
+| Native dispatch authority and uncertainty boundary | `tower-executor.mjs::executeTowerOperation` requires active handoff, current common preflight, exact chain/account/target/value/data and an exclusive potential-submission marker. Both marker and returned-hash files use file and directory sync. `sendExact` permits one submission and persists the reference before native confirmation. `gateway-executor-boundaries.mjs` rejects 12 dispatch attempts, injects a component exception after one real send, then requires a genuinely fresh executor CLI process to recover the same hash/attempt/held preparation without increasing the nonce. | Reviewed execution-only source and actual separate controlled boundary scenario. Initial and recovery process IDs are retained. The failure is deliberately injected, not an upstream defect or native OS-process kill. Known-hash recovery is covered; native pending, unknown submission after hard kill, replacement and actual power-loss fault injection remain separate limits. |
+| Offline replay and false favorable reports | Native unit tests retain the attachment in the common quote record and reject fully rehashed favorable report tampering. Both main Gateway and cached-execution harnesses export the original F1/F3 formats and invoke existing replay in network-denied processes. | Synthetic native fixture and actual controlled package replay. Producer provenance is retained and independently interpreted; it is not replay-time trust in a live provider. Replay does not recreate reservations or require Gateway/Condor. |
+| Condor capability negotiation and state-aware continuation | `examples/condor/test_condor.py` adds exact extension negotiation, no release from awaiting-snapshot/PASS and read-only resume with consistent revisions/heads. `examples/condor/lifecycle.mjs` executes five native routine invocations and four zero-mutation resumes with the same journal; integrated Gateway follow-up has its own source-bound evidence. | Condor continuation / actual component plus parser/decision fixtures. The separate one-participant regression and combined Gateway scenario retain distinct environments and evidence; neither is an LLM turn. |
+
+### Review findings and compatibility decision
+
+The review identified one legacy compatibility regression during development:
+an unconditional object requirement in native environment validation would have
+rejected a legacy local quote response such as JSON `null` before the existing
+unsupported-quote diagnostic could be retained. Native attachment validation is
+now selected only for an object with the exact native schema, leaving legacy
+non-object handling to the original quote path. `test/native-gateway.test.mjs`
+now checks `null`, arrays, booleans, numbers and strings through quote recording,
+the common journal and offline package replay: the original malformed-quote
+diagnostic and raw response survive, with no ALLOW or PASS. The importer capture
+history now uses the same API-JSON parser and an object guard, so legacy null or
+decimal diagnostics cannot prevent a fresh native replacement; native capture
+reuse/conflict still reject. Invalid JSON remains rejected by the existing
+record/privacy validation. The final root regression run
+must cover the actual changed common quote/journal implementation; reviewing the
+new importer in isolation is insufficient.
+
+For F7.1 the owner identified the repository and existing Control Tower as the
+compatibility candidate. The baseline decision on 6 December 2026 uses main
+`a6183dd896b7eca25a5e6b21909c95efb169f3fc` and actual repository ancestry,
+operator/browser/financial behavior. The historical F7 unavailable-F6 record
+above remains unchanged; a hypothetical unpublished implementation is not a new
+blocker. Compatibility is still an evidence gate, to be established by the
+actual baseline comparison and regressions rather than inferred from the
+storyboard or new native financial tests.
+
+### Current claim limits
+
+The native envelope, actual component import and adapted cached-execution
+development result address the stated local preparation/action boundary. They
+do not establish a general symbol/allocation importer, full Gateway HTTP
+operation, other chains/routes/tokens, tenant isolation, public-chain finality,
+induced reorg behavior, real-wallet safety or a production recovery service.
+Actual power-loss fault injection, native unknown-submission recovery after hard
+kill and pending/replacement broadcast recovery need their own qualification.
+The separate known-hash component-failure scenario and fresh-process recovery
+must not be broadened into those claims.
+
+The actual supported Condor ACP/Codex startup attempt failed with a read-only
+runtime-state error before a model turn or financial tool event. The retained
+[startup evidence](evidence/f71-condor/model-startup.json) is a blocker record,
+not an OA-16 pass. Model-selected tool calls, consumption of a real denial,
+model journal events and prompt-injection behavior remain unqualified. The
+deterministic continuation result cannot substitute for them.
+
+Final clean-source qualification, executed CI, publication review and the
+repository compatibility results must be recorded before reporting the F7.1
+candidate as accepted. This addendum supplies the review map and known limits;
+it does not manufacture those remaining results.

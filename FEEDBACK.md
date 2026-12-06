@@ -2,6 +2,34 @@
 
 Prepared 5 November 2026 from Aftercheck's implementation work. **Submission update (7 November 2026 IST):** The owner submitted the Uniswap Developer Feedback Form and supplied its on-screen success confirmation, “Thanks for sharing your feedback.” No response ID was supplied. This records the form submission, not sponsor qualification.
 
+## Native preparation composition follow-up — 6 December 2026
+
+The subsequent [F7.1 integration](docs/open-agents/GATEWAY.md) exercised pinned
+Gateway route construction and Universal Router SDK 5.10.0 against Aftercheck's
+existing disposable local V3 profile. The native SDK returned complete unsigned
+method parameters, while the actual transaction decoder and independent local
+Quoter remained the basis for financial assessment. A 300 bps native preparation
+had protection below the unchanged owner floor; a fresh 50 bps preparation
+resolved that gap. This is controlled local integration evidence, not a new
+Trading API request, public-chain transaction or feedback-form submission.
+
+The pinned SDK exposes a 2.1.1 command-version option, while the existing tested
+deployment is Universal Router 2.1.2. The integration therefore records an
+explicit local deployment mapping and qualifies only the compatible supported
+single-hop exact-input layout through actual execution and offline replay. It
+does not infer general compatibility from a version string. A discoverable
+matrix connecting SDK command encodings, router bytecode revisions and complete
+unsigned transaction fields would make this boundary easier for integrators to
+review.
+
+Preserving raw integer quote amounts and complete method parameters separately
+from floating-point display estimates also made the financial comparison
+reproducible. An integration can retain its strategy and transaction constructor
+while consuming external policy and shared-capital decisions, provided it keeps
+the exact assessed action through handoff and observes settlement independently.
+These are implementation observations and composition suggestions; no upstream
+defect, endorsement or new external submission is claimed.
+
 ## Agent Skill ecosystem review — 5 December 2026
 
 This section records a focused review of official public skills and documentation

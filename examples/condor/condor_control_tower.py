@@ -117,10 +117,62 @@ def financial_action(response):
     return "WAIT_FOR_OPERATOR_REVIEW"
 
 
-async def run_workflow(client: ScopedMcp, prefix: str, journal):
+def negotiate_capabilities(response):
+    """Record advertised syntax. Capability advertising is not financial approval."""
+    data = response.get("data") or {}
+    advertised_tools = data.get("tools")
+    if advertised_tools is not None and (not isinstance(advertised_tools, list) or
+                                         len(advertised_tools) != len(TOOLS) or set(advertised_tools) != TOOLS):
+        raise ValueError("CONDOR_CAPABILITY_TOOL_SCOPE")
+    extensions = data.get("extensions") or {}
+    if not isinstance(extensions, dict):
+        raise ValueError("CONDOR_CAPABILITY_EXTENSION")
+    native = extensions.get("nativeGatewayPreparation")
+    if native is None or isinstance(native, dict) and native.get("supported") is False:
+        support = "NOT_ADVERTISED"
+    elif isinstance(native, dict) and native.get("supported") is True and \
+            native.get("argument") == "preparation" and native.get("value") == "NATIVE_GATEWAY_V1" and \
+            native.get("envelopeSchema") == "aftercheck.gateway-preparation.v1" and \
+            native.get("provenance") == "PRODUCER_CLAIM_INDEPENDENTLY_ASSESSED":
+        support = "ADVERTISED_V1_INDEPENDENT_ASSESSMENT_REQUIRED"
+    else:
+        raise ValueError("CONDOR_CAPABILITY_EXTENSION")
+    return {"interfaceVersion": "1", "nativeGatewayPreparation": support,
+            "capabilityIsFinancialAdmission": False}
+
+
+def observed_lifecycle(response):
+    """Choose cooperative waiting from canonical lifecycle labels, without accounting."""
+    if response.get("status") != "CURRENT":
+        return "WAIT_FOR_CURRENT_STATUS"
+    data = response.get("data") or {}
+    reservations = data.get("reservations")
+    if not isinstance(reservations, list):
+        return "WAIT_FOR_OPERATOR_REVIEW"
+    allowed = {"HELD_UNHANDED", "HANDOFF_STARTED", "SUBMISSION_UNCERTAIN", "PENDING",
+               "SETTLED_AWAITING_SNAPSHOT", "CLOSED_SETTLED", "CLOSED_UNUSED", "DISPUTED"}
+    if any(not isinstance(row, dict) or row.get("state") not in allowed for row in reservations):
+        return "WAIT_FOR_OPERATOR_REVIEW"
+    states = {row["state"] for row in reservations}
+    if "DISPUTED" in states:
+        return "WAIT_FOR_OPERATOR_REVIEW"
+    if states & {"HANDOFF_STARTED", "SUBMISSION_UNCERTAIN", "PENDING"}:
+        return "WAIT_FOR_EXECUTION_OBSERVATION"
+    if "SETTLED_AWAITING_SNAPSHOT" in states:
+        return "WAIT_FOR_CANONICAL_SNAPSHOT"
+    if "HELD_UNHANDED" in states:
+        return "WAIT_FOR_OPERATOR_HANDOFF"
+    if states and states <= {"CLOSED_SETTLED", "CLOSED_UNUSED"}:
+        return "OBSERVED_SETTLEMENT_CLOSED" if "CLOSED_SETTLED" in states else "OBSERVED_UNUSED_CLOSED"
+    return "WAIT_FOR_OPERATOR_REVIEW"
+
+
+async def run_workflow(client: ScopedMcp, prefix: str, journal, *, resume=False):
     decisions = []
     policy_digest = None
     owner_minimum = None
+    negotiation = None
+    observation = None
 
     def record(action, response):
         reason = response.get("reasonCode") or (response.get("data") or {}).get("result", {}).get("reasonCode")
@@ -139,11 +191,14 @@ async def run_workflow(client: ScopedMcp, prefix: str, journal):
         return {"status": "RESERVED" if action == "AWAIT_SEPARATE_OPERATOR_HANDOFF" else "WAITING",
                 "action": action, "decisions": decisions, "policyDigest": policy_digest,
                 "ownerMinimumRaw": owner_minimum, "executionAuthorized": False,
-                "externalExecutionRequested": False, "transcript": client.transcript}
+                "externalExecutionRequested": False, "transcript": client.transcript,
+                "capabilityNegotiation": negotiation, "lifecycleObservation": observation,
+                "mode": "READ_ONLY_RESUME" if resume else "COOPERATE"}
 
     capabilities = await client.call("get_capabilities")
     if capabilities["status"] != "CURRENT":
         return finish("WAIT_FOR_CURRENT_STATUS", capabilities)
+    negotiation = negotiate_capabilities(capabilities)
     mandate = await client.call("get_mandate")
     if mandate["status"] != "CURRENT":
         return finish("WAIT_FOR_CURRENT_STATUS", mandate)
@@ -157,6 +212,26 @@ async def run_workflow(client: ScopedMcp, prefix: str, journal):
     status = await client.call("get_operation_status")
     if status["status"] != "CURRENT":
         return finish("WAIT_FOR_CURRENT_STATUS", status)
+    status_data = status.get("data") or {}
+    # A new invocation must follow the existing commitment/attempt. An uncertain
+    # prior call, receipt or elapsed TTL never creates permission to re-prepare.
+    if resume or status_data.get("reservations") or status_data.get("attempt"):
+        evidence = await client.call("get_evidence")
+        if evidence["status"] != "CURRENT":
+            return finish("WAIT_FOR_CURRENT_STATUS", evidence)
+        if any(value["laneRevision"] != status["laneRevision"] for value in (capacity, evidence)) or \
+                evidence["journalHead"] != status["journalHead"]:
+            return finish("WAIT_FOR_CURRENT_STATUS", evidence)
+        feedback = status_data.get("feedback") or {}
+        references = feedback.get("references") or {}
+        minimum = ((feedback.get("comparison") or {}).get("ownerMinimum") or {}).get("amountRaw")
+        if references.get("policyDigest") != policy_digest or minimum != owner_minimum:
+            raise ValueError("CONDOR_POLICY_CHANGED")
+        observation = {"reservations": status_data.get("reservations"), "attempt": status_data.get("attempt"),
+                       "references": references, "currentAssessment": feedback.get("assessment"),
+                       "capital": capacity.get("data"), "evidenceCurrentCapacityEstablished": False,
+                       "evidenceHistoricalOnly": evidence["data"].get("historicalOnly") is True}
+        return finish(observed_lifecycle(status), status)
 
     def args(response, suffix, preparation=None):
         value = {"idempotencyKey": prefix + suffix, "expectedLaneRevision": response["laneRevision"],
@@ -200,7 +275,7 @@ async def run_workflow(client: ScopedMcp, prefix: str, journal):
     return finish(financial_action(reserved), reserved)
 
 
-async def cooperate(prefix: str):
+async def cooperate(prefix: str, *, resume=False):
     from condor.agents.journal import JournalManager
     from condor.paths import local_agents_root
     from routines.base import RoutineResult
@@ -220,6 +295,7 @@ async def cooperate(prefix: str):
                                   env=env, cwd=str(root))
     session_dir = local_agents_root() / "control_tower" / "loops" / "cooperate" / "sessions" / prefix
     journal = JournalManager("control_tower.cooperate_1", session_dir=session_dir)
+    previous_ticks = journal.tick_count
     # MCP stderr is not promoted into evidence: upstream process diagnostics can
     # contain private paths. Only canonical sanitized financial responses leave.
     with open(os.devnull, "w") as errors:
@@ -231,9 +307,11 @@ async def cooperate(prefix: str):
                     if len(discovered.tools) != len(TOOLS) or {tool.name for tool in discovered.tools} != TOOLS:
                         raise ValueError("CONDOR_TOOL_DISCOVERY_SCOPE")
                     client = ScopedMcp(session)
-                    result = await asyncio.wait_for(run_workflow(client, prefix, journal), timeout=300)
+                    result = await asyncio.wait_for(run_workflow(client, prefix, journal, resume=resume), timeout=300)
                     result["protocolVersion"] = initialized.protocol_version
                     result["discoveredTools"] = sorted(tool.name for tool in discovered.tools)
+                    result["journalTickCountBefore"] = previous_ticks
+                    result["journalTickCountAfter"] = journal.tick_count
         except (Exception, asyncio.CancelledError):
             journal.append_error("CONDOR_TRANSPORT_UNAVAILABLE; mutation may have committed; inspect current status; no automatic retry")
             journal.record_tick("WAIT_UNCERTAIN_MUTATION", actions=0)

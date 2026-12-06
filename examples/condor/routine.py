@@ -16,7 +16,8 @@ class Config(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     prefix: str = Field(default="condor", min_length=1, max_length=40,
                         pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
+    resume: bool = False
 
 
 async def run(config: Config, context):
-    return await cooperate(config.prefix)
+    return await cooperate(config.prefix, resume=config.resume)

@@ -10,3 +10,5 @@
 .skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap}.obligation-amount small,.agent-amount small,.metric-unit{white-space:nowrap}@media(max-width:520px){.main-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:4px}.nav-item{min-width:0;padding:9px 5px}.notice .button{white-space:normal}.obligation-amount{min-width:85px}.obligation-amount small{display:block;margin-left:0;margin-top:3px}}
 
 @media(max-width:520px){.four-values{grid-template-columns:1fr}.comparison-value .fraction{display:inline-block;white-space:nowrap}}
+
+a.nav-item{text-decoration:none}

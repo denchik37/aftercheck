@@ -15,6 +15,9 @@ export const runtimeSources=Object.freeze([
   'src/circuit/postgres-ledger.ts','src/circuit/ledger-transfer.ts',
   'src/circuit-contracts.ts','src/circuit-package.ts','src/json-codec.ts',
   'src/outcome-contracts.ts','src/outcome-router.ts','src/values.ts',
+  // Pure offline native-envelope validation shared by outcome contracts. No
+  // Gateway runtime, signer, agent transport or optional dependency is included.
+  'src/gateway-preparation.ts','src/outcome-api-json.ts',
 ]);
 const fixedBrowser=Object.freeze([
   'web/circuit.html','web/circuit-panel.js','web/circuit-panel.css','web/circuit-replay-worker.js',

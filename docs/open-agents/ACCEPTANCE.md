@@ -1,143 +1,126 @@
-# F7 acceptance — open financial coordination
+# F7.1 acceptance — native Gateway financial coordination
 
-**Verdict:** the local assigned-operation adoption profile is usable by an independent developer. JSON CLI, MCP, Python and TypeScript reach one financial authority. A preserved upstream Hummingbot strategy consumes meaningful feedback; an actual Condor deterministic routine cooperates through MCP. Native Gateway exact-action ingestion, a model-driven Condor turn and compatibility with an inaccessible private F6 candidate are not accepted.
+**Current verdict: implemented and exercised in development; final clean-source
+qualification, required CI and publication review are pending.** Native Gateway
+exact-action import, compiled native Hummingbot participation, actual Condor
+routine continuation, separate adapted cached execution and known-hash recovery
+have development evidence. OA-16 remains blocked before a genuine Condor model
+turn. No F7.1 deployment or final acceptance is claimed here.
 
-This is controlled Linux/Node 24/Python 3.12 engineering qualification with disposable test assets. It is not a public-chain, production, remote-tenancy, endorsement or audit claim. Signing, approvals, broadcast and recovery stay external.
+The [F7.1 delivery report](F71_DELIVERY.md) contains the current 22-row OA matrix,
+source/status distinctions, execution scopes, reviewed budget decisions and
+merge criteria. The [native Gateway guide](GATEWAY.md) provides the executable
+integration path. The [security coverage addendum](SECURITY_COVERAGE.md#f71-native-preparation-and-runtime-addendum)
+maps its actual, synthetic and inherited assertions.
 
-## Source and delivery
+## Current baseline and qualification scope
 
-| Record | Exact identity |
+| Record | Current meaning |
 | --- | --- |
-| Baseline main and retained release refs | `a6183dd896b7eca25a5e6b21909c95efb169f3fc` |
-| Functional implementation and retained clean evidence | `7f3415a8bf212e90cedc4dca38956ae4ff65a669` |
-| Functional tree | `84c2cfbe2ae94abdbd44182ed6ddb679689dff0c` |
-| Test-only root-verification correction | `992d9d41d47a8016ddfcfaf3e95a5c26edcb6147` |
-| Corrected tree | `fefb10767fae755dd876399267320cc04c96ec45` |
-| Review branch | `feat/open-agent-interoperability` |
-| Review PR | [#58](https://github.com/denchik37/aftercheck/pull/58), deliberately unmerged |
+| Main / existing Control Tower baseline | `a6183dd896b7eca25a5e6b21909c95efb169f3fc` |
+| Starting F7 delivery / PR head | `7332e9b21cbcf1db0cf9719f44d77e02026acad4`, review PR [#58](https://github.com/denchik37/aftercheck/pull/58) |
+| Current F7.1 evidence | Development runs against that base plus recorded working-tree/source hashes; explicitly dirty source |
+| Final F7.1 commit/tree and CI | Pending; original F7 CI cannot substitute for them |
+| Operating profile | Cooperative local processes on Linux, Node 24 and Python 3.12; disposable chain-31337 test assets and the existing narrow supported action |
+| Deployment state | [Release policy](../../.do/release-policy.json) deliberately `enabled: false`; source merge and public delivery remain separate |
 
-The later evidence/documentation commit changes no runtime behavior. Its exact head and required checks are visible in the PR. The [source manifest](evidence/2026-12-06/source-manifest.json) binds all 65 implementation changes and the one-file test correction. Existing financial engines, CLI/runtime, UI, Circuit runtime and deployment configuration were compared byte-for-byte with the baseline and have no changes in the recorded paths. No private F6 candidate was reconstructed or modified.
+The owner identified the repository and existing Control Tower as the current
+compatibility candidate. Main is an ancestor of the starting F7 head; the
+operator UI and Windows operator-path feature commits are already ancestors of
+main. OA-01/OA-20 require the combined source's actual operator/browser/financial
+regressions. A separate inaccessible private candidate is not a current blocker.
+No unpublished implementation is inferred or reconstructed.
 
-## What the actual experiment established
+The seven financial tools retain interface version 1 and existing request forms.
+The negotiated `NATIVE_GATEWAY_V1` proposal carries a bounded untrusted complete
+unsigned action for the existing assignment. Common F1/F2/F3 validation,
+execution binding, outcome observation and atomic shared-capital settlement
+remain authoritative. Source claims and native display amounts never establish
+admission, debit or PASS. Signing, approvals and broadcast stay in the separately
+authorized executor; these tools do not gain execution authority.
 
-The ordered scenario and the simultaneous race have separate disposable EVM instances and lanes. They must not be presented as one transaction history. The primary scenario uses 18-decimal TEST-IN/TEST-OUT assets and fictional owner obligations:
+## Distinct achieved development scopes
 
-| Observation | Actual result |
-| --- | --- |
-| Initial accepted TEST-IN balance | 1,000,000 |
-| Owner reserve | 400,000 |
-| Available capacity before holds | 600,000 |
-| Total demand: Hummingbot 400,000 + Condor 350,000 + Tide 200,000 | 950,000 |
-| Owner TEST-OUT minimum / initial encoded minimum | 396,000 / 388,000 |
-| Initial protection gap | 8,000; financial denial retained |
-| Hummingbot response | Original placement-exception/retry path; fresh OWNER_FLOOR preparation without changing policy; 400,000 hold accepted |
-| Condor response | 350,000 request refused for insufficient capital; native journal records WAIT_INSUFFICIENT_CAPITAL |
-| Tide response | 200,000 accepted through TypeScript/MCP |
-| Separate actual executor debit | 400,000 TEST-IN |
-| Supported observed output | 398,784.096490231969549054 TEST-OUT |
-| Final reconciled balance / reserve / held / available | 600,000 / 400,000 / 200,000 / 0 |
+The principal scenario uses genuine Gateway-prepared bytes and actual compiled
+Hummingbot strategy/runtime components, consumes a protection-gap denial,
+re-prepares without changing owner policy, shares capacity with Condor and
+TypeScript/MCP participants, and reaches exact-byte external execution,
+independent observation and canonical snapshot settlement. Real Condor follow-up
+invocations observe held, awaiting-snapshot and closed states in the same journal.
 
-The actual local transaction is `0x4bfb01adb1a6f11bb59218642742dde2e8924c53bb17b70909b17e9be87f0994`. Its original F1 package reports `MATCH`, `SUCCEEDED`, `SUPPORTED`, complete scoped coverage and `PASS`, with `LOCAL_EVM_NO_CONSENSUS_FINALITY`. These are scoped observations, not a consensus or cryptographic state proof. Receipt-derived token quantities apply only to the pinned plain-token profile. The hold persisted through the receipt and observation, then closed only when accepted snapshot reconciliation incorporated the debit.
+A separate cached-execution scenario invokes retained Gateway `executeQuote`
+with the same in-process native quote/cache, an explicit local Permit2 address
+patch and original confirmation helpers. A further separate boundary scenario
+rejects 12 dispatch attempts around one real send, injects a component exception
+after the known hash is durably recorded, and reopens the state in a fresh
+executor CLI process without resubmitting. These are separate environments and
+transactions, not one stitched demonstration. Full HTTP Gateway, native pending
+or replacement recovery, unknown submission after hard kill and host power-loss
+fault injection remain outside the established scope.
 
-In the separate simultaneous race, Hummingbot/Python, an official MCP client and a TypeScript client started from a real process barrier. Echo and Tide obtained 550,000 total, leaving 50,000; Hummingbot received actual insufficient-capital feedback. The test does not prescribe that winner set. It asserts exact one-lane accounting, capacity bounds, unique commitments, persistence after restart and no additional effect from a cross-transport duplicate.
+The actual Condor ACP/Codex startup attempt failed with read-only runtime state
+before session/model or financial tool events despite documented writable
+SQLite/log configuration. Its [retained evidence](evidence/f71-condor/model-startup.json)
+is a blocker record. A deterministic routine, supported bridge or successful
+startup alone cannot satisfy OA-16.
 
-A no-trigger Hummingbot case also ran: its actual quote did not cross target 0.5, so it made no placement decision or hold. At target 1 the preserved upstream logic triggered. The adapter does not invent an order ID or mark the strategy executed when it has only an advisory reservation.
+## Dependency and publication review
 
-## Upstream scope and exact versions
+The optional native Hummingbot environment has 122 pinned distributions in the
+[observed inventory](../../examples/hummingbot/native-dependencies.json).
+Four lack machine-readable installed license declarations; their actual license
+files were read separately and are recorded in the
+[direct review](../../examples/hummingbot/NATIVE_DEPENDENCY_LICENSES.md): three
+MIT packages and TA-Lib under BSD-2-Clause. The original metadata unknowns remain
+unchanged. This is a scoped provenance/notice review, not a blanket compliance
+claim. The repository ships pins, inventory and integration code, not that
+Python environment, dependency wheels or compiled Hummingbot binaries.
 
-| Component | Pin | Qualified scope |
-| --- | --- | --- |
-| Hummingbot DEXTrade | v2.12.0, `1fe83f7e78c380e5a6057d7eeac1e9abeabd8578` | Entire verbatim class, source hash checked; local base/configuration/connector ports adapted |
-| Current Hummingbot review | v2.18.0, `3351adad0a09f6a57a202219d3e52fe794672421` | Source review; selected legacy script absent from inspected current tree |
-| Gateway review | 2.18.0, `72d3938bd5aee723c9ce607813f572b6444d34d9` | Source review of quote/cache/execute paths; no native Gateway transaction |
-| Condor | `2d8f563667eaa1dcadc7ed7848a29a10d095df54` | Actual RoutineStore.execute and JournalManager, ordinary content-bound consent, reviewed deterministic extension |
-| TypeScript MCP SDK | 2.4.0, `951fe5603a7ec0b2dcb6a0b95d92cd86f93ad9e5` | Actual official client/server; protocol 2026-07-28 and 2025-11-25 |
-| Python MCP | 2.2.0 | Actual Condor client, protocol 2025-11-25 |
-| Existing Universal Router | 2.1.2, `802fe4c18f47300e0f183e2a42e9146ec2ea9fc3` | Existing narrow local exact-input single-swap profile |
+A development publication rejection caused by a dependency name used as a
+sensitive JSON key was fixed at the producer by using distribution/version rows.
+The unchanged reviewer accepted a separately labeled lossless public projection;
+original development bytes/hashes were preserved. Final clean qualification must
+emit the safe schema directly and retain reviewed original financial packages,
+transcripts, source identities and failure history. See [SECURITY.md](SECURITY.md).
 
-The Hummingbot class retains its threshold, check interval, in-progress guard and original exception/retry behavior. Direct import from the pinned Hummingbot source failed because the compiled connector module was absent; the full runtime was not installed or qualified. Condor contributes eight real financial calls and its native decision journal; the financial routine itself is Aftercheck-authored. Neither result is a model-driven session.
+The [F7.1 development history](evidence/f71-development/history.json) and
+[original development records](evidence/f71-development/originals.tar.xz) retain
+the failed/partial runs, dirty-source acceptance metadata, setup failures and
+explicit projection records with their byte hashes. Related Condor and Gateway
+histories remain linked from that record. These are development evidence, not
+final acceptance. The planned final directory is
+`docs/open-agents/evidence/f71-2026-12-06/`, retaining the existing
+`aftercheck.open-agents-acceptance.v1` schema and OA-01–OA-22 IDs; its clean-source
+and CI result is still pending.
 
-Gateway's public quote response supplies an ID and estimates rather than the complete reviewed raw-unit action envelope. Its cached executeQuote path and fresh-quote executeSwap path have different semantics. This release intentionally uses the supported assigned-operation path; arbitrary external preparation remains unsupported. See [Hummingbot/Gateway feasibility](HUMMINGBOT.md) and [Condor qualification](CONDOR.md).
+## Finalization and merge
 
-## Acceptance matrix
+Use the concrete criteria in [F71_DELIVERY.md](F71_DELIVERY.md#merge-and-finalization-criteria):
+freeze and identify clean source/generated assets; run the applicable full
+verification, native/runtime/transport and independent replay gates; record
+completed required CI; review actual diffs, notices and original output; then
+update the source-bound acceptance result. The owner conditionally authorized
+merging good, complete work. OA-16 must remain explicitly blocked unless its real
+model evidence is produced; it cannot be silently counted as a pass.
 
-Each row below is expanded in the [machine-readable matrix](evidence/2026-12-06/acceptance.json) with exact source/tree, upstream pins, commands, independent expectations, observed results, evidence byte digests, CI references, failure history and limitations. Blocked or unsupported rows are not counted as passed. Existing G0–G6 and OB/CF/CR/IN/CT/Agent Skill gates remain in force.
+The delivery switch remains disabled. No public deployment, release-ref
+promotion, provider endorsement, audit or production-protection claim follows
+from a source merge or disposable local success.
 
-| Gate | Classification | Accepted scope or remaining boundary |
-| --- | --- | --- |
-| OA-01 | Blocked | Public baseline verified; private F6 comparison remains blocked. |
-| OA-02 | Verified controlled | Pinned Hummingbot/Gateway/Condor source, dependencies and notices reviewed. |
-| OA-03 | Verified controlled | Seven-tool v1 contract and shared financial engines preserved. |
-| OA-04 | Verified controlled | CLI participates in actual parity, holds and historical duplicates. |
-| OA-05 | Verified controlled | Official local MCP client/server; both supported protocol eras exercised. |
-| OA-06 | Verified controlled | Actual Python strategy participation and isolated installed-package use. |
-| OA-07 | Verified controlled | Actual TypeScript participation and bare installed-package use. |
-| OA-08 | Verified controlled | Four-transport reads, one-effect mutation/idempotency and stale rejection. |
-| OA-09 | Verified controlled | Trusted fixed assignment and same-lane identity checks; cooperative local trust. |
-| OA-10 | Verified controlled | Unchanged upstream DEXTrade class with adapted runtime/connector ports. |
-| OA-11 | Verified controlled | Protection-gap refusal/re-preparation and actual Condor wait recorded. |
-| OA-12 | Verified controlled | Three independent simultaneous processes; no oversubscription or double hold. |
-| OA-13 | Unsupported | Native Gateway exact prepared-action ingestion remains unsupported. |
-| OA-14 | Verified controlled | Existing separate executor, exact binding, observation and snapshot settlement. |
-| OA-15 | Verified against actual upstream runtime | Real upstream Condor RoutineStore and JournalManager component. |
-| OA-16 | Blocked | No Condor model turn; alternate Codex host failed before model/tool events. |
-| OA-17 | Verified controlled | Five original financial packages reproduced with kernel networking denied. |
-| OA-18 | Verified controlled | Six tamper cases; actual MCP faults; SDK/OS faults; inherited financial adversaries. |
-| OA-19 | Verified controlled | Clean source, installable clients, pinned dependencies and executable guides. |
-| OA-20 | Blocked | Public baseline preserved; inaccessible private F6 integration remains blocked. |
-| OA-21 | Verified controlled | Reviewed source, notices, distributions, original packages and CI artifact bytes. |
-| OA-22 | Verified controlled | Local fixed-operation adoption qualified; deeper capabilities remain explicit. |
+## Preserved original F7 history
 
-## Executed verification and CI
+The [original F7 acceptance document](F7_ACCEPTANCE_2026-12-06.md) is a byte-exact
+copy from `7332e9b21cbcf1db0cf9719f44d77e02026acad4`:
+SHA-256 `aa40d20381ad2639ec799bc0725f190cb7113b6b08f597b9954528e79ed4c177`.
+It preserves the former Path A scope, original unsupported Gateway decision,
+missing compiled-runtime result, former F6 blocker and original CI identities.
+Those records explain what that source established; they are not current F7.1
+support statements.
 
-The clean functional-source local `npm run verify` completed 997 tests: 996 passed, zero failed, one intentionally skipped Windows-only constructor test. All applicable Linux process cases executed. Separate checks passed: 10 actual MCP tests, 4 protocol framing tests, 8 Hummingbot strategy tests and 13 Condor interpretation tests. Installed Python `-I` and bare TypeScript package imports completed real preparation/hold/historical-duplicate calls against one local lane.
-
-Independent kernel-restricted replay reproduced all five financial packages. Six adversarial export cases rejected report tampering, fully rehashed favorable claims, conflicting chain identity and forged capital acceptance; missing execution stayed UNKNOWN, and an unknown selector stayed DENY/UNKNOWN. The [security coverage map](SECURITY_COVERAGE.md) maps 45 categories to 73 exact test titles and 26 source files, distinguishing retained actual evidence, synthetic financial mutations, actual adapter execution and OS/client fixtures.
-
-| Source | Workflow | Result |
-| --- | --- | --- |
-| Functional 7f3415a | [Open agent interoperability, push 47589615351](https://github.com/denchik37/aftercheck/actions/runs/47589615351) | Success; original 20-member artifact retained |
-| Functional 7f3415a | [Open agent interoperability, PR 47589637534](https://github.com/denchik37/aftercheck/actions/runs/47589637534) | Success |
-| Corrected 992d9d4 | [Verify, push 47590422925](https://github.com/denchik37/aftercheck/actions/runs/47590422925) | Success: test, browser and outcome-evm; delivery skipped |
-| Corrected 992d9d4 | [Open agent interoperability, push 47590422829](https://github.com/denchik37/aftercheck/actions/runs/47590422829) | Success |
-| Corrected 992d9d4 | [Open agent interoperability, PR 47590426957](https://github.com/denchik37/aftercheck/actions/runs/47590426957) | Success |
-
-These are completed source-bound runs, captured 6 December 2026. Subsequent documentation/evidence-only delivery is checked separately on the current PR head; its live check results do not replace the original run identities above.
-
-### Failure history is retained
-
-The initial full Verify runs at the functional source had 994 pass, 2 fail and 1 skip because two new tests assumed optional ethers was installed. Ordinary root verification intentionally omits the isolated EVM dependencies. The existing CLI therefore failed during static module loading before it could return canonical missing-binding JSON; both SDKs correctly returned sanitized errors.
-
-The correction changes only the test file. It first establishes that exact missing-ethers startup failure before checking SDK unavailability. With the optional runtime present, canonical REJECTED remains required. Focused tests passed both with the runtime and in an isolated checkout with no node_modules. No financial behavior, dependency requirement or error handling was weakened.
-
-Earlier parity-clock normalization, dynamic-import orchestration, MCP cancellation API and Condor reporting failures remain described with their original log/record hashes in [development history](evidence/2026-12-06/development-history.json). The bounded Codex probe failed before any model/MCP event because existing runtime state was read-only; [its sanitized record](evidence/development-codex.json) does not imply a Condor model turn. Failed and blocked runs are not relabeled successful.
-
-## Original evidence and independent reproduction
-
-Two archives preserve original capture bytes, including actual financial packages, strategy/tool transcripts and native Condor journal. They exclude bindings, credentials, private stores, executor keys, raw host logs and native runtime state. Archive container metadata is normalized where stated; retained member contents are byte-exact.
-
-| Archive | Bytes | SHA-256 |
-| --- | ---: | --- |
-| [Local original evidence](evidence/2026-12-06/local-originals.tar.xz) | 114276 | `529b9e4cb94bd7b431d2bf0255741333e2c03c7ca67938e2d9aa18d46753b537` |
-| [Independent CI original evidence](evidence/2026-12-06/ci-originals.tar.xz) | 95904 | `fb5d7f4bbf27ee911510b50ba4fd786654708638a782ddcd0d924761e73dc054` |
-
-The [local member manifest](evidence/2026-12-06/local-originals-manifest.json) and [CI member manifest](evidence/2026-12-06/ci-originals-manifest.json) bind every retained member. The local archive also includes the separate actual MCP cancellation/restart transcript and test-log digests. The original CI ZIP had SHA-256 `3736499aaa234d6486fe6aaf34f3d69ff541e89035e881471665613538e1b50e`. Its 19 content files matched the embedded publication manifest; all 20 original CI members, including that manifest, are retained and hashed by the CI member manifest.
-
-From a reviewed checkout with root dependencies installed, extract the local archive to a fresh directory, check SHA256SUMS from that directory, then run:
-
-```sh
-python3 scripts/open-agents/offline-replay.py --node "$(command -v node)"   --evidence /absolute/extracted/local-originals
-node --disable-warning=ExperimentalWarning --experimental-strip-types   scripts/open-agents/tamper.mjs /absolute/extracted/local-originals
-```
-
-Replay needs no wallet, private session, Condor checkout, MCP package or network acquisition. The summaries are rewritten in the extracted copy, so check original integrity first. It recomputes retained evaluation-time observations and creates no hold. For a fresh actual experiment, use the complete pinned command sequence in [the developer guide](README.md), including the separate MCP/EVM and minimal Condor prerequisites. The installed SDK alone does not supply the financial runtime.
-
-Upstream source and notices remain intact, including the retained Apache-2.0 Hummingbot source and the [existing compiled protocol notices](../../scripts/outcome-local-evm/THIRD_PARTY_NOTICES.md). Aftercheck's MIT license does not relicense upstream contracts. [AI assistance](../../AI_USAGE.md) and [publication/security review](SECURITY.md) are recorded separately.
-
-## Readiness and next decisions
-
-An independent developer can use the local interface now and retain its strategy decision logic. It must use a supported, operator-registered fixed action and cooperate with the separate execution boundary. Different clients share the same authoritative lane and idempotency records. Adding another compatible bot can therefore be a small adapter around the existing financial authority.
-
-Final merge requires the actual F6 candidate comparison and owner approval. Product deployment is not performed by this delivery. A native Gateway profile needs a complete immutable unsigned action envelope plus semantic and execution-binding qualification. Model-driven Condor needs a supported authorized host/model session and genuine tool-event evidence. Remote or production use needs a separately reviewed authentication/tenancy, operations/recovery and public-chain/account/action profile.
-
-The next recommended small adoption is one-period [Uniswap AI DCA composition](ROADMAP.md) through the same contract. The next deeper Hummingbot step is its native exact-action envelope. Neither is represented as already implemented.
+The original [machine acceptance matrix](evidence/2026-12-06/acceptance.json),
+[source manifest](evidence/2026-12-06/source-manifest.json),
+[local originals](evidence/2026-12-06/local-originals.tar.xz),
+[CI originals](evidence/2026-12-06/ci-originals.tar.xz) and their manifests remain
+unchanged. Original bytes, original failures and new development observations
+retain their own provenance. Future acceptance updates must add observed F7.1
+results without rewriting that history.

@@ -34,7 +34,16 @@ export function processRun(executable,args,{input='',timeout=120000,maxBytes=32_
     child.stderr.on('data',chunk=>{stderrBytes+=chunk.length;if(stderrBytes>64000)boundary.stop('OPEN_AGENTS_DIAGNOSTIC_LIMIT');});
     child.stdin.on('error',()=>{});child.stdin.end(input);
     boundary.completion.then(({code,signal,failure})=>{
-      if(failure||signal||code!==0)return reject(Object.assign(new Error(failure??'OPEN_AGENTS_PROCESS_FAILED'),{exitCode:code,stdoutBytes:size,stderrBytes}));
+      if(failure||signal||code!==0){
+        // Keep only structured public reason codes when diagnosing a canonical
+        // tool refusal. Never surface arbitrary child output or stderr here.
+        let refusal={};
+        try {const value=JSON.parse(Buffer.concat(chunks).toString('utf8'));
+          if(value.schemaVersion==='aftercheck.agent-tool-response.v1'&&value.status==='REJECTED'&&
+              /^[A-Z][A-Z0-9_]{0,127}$/.test(value.reasonCode))refusal={responseStatus:value.status,reasonCode:value.reasonCode};
+        }catch{}
+        return reject(Object.assign(new Error(failure??'OPEN_AGENTS_PROCESS_FAILED'),{exitCode:code,stdoutBytes:size,stderrBytes,...refusal}));
+      }
       try{const stdout=new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks));
         resolve_({value:JSON.parse(stdout),processId:child.pid,stderrPresent:stderrBytes>0,exitCode:code});}
       catch{reject(new Error('OPEN_AGENTS_PROCESS_JSON'));}});

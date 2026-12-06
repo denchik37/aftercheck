@@ -1,6 +1,7 @@
 import {address, chainId, hash32, positiveAmount, rawAmount, requireRecord} from './values.ts';
 import {canonicalJson, parseJson} from './json-codec.ts';
 import {OUTCOME_PROFILE, OUTCOME_ROUTER_VERSION} from './outcome-router.ts';
+import {validateGatewayQuote} from './gateway-preparation.ts';
 
 export const OUTCOME_EVALUATOR = 'aftercheck-outcomes/1.0.0';
 export const MAX_OUTCOME_BYTES = 8_000_000;
@@ -176,6 +177,7 @@ export async function parseQuoteEvidence(value: unknown, operation: Operation): 
   if (hash32(digest) !== await outcomeDigest(payload)) throw new TypeError('OUTCOME_QUOTE_DIGEST_MISMATCH');
   const quote = q as unknown as QuoteEvidence;
   checkArtifactBinding(quote, bindingSnapshot);
+  await validateGatewayQuote(quote, bindingSnapshot);
   return immutable(quote);
 }
 export function parseExecutionTransaction(value: unknown): ExecutionTransaction {

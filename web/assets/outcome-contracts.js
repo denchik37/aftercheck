@@ -2,6 +2,7 @@
 import { address, chainId, hash32, positiveAmount, rawAmount, requireRecord } from "./values.js";
 import { canonicalJson, parseJson } from "./json-codec.js";
 import { OUTCOME_PROFILE, OUTCOME_ROUTER_VERSION } from "./outcome-router.js";
+import { validateGatewayQuote } from "./gateway-preparation.js";
 export const OUTCOME_EVALUATOR = 'aftercheck-outcomes/1.0.0';
 export const MAX_OUTCOME_BYTES = 8_000_000;
 export function exactFields(obj, required, optional = []) {
@@ -166,6 +167,7 @@ export async function parseQuoteEvidence(value, operation) {
         throw new TypeError('OUTCOME_QUOTE_DIGEST_MISMATCH');
     const quote = q;
     checkArtifactBinding(quote, bindingSnapshot);
+    await validateGatewayQuote(quote, bindingSnapshot);
     return immutable(quote);
 }
 export function parseExecutionTransaction(value) {

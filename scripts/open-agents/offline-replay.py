@@ -12,6 +12,8 @@ import sys
 parser = argparse.ArgumentParser()
 parser.add_argument("--node", required=True)
 parser.add_argument("--evidence", required=True)
+parser.add_argument("--include-gateway-execution", action="store_true",
+                    help="Require and replay all four separate Gateway cached-execution and executor-boundary packages in addition to the five primary packages")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[2]
 directory = Path(args.evidence).resolve(strict=True)
@@ -19,10 +21,20 @@ node = Path(args.node).resolve(strict=True)
 tree = ast.parse((root / "scripts/test-public-control-tower.py").read_text())
 launcher = next(ast.literal_eval(item.value) for item in tree.body if isinstance(item, ast.Assign)
                 and any(isinstance(target, ast.Name) and target.id == "OFFLINE_LAUNCHER" for target in item.targets))
+packages = [("gap-outcome-package.json", "operation"), ("outcome-package.json", "operation"),
+            ("capital-package.json", "capital"), ("race-capital-package.json", "capital"),
+            ("conformance-capital-package.json", "capital")]
+if args.include_gateway_execution:
+    packages += [("gateway-cached-outcome-package.json", "operation"),
+                 ("gateway-cached-capital-package.json", "capital"),
+                 ("gateway-executor-boundary-outcome-package.json", "operation"),
+                 ("gateway-executor-boundary-capital-package.json", "capital")]
+# Check the complete requested set before launching any replay. An explicitly
+# requested execution scope cannot silently fall back to the primary packages.
+if any(not (directory / name).is_file() or (directory / name).is_symlink() for name, _ in packages):
+    raise SystemExit("OPEN_AGENTS_KERNEL_REPLAY_PACKAGE_MISSING")
 results = []
-for name, kind in [("gap-outcome-package.json", "operation"), ("outcome-package.json", "operation"),
-                   ("capital-package.json", "capital"), ("race-capital-package.json", "capital"),
-                   ("conformance-capital-package.json", "capital")]:
+for name, kind in packages:
     package = directory / name
     process = subprocess.run([sys.executable, "-c", launcher, str(node), "--disable-warning=ExperimentalWarning",
                               "--experimental-strip-types", "--permission", "--allow-fs-read=" + str(root),

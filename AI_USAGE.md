@@ -383,3 +383,30 @@ separate disposable executor. These are AI-assisted implementation and peer
 checks, not an independent human audit. Source-bound results, development
 failures, unsupported Gateway preparation and the blocked model-host startup
 are recorded in [the integration documentation](docs/open-agents/README.md).
+
+## Native Gateway integration and developer adoption — 6 December 2026
+
+The subsequent F7.1 iteration used ChatGPT for implementation, public upstream
+source review, actual local runtime qualification, debugging, developer UX,
+adversarial testing and evidence/publication review. Parallel AI work covered
+the pinned Gateway components and compiled Hummingbot runtime, actual Condor
+routine continuation and model startup, and the Developers interface and
+installed-client experience. The owner supplied the product mandate and
+authorized disposable local execution, reviewed repository publication and a
+conditional source merge. These are cooperating AI engineering reviews, not an
+independent human audit.
+
+Gateway's retained upstream files and the existing strategy preserve their
+original notices. The optional native framework and cached execution have
+explicit adapted ports and a recorded local Permit2 address patch; the
+financial authority continues to use Aftercheck's existing contracts and
+replay. Actual failures, dirty development runs, new clean-source results and
+blocked model startup retain separate identities in the
+[current acceptance record](docs/open-agents/ACCEPTANCE.md). Earlier F7 evidence
+is preserved rather than relabeled as this new scope.
+
+No new public-chain transaction, funded wallet, package-registry publication,
+partner communication or event submission is part of this iteration. The
+automatic delivery policy is held disabled so a verified source merge remains
+separate from public deployment. GitHub API commit attribution does not imply
+unaided human authorship.
