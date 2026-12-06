@@ -4,6 +4,7 @@ import {readFile, mkdtemp, mkdir, writeFile, symlink, rm} from 'node:fs/promises
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {createRequire} from 'node:module';
 import {Client, ClientError, rawUnits} from '../sdks/typescript/index.mjs';
 import {parseToolRequest, TOOLS} from '../src/agent-tools/contract.mjs';
 import {parseToolResponse} from '../src/agent-tools/response.mjs';
@@ -11,6 +12,23 @@ import {parseToolResponse} from '../src/agent-tools/response.mjs';
 const root = resolve(import.meta.dirname, '..');
 const schema = JSON.parse(await readFile(join(root, 'src/agent-tools/schemas.json'), 'utf8'));
 const node = process.execPath;
+function localRuntimeAvailable() {
+  try {createRequire(join(root,'scripts/outcome-local-evm/package.json')).resolve('ethers');return true;}
+  catch(error){if(error.code!=='MODULE_NOT_FOUND')throw error;return false;}
+}
+function assertMissingRuntimeDependency(configFile) {
+  // Root-only Verify intentionally does not install the optional EVM runtime.
+  // Establish this exact startup failure before expecting a sanitized SDK error.
+  const run=spawnSync(node,['--disable-warning=ExperimentalWarning','--experimental-strip-types',
+    join(root,'bin/control-tower-agent.mjs'),'--config',configFile],{
+    input:JSON.stringify({schemaVersion:schema.requestSchema,tool:'get_capacity',arguments:{}})+'\n',
+    encoding:'utf8',timeout:10000,maxBuffer:64000,env:{LANG:'C.UTF-8',LC_ALL:'C.UTF-8'}});
+  assert.equal(run.error,undefined);
+  assert.equal(run.status,1);
+  assert.equal(run.stdout,'');
+  assert.match(run.stderr,/ERR_MODULE_NOT_FOUND/);
+  assert.match(run.stderr,/Cannot find package 'ethers'/);
+}
 const response = {schemaVersion:'aftercheck.agent-tool-response.v1', interfaceVersion:'1', tool:'get_capacity', status:'CURRENT',
   actorId:'clock', operationId:'op-clock', laneId:'0x'+'11'.repeat(32), laneRevision:1, journalHead:'0x'+'22'.repeat(32),
   environment:{schemaVersion:'aftercheck.environment.v1',kind:'LOCAL_EVM',chainId:31337,genesisHash:'0x'+'33'.repeat(32),instanceId:'test',forkOrigin:null},
@@ -64,7 +82,13 @@ test('OA-18 SDK process boundary sanitizes failures, bounds output/time and pres
     await writeFile(cli,"process.stdout.write('not-json SECRET_SENTINEL');");
     await assert.rejects(client(5000).assess_and_reserve(mutation),e=>e.code==='AGENT_CLIENT_INVALID_RESPONSE'&&e.automaticRetryAllowed===false);
     const missing=new Client({aftercheckRoot:root,configFile:join(temp,'missing')});
-    const rejected=await missing.get_capacity(); assert.equal(rejected.status,'REJECTED');
+    if(localRuntimeAvailable()){
+      const rejected=await missing.get_capacity();assert.equal(rejected.status,'REJECTED');
+    }else{
+      assertMissingRuntimeDependency(join(temp,'missing'));
+      await assert.rejects(missing.get_capacity(),e=>e instanceof ClientError&&e.code==='AGENT_CLIENT_INVALID_RESPONSE'&&
+        e.mutationMayHaveCommitted===false&&e.automaticRetryAllowed===false);
+    }
     await assert.rejects(missing.call('get_capacity',{configFile:'/tmp/other'}),e=>e.code==='AGENT_CLIENT_INVALID_REQUEST');
     await assert.rejects(missing.call('assess_and_reserve',{...mutation,expectedLaneRevision:1.5}),e=>e.code==='AGENT_CLIENT_INVALID_REQUEST');
   } finally {await rm(temp,{recursive:true,force:true});}
@@ -149,8 +173,10 @@ process.exit(0);
 
 test('OA-06 Python binding validates actual v1 contract, exact quantities and unavailable configuration',
   {skip:process.platform!=='linux'}, () => {
-  const script = `from aftercheck_client import Client,ClientError,raw_units\nfrom aftercheck_client.client import _strict_json,_response\nimport json,sys\nroot,node=sys.argv[1:]\nc=Client(aftercheck_root=root,config_file='/tmp/aftercheck-definitely-absent-binding',node_executable=node)\nassert 'config' not in repr(c)\nassert c.get_capacity()['status']=='REJECTED'\nassert raw_units('1000000000000000000000000')==10**24\nfor x in [1,1.2,'01','1e3','-1']:\n try: raw_units(x); raise AssertionError('accepted amount')\n except ClientError: pass\nfor x in [b'{"a":1,"a":2}',b'{"a":1.1}',b'{"a":9007199254740992}',b'{"a":NaN}']:\n try: _strict_json(x,8192); raise AssertionError('accepted JSON')\n except ValueError: pass\nfor args in [{'actorId':'operator'},{'config':'/tmp/other'},{'amountRaw':1.1}]:\n try: c.call('get_capacity',args); raise AssertionError('accepted args')\n except ClientError as e: assert e.code=='AGENT_CLIENT_INVALID_REQUEST'\nprint('PYTHON_BOUNDARY_VERIFIED')`;
-  const p=spawnSync('python3',['-c',script,root,node],{encoding:'utf8',env:{...process.env,PYTHONPATH:join(root,'sdks/python/src')},timeout:15000});
+  const available=localRuntimeAvailable();
+  if(!available)assertMissingRuntimeDependency('/tmp/aftercheck-definitely-absent-binding');
+  const script = `from aftercheck_client import Client,ClientError,raw_units\nfrom aftercheck_client.client import _strict_json,_response\nimport json,sys\nroot,node,runtime_available=sys.argv[1:]\nc=Client(aftercheck_root=root,config_file='/tmp/aftercheck-definitely-absent-binding',node_executable=node)\nassert 'config' not in repr(c)\nif runtime_available=='yes':\n assert c.get_capacity()['status']=='REJECTED'\nelse:\n try: c.get_capacity(); raise AssertionError('missing runtime must fail closed')\n except ClientError as error:\n  assert error.code=='AGENT_CLIENT_INVALID_RESPONSE'\n  assert not error.mutation_may_have_committed and not error.automatic_retry_allowed\nassert raw_units('1000000000000000000000000')==10**24\nfor x in [1,1.2,'01','1e3','-1']:\n try: raw_units(x); raise AssertionError('accepted amount')\n except ClientError: pass\nfor x in [b'{"a":1,"a":2}',b'{"a":1.1}',b'{"a":9007199254740992}',b'{"a":NaN}']:\n try: _strict_json(x,8192); raise AssertionError('accepted JSON')\n except ValueError: pass\nfor args in [{'actorId':'operator'},{'config':'/tmp/other'},{'amountRaw':1.1}]:\n try: c.call('get_capacity',args); raise AssertionError('accepted args')\n except ClientError as e: assert e.code=='AGENT_CLIENT_INVALID_REQUEST'\nprint('PYTHON_BOUNDARY_VERIFIED')`;
+  const p=spawnSync('python3',['-c',script,root,node,available?'yes':'no'],{encoding:'utf8',env:{...process.env,PYTHONPATH:join(root,'sdks/python/src')},timeout:15000});
   assert.equal(p.status,0,p.stderr); assert.equal(p.stdout.trim(),'PYTHON_BOUNDARY_VERIFIED');
 });
 
