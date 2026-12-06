@@ -1,6 +1,6 @@
 {
   "schemaVersion": "aftercheck.browser-build.v1",
-  "sourceDigest": "d9bebc5cb8d4981a502b78dc218cb84d7c7216ede09f68d6a050ce4c48061567",
+  "sourceDigest": "aabebbafcaa9e4710894ec04c78934b1cf78a78a674770fbce16564065e3100d",
   "typescript": "5.9.3",
   "generatorDigest": "92330597d53409a078c8157081ace06930a1ec82a02b558b8497524876252a64",
   "sources": [
@@ -26,7 +26,7 @@
     },
     {
       "path": "src/gateway-preparation.ts",
-      "sha256": "0120570bc31ff184d5e20c1cdcb1251ba85e01ea04787d7a7f3dee770566aa39"
+      "sha256": "1404c9393bba97d092339caae4e787566ba9a4614831e711b473f3a16ce25941"
     },
     {
       "path": "src/json-codec.ts",

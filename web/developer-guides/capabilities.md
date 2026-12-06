@@ -1,3 +1,5 @@
+> Downloadable guide adapted from the [repository source](https://github.com/denchik37/aftercheck/blob/main/docs/open-agents/CAPABILITIES.md). Relative links and images point to the current canonical `main` branch. Source and transformed output hashes are recorded separately in `developer-reference-manifest.json`; financial evidence retains the revisions stated below.
+
 # Seven financial capabilities
 
 Control Tower exposes one deterministic financial contract through JSON CLI,

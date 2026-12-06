@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "aftercheck.native-ci-originals.v1",
+  "repository": "denchik37/aftercheck",
+  "source": {
+    "sha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+    "tree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+    "dirty": false
+  },
+  "workflow": ".github/workflows/gateway-native-runtime.yml",
+  "event": "push",
+  "runId": 47637383139,
+  "runAttempt": 1,
+  "jobId": 146043599449,
+  "artifactId": 15981759356,
+  "workflowUrl": "https://github.com/denchik37/aftercheck/actions/runs/47637383139",
+  "artifactName": "gateway-native-runtime-47637383139-1",
+  "originalZip": {
+    "file": "original-artifact.zip",
+    "bytes": 2741303,
+    "sha256": "3c541ee1bd601321f0786c5bd346d1b928abfc0b3b8f464afa8fc6d43ae855f0",
+    "matchesGitHubArtifactDigest": true
+  },
+  "archive": {
+    "file": "ci-native-originals.tar.xz",
+    "bytes": 128704,
+    "sha256": "3772fcd1a4bfb1c58e18b0758104b5f77cfc6ffa595a91c251e2c6be467388db",
+    "normalization": "Sorted regular members; ci-native-originals/ prefix; uid/gid/mtime zero; empty owner names; mode0644. Original member bytes unchanged. This archive is not the original ZIP."
+  },
+  "originalPublicationManifest": {
+    "file": "publication-review.json",
+    "sha256": "a1a2256463cd09287d02f5c4bd299ec0608e838d607aa47ed6d502bbb9144437",
+    "all30ListedMemberHashesVerified": true
+  },
+  "members": [
+    {
+      "originalPath": "acceptance.json",
+      "archivePath": "ci-native-originals/acceptance.json",
+      "bytes": 343557,
+      "sha256": "eb5e860c7f4845b899daeb8a1c0d88c11cc9d45d0b03829089d888711141de7e"
+    },
+    {
+      "originalPath": "adoption.json",
+      "archivePath": "ci-native-originals/adoption.json",
+      "bytes": 16990,
+      "sha256": "a039d194a54b16e739c01e41e05c74dc8ef4b9280282634fc19eca05e38fb68d"
+    },
+    {
+      "originalPath": "capital-package.json",
+      "archivePath": "ci-native-originals/capital-package.json",
+      "bytes": 2002176,
+      "sha256": "002e60dbdd29b89c2ae4de912829d2b83de85801971fc6cd242a4212f4c361b6"
+    },
+    {
+      "originalPath": "condor-held-journal.md",
+      "archivePath": "ci-native-originals/condor-held-journal.md",
+      "bytes": 550,
+      "sha256": "b2bbfea8a7ebd99ac85e09395296f529b8909730392f3b214c11a440a999ef84"
+    },
+    {
+      "originalPath": "condor-held-run.json",
+      "archivePath": "ci-native-originals/condor-held-run.json",
+      "bytes": 300959,
+      "sha256": "6b8dc2bb5a4f13b115c127f54f25470df1ee36f355fc49cfc298f45256499099"
+    },
+    {
+      "originalPath": "condor-journal.md",
+      "archivePath": "ci-native-originals/condor-journal.md",
+      "bytes": 566,
+      "sha256": "1b26ece1d3bc651b466bc39d384aa2fc8cd1f94040023794b225bd30cefabf60"
+    },
+    {
+      "originalPath": "condor-observed-journal.md",
+      "archivePath": "ci-native-originals/condor-observed-journal.md",
+      "bytes": 925,
+      "sha256": "464cc156b8cb516099a7c4d0ef623ac4bb7c4c650ef7db7e653615957d198a3a"
+    },
+    {
+      "originalPath": "condor-observed-run.json",
+      "archivePath": "ci-native-originals/condor-observed-run.json",
+      "bytes": 512794,
+      "sha256": "525b10343bf5f48d2f89e1df55a816add0493e6ccd0db07757bdeb87285e51cf"
+    },
+    {
+      "originalPath": "condor-run.json",
+      "archivePath": "ci-native-originals/condor-run.json",
+      "bytes": 449518,
+      "sha256": "3c6055b096376f512e7234f5ed266fc0e708b2d428f8d0367e2912a7bfc8e9c6"
+    },
+    {
+      "originalPath": "condor-settled-journal.md",
+      "archivePath": "ci-native-originals/condor-settled-journal.md",
+      "bytes": 1294,
+      "sha256": "a75155b76ad9f1bbaae2a2dbb7c10d86213fb21bc98c14a2e6bdd2c374a17443"
+    },
+    {
+      "originalPath": "condor-settled-run.json",
+      "archivePath": "ci-native-originals/condor-settled-run.json",
+      "bytes": 513161,
+      "sha256": "03858a6bf60ebc9bdccedfa88c81a6ea0110123209c8c16981a6d4f4aee69ec2"
+    },
+    {
+      "originalPath": "conformance-capital-package.json",
+      "archivePath": "ci-native-originals/conformance-capital-package.json",
+      "bytes": 2168800,
+      "sha256": "f8fd7979f65ca9edff4064e025e31f93e136989fd4b249478c883e41ef4b0508"
+    },
+    {
+      "originalPath": "conformance.json",
+      "archivePath": "ci-native-originals/conformance.json",
+      "bytes": 304331,
+      "sha256": "2e57aaae9df4247863685e38e74d68db60d8205c53128a20d0e47a5d235e62a3"
+    },
+    {
+      "originalPath": "contention.json",
+      "archivePath": "ci-native-originals/contention.json",
+      "bytes": 8669,
+      "sha256": "a4f2ac5f3002294221a5745d7dba2286610088024a20cb4b732a701a041cfc61"
+    },
+    {
+      "originalPath": "execution.json",
+      "archivePath": "ci-native-originals/execution.json",
+      "bytes": 1787,
+      "sha256": "003d11860cd66479ef308454809c00c18db963e24fe569031cf27d1782d7c31b"
+    },
+    {
+      "originalPath": "gap-outcome-package.json",
+      "archivePath": "ci-native-originals/gap-outcome-package.json",
+      "bytes": 194190,
+      "sha256": "1453d9e079c08ea29bdf5e0b997ec9e9e119b8ba217fead68459e0c277333a77"
+    },
+    {
+      "originalPath": "gateway-fresh-capture.json",
+      "archivePath": "ci-native-originals/gateway-fresh-capture.json",
+      "bytes": 20859,
+      "sha256": "aff1a917b6c4b00945471a0747d66de2f0cad39deec9a1d7442b4d6942a3f857"
+    },
+    {
+      "originalPath": "gateway-gap-capture.json",
+      "archivePath": "ci-native-originals/gateway-gap-capture.json",
+      "bytes": 20859,
+      "sha256": "551b2c2dc18411986fa85eaa549143e29a9692a62c1b1d8e4047d8ae923a0326"
+    },
+    {
+      "originalPath": "hummingbot-gateway.json",
+      "archivePath": "ci-native-originals/hummingbot-gateway.json",
+      "bytes": 2121970,
+      "sha256": "baa297d56d14f29cb32a3da8dbcaf431ddcd02c6117354e60e3d402079131d70"
+    },
+    {
+      "originalPath": "hummingbot-native-dependencies.json",
+      "archivePath": "ci-native-originals/hummingbot-native-dependencies.json",
+      "bytes": 154641,
+      "sha256": "7f4e192b864c223c4f5780e593916972e26a254aa3314db62e9c95eb9d09164d"
+    },
+    {
+      "originalPath": "kernel-replay.json",
+      "archivePath": "ci-native-originals/kernel-replay.json",
+      "bytes": 2214,
+      "sha256": "e55235ad18846517612c952d9f5d57defaf2d0211c9cf290e65b38089ccddf81"
+    },
+    {
+      "originalPath": "native-boundaries.json",
+      "archivePath": "ci-native-originals/native-boundaries.json",
+      "bytes": 25471,
+      "sha256": "e0f8155eb162a23ff2bcae3ffb66800174d3c2d04d69358d3071d1fde80203ca"
+    },
+    {
+      "originalPath": "native-transport-parity.json",
+      "archivePath": "ci-native-originals/native-transport-parity.json",
+      "bytes": 2174562,
+      "sha256": "2e4215b4ec3825b4433dd2860c308962b870c91b2a533aba7e2c8732e5371a82"
+    },
+    {
+      "originalPath": "native-uncertainty.json",
+      "archivePath": "ci-native-originals/native-uncertainty.json",
+      "bytes": 533486,
+      "sha256": "001be08073f8f77a85cdda2d73f7dcb68ecb6267bdc711737d63f6a54ba90c11"
+    },
+    {
+      "originalPath": "outcome-package.json",
+      "archivePath": "ci-native-originals/outcome-package.json",
+      "bytes": 376469,
+      "sha256": "25555200c36dba204700151347e1ed1c3a42e85cea1941adf711eab567f61b38"
+    },
+    {
+      "originalPath": "publication-review.json",
+      "archivePath": "ci-native-originals/publication-review.json",
+      "bytes": 5876,
+      "sha256": "a1a2256463cd09287d02f5c4bd299ec0608e838d607aa47ed6d502bbb9144437"
+    },
+    {
+      "originalPath": "race-capital-package.json",
+      "archivePath": "ci-native-originals/race-capital-package.json",
+      "bytes": 654357,
+      "sha256": "b5db1bc6ca43672dd3ea6ae447f98e3db7d9bad51663ee392392e4444a6d3a8a"
+    },
+    {
+      "originalPath": "race-gateway-capture.json",
+      "archivePath": "ci-native-originals/race-gateway-capture.json",
+      "bytes": 20859,
+      "sha256": "9551be260ef557972ab7efd9099b36981dd6f33e430abe3c61ebd8478007f583"
+    },
+    {
+      "originalPath": "race-participants.json",
+      "archivePath": "ci-native-originals/race-participants.json",
+      "bytes": 619480,
+      "sha256": "ff2e0d9021a1f917c09a42186914a9e8e22000792716d9b846f8d26bb15f92ef"
+    },
+    {
+      "originalPath": "tamper-qualification.json",
+      "archivePath": "ci-native-originals/tamper-qualification.json",
+      "bytes": 717,
+      "sha256": "74dcd75d4d07cc122c5cb36a0d1a87497d29884a7a0f295680603e92e91db5ac"
+    },
+    {
+      "originalPath": "tide-transports.json",
+      "archivePath": "ci-native-originals/tide-transports.json",
+      "bytes": 129465,
+      "sha256": "2410a62d56586f07ffff951266ac621442069f5cbda2d9e65e68ce7828b06744"
+    }
+  ]
+}

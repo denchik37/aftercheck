@@ -126,4 +126,3 @@ export async function validateGatewayQuote(input: {source: string; acquiredAt: n
       body.blockHash !== q.block.hash || body.blockNumber !== q.block.number ||
       canonicalJson(body.transaction) !== canonicalJson(p.transaction)) fail('QUOTE_BINDING');
 }
-

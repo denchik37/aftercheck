@@ -26,9 +26,11 @@ results, gate matrix, CI history and original replayable evidence archives.
 
 Use the existing request schema `aftercheck.agent-tool-request.v1`, response
 `aftercheck.agent-tool-response.v1`, interface `1`. The machine-readable
-[schemas](../../src/agent-tools/schemas.json) and
-[original contract](../../.agents/skills/control-tower/references/tool-contract.md)
-define exact arguments. Extra fields are rejected.
+[schemas](../../src/agent-tools/schemas.json) define the current exact argument
+shapes, including conditional native import. The executable parser enforces
+those shapes and the independent financial checks; the
+[tool contract reference](../../.agents/skills/control-tower/references/tool-contract.md)
+explains their use. Extra fields are rejected.
 
 Open **Developers** in the application for the native interactive reference.
 It includes four transport paths, canonical schemas and source-bound original
@@ -118,7 +120,15 @@ Use a host's trusted startup configuration, not dynamically supplied tool paths.
 Only the seven financial capabilities are advertised. There is no remote MCP
 listener, wallet tool, shell tool or generic HTTP/filesystem operation.
 
-## Let the strategy consume the actual result
+## Path A: let the strategy consume the actual result
+
+This assigned-operation sequence uses `DEFAULT`, followed when needed by a
+fresh `OWNER_FLOOR` preparation. For **Path B**, first negotiate native Gateway
+support, then submit `NATIVE_GATEWAY_V1` with the complete captured
+`externalPreparation` envelope. On a native protection gap, obtain a fresh
+compliant Gateway capture under the unchanged owner policy and import that new
+envelope; follow [the Gateway guide](GATEWAY.md). The common reservation,
+uncertainty, execution and evidence rules below apply to both paths.
 
 1. Read capabilities, mandate, capacity and current status. Validate the assigned
    actor, operation, environment, account, contracts and profile.

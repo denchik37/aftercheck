@@ -9,9 +9,12 @@ record remains unchanged.
 
 For this iteration, the existing repository and current Control Tower are the
 owner-confirmed integration baseline; there is no separate F6 candidate to wait
-for. OA-01/OA-20 depend on the actual combined source and applicable financial,
-operator, browser and release regressions. A lack of merge conflicts alone does
-not establish compatibility.
+for. OA-01/OA-20 passed against functional source
+`1e229a12a95ab87c0242901be6a6666f2aa85ac7`, with actual combined financial,
+operator, browser and release regressions recorded in [ACCEPTANCE.md](ACCEPTANCE.md).
+A lack of merge conflicts alone does not establish compatibility. The final
+delivery commit and merge verification remain separately recorded in
+[PR #58](https://github.com/denchik37/aftercheck/pull/58).
 
 The original F7 implementation preserved the existing seven-tool contract.
 F7.1 adds the explicit `NATIVE_GATEWAY_V1` proposal variant while preserving
@@ -67,7 +70,10 @@ from screenshots or replace packages with report-only summaries.
 | 8. Independent check | Original package replay and adversarial results | Historical recomputation without network or reservation creation |
 | 9. Simultaneous contention | Separate race transcript and capital package | Three independent processes cannot over-admit the same 600,000 capacity |
 
-All display quantities above are 18-decimal TEST-IN units on a disposable EVM.
+All displayed amounts use 18-decimal test assets on a disposable EVM. The owner
+minimum, encoded minimum and protection gap are TEST-OUT quantities; treasury
+balances, reserves, reservations, available capacity and input debit are TEST-IN
+quantities.
 The ordered demonstration ends at balance 600,000, reserve 400,000, outstanding
 200,000 and available zero. The separate simultaneous race has no prescribed
 winner and must be shown from its actual result. Its environment and lane differ

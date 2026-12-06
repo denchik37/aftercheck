@@ -653,3 +653,35 @@ Published-source CI and actual released-browser acceptance remain required.
 This changes no Circuit authority or demo narrative, and it establishes no
 genuine provider activity. Local qualification remains possible without cloud
 spending once the service runs on the operator's own registered loopback host.
+
+## Native Gateway preparation and shared financial coordination
+
+The F7.1 integration at `1e229a12a95ab87c0242901be6a6666f2aa85ac7` exposed
+complete unsigned transaction material from pinned Gateway's native preparation
+cache. Its ordinary quote response alone did not contain the exact target,
+calldata and native value needed for independent complete-action assessment.
+The reviewed local adapter preserves those native bytes and submits a bounded,
+versioned envelope through the existing proposal capability. Provider hashes,
+quote IDs and display estimates do not establish financial support or identity.
+
+The actual first native action quoted
+`398784096490231969549054` raw TEST-OUT, above the owner's
+`396000000000000000000000` minimum, but encoded only
+`386820573595525010462582`. Control Tower reported the
+`9179426404474989537418` protection gap. The real strategy consumed that denial
+and obtained a fresh native action with a sufficient encoded minimum, while the
+owner policy stayed unchanged. Exact external execution, independent observation
+and canonical settlement subsequently closed the 400,000 TEST-IN commitment
+without releasing another agent's 200,000 TEST-IN hold. These are disposable
+local test assets and source-bound observations, not live trading or loss figures.
+
+The compiled upstream Hummingbot strategy, deterministic Condor routine and
+independent clients reused one financial authority and capital lane. A separate
+adapted native cached-execution experiment also settled successfully; its
+transaction and environment remain distinct. The Condor model path stopped at
+an actual read-only runtime-state error before a model turn and remains blocked.
+The [acceptance report](docs/open-agents/ACCEPTANCE.md),
+[Gateway integration guide](docs/open-agents/GATEWAY.md) and
+[original evidence](docs/open-agents/evidence/f71-2026-12-06/acceptance.json)
+retain exact source, CI, quantities, independent replay, failures and limitations.
+Source delivery does not enable public deployment or release-reference promotion.

@@ -1,0 +1,3930 @@
+{
+  "schemaVersion": "aftercheck.open-agents-acceptance.v1",
+  "recordedDate": "2026-12-06",
+  "qualification": "SCOPED_LOCAL_NATIVE_GATEWAY_AND_RUNTIME_COOPERATION",
+  "draft": false,
+  "repository": "https://github.com/denchik37/aftercheck",
+  "pullRequest": "https://github.com/denchik37/aftercheck/pull/58",
+  "sources": {
+    "baseline": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+    "originalF7": "7332e9b21cbcf1db0cf9719f44d77e02026acad4",
+    "functional": {
+      "sha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "tree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "cleanRun": true
+    },
+    "sourceManifest": {
+      "file": "source-manifest.json",
+      "sha256": "d6f5923805d630e0c8a921470bdda17f022c27143a7e4c53603331503854e39f",
+      "files": 283
+    },
+    "ancestry": [
+      {
+        "id": "baseline_to_functional",
+        "ancestor": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+        "descendant": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+        "exitCode": 0
+      },
+      {
+        "id": "operator_ui_to_main",
+        "ancestor": "73ceb6caec2e145dc63b011342023125223de7fc",
+        "descendant": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+        "exitCode": 0
+      },
+      {
+        "id": "windows_operator_to_main",
+        "ancestor": "d3a48d14d2444ba250168b94cb9a7fd90faa81e1",
+        "descendant": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+        "exitCode": 0
+      }
+    ],
+    "deliveryHead": null,
+    "deliveryHeadMeaning": "Immutable functional acceptance snapshot. The later evidence/documentation commit cannot embed its own SHA; exact final delivery, merge and main CI are recorded in the linked review record.",
+    "deliveryRecordUrl": "https://github.com/denchik37/aftercheck/pull/58"
+  },
+  "release": {
+    "merge": "QUALIFIED_SCOPE_READY_UNDER_CONDITIONAL_OWNER_AUTHORIZATION",
+    "deployment": "NOT_PERFORMED",
+    "automaticDeliveryEnabled": false,
+    "remoteCoordinator": "NOT_IMPLEMENTED"
+  },
+  "environment": {
+    "profile": "Controlled local Linux qualification",
+    "node": "v24.22.3",
+    "python": "3.12",
+    "chainKind": "LOCAL_EVM",
+    "chainId": 31337,
+    "accountAssets": "Disposable local account and fictional 18-decimal TEST assets",
+    "network": "Loopback acquisition/execution; independent kernel-network-denied replay",
+    "trust": "Cooperative local processes under one OS account",
+    "signingAuthority": "Separate explicitly authorized disposable local executor, never any of the seven financial tools",
+    "publicChainExecution": false,
+    "modelDrivenInvocationQualified": false
+  },
+  "upstreamPins": {
+    "hummingbot_strategy": {
+      "repository": "https://github.com/hummingbot/hummingbot",
+      "revision": "1fe83f7e78c380e5a6057d7eeac1e9abeabd8578",
+      "version": "v2.12.0",
+      "license": "Apache-2.0",
+      "source": "scripts/amm_trade_example.py",
+      "manifest": "examples/hummingbot/native-runtime.json",
+      "scope": "Actual native DEXTrade/configuration/compiled bases/events/async utility with declared financial connector; no interactive client or ordinary exchange connector.",
+      "immutableSourceUrl": "https://github.com/hummingbot/hummingbot/tree/1fe83f7e78c380e5a6057d7eeac1e9abeabd8578"
+    },
+    "hummingbot_current": {
+      "repository": "https://github.com/hummingbot/hummingbot",
+      "revision": "3351adad0a09f6a57a202219d3e52fe794672421",
+      "version": "v2.18.0",
+      "license": "Apache-2.0",
+      "manifest": "docs/open-agents/hummingbot-source-manifest.json",
+      "scope": "Source review of current controllers, executors, risk/accounting and Gateway connector.",
+      "immutableSourceUrl": "https://github.com/hummingbot/hummingbot/tree/3351adad0a09f6a57a202219d3e52fe794672421"
+    },
+    "gateway": {
+      "repository": "https://github.com/hummingbot/gateway",
+      "revision": "72d3938bd5aee723c9ce607813f572b6444d34d9",
+      "version": "2.18.0",
+      "license": "Apache-2.0",
+      "manifest": "integrations/gateway/source.json",
+      "scope": "Actual pinned preparation/cache/deployment component and separate adapted native executeQuote/confirmation helpers; explicit local Permit2 address patch; no full HTTP server.",
+      "immutableSourceUrl": "https://github.com/hummingbot/gateway/tree/72d3938bd5aee723c9ce607813f572b6444d34d9"
+    },
+    "condor": {
+      "repository": "https://github.com/hummingbot/condor",
+      "revision": "2d8f563667eaa1dcadc7ed7848a29a10d095df54",
+      "tree": "809b51cbd664c81509e2da0314ccda6372c426b3",
+      "packageVersion": "0.1.0",
+      "license": "MIT",
+      "manifest": "examples/condor/upstream.json",
+      "scope": "Actual deterministic RoutineStore/JournalManager, consent, capability negotiation and read-only lifecycle continuation; actual historical ACP startup blocker separately retained.",
+      "immutableSourceUrl": "https://github.com/hummingbot/condor/tree/2d8f563667eaa1dcadc7ed7848a29a10d095df54"
+    },
+    "condor_docs": {
+      "repository": "https://github.com/hummingbot/condor-docs",
+      "revision": "34ba45f8c04b26a84a2d8b725aac83b01f3c9aa5",
+      "tree": "99ff480e3d55701b536b8e55b93f77d85811f686",
+      "manifest": "examples/condor/upstream.json",
+      "scope": "Reviewed documentation; runtime findings take priority over stale documentation statements.",
+      "immutableSourceUrl": "https://github.com/hummingbot/condor-docs/tree/34ba45f8c04b26a84a2d8b725aac83b01f3c9aa5"
+    },
+    "mcp_ts": {
+      "repository": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "revision": "951fe5603a7ec0b2dcb6a0b95d92cd86f93ad9e5",
+      "version": "2.4.0",
+      "license": "Apache-2.0 transition with retained MIT contribution notices and documentation terms",
+      "manifest": "integrations/mcp/DEPENDENCIES.json",
+      "scope": "Official independently running client and server; protocol eras 2026-07-28 and 2025-11-25.",
+      "immutableSourceUrl": "https://github.com/modelcontextprotocol/typescript-sdk/tree/951fe5603a7ec0b2dcb6a0b95d92cd86f93ad9e5"
+    },
+    "mcp_python": {
+      "package": "mcp",
+      "version": "2.2.0",
+      "license": "MIT",
+      "manifest": "examples/condor/requirements.txt",
+      "scope": "Official Python MCP client, matching the reviewed Condor lockfile version; minimal component dependency set."
+    },
+    "local_uniswap": {
+      "repository": "https://github.com/Uniswap/universal-router",
+      "revision": "802fe4c18f47300e0f183e2a42e9146ec2ea9fc3",
+      "profile": "uniswap-universal-router-2.1.2-v3-single-exact-in",
+      "manifest": "scripts/outcome-local-evm/setup.mjs",
+      "notices": "scripts/outcome-local-evm/THIRD_PARTY_NOTICES.md",
+      "scope": "Existing disposable local EVM implementation and separately pinned dependencies; inherited F1/F2 qualification.",
+      "immutableSourceUrl": "https://github.com/Uniswap/universal-router/tree/802fe4c18f47300e0f183e2a42e9146ec2ea9fc3"
+    },
+    "codex_host": {
+      "product": "Codex CLI",
+      "version": "0.172.0-alpha.2",
+      "manifest": "docs/open-agents/evidence/f71-condor/model-startup.json",
+      "scope": "Actual supported Condor ACPClient.start with existing login; prior startup failure before session/model events, not re-executed at this candidate."
+    },
+    "codex_acp": {
+      "package": "@agentclientprotocol/codex-acp",
+      "version": "2.13.0",
+      "manifest": "examples/condor/model-runtime/package-lock.json",
+      "scope": "Pinned supported bridge; actual prior startup probe is blocked and is not OA16 acceptance."
+    },
+    "gateway_sdk": {
+      "package": "@uniswap/universal-router-sdk",
+      "version": "5.10.0",
+      "commandVersion": "2.1.1",
+      "manifest": "integrations/gateway/package-lock.json",
+      "scope": "Actual unchanged native construction; six-field supported action independently interpreted under the narrow qualified router2.1.2 profile."
+    }
+  },
+  "ciRuns": {
+    "verify_push": {
+      "workflow": "Verify",
+      "event": "push",
+      "runId": 47637382873,
+      "runAttempt": 1,
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47637382873",
+      "observedUpdatedAt": "2026-12-06T10:26:26Z"
+    },
+    "interop_push": {
+      "workflow": "Open agent interoperability",
+      "event": "push",
+      "runId": 47637382904,
+      "runAttempt": 1,
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47637382904",
+      "observedUpdatedAt": "2026-12-06T10:22:35Z"
+    },
+    "native_runtime_push": {
+      "workflow": "Native Gateway and Hummingbot runtime",
+      "event": "push",
+      "runId": 47637383139,
+      "runAttempt": 1,
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47637383139",
+      "observedUpdatedAt": "2026-12-06T10:18:18Z"
+    },
+    "verify_pr": {
+      "workflow": "Verify",
+      "event": "pull_request",
+      "runId": 47637387146,
+      "runAttempt": 1,
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47637387146",
+      "observedUpdatedAt": "2026-12-06T10:27:42Z"
+    },
+    "interop_pr": {
+      "workflow": "Open agent interoperability",
+      "event": "pull_request",
+      "runId": 47637387106,
+      "runAttempt": 1,
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47637387106",
+      "observedUpdatedAt": "2026-12-06T10:22:30Z"
+    },
+    "native_runtime_pr": {
+      "workflow": "Native Gateway and Hummingbot runtime",
+      "event": "pull_request",
+      "runId": 47637387209,
+      "runAttempt": 1,
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47637387209",
+      "observedUpdatedAt": "2026-12-06T10:18:53Z"
+    },
+    "optional_cre_pr": {
+      "workflow": "Optional CRE",
+      "event": "pull_request",
+      "runId": 47637387084,
+      "runAttempt": 1,
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47637387084",
+      "observedUpdatedAt": "2026-12-06T10:15:03Z"
+    },
+    "browser": {
+      "workflow": "Open agent interoperability",
+      "scope": "Developer browser job and retained artifact",
+      "runId": 47637387106,
+      "jobId": 146043611082,
+      "artifactId": 15982716886,
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/denchik37/aftercheck/actions/runs/47637387106",
+      "checks": 74,
+      "pageErrors": 0,
+      "screenshots": 4,
+      "screenshotReview": {
+        "status": "COMPLETED",
+        "screenshotsInspected": 4,
+        "scope": "ACTUAL_RETAINED_DESKTOP_TWO_MOBILE_AND_PROTECTION_GAP_SCREENSHOTS",
+        "recordedBy": "DELIVERY_REVIEW"
+      }
+    }
+  },
+  "evidenceArchives": [
+    {
+      "file": "local-originals.tar.xz",
+      "sha256": "c04f4fbc0601abb7259153be94719a9d7f0e93d482479a89bd0ec7d83da54b48",
+      "bytes": 169396,
+      "members": 44,
+      "metadata": "Archive ownership and timestamps normalized; original member bytes retained unchanged. SHA256SUMS is added only when explicitly listed.",
+      "manifestFile": "local-originals-manifest.json",
+      "manifestSha256": "3640df3e04b200173d454ef14e4ba7a5c8c4c19a275590f683e8690833e67ff8",
+      "source": {
+        "sha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+        "tree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+        "dirty": false
+      },
+      "archivedMemberBytesVerified": 44,
+      "memberIdentity": "FULL_ARCHIVE_PATH",
+      "generatedChecksumListings": [
+        "native-clean-originals/SHA256SUMS"
+      ],
+      "generatedChecksumMeaning": "Listed checksum members are archive-publication metadata, not original producer evidence.",
+      "groups": {
+        "native-clean-originals": 44
+      },
+      "ambiguousBasenamesExcludedFromLookup": []
+    },
+    {
+      "file": "developer-browser-originals.tar.xz",
+      "sha256": "16fd52b5df15afcc933dcbb272ebbd6dfcd85cfbc62987ffd00e90996d3805a2",
+      "bytes": 1066632,
+      "members": 6,
+      "metadata": "Archive ownership and timestamps normalized; original member bytes retained unchanged. SHA256SUMS is added only when explicitly listed.",
+      "manifestFile": "developer-browser-originals-manifest.json",
+      "manifestSha256": "722a7547c1c6ab78a22bf43fdeca51d207f8e899695e1834cb5c4532c131dffc",
+      "source": {
+        "sha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+        "tree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+        "dirty": false,
+        "runId": 47637387106,
+        "jobId": 146043611082,
+        "artifactId": 15982716886,
+        "originalZipSha256": "bc3d55719f1a6c1c6a1cdde257c4b4f992c02c4c888c6439c861b857c2395277"
+      },
+      "archivedMemberBytesVerified": 6,
+      "memberIdentity": "FULL_ARCHIVE_PATH",
+      "generatedChecksumListings": [],
+      "generatedChecksumMeaning": "Listed checksum members are archive-publication metadata, not original producer evidence.",
+      "groups": {
+        "developer-browser-originals": 6
+      },
+      "ambiguousBasenamesExcludedFromLookup": []
+    },
+    {
+      "file": "ci-native-originals.tar.xz",
+      "bytes": 128704,
+      "sha256": "3772fcd1a4bfb1c58e18b0758104b5f77cfc6ffa595a91c251e2c6be467388db",
+      "normalization": "Sorted regular members; ci-native-originals/ prefix; uid/gid/mtime zero; empty owner names; mode0644. Original member bytes unchanged. This archive is not the original ZIP.",
+      "manifestFile": "ci-native-originals-manifest.json",
+      "manifestSha256": "626352ff12be95eb8d14cc86ad99a2ab12b6c95cb034b324b1f931c14c1a065e",
+      "source": {
+        "sha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+        "tree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+        "dirty": false
+      },
+      "archivedMemberBytesVerified": 31,
+      "memberIdentity": "FULL_ARCHIVE_PATH",
+      "generatedChecksumListings": [],
+      "generatedChecksumMeaning": "Listed checksum members are archive-publication metadata, not original producer evidence.",
+      "groups": {
+        "ci-native-originals": 31
+      },
+      "ambiguousBasenamesExcludedFromLookup": []
+    },
+    {
+      "file": "ci-interoperability-originals.tar.xz",
+      "bytes": 185580,
+      "sha256": "a1b344e6a878bf96c20e40c033db17374ab736920ceaa105ffb377c7e6cf4383",
+      "normalization": "Sorted regular members under distinct gateway/,original-f7/,first-read/ prefixes; uid/gid/mtime zero; empty owner names; mode0644. Every original member is unchanged; this is not any original ZIP.",
+      "manifestFile": "ci-interoperability-originals-manifest.json",
+      "manifestSha256": "7c88a1b891f6594a47cb85bf32815b3526edbcc96d4a8f0c91100aa18b1b24ab",
+      "source": {
+        "sha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+        "tree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+        "dirty": false
+      },
+      "archivedMemberBytesVerified": 62,
+      "memberIdentity": "FULL_ARCHIVE_PATH",
+      "generatedChecksumListings": [],
+      "generatedChecksumMeaning": "Listed checksum members are archive-publication metadata, not original producer evidence.",
+      "groups": {
+        "gateway": 40,
+        "original-f7": 20,
+        "first-read": 2
+      },
+      "ambiguousBasenamesExcludedFromLookup": [
+        "acceptance.json",
+        "adoption.json",
+        "capital-package.json",
+        "condor-journal.md",
+        "condor-run.json",
+        "conformance-capital-package.json",
+        "conformance.json",
+        "contention.json",
+        "execution.json",
+        "gap-outcome-package.json",
+        "kernel-replay.json",
+        "outcome-package.json",
+        "publication-review.json",
+        "race-capital-package.json",
+        "race-participants.json",
+        "tamper-qualification.json",
+        "tide-transports.json"
+      ]
+    }
+  ],
+  "evidenceInterpretation": {
+    "originals": "All 143 archived members verified against their exact archive paths, lengths and hashes. The added local SHA256SUMS listing is explicitly identified as publication metadata, not an original producer record.",
+    "timelines": "Primary native adoption, simultaneous race, cached execution and injected-failure recovery have separate environments and transaction histories.",
+    "modelBlocker": "Retained actual prior Condor ACP startup failure; no current-candidate model invocation.",
+    "dirtyDevelopment": "Historical context only; no dirty run or original F7 CI is promoted to this clean source.",
+    "historicalF7": "../2026-12-06/acceptance.json",
+    "ciNativeExtraDistribution": {
+      "distribution": "aftercheck-local-client",
+      "version": "0.1.0",
+      "module": "aftercheck_client",
+      "sourceCommit": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceFiles": [
+        {
+          "file": "sdks/python/pyproject.toml",
+          "sha256": "5fba9521fa53698a32fa85c9f2ec119727863e8b057c2c8c6e2fe5c265bce451"
+        },
+        {
+          "file": "sdks/python/src/aftercheck_client/__init__.py",
+          "sha256": "29895d9f5035d854da58258dcb16a0a72ff917cef2e82b026acdda4d767ab736"
+        },
+        {
+          "file": "sdks/python/src/aftercheck_client/client.py",
+          "sha256": "a202686553602006833725d1fdc61094e5aa964153eb15f8848a80d49a3d5f78"
+        },
+        {
+          "file": "examples/hummingbot/gateway_consumer.py",
+          "sha256": "64911f39a1b1d0f4aa07e206aec9bf6b3db2401ecc8ab1c692a50361e2fa8a66"
+        }
+      ],
+      "resolutionEvidence": "The exact-source gateway_consumer.py explicitly prepends sdks/python/src then imports aftercheck_client. CI logs confirm local package version0.1.0 built and installed in the separate Condor setup. Runtime metadata records this own SDK in addition to the122 pinned optional packages.",
+      "runtimeModuleFileHashDirectlyReported": false
+    },
+    "interoperabilityCiOriginals": {
+      "runId": 47637387106,
+      "jobId": 146043611244,
+      "archive": "ci-interoperability-originals.tar.xz",
+      "memberIdentity": "FULL_ARCHIVE_PATH",
+      "groups": [
+        "gateway",
+        "original-f7",
+        "first-read"
+      ],
+      "archivedMemberBytesVerified": 62,
+      "timelineRule": "Separate disposable instances and financial histories. No balances, holds, transactions or outcomes are combined across scenarios. Original-f7 is the F7-path CI rerun at this source, not a rewrite of the earlier retained F7 evidence.",
+      "legacyMeaning": "original-f7/ is the legacy Path A profile freshly rerun at the current functional source, not a prior F7 success relabeled to this source.",
+      "gatewayMeaning": "gateway/ is the separate native-preparation, cached-execution and recovery evidence set with its original distinct histories.",
+      "firstReadMeaning": "first-read/ is the independently started four-read onboarding scenario; it creates no reservation or swap."
+    }
+  },
+  "financialScenario": {
+    "decimals": 18,
+    "independentExpected": {
+      "inputDebitRaw": "400000000000000000000000",
+      "outputCreditRaw": "398784096490231969549054",
+      "ownerMinimumRaw": "396000000000000000000000",
+      "initialBalanceRaw": "1000000000000000000000000",
+      "reserveRaw": "400000000000000000000000",
+      "availableBeforeHoldsRaw": "600000000000000000000000",
+      "distinctDemandRaw": "950000000000000000000000",
+      "deniedEncodedMinimumRaw": "386820573595525010462582",
+      "nativeProtectionGapRaw": "9179426404474989537418",
+      "acceptedEncodedMinimumRaw": "396790176007780809701308",
+      "finalBalanceRaw": "600000000000000000000000",
+      "otherAgentHoldRaw": "200000000000000000000000",
+      "finalAvailableRaw": "0",
+      "recoveryFinalAvailableRaw": "200000000000000000000000"
+    },
+    "amountAuthority": "Existing F1/F2/F3 and retained independent execution/Quoter/oracle evidence; reporter asserts expected acceptance quantities only."
+  },
+  "actualOrderedOutcome": {
+    "source": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+    "clean": true,
+    "transactionHash": "0x53d50d13f7c47206af7939c9b0a8af5829cc624a925a12442fd75ae4a5fe7fc9",
+    "outcome": {
+      "binding": "MATCH",
+      "execution": "SUCCEEDED",
+      "support": "SUPPORTED",
+      "coverage": "COMPLETE",
+      "verdict": "PASS",
+      "actualPolicyVerdict": "PASS",
+      "observationFinality": "LOCAL_EVM_NO_CONSENSUS_FINALITY"
+    },
+    "actualInputDebitRaw": "400000000000000000000000",
+    "actualOutputCreditRaw": "398784096490231969549054",
+    "actualFinalCapacity": {
+      "advisoryAvailableRaw": "0",
+      "balanceRaw": "600000000000000000000000",
+      "conservativeDoubleCountingPossible": false,
+      "deficitRaw": "0",
+      "outstandingRaw": "200000000000000000000000",
+      "reserveFloorRaw": "400000000000000000000000",
+      "signedCapacityRaw": "0"
+    },
+    "ownerMinimumUnchanged": true,
+    "exactNativeBytesExecuted": true,
+    "receiptAloneRetainedHold": true,
+    "snapshotClosureDidNotDoubleDebit": true,
+    "condorLifecycleActions": [
+      "WAIT_FOR_OPERATOR_HANDOFF",
+      "WAIT_FOR_CANONICAL_SNAPSHOT",
+      "OBSERVED_SETTLEMENT_CLOSED"
+    ],
+    "modelDrivenInvocation": false,
+    "executor": "EXISTING_SEPARATE_DISPOSABLE_LOCAL_EXECUTOR"
+  },
+  "actualFinalCapacity": {
+    "advisoryAvailableRaw": "0",
+    "balanceRaw": "600000000000000000000000",
+    "conservativeDoubleCountingPossible": false,
+    "deficitRaw": "0",
+    "outstandingRaw": "200000000000000000000000",
+    "reserveFloorRaw": "400000000000000000000000",
+    "signedCapacityRaw": "0"
+  },
+  "actualLocalRace": {
+    "status": "VERIFIED_CONTROLLED",
+    "source": "SEPARATE_NATIVE_GATEWAY_AND_PATH_A_RACE",
+    "environment": {
+      "schemaVersion": "aftercheck.environment.v1",
+      "kind": "LOCAL_EVM",
+      "chainId": 31337,
+      "genesisHash": "0x9888b7893f99032c35622f93b795fbef7cbf249ba54c9aa1d1a7807f6514103f",
+      "instanceId": "capital-2ea02769-bcaf-4ecd-ae34-a78ca59ea939",
+      "forkOrigin": null
+    },
+    "laneId": "0xf76d89ea609797194024987591a8ef8574911dcc3e8c290584762550f2ff4a12",
+    "acceptedActors": [
+      "echo",
+      "tide"
+    ],
+    "acceptedRaw": "550000000000000000000000",
+    "capacity": {
+      "advisoryAvailableRaw": "50000000000000000000000",
+      "balanceRaw": "1000000000000000000000000",
+      "conservativeDoubleCountingPossible": false,
+      "deficitRaw": "0",
+      "outstandingRaw": "550000000000000000000000",
+      "reserveFloorRaw": "400000000000000000000000",
+      "signedCapacityRaw": "50000000000000000000000"
+    },
+    "winningOrderPrescribed": false,
+    "restartPreserved": true,
+    "outcomes": [
+      {
+        "actorId": "clock",
+        "decision": "DENIED",
+        "reasonCode": "INSUFFICIENT_CAPITAL",
+        "requestedDebitRaw": "400000000000000000000000"
+      },
+      {
+        "actorId": "echo",
+        "decision": "ACCEPTED",
+        "reasonCode": "CAPITAL_HELD",
+        "requestedDebitRaw": "350000000000000000000000"
+      },
+      {
+        "actorId": "tide",
+        "decision": "ACCEPTED",
+        "reasonCode": "CAPITAL_HELD",
+        "requestedDebitRaw": "200000000000000000000000"
+      }
+    ]
+  },
+  "separateNativeCachedOutcome": {
+    "scope": "ADAPTED_UPSTREAM_NATIVE_CACHED_EXECUTE_QUOTE",
+    "transactionHash": "0xbb76bbbf5d93194302f99e2ded851cb9edfa56b8adcdb0ea6eeae4b8b3b010ba",
+    "outcome": {
+      "binding": "MATCH",
+      "execution": "SUCCEEDED",
+      "support": "SUPPORTED",
+      "coverage": "COMPLETE",
+      "verdict": "PASS",
+      "actualPolicyVerdict": "PASS",
+      "observationFinality": "LOCAL_EVM_NO_CONSENSUS_FINALITY"
+    },
+    "sourcePatch": {
+      "kind": "LOCAL_PERMIT2_DEPLOYMENT_CONSTANT_ONLY",
+      "original": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "configured": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+    },
+    "finalCapacity": {
+      "advisoryAvailableRaw": "0",
+      "balanceRaw": "600000000000000000000000",
+      "conservativeDoubleCountingPossible": false,
+      "deficitRaw": "0",
+      "outstandingRaw": "200000000000000000000000",
+      "reserveFloorRaw": "400000000000000000000000",
+      "signedCapacityRaw": "0"
+    },
+    "cacheRetainedInSameProcess": true,
+    "reQuoted": false
+  },
+  "separateKnownHashRecovery": {
+    "transactionHash": "0xadc68656939160fbadaf1f136a2d12d737b9716e1f377517b3c330adec2ebdba",
+    "rejected": 12,
+    "actualBroadcasts": 1,
+    "initialProcessId": 254,
+    "recoveryProcessId": 334,
+    "recoveryMode": "FRESH_EXECUTOR_CLI_PROCESS_AFTER_INJECTED_POST_SEND_COMPONENT_FAILURE",
+    "restart": {
+      "status": "ALREADY_RECORDED_NO_RESUBMISSION",
+      "reference": {
+        "schemaVersion": "aftercheck.control-tower-external-execution.v1",
+        "sessionId": "tower-639d72f3-41e5-4a89-aac5-433e18bb1b02",
+        "actorId": "clock",
+        "operationId": "tower-639d72f3-41e5-4a89-aac5-433e18bb1b02-clock",
+        "attemptId": "tower-639d72f3-41e5-4a89-aac5-433e18bb1b02-clock-attempt",
+        "journalHead": "0xa7712a1511e06fafedaff1e0f8c48c3c1007969365f8abc58cf3a39fad373dd0",
+        "preparedDigest": "0xa21beaab759b04d1e2aae30fea8e028bbb815813af6dd3504dd1d1521f39b328",
+        "environment": {
+          "schemaVersion": "aftercheck.environment.v1",
+          "kind": "LOCAL_EVM",
+          "chainId": 31337,
+          "genesisHash": "0x8c36d84f6c356aac26a7d1a629ce277f66e5fbfdca85cb78182ed6cd8550e0e8",
+          "instanceId": "capital-7a197607-cfe6-48b0-b7b5-3f240eb6b311",
+          "forkOrigin": null
+        },
+        "executionAuthority": "SEPARATE_EXPLICIT_DISPOSABLE_LOCAL_EXECUTOR",
+        "transactionHash": "0xadc68656939160fbadaf1f136a2d12d737b9716e1f377517b3c330adec2ebdba",
+        "reportedAt": 1796552232
+      }
+    },
+    "matchedHeldPreparation": {
+      "operationId": "tower-639d72f3-41e5-4a89-aac5-433e18bb1b02-clock",
+      "attemptId": "tower-639d72f3-41e5-4a89-aac5-433e18bb1b02-clock-attempt",
+      "preparedRef": "0xd1a50df0eec35ce06d6df962e3e510662cbd9ef0baa398af02d2f0c2b0fd22b9",
+      "preparedDigest": "0xa21beaab759b04d1e2aae30fea8e028bbb815813af6dd3504dd1d1521f39b328",
+      "externalPreparationDigest": "0x7ab0e952c0802cc4d024cb91ada917a7b6cb3f4370889aef451769c9b0eee0ae"
+    },
+    "holdRetainedThroughFailureAndObservation": true,
+    "finalCapacity": {
+      "advisoryAvailableRaw": "200000000000000000000000",
+      "balanceRaw": "600000000000000000000000",
+      "conservativeDoubleCountingPossible": false,
+      "deficitRaw": "0",
+      "outstandingRaw": "0",
+      "reserveFloorRaw": "400000000000000000000000",
+      "signedCapacityRaw": "200000000000000000000000"
+    }
+  },
+  "localVerification": {
+    "stagedTreeCheck": {
+      "command": "npm run verify",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "sourceAtExecution": "IDENTICAL_PRECOMMIT_STAGED_TREE",
+      "postCommitCleanRunClaimed": false,
+      "completionConfirmedByDeliveryLead": true,
+      "exitCode": 0,
+      "tests": 1010,
+      "passed": 1009,
+      "failed": 0,
+      "skipped": 1,
+      "skipMeaning": "Windows-only unsupported-platform constructor assertion is intentionally skipped on Linux.",
+      "originalLogBytes": 111913,
+      "originalLogSha256": "2666b8188814ddb2fba5889897e9bed81de1c7692203dd980fa2afc3be6d9ea7",
+      "originalLogMeaning": "Actual retained precommit staged-tree verification log; byte identity recorded without publishing raw host output. Exact-source Verify CI remains separately attributed.",
+      "originalLogPublic": false
+    },
+    "meaning": "npm run verify was run before commit against the identical staged tree; not relabeled a clean post-commit run.",
+    "cleanPostCommitRuns": [
+      "principal native runtime",
+      "cached execution",
+      "fresh-process known-hash recovery",
+      "installed clients",
+      "first financial read",
+      "nine-package kernel replay",
+      "six tamper checks"
+    ],
+    "browser": {
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "checks": 74,
+      "pageErrors": 0,
+      "screenshots": 4,
+      "review": {
+        "status": "COMPLETED",
+        "screenshotsInspected": 4,
+        "scope": "ACTUAL_RETAINED_DESKTOP_TWO_MOBILE_AND_PROTECTION_GAP_SCREENSHOTS",
+        "recordedBy": "DELIVERY_REVIEW"
+      },
+      "archive": "developer-browser-originals.tar.xz"
+    }
+  },
+  "failureHistoryFile": "../f71-development/history.json",
+  "securityCoverageFile": "../../SECURITY_COVERAGE.md",
+  "gates": [
+    {
+      "id": "OA-01",
+      "title": "Repository baseline and parallel-work compatibility",
+      "status": "Verified controlled",
+      "qualifiedScope": "Actual repository main and existing Control Tower compatibility; no hypothetical private candidate.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "source_review",
+          "command": "git rev-parse HEAD; git rev-parse HEAD^{tree}; git status --porcelain --untracked-files=all",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "baseline_ancestry",
+          "command": "git merge-base --is-ancestor a6183dd896b7eca25a5e6b21909c95efb169f3fc \"$SOURCE_SHA\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "operator_ancestry",
+          "command": "git merge-base --is-ancestor 73ceb6caec2e145dc63b011342023125223de7fc a6183dd896b7eca25a5e6b21909c95efb169f3fc; git merge-base --is-ancestor d3a48d14d2444ba250168b94cb9a7fd90faa81e1 a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "root_verify",
+          "command": "npm run verify",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "agent_skill",
+          "command": "npm run test:agent-skill",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Bind clean financial runs to the exact functional SHA/tree; distinguish staged-tree checks from post-commit runs.",
+        "Confirm main and operator feature ancestry and run actual combined operator/browser/financial regressions."
+      ],
+      "observedResult": {
+        "ancestryResults": [
+          {
+            "id": "baseline_to_functional",
+            "ancestor": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+            "descendant": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+            "exitCode": 0
+          },
+          {
+            "id": "operator_ui_to_main",
+            "ancestor": "73ceb6caec2e145dc63b011342023125223de7fc",
+            "descendant": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+            "exitCode": 0
+          },
+          {
+            "id": "windows_operator_to_main",
+            "ancestor": "d3a48d14d2444ba250168b94cb9a7fd90faa81e1",
+            "descendant": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+            "exitCode": 0
+          }
+        ],
+        "compatibilityCandidate": "OWNER_IDENTIFIED_EXISTING_REPOSITORY_CONTROL_TOWER",
+        "rootVerification": {
+          "command": "npm run verify",
+          "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+          "sourceAtExecution": "IDENTICAL_PRECOMMIT_STAGED_TREE",
+          "postCommitCleanRunClaimed": false,
+          "completionConfirmedByDeliveryLead": true,
+          "exitCode": 0,
+          "tests": 1010,
+          "passed": 1009,
+          "failed": 0,
+          "skipped": 1,
+          "skipMeaning": "Windows-only unsupported-platform constructor assertion is intentionally skipped on Linux.",
+          "originalLogBytes": 111913,
+          "originalLogSha256": "2666b8188814ddb2fba5889897e9bed81de1c7692203dd980fa2afc3be6d9ea7",
+          "originalLogMeaning": "Actual retained precommit staged-tree verification log; byte identity recorded without publishing raw host output. Exact-source Verify CI remains separately attributed.",
+          "originalLogPublic": false
+        },
+        "browserChecks": 74
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/acceptance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 343553,
+          "sha256": "a67d665af42a07d27c19b60e81b796d4409bad998f096c19a0ad998dbdb5e87a",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "docs/open-agents/ARCHITECTURE.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/docs/open-agents/ARCHITECTURE.md",
+          "bytes": 11457,
+          "sha256": "ecf7c0dfb5c31952d2615c4bec121bdf71d13e64a166efa2902345defe93b87d",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        },
+        {
+          "file": "docs/open-agents/HANDOFF.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/docs/open-agents/HANDOFF.md",
+          "bytes": 5816,
+          "sha256": "2b43b1bf2b239f3ac642712eedba1d9419429c5fa8bab8122c674f1e5ab2bc29",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        }
+      ],
+      "applicableCiRefs": [
+        "verify_push",
+        "verify_pr",
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr",
+        "browser"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G0",
+        "G6",
+        "CT",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "A prior unavailable-F6 decision remains historical; it is not a current blocker."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Actual repository main and existing Control Tower compatibility; no hypothetical private candidate.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-02",
+      "title": "Upstream feasibility, versions and existing responsibilities",
+      "status": "Verified controlled",
+      "qualifiedScope": "Pinned actual native components, dependency observations, source adaptation and notice review.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "native_build",
+          "command": "CC=gcc CXX=g++ \"$HUMMINGBOT_PYTHON\" examples/hummingbot/build_native.py --source \"$HUMMINGBOT_ROOT\" --workers 2",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "native_dependencies",
+          "command": "\"$HUMMINGBOT_PYTHON\" examples/hummingbot/native_dependencies.py --output \"$DEPENDENCY_INVENTORY\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "gateway_component",
+          "command": "npm --prefix integrations/gateway test",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Retain upstream/source/binary/dependency identities without claiming the full HTTP Gateway or interactive Hummingbot runtime.",
+        "Preserve 122 observed distributions and four missing machine declarations; link actual MIT/BSD license-file review without altering the inventory."
+      ],
+      "observedResult": {
+        "localNativeDistributions": 122,
+        "machineLicenseUnknowns": 4,
+        "directLicenseReview": "examples/hummingbot/NATIVE_DEPENDENCY_LICENSES.md",
+        "ciPinnedOptionalDistributions": 122,
+        "ciObservedDistributions": 123,
+        "additionalOwnSdk": {
+          "distribution": "aftercheck-local-client",
+          "version": "0.1.0",
+          "module": "aftercheck_client",
+          "sourceCommit": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+          "sourceFiles": [
+            {
+              "file": "sdks/python/pyproject.toml",
+              "sha256": "5fba9521fa53698a32fa85c9f2ec119727863e8b057c2c8c6e2fe5c265bce451"
+            },
+            {
+              "file": "sdks/python/src/aftercheck_client/__init__.py",
+              "sha256": "29895d9f5035d854da58258dcb16a0a72ff917cef2e82b026acdda4d767ab736"
+            },
+            {
+              "file": "sdks/python/src/aftercheck_client/client.py",
+              "sha256": "a202686553602006833725d1fdc61094e5aa964153eb15f8848a80d49a3d5f78"
+            },
+            {
+              "file": "examples/hummingbot/gateway_consumer.py",
+              "sha256": "64911f39a1b1d0f4aa07e206aec9bf6b3db2401ecc8ab1c692a50361e2fa8a66"
+            }
+          ],
+          "resolutionEvidence": "The exact-source gateway_consumer.py explicitly prepends sdks/python/src then imports aftercheck_client. CI logs confirm local package version0.1.0 built and installed in the separate Condor setup. Runtime metadata records this own SDK in addition to the122 pinned optional packages.",
+          "runtimeModuleFileHashDirectlyReported": false
+        },
+        "nativeCompiledBinaries": 7
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/hummingbot-gateway.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2121951,
+          "sha256": "653d63ad1a48ea85f9d875835ced88b9e0addb1b9a718bf5c524d39dd93a9704",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/hummingbot-native-dependencies.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 154641,
+          "sha256": "7f4e192b864c223c4f5780e593916972e26a254aa3314db62e9c95eb9d09164d",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "integrations/gateway/source.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/integrations/gateway/source.json",
+          "bytes": 1536,
+          "sha256": "eaa15c00dda4525252fff111485391e5926c72ddd9530ea6826ca84db73fad8f",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        },
+        {
+          "file": "examples/condor/upstream.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/examples/condor/upstream.json",
+          "bytes": 3758,
+          "sha256": "bb7e248413290140d7373db6ada6ce9ac25210fbd180c7914127689afd647522",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        },
+        {
+          "file": "examples/hummingbot/NATIVE_DEPENDENCY_LICENSES.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/examples/hummingbot/NATIVE_DEPENDENCY_LICENSES.md",
+          "bytes": 2058,
+          "sha256": "e85ee17b3795fccce6899623d633eda240b669671710d4455603126b3f930f78",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        }
+      ],
+      "applicableCiRefs": [
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G0",
+        "G1",
+        "CF",
+        "IN"
+      ],
+      "remainingLimitations": [
+        "No wheel, Python environment or compiled Hummingbot binary distribution; no blanket compliance or provider endorsement claim."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Pinned actual native components, dependency observations, source adaptation and notice review.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-03",
+      "title": "Canonical v1 contract and compatibility",
+      "status": "Verified controlled",
+      "qualifiedScope": "Seven-tool interface 1, preserved legacy forms and a negotiated native preparation variant.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "schema",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/build-agent-schema.mjs --check",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "native_unit",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/native-gateway.test.mjs",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "client_unit",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/open-agent-*.test.mjs",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "root_verify",
+          "command": "npm run verify",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Keep DEFAULT/OWNER_FLOOR valid and add NATIVE_GATEWAY_V1 only with the bounded complete envelope.",
+        "Reject added authority fields; preserve 8192-byte request and 6500-byte envelope limits; no signing tool or new financial engine."
+      ],
+      "observedResult": {
+        "tools": 7,
+        "interfaceVersion": 1,
+        "extension": "NATIVE_GATEWAY_V1",
+        "legacyModes": [
+          "DEFAULT",
+          "OWNER_FLOOR"
+        ],
+        "noNewExecutionTool": true
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/conformance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 304331,
+          "sha256": "a35260cd44ca4f0aa9efffd17e1b209bcd345f91f1bcca7f68b6c6a815810e2b",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/native-boundaries.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 25471,
+          "sha256": "80de325628e921af102f14d15322828c066b5a6c904027b2d0586786cb611860",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "src/agent-tools/contract.mjs",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/src/agent-tools/contract.mjs",
+          "bytes": 2880,
+          "sha256": "8c2aeceddd9f226a6d11a337c238de21b27c6d2a326242ac69202bf7ed531f6f",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        },
+        {
+          "file": "src/agent-tools/gateway-schema.mjs",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/src/agent-tools/gateway-schema.mjs",
+          "bytes": 1992,
+          "sha256": "7af7ccd088a3387d8ae3c67f01ce15b95b3af65d6a5504df55afcc7e28ffc9bb",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        },
+        {
+          "file": "src/gateway-preparation.ts",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/src/gateway-preparation.ts",
+          "bytes": 8779,
+          "sha256": "0120570bc31ff184d5e20c1cdcb1251ba85e01ea04787d7a7f3dee770566aa39",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        }
+      ],
+      "applicableCiRefs": [
+        "verify_push",
+        "verify_pr",
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G1",
+        "OB",
+        "CF",
+        "CR",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Seven-tool interface 1, preserved legacy forms and a negotiated native preparation variant.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-04",
+      "title": "Existing JSON CLI behavior and regression",
+      "status": "Verified controlled",
+      "qualifiedScope": "Existing JSON CLI and actual native import through the canonical authority.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "native_unit",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/native-gateway.test.mjs",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "original_path_a",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs --output \"$PATH_A_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "agent_skill",
+          "command": "npm run test:agent-skill",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "CLI accepts actual fresh native preparation, returns canonical meaning, and preserves historical duplicates.",
+        "Legacy non-object/decimal quote diagnostics survive journal/replay and do not block later native history scanning."
+      ],
+      "observedResult": {
+        "freshNativeImportTransports": [
+          "CLI",
+          "PYTHON",
+          "TYPESCRIPT",
+          "MCP"
+        ],
+        "historicalDuplicate": "FOUR_TRANSPORTS_ONE_EFFECT"
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/conformance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 304331,
+          "sha256": "a35260cd44ca4f0aa9efffd17e1b209bcd345f91f1bcca7f68b6c6a815810e2b",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/native-transport-parity.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2174562,
+          "sha256": "2cafc0bcbe7db31143f32b7ca40b3e8083f693c977371758d2eb7fb50097e8ff",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "original-f7/acceptance.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 35924,
+          "sha256": "d4d4ce35ef533293bc24ed9a47a2f048806df0e159ee4934f9d08435a780bb5e",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "gateway/acceptance.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 343530,
+          "sha256": "b1b3eaea1b88eec52fbbb6930f867320039fd8e2651cc7ebfbdc80d8664a50b1",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "verify_push",
+        "verify_pr",
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G2",
+        "G3",
+        "Agent Skill",
+        "OB",
+        "CR"
+      ],
+      "remainingLimitations": [],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Existing JSON CLI and actual native import through the canonical authority.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-05",
+      "title": "Real local MCP transport",
+      "status": "Verified controlled",
+      "qualifiedScope": "Official local MCP client/server, native import and uncertainty-preserving faults.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "mcp_unit",
+          "command": "npm --prefix integrations/mcp test",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "mcp_evm",
+          "command": "npm --prefix integrations/mcp run test:evm",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Exercise both protocol eras, strict framing and actual financial calls.",
+        "Cancellation can complete a started import; actual server SIGKILL preserves STARTED uncertainty with no reacquisition."
+      ],
+      "observedResult": {
+        "nativeImportUncertainty": {
+          "status": "VERIFIED_CONTROLLED",
+          "cases": [
+            {
+              "mode": "CANCEL_RESPONSE",
+              "source": "ACTUAL_MCP_NATIVE_IMPORT_INTERRUPTION",
+              "responseLost": true,
+              "durableReceiptState": "COMPLETED",
+              "acquisitionReexecuted": false,
+              "committed": true,
+              "noReservationCreated": true,
+              "recoveredStatus": "HISTORICAL_ONLY",
+              "recoveredReasonCode": "AGENT_IDEMPOTENT_RESULT_HISTORICAL_ONLY",
+              "automaticRetryAllowed": false
+            },
+            {
+              "mode": "KILL_PROCESS",
+              "source": "ACTUAL_MCP_NATIVE_IMPORT_INTERRUPTION",
+              "responseLost": true,
+              "durableReceiptState": "STARTED",
+              "acquisitionReexecuted": false,
+              "committed": false,
+              "noReservationCreated": true,
+              "recoveredStatus": "UNAVAILABLE",
+              "recoveredReasonCode": "AGENT_COMMIT_UNCERTAIN",
+              "automaticRetryAllowed": false
+            }
+          ]
+        },
+        "framingAndEvmResults": "See exact-source interop CI; historical/dirty focused test counts are not copied as new execution."
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/conformance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 304331,
+          "sha256": "a35260cd44ca4f0aa9efffd17e1b209bcd345f91f1bcca7f68b6c6a815810e2b",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/native-uncertainty.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 533486,
+          "sha256": "0f79f7e82b5fc7758e2420d4cd3f30034104dd5a6d4ac7ffc451ee573ca3b15d",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "original-f7/conformance.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 6150,
+          "sha256": "35a8208664e836115889ac1164e2847ea19321de718b9767744cecb5098d9f10",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "gateway/native-uncertainty.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 533486,
+          "sha256": "a77733bc08c4a69e65a6b37d823bf9ed0c2aed0d47f9706e4db3edb5a381da1a",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G2",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Import cancellation/crash is not native broadcast or Condor model-crash recovery."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Official local MCP client/server, native import and uncertainty-preserving faults.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-06",
+      "title": "Python client and installed distribution",
+      "status": "Verified controlled",
+      "qualifiedScope": "Python client, compiled native strategy participation and an installed isolated distribution.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "installed",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/installed-clients.mjs --native-gateway --python \"$CONDOR_PYTHON\" --output \"$INSTALLED_RESULT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Actual Python strategy consumes financial feedback through the canonical CLI.",
+        "Installed Python -I import and native envelope path work without source-tree package shadowing."
+      ],
+      "observedResult": {
+        "installedStatus": "VERIFIED_CONTROLLED",
+        "source": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+        "pythonInstalledNativeGateway": {
+          "status": "VERIFIED_CONTROLLED_NATIVE_ARGUMENT_FORWARDING",
+          "scope": "INSTALLED_SDK_NATIVE_IMPORT_NO_SWAP_OR_NEW_RESERVATION",
+          "exactEnvelopesAndTransactionsPreserved": true,
+          "newReservationCount": 0,
+          "swapExecuted": false,
+          "crossTransportHistoricalDuplicatesPreserved": true
+        }
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/hummingbot-gateway.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2121951,
+          "sha256": "653d63ad1a48ea85f9d875835ced88b9e0addb1b9a718bf5c524d39dd93a9704",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/installed-clients.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 1499268,
+          "sha256": "3b6bc6a9f15fc584608bdcf08cec897b0f9819da6e2beb6c9d6f7a06169925f4",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "original-f7/installed-clients.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 1499268,
+          "sha256": "ab9243f48837f4c50a7b89d7085815d0a2674d4f0fd81fbcb9b44d435cf99fc3",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G2",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Python client, compiled native strategy participation and an installed isolated distribution.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-07",
+      "title": "TypeScript client and installed distribution",
+      "status": "Verified controlled",
+      "qualifiedScope": "TypeScript client and installed distribution share the same authority.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "installed",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/installed-clients.mjs --native-gateway --python \"$CONDOR_PYTHON\" --output \"$INSTALLED_RESULT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Actual TypeScript participates in native import/capacity/idempotency.",
+        "Bare installed package imports retain exact raw units and canonical native responses."
+      ],
+      "observedResult": {
+        "installedStatus": "VERIFIED_CONTROLLED",
+        "source": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+        "typeScriptInstalledNativeGateway": {
+          "status": "VERIFIED_CONTROLLED_NATIVE_ARGUMENT_FORWARDING",
+          "scope": "INSTALLED_SDK_NATIVE_IMPORT_NO_SWAP_OR_NEW_RESERVATION",
+          "exactEnvelopesAndTransactionsPreserved": true,
+          "newReservationCount": 0,
+          "swapExecuted": false,
+          "crossTransportHistoricalDuplicatesPreserved": true
+        }
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/tide-transports.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 129465,
+          "sha256": "78b3103478df341733a18c4021ae8ad57e39441a5ab7f645d40ff7c5ebed42ce",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/installed-clients.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 1499268,
+          "sha256": "3b6bc6a9f15fc584608bdcf08cec897b0f9819da6e2beb6c9d6f7a06169925f4",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "original-f7/installed-clients.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 1499268,
+          "sha256": "ab9243f48837f4c50a7b89d7085815d0a2674d4f0fd81fbcb9b44d435cf99fc3",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G2",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "TypeScript client and installed distribution share the same authority.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-08",
+      "title": "Cross-transport meaning and idempotency",
+      "status": "Verified controlled",
+      "qualifiedScope": "Four transport meanings, one-effect mutation and current-reference guards.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Acquire a fresh genuine native capture for each CLI/Python/TypeScript/MCP import.",
+        "Return byte-equivalent canonical historical responses for duplicates; changed key payload conflicts and stale revision does not mutate."
+      ],
+      "observedResult": {
+        "duplicate": "FOUR_TRANSPORTS_ONE_EFFECT",
+        "conflict": "AGENT_IDEMPOTENCY_CONFLICT",
+        "transports": [
+          "CLI",
+          "PYTHON",
+          "TYPESCRIPT",
+          "MCP"
+        ]
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/conformance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 304331,
+          "sha256": "a35260cd44ca4f0aa9efffd17e1b209bcd345f91f1bcca7f68b6c6a815810e2b",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/native-transport-parity.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2174562,
+          "sha256": "2cafc0bcbe7db31143f32b7ca40b3e8083f693c977371758d2eb7fb50097e8ff",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "CR",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Four transport meanings, one-effect mutation and current-reference guards.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-09",
+      "title": "Assignment, authority and one common capital lane",
+      "status": "Verified controlled",
+      "qualifiedScope": "Trusted fixed operation/account/environment and one atomic shared capital lane.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "native_unit",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/native-gateway.test.mjs",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "agent_skill",
+          "command": "npm run test:agent-skill",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Wrong actor/operation/account/chain/genesis/instance/assets/deployments cannot switch the assignment.",
+        "Every rejected native mutation preserves operation journals, reservations and lane revision."
+      ],
+      "observedResult": {
+        "negativeCases": 22,
+        "noNegativeMutation": true,
+        "sharedLane": "0x452fdf4c4ce4707432da47ff540c2c308ec5f320e76bcfd272c60dde6a4d46cf"
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/native-boundaries.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 25471,
+          "sha256": "80de325628e921af102f14d15322828c066b5a6c904027b2d0586786cb611860",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/contention.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 8665,
+          "sha256": "ca3b5f9db10d109ff1aeaf551f2e3e8ed09126ff8b23d2b1ef42f7d9b75bbc13",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/race-capital-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 654352,
+          "sha256": "74dc06f6e929ecd02885baf0cccfccfbcde351e0ac7f56becb56b87cdebde08f",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "OB",
+        "CF",
+        "CR",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Cooperative same-OS trust only; no hostile-tenant or remote-authentication isolation."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Trusted fixed operation/account/environment and one atomic shared capital lane.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-10",
+      "title": "Genuine upstream strategy decision logic",
+      "status": "Verified controlled",
+      "qualifiedScope": "Actual pinned DEXTrade and compiled native framework with a declared financial connector adapter.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "native_build",
+          "command": "CC=gcc CXX=g++ \"$HUMMINGBOT_PYTHON\" examples/hummingbot/build_native.py --source \"$HUMMINGBOT_ROOT\" --workers 2",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "hummingbot_unit",
+          "command": "python3 -m unittest discover -s examples/hummingbot -p \"test_*.py\" -v",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Load actual native configuration, ScriptStrategyBase/compiled bases, ConnectorBase event registration and original async utility.",
+        "Retain source/binary identity and original strategy methods; never emit a fake execution/fill for an advisory hold."
+      ],
+      "observedResult": {
+        "runtimeScope": "NATIVE_UPSTREAM_STRATEGY_AND_COMPILED_BASES_WITH_ADAPTED_CONNECTOR",
+        "strategyMethodsModified": false,
+        "baseClassesReplaced": false,
+        "source": "1fe83f7e78c380e5a6057d7eeac1e9abeabd8578"
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/hummingbot-gateway.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2121951,
+          "sha256": "653d63ad1a48ea85f9d875835ced88b9e0addb1b9a718bf5c524d39dd93a9704",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G3",
+        "IN",
+        "CT"
+      ],
+      "remainingLimitations": [
+        "No interactive client or ordinary exchange connector; native HTTP Gateway is not started."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Actual pinned DEXTrade and compiled native framework with a declared financial connector adapter.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-11",
+      "title": "External consumers act on real financial feedback",
+      "status": "Verified controlled",
+      "qualifiedScope": "External runtime decisions consume actual protection and shared-capital feedback.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Real native encoded minimum below the 396000 TEST-OUT owner floor causes denial.",
+        "Fresh native preparation meets the unchanged floor; Condor consumes the actual 350000 request refusal and waits."
+      ],
+      "observedResult": {
+        "ownerMinimumRaw": "396000000000000000000000",
+        "ownerMinimumUnchanged": true,
+        "nativeDeniedEncodedMinimumRaw": "386820573595525010462582",
+        "nativeProtectionGapRaw": "9179426404474989537418",
+        "freshNativeEncodedMinimumRaw": "396790176007780809701308",
+        "freshProtectionGapRaw": "0",
+        "condorResult": "WAIT_INSUFFICIENT_CAPITAL"
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/hummingbot-gateway.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2121951,
+          "sha256": "653d63ad1a48ea85f9d875835ced88b9e0addb1b9a718bf5c524d39dd93a9704",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/gateway-gap-capture.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 20859,
+          "sha256": "97126003ea30557e7cf473f471ad45d3918fb062023238c405b332688e793c3d",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/gateway-fresh-capture.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 20859,
+          "sha256": "9d291264bc3acdd9dc3c3886c64ee686ee23d14374b61554c79a41edb346850e",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/condor-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 449518,
+          "sha256": "381f6ed7683da4aea0b650ae622e7065bea16c21de909c967e77b34fe5f22db3",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/condor-journal.md",
+          "archive": "local-originals.tar.xz",
+          "bytes": 566,
+          "sha256": "14cd74be67e38bfdc8d9fee6e5b78895dfb0614d68701b103dfb48d17404a95a",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/adoption.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 16990,
+          "sha256": "acf6376ecb1c44cbfae4a136b0134f7247bdddce2ccc4c216448fdfb6c9c2774",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "OB",
+        "CR",
+        "IN",
+        "CT"
+      ],
+      "remainingLimitations": [],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "External runtime decisions consume actual protection and shared-capital feedback.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-12",
+      "title": "Independent cross-transport contention",
+      "status": "Verified controlled",
+      "qualifiedScope": "Independent simultaneous contention over one canonical lane.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Release independent native-Gateway/Python, MCP and TypeScript participants at a real barrier.",
+        "Total outstanding stays within 600000 TEST-IN; winners are observed, not prescribed; duplicates and restart add no extra hold."
+      ],
+      "observedResult": {
+        "status": "VERIFIED_CONTROLLED",
+        "source": "SEPARATE_NATIVE_GATEWAY_AND_PATH_A_RACE",
+        "environment": {
+          "schemaVersion": "aftercheck.environment.v1",
+          "kind": "LOCAL_EVM",
+          "chainId": 31337,
+          "genesisHash": "0x9888b7893f99032c35622f93b795fbef7cbf249ba54c9aa1d1a7807f6514103f",
+          "instanceId": "capital-2ea02769-bcaf-4ecd-ae34-a78ca59ea939",
+          "forkOrigin": null
+        },
+        "laneId": "0xf76d89ea609797194024987591a8ef8574911dcc3e8c290584762550f2ff4a12",
+        "acceptedActors": [
+          "echo",
+          "tide"
+        ],
+        "acceptedRaw": "550000000000000000000000",
+        "capacity": {
+          "advisoryAvailableRaw": "50000000000000000000000",
+          "balanceRaw": "1000000000000000000000000",
+          "conservativeDoubleCountingPossible": false,
+          "deficitRaw": "0",
+          "outstandingRaw": "550000000000000000000000",
+          "reserveFloorRaw": "400000000000000000000000",
+          "signedCapacityRaw": "50000000000000000000000"
+        },
+        "winningOrderPrescribed": false,
+        "restartPreserved": true,
+        "outcomes": [
+          {
+            "actorId": "clock",
+            "decision": "DENIED",
+            "reasonCode": "INSUFFICIENT_CAPITAL",
+            "requestedDebitRaw": "400000000000000000000000"
+          },
+          {
+            "actorId": "echo",
+            "decision": "ACCEPTED",
+            "reasonCode": "CAPITAL_HELD",
+            "requestedDebitRaw": "350000000000000000000000"
+          },
+          {
+            "actorId": "tide",
+            "decision": "ACCEPTED",
+            "reasonCode": "CAPITAL_HELD",
+            "requestedDebitRaw": "200000000000000000000000"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/race-participants.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 619501,
+          "sha256": "1c31749b98e9c219e99fed83aeb58550c5f3cb83d06fb66fe6f09c7fcf5f7cce",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/contention.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 8665,
+          "sha256": "ca3b5f9db10d109ff1aeaf551f2e3e8ed09126ff8b23d2b1ef42f7d9b75bbc13",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/race-capital-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 654352,
+          "sha256": "74dc06f6e929ecd02885baf0cccfccfbcde351e0ac7f56becb56b87cdebde08f",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "CR",
+        "IN",
+        "CT"
+      ],
+      "remainingLimitations": [
+        "Separate race environment; do not combine it with the ordered transaction timeline."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Independent simultaneous contention over one canonical lane.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-13",
+      "title": "Externally prepared exact-action ingestion",
+      "status": "Verified controlled",
+      "qualifiedScope": "Genuine native Gateway complete unsigned action ingestion and independently assessed original bytes.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "native_unit",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/native-gateway.test.mjs",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "gateway_component",
+          "command": "npm --prefix integrations/gateway test",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "installed",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/installed-clients.mjs --native-gateway --python \"$CONDOR_PYTHON\" --output \"$INSTALLED_RESULT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Import complete exact target/value/calldata with raw amounts, metadata, source/environment/frozen-operation references.",
+        "Independently verify block, metadata, Quoter and common decoder/profile/debit; producer hashes/claims never establish authority."
+      ],
+      "observedResult": {
+        "exactNativeBytesExecuted": true,
+        "preparationDigest": "0x322f2d009e2e856095cb8457565303c6b32573e84564354a69d2ece629ca20d9",
+        "nativeCalldataSha256": "2abca5401c300deb3e4216508d9911d68b3ef57b1a0260367b28b037b86ea15e",
+        "sourceBinding": "COMPLETE_CLEAN_PRIMARY_RUN"
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/gateway-gap-capture.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 20859,
+          "sha256": "97126003ea30557e7cf473f471ad45d3918fb062023238c405b332688e793c3d",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/gateway-fresh-capture.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 20859,
+          "sha256": "9d291264bc3acdd9dc3c3886c64ee686ee23d14374b61554c79a41edb346850e",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/native-boundaries.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 25471,
+          "sha256": "80de325628e921af102f14d15322828c066b5a6c904027b2d0586786cb611860",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/outcome-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 376469,
+          "sha256": "aefabc0925bdc4823e2ebfcde3ed50a6ecc9622b1729469a350277915af41626",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/installed-clients.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 1499268,
+          "sha256": "3b6bc6a9f15fc584608bdcf08cec897b0f9819da6e2beb6c9d6f7a06169925f4",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "scripts/outcome-local-evm/gateway-import.mjs",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/scripts/outcome-local-evm/gateway-import.mjs",
+          "bytes": 8768,
+          "sha256": "35ca90553c5264bf6e983ce7d1d5438f95e9a465272ead1567b79f9aa073ef84",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        },
+        {
+          "file": "src/gateway-preparation.ts",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/src/gateway-preparation.ts",
+          "bytes": 8779,
+          "sha256": "0120570bc31ff184d5e20c1cdcb1251ba85e01ea04787d7a7f3dee770566aa39",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        }
+      ],
+      "applicableCiRefs": [
+        "verify_push",
+        "verify_pr",
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "OB",
+        "CF",
+        "IN"
+      ],
+      "remainingLimitations": [
+        "Chain31337 fixed 18-decimal local profile only; source revision is provenance, not authentication."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Genuine native Gateway complete unsigned action ingestion and independently assessed original bytes.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-14",
+      "title": "Separate execution, observation and settlement",
+      "status": "Verified controlled",
+      "qualifiedScope": "Separate exact-byte execution, independent observation and snapshot settlement, with additional cached/native recovery scopes.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "cached",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-cached-qualification.mjs --output \"$CACHED_OUTPUT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "executor",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-executor-boundaries.mjs --output \"$EXECUTOR_OUTPUT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Bind the primary transaction to the admitted original native action; retain exposure after receipt and observation until snapshot.",
+        "Separately run retained executeQuote with the same cache, one disclosed Permit2 address patch and exact checked dispatch.",
+        "After one real send and injected component failure, a fresh executor CLI process returns the same hash/attempt/preparation with no nonce increase."
+      ],
+      "observedResult": {
+        "primary": {
+          "source": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+          "clean": true,
+          "transactionHash": "0x53d50d13f7c47206af7939c9b0a8af5829cc624a925a12442fd75ae4a5fe7fc9",
+          "outcome": {
+            "binding": "MATCH",
+            "execution": "SUCCEEDED",
+            "support": "SUPPORTED",
+            "coverage": "COMPLETE",
+            "verdict": "PASS",
+            "actualPolicyVerdict": "PASS",
+            "observationFinality": "LOCAL_EVM_NO_CONSENSUS_FINALITY"
+          },
+          "actualInputDebitRaw": "400000000000000000000000",
+          "actualOutputCreditRaw": "398784096490231969549054",
+          "actualFinalCapacity": {
+            "advisoryAvailableRaw": "0",
+            "balanceRaw": "600000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "200000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "0"
+          },
+          "ownerMinimumUnchanged": true,
+          "exactNativeBytesExecuted": true,
+          "receiptAloneRetainedHold": true,
+          "snapshotClosureDidNotDoubleDebit": true,
+          "condorLifecycleActions": [
+            "WAIT_FOR_OPERATOR_HANDOFF",
+            "WAIT_FOR_CANONICAL_SNAPSHOT",
+            "OBSERVED_SETTLEMENT_CLOSED"
+          ],
+          "modelDrivenInvocation": false,
+          "executor": "EXISTING_SEPARATE_DISPOSABLE_LOCAL_EXECUTOR"
+        },
+        "cached": {
+          "scope": "ADAPTED_UPSTREAM_NATIVE_CACHED_EXECUTE_QUOTE",
+          "transactionHash": "0xbb76bbbf5d93194302f99e2ded851cb9edfa56b8adcdb0ea6eeae4b8b3b010ba",
+          "outcome": {
+            "binding": "MATCH",
+            "execution": "SUCCEEDED",
+            "support": "SUPPORTED",
+            "coverage": "COMPLETE",
+            "verdict": "PASS",
+            "actualPolicyVerdict": "PASS",
+            "observationFinality": "LOCAL_EVM_NO_CONSENSUS_FINALITY"
+          },
+          "sourcePatch": {
+            "kind": "LOCAL_PERMIT2_DEPLOYMENT_CONSTANT_ONLY",
+            "original": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+            "configured": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+          },
+          "finalCapacity": {
+            "advisoryAvailableRaw": "0",
+            "balanceRaw": "600000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "200000000000000000000000",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "0"
+          },
+          "cacheRetainedInSameProcess": true,
+          "reQuoted": false
+        },
+        "recovery": {
+          "transactionHash": "0xadc68656939160fbadaf1f136a2d12d737b9716e1f377517b3c330adec2ebdba",
+          "rejected": 12,
+          "actualBroadcasts": 1,
+          "initialProcessId": 254,
+          "recoveryProcessId": 334,
+          "recoveryMode": "FRESH_EXECUTOR_CLI_PROCESS_AFTER_INJECTED_POST_SEND_COMPONENT_FAILURE",
+          "restart": {
+            "status": "ALREADY_RECORDED_NO_RESUBMISSION",
+            "reference": {
+              "schemaVersion": "aftercheck.control-tower-external-execution.v1",
+              "sessionId": "tower-639d72f3-41e5-4a89-aac5-433e18bb1b02",
+              "actorId": "clock",
+              "operationId": "tower-639d72f3-41e5-4a89-aac5-433e18bb1b02-clock",
+              "attemptId": "tower-639d72f3-41e5-4a89-aac5-433e18bb1b02-clock-attempt",
+              "journalHead": "0xa7712a1511e06fafedaff1e0f8c48c3c1007969365f8abc58cf3a39fad373dd0",
+              "preparedDigest": "0xa21beaab759b04d1e2aae30fea8e028bbb815813af6dd3504dd1d1521f39b328",
+              "environment": {
+                "schemaVersion": "aftercheck.environment.v1",
+                "kind": "LOCAL_EVM",
+                "chainId": 31337,
+                "genesisHash": "0x8c36d84f6c356aac26a7d1a629ce277f66e5fbfdca85cb78182ed6cd8550e0e8",
+                "instanceId": "capital-7a197607-cfe6-48b0-b7b5-3f240eb6b311",
+                "forkOrigin": null
+              },
+              "executionAuthority": "SEPARATE_EXPLICIT_DISPOSABLE_LOCAL_EXECUTOR",
+              "transactionHash": "0xadc68656939160fbadaf1f136a2d12d737b9716e1f377517b3c330adec2ebdba",
+              "reportedAt": 1796552232
+            }
+          },
+          "matchedHeldPreparation": {
+            "operationId": "tower-639d72f3-41e5-4a89-aac5-433e18bb1b02-clock",
+            "attemptId": "tower-639d72f3-41e5-4a89-aac5-433e18bb1b02-clock-attempt",
+            "preparedRef": "0xd1a50df0eec35ce06d6df962e3e510662cbd9ef0baa398af02d2f0c2b0fd22b9",
+            "preparedDigest": "0xa21beaab759b04d1e2aae30fea8e028bbb815813af6dd3504dd1d1521f39b328",
+            "externalPreparationDigest": "0x7ab0e952c0802cc4d024cb91ada917a7b6cb3f4370889aef451769c9b0eee0ae"
+          },
+          "holdRetainedThroughFailureAndObservation": true,
+          "finalCapacity": {
+            "advisoryAvailableRaw": "200000000000000000000000",
+            "balanceRaw": "600000000000000000000000",
+            "conservativeDoubleCountingPossible": false,
+            "deficitRaw": "0",
+            "outstandingRaw": "0",
+            "reserveFloorRaw": "400000000000000000000000",
+            "signedCapacityRaw": "200000000000000000000000"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/execution.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 1787,
+          "sha256": "e731e9c6b7bf07d70f228156981673b1fa6a67f7fa528a4c78390ddacb787693",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/adoption.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 16990,
+          "sha256": "acf6376ecb1c44cbfae4a136b0134f7247bdddce2ccc4c216448fdfb6c9c2774",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/gateway-cached-adoption.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 10950,
+          "sha256": "31364f03bd48300874f284d3232cc006a14b481a441dc7d2d93de16fad2704de",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/gateway-cached-execution.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 32960,
+          "sha256": "7c2555ff6c740742045677d43413bc32b9fc2fc0e2267a5cd03d9919fa80f367",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/gateway-executor-boundaries.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 41527,
+          "sha256": "b71e36f055e5207307c7e06c86f5ffd45a65fe4f87a01c3fe2ccfb666efee66e",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "OB",
+        "CF",
+        "CR",
+        "CT",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Separate environments/transactions; native pending, replacement, unknown submission after hard kill and host power-loss fault injection remain unqualified."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "PRIMARY_EXISTING_SEPARATE_EXECUTOR",
+          "status": "Verified controlled"
+        },
+        {
+          "scope": "ADAPTED_UPSTREAM_NATIVE_CACHED_EXECUTE_QUOTE",
+          "status": "Verified controlled"
+        },
+        {
+          "scope": "FRESH_PROCESS_KNOWN_HASH_RECOVERY_AFTER_INJECTED_FAILURE",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-15",
+      "title": "Actual Condor routine and tool integration",
+      "status": "Verified against actual upstream runtime",
+      "qualifiedScope": "Actual Condor deterministic routine, content-bound consent, journal and multi-step continuation.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "condor_unit",
+          "command": "\"$CONDOR_PYTHON\" -m unittest discover -s examples/condor -p \"test_*.py\" -v",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Run actual pinned RoutineStore/JournalManager; consume real capital refusal.",
+        "Follow held/awaiting-snapshot/closed states in the same journal through read-only resumed invocations; PASS/receipt never releases a pending hold."
+      ],
+      "observedResult": {
+        "lifecycleActions": [
+          "WAIT_FOR_OPERATOR_HANDOFF",
+          "WAIT_FOR_CANONICAL_SNAPSHOT",
+          "OBSERVED_SETTLEMENT_CLOSED"
+        ],
+        "modelInvocation": false,
+        "actualRoutineAndJournal": true
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/condor-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 449518,
+          "sha256": "381f6ed7683da4aea0b650ae622e7065bea16c21de909c967e77b34fe5f22db3",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/condor-journal.md",
+          "archive": "local-originals.tar.xz",
+          "bytes": 566,
+          "sha256": "14cd74be67e38bfdc8d9fee6e5b78895dfb0614d68701b103dfb48d17404a95a",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/condor-held-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 300959,
+          "sha256": "a4f3a87ab24e3f6b4ef3b6b1aa168c3dd9dfcb42f5bbed4bb8e95d40229cf93d",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/condor-observed-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 512794,
+          "sha256": "49dc4b565deede137106c7b4870b04d1972f5d61605e7fa48662069fc1baaf28",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/condor-settled-run.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 513832,
+          "sha256": "d4bbf8e62931f3780e9558700d0da7924db38280ec823bfe89244953c02275de",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Deterministic component scope; no model invocation or Condor-native trading tool qualification."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Actual Condor deterministic routine, content-bound consent, journal and multi-step continuation.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-16",
+      "title": "Named model-driven Condor cooperation",
+      "status": "Blocked",
+      "qualifiedScope": "No accepted model-driven scope; retain the actual supported Condor ACP/Codex startup blocker.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "condor",
+        "mcp_python",
+        "codex_host",
+        "codex_acp"
+      ],
+      "testCommands": [
+        {
+          "id": "model_probe",
+          "command": "\"$CONDOR_PYTHON\" examples/condor/probe_model_runtime.py --condor-root \"$CONDOR_ROOT\" --bridge-root \"$CODEX_ACP_ROOT\" --codex \"$CODEX_EXECUTABLE\" --node \"$NODE_EXECUTABLE\" --output \"$MODEL_PROBE_OUTPUT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Require actual model-selected scoped financial calls, real denial consumption and native session/journal/tool-event evidence before passing.",
+        "A deterministic routine, readiness probe, fake model or alternate host is insufficient."
+      ],
+      "observedResult": {
+        "executedAtCandidate": false,
+        "priorActualProbe": {
+          "schemaVersion": "aftercheck.condor-model-startup.v1",
+          "modelInvocation": false,
+          "financialToolCalls": 0,
+          "nativeTradingToolsMounted": false,
+          "runtime": {
+            "name": "Condor",
+            "repository": "https://github.com/hummingbot/condor",
+            "commit": "2d8f563667eaa1dcadc7ed7848a29a10d095df54",
+            "component": "ACPClient.start",
+            "bridge": "@agentclientprotocol/codex-acp",
+            "bridgeVersion": "2.13.0",
+            "codexVersion": "codex-cli 0.172.0-alpha.2"
+          },
+          "controls": {
+            "existingChatGPTLogin": true,
+            "noModelApiKeyPassed": true,
+            "readOnlySandboxRequested": true,
+            "permissionsDenied": true,
+            "mcpServers": [],
+            "documentedWritableSqliteAndLogDirectories": true,
+            "authLocationUnchanged": true,
+            "credentialsReadOrCopied": false
+          },
+          "source": {
+            "probeSha256": "92412d0f476e93e31eb4696098c763209287d85546e5029b8adc030a514ca2ab",
+            "bridgeSha256": "a1c465ed2667750c1edf30dd459889bb975f7e011a48ea5f64463687ffe4a23b",
+            "bridgeLicense": "Apache-2.0",
+            "condorLicense": "MIT",
+            "condorFiles": {
+              "condor/acp/client.py": "ecb7b6c4f04f12476365b656733a768aef50b9f5fa3edd334aa8fb8a2149ee14",
+              "condor/acp/jsonrpc.py": "a4af851ec778792a1b6d2a280be334e049e1694359335d7d36f852eec135b4a9",
+              "condor/runtime/timeouts.py": "1ab806568a069244f6e6080fca49230bb9c03a0b90b68aad6b408dbe830db03f",
+              "condor/agents/journal.py": "08a7843c05c5331d0f4ef65756e8bfd35424c3abcc05283bce33a0f02e726844"
+            }
+          },
+          "qualification": "STARTUP_PROBE_ONLY_NOT_OA16",
+          "status": "BLOCKED_BEFORE_MODEL_INVOCATION",
+          "errorType": "JSONRPCError",
+          "reasonCodes": [
+            "READ_ONLY_RUNTIME_STATE"
+          ],
+          "errorSha256": "377ca7f5b95a149d9ae5255d33ab1d5a8722ea6081731af3dc5373a8c856ca41",
+          "observedDiagnostic": "Error: Read-only file system (os error 30)",
+          "elapsedSeconds": 4.446,
+          "journalSha256": "9fda947c1ee2a8fa54bb9f1531afe754bfacd2e10ec53074473e06bf24d9d126"
+        },
+        "meaning": "Retained actual earlier blocker; no new model/session pass attributed to this candidate."
+      },
+      "evidence": [
+        {
+          "file": "docs/open-agents/evidence/f71-condor/model-startup.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/docs/open-agents/evidence/f71-condor/model-startup.json",
+          "bytes": 1917,
+          "sha256": "0cb932dc251653752e746015ce690a3c4ca2949208dc2fe7084d6e60e2e60a9a",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        },
+        {
+          "file": "examples/condor/probe_model_runtime.py",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/examples/condor/probe_model_runtime.py",
+          "bytes": 8509,
+          "sha256": "92412d0f476e93e31eb4696098c763209287d85546e5029b8adc030a514ca2ab",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        }
+      ],
+      "applicableCiRefs": [],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Actual prior Condor ACPClient.start failed with read-only runtime state before model/session evidence despite writable SQLite/log configuration.",
+        "No credential read/copy, new paid account or auth/sandbox bypass; supported existing-login host needed."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": false,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": true
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "ACTUAL_CONDOR_ACP_STARTUP_BLOCKED",
+          "status": "Blocked"
+        },
+        {
+          "scope": "MODEL_TURN_NOT_EXECUTED",
+          "status": "Blocked"
+        }
+      ]
+    },
+    {
+      "id": "OA-17",
+      "title": "Portable original evidence and independent offline replay",
+      "status": "Verified controlled",
+      "qualifiedScope": "Original portable financial packages and independent kernel-network-denied replay.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "replay",
+          "command": "python3 scripts/open-agents/offline-replay.py --node \"$NODE_EXECUTABLE\" --evidence \"$EVIDENCE_DIR\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "cached",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-cached-qualification.mjs --output \"$CACHED_OUTPUT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "executor",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-executor-boundaries.mjs --output \"$EXECUTOR_OUTPUT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Retain original bytes and recompute all nine explicitly enumerated financial packages in independent network-denied processes.",
+        "Replay cannot acquire fresh provider data, sign, create reservations or infer finality beyond the retained local scope."
+      ],
+      "observedResult": {
+        "localKernelReplay": {
+          "schemaVersion": "aftercheck.open-agents-kernel-replay.v1",
+          "results": [
+            {
+              "file": "gap-outcome-package.json",
+              "kind": "operation",
+              "status": "REPRODUCED",
+              "sha256": "fe7fb7ddf2fc9c797a7c586d6bb95d0aa11195f99b16024bd5b1d8d796732596",
+              "kernelSocketProbes": "IPv4_IPv6_Unix_DENIED",
+              "filesystem": "NODE_READ_ONLY_NO_CHILDREN",
+              "network": "LINUX_SECCOMP_SOCKET_AND_IO_URING_DENIED",
+              "createsReservation": false
+            },
+            {
+              "file": "outcome-package.json",
+              "kind": "operation",
+              "status": "REPRODUCED",
+              "sha256": "aefabc0925bdc4823e2ebfcde3ed50a6ecc9622b1729469a350277915af41626",
+              "kernelSocketProbes": "IPv4_IPv6_Unix_DENIED",
+              "filesystem": "NODE_READ_ONLY_NO_CHILDREN",
+              "network": "LINUX_SECCOMP_SOCKET_AND_IO_URING_DENIED",
+              "createsReservation": false
+            },
+            {
+              "file": "capital-package.json",
+              "kind": "capital",
+              "status": "REPRODUCED",
+              "sha256": "fe4c7fb4e5ced68943f06c7785f6b93bed968cd6798bbfebafe30d1c5b71bfc9",
+              "kernelSocketProbes": "IPv4_IPv6_Unix_DENIED",
+              "filesystem": "NODE_READ_ONLY_NO_CHILDREN",
+              "network": "LINUX_SECCOMP_SOCKET_AND_IO_URING_DENIED",
+              "createsReservation": false
+            },
+            {
+              "file": "race-capital-package.json",
+              "kind": "capital",
+              "status": "REPRODUCED",
+              "sha256": "74dc06f6e929ecd02885baf0cccfccfbcde351e0ac7f56becb56b87cdebde08f",
+              "kernelSocketProbes": "IPv4_IPv6_Unix_DENIED",
+              "filesystem": "NODE_READ_ONLY_NO_CHILDREN",
+              "network": "LINUX_SECCOMP_SOCKET_AND_IO_URING_DENIED",
+              "createsReservation": false
+            },
+            {
+              "file": "conformance-capital-package.json",
+              "kind": "capital",
+              "status": "REPRODUCED",
+              "sha256": "190ef0c724f5bdc8eb82c89ed7cce758f9bdfe6d7b00fc4810ad9d80e5ab5776",
+              "kernelSocketProbes": "IPv4_IPv6_Unix_DENIED",
+              "filesystem": "NODE_READ_ONLY_NO_CHILDREN",
+              "network": "LINUX_SECCOMP_SOCKET_AND_IO_URING_DENIED",
+              "createsReservation": false
+            },
+            {
+              "file": "gateway-cached-outcome-package.json",
+              "kind": "operation",
+              "status": "REPRODUCED",
+              "sha256": "32e4a2c6df91045cc57c97a82d46b8ad7476b56179bd4437d73dea5c8a97b981",
+              "kernelSocketProbes": "IPv4_IPv6_Unix_DENIED",
+              "filesystem": "NODE_READ_ONLY_NO_CHILDREN",
+              "network": "LINUX_SECCOMP_SOCKET_AND_IO_URING_DENIED",
+              "createsReservation": false
+            },
+            {
+              "file": "gateway-cached-capital-package.json",
+              "kind": "capital",
+              "status": "REPRODUCED",
+              "sha256": "5fa8fbb95293c1ae89d4893bd8dcfecde7e017276546241d970c50640888d7cd",
+              "kernelSocketProbes": "IPv4_IPv6_Unix_DENIED",
+              "filesystem": "NODE_READ_ONLY_NO_CHILDREN",
+              "network": "LINUX_SECCOMP_SOCKET_AND_IO_URING_DENIED",
+              "createsReservation": false
+            },
+            {
+              "file": "gateway-executor-boundary-outcome-package.json",
+              "kind": "operation",
+              "status": "REPRODUCED",
+              "sha256": "f51db7205d32aaa4d44b52dd13fe1d7782a1ccba71a0a2137bc40b0b35bc4293",
+              "kernelSocketProbes": "IPv4_IPv6_Unix_DENIED",
+              "filesystem": "NODE_READ_ONLY_NO_CHILDREN",
+              "network": "LINUX_SECCOMP_SOCKET_AND_IO_URING_DENIED",
+              "createsReservation": false
+            },
+            {
+              "file": "gateway-executor-boundary-capital-package.json",
+              "kind": "capital",
+              "status": "REPRODUCED",
+              "sha256": "e71e4cc068e4f56cc1c81e948543272027a69f104491052b5636f30e997661bf",
+              "kernelSocketProbes": "IPv4_IPv6_Unix_DENIED",
+              "filesystem": "NODE_READ_ONLY_NO_CHILDREN",
+              "network": "LINUX_SECCOMP_SOCKET_AND_IO_URING_DENIED",
+              "createsReservation": false
+            }
+          ],
+          "launcherSource": "scripts/test-public-control-tower.py:OFFLINE_LAUNCHER",
+          "launcherSha256": "0b0742a27a38a249c5451b2ac2f1b9b070ffb04e046a9e7b770f77d20a853fe3"
+        },
+        "independentCiReplay": {
+          "packages": 5,
+          "status": "REPRODUCED",
+          "network": "KERNEL_DENIED",
+          "file": "replay-input/kernel-replay.json",
+          "sha256": "e55235ad18846517612c952d9f5d57defaf2d0211c9cf290e65b38089ccddf81"
+        },
+        "originalCiReplayPackages": 5
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/kernel-replay.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 3852,
+          "sha256": "4f5644a8c1ffb6a71aa71bee2563fb682b8aaf51a40620e6151244523ecbf51c",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/outcome-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 376469,
+          "sha256": "aefabc0925bdc4823e2ebfcde3ed50a6ecc9622b1729469a350277915af41626",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/capital-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 2004653,
+          "sha256": "fe4c7fb4e5ced68943f06c7785f6b93bed968cd6798bbfebafe30d1c5b71bfc9",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/gateway-cached-outcome-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 376384,
+          "sha256": "32e4a2c6df91045cc57c97a82d46b8ad7476b56179bd4437d73dea5c8a97b981",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/gateway-cached-capital-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 1226406,
+          "sha256": "5fa8fbb95293c1ae89d4893bd8dcfecde7e017276546241d970c50640888d7cd",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/gateway-executor-boundary-outcome-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 376467,
+          "sha256": "f51db7205d32aaa4d44b52dd13fe1d7782a1ccba71a0a2137bc40b0b35bc4293",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/gateway-executor-boundary-capital-package.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 1028578,
+          "sha256": "e71e4cc068e4f56cc1c81e948543272027a69f104491052b5636f30e997661bf",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "original-f7/kernel-replay.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 2214,
+          "sha256": "214a6f8decc3074da4bf9f29cbc1c79281d88616babb3259c2489a692268542e",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "gateway/kernel-replay.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 3852,
+          "sha256": "10a3b923100e5c71b692b73d4c1acb8e64b6e7a3b45a05f4d53a9c00d5f5d694",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G4",
+        "OB",
+        "CF",
+        "CR",
+        "IN"
+      ],
+      "remainingLimitations": [],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Original portable financial packages and independent kernel-network-denied replay.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-18",
+      "title": "Adversarial, crash and recovery boundaries",
+      "status": "Verified controlled",
+      "qualifiedScope": "Native adversarial, transport-fault and bounded known-hash execution recovery assertions.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "native_unit",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/native-gateway.test.mjs",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "client_unit",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/open-agent-*.test.mjs",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "mcp_unit",
+          "command": "npm --prefix integrations/mcp test",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "mcp_evm",
+          "command": "npm --prefix integrations/mcp run test:evm",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "executor",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-executor-boundaries.mjs --output \"$EXECUTOR_OUTPUT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "tamper",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/tamper.mjs \"$EVIDENCE_DIR\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Reject 22 labeled rehashed mutations of actual native captures and preserve all financial state.",
+        "Keep native capture reuse/conflict, exact original byte binding, stale metadata and forged favorable reports fail closed.",
+        "Reject 12 dispatch attempts around one real send; preserve uncertainty and known-hash recovery without extra submission."
+      ],
+      "observedResult": {
+        "nativeNegativeCases": 22,
+        "noNegativeMutation": true,
+        "nativeImporterFaultCases": 2,
+        "executionRejectedAttempts": 12,
+        "actualExecutionSends": 1,
+        "freshRecoveryProcess": true,
+        "tamperFindings": [
+          {
+            "name": "original-package-report-tamper",
+            "result": "REJECTED"
+          },
+          {
+            "name": "fully-rehashed-favorable-claim-over-actual-denied-inputs",
+            "result": "REJECTED"
+          },
+          {
+            "name": "missing-execution-observation",
+            "result": "UNKNOWN"
+          },
+          {
+            "name": "unrecognized-selector-cannot-inherit-qualified-execution",
+            "result": "DENY_UNKNOWN"
+          },
+          {
+            "name": "conflicting-execution-chain",
+            "result": "REJECTED"
+          },
+          {
+            "name": "fully-rehashed-capital-denial-to-acceptance",
+            "result": "REJECTED"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/native-boundaries.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 25471,
+          "sha256": "80de325628e921af102f14d15322828c066b5a6c904027b2d0586786cb611860",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/native-uncertainty.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 533486,
+          "sha256": "0f79f7e82b5fc7758e2420d4cd3f30034104dd5a6d4ac7ffc451ee573ca3b15d",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/gateway-executor-boundaries.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 41527,
+          "sha256": "b71e36f055e5207307c7e06c86f5ffd45a65fe4f87a01c3fe2ccfb666efee66e",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/tamper-qualification.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 717,
+          "sha256": "74dcd75d4d07cc122c5cb36a0d1a87497d29884a7a0f295680603e92e91db5ac",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "original-f7/tamper-qualification.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 717,
+          "sha256": "74dcd75d4d07cc122c5cb36a0d1a87497d29884a7a0f295680603e92e91db5ac",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "gateway/tamper-qualification.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 717,
+          "sha256": "74dcd75d4d07cc122c5cb36a0d1a87497d29884a7a0f295680603e92e91db5ac",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "verify_push",
+        "verify_pr",
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G2",
+        "G3",
+        "OB",
+        "CF",
+        "CR",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [
+        "Mutations are synthetic attacks over real captures; model prompt resistance and induced reorg/pending replacement are not qualified."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Native adversarial, transport-fault and bounded known-hash execution recovery assertions.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-19",
+      "title": "Developer onboarding and clean-source reproduction",
+      "status": "Verified controlled",
+      "qualifiedScope": "Independent developer first read, installed clients, documentation and clean source reproduction.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "first_read",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/first-read.mjs --output \"$FIRST_READ_OUTPUT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "installed",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/installed-clients.mjs --native-gateway --python \"$CONDOR_PYTHON\" --output \"$INSTALLED_RESULT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "developer_reference",
+          "command": "node scripts/build-developer-reference.mjs --check",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "A fresh developer flow performs four authoritative reads with no reservation or swap.",
+        "Installed Python/TypeScript native imports work; commands, optional environments and unavailable capabilities remain explicit."
+      ],
+      "observedResult": {
+        "firstRead": {
+          "status": "PASS",
+          "reads": 4,
+          "timing": {
+            "setupCompletedMs": 1759,
+            "firstResponseMs": 2041,
+            "totalMs": 2859,
+            "dependencyInstallTimeIncluded": false
+          },
+          "swapExecuted": false,
+          "reservationCreated": false
+        },
+        "installedStatus": "VERIFIED_CONTROLLED"
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/first-read.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 33022,
+          "sha256": "805b7509afa33b545093bab4c44543cd0d01374bc384ae31fa963abd015bfc74",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/installed-clients.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 1499268,
+          "sha256": "3b6bc6a9f15fc584608bdcf08cec897b0f9819da6e2beb6c9d6f7a06169925f4",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "first-read/first-read.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 33030,
+          "sha256": "aea3f820f7d70889109a4ea9440f3505d5464c9fbb703747d7f4aa60c4e15db6",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "original-f7/installed-clients.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 1499268,
+          "sha256": "ab9243f48837f4c50a7b89d7085815d0a2674d4f0fd81fbcb9b44d435cf99fc3",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "docs/open-agents/GATEWAY.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/docs/open-agents/GATEWAY.md",
+          "bytes": 23905,
+          "sha256": "4b9fcbc27c31fb55979b95839d9fbf4f5eceb2375dd1a8611fb2b6f730483904",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        },
+        {
+          "file": "docs/open-agents/DEMO.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/docs/open-agents/DEMO.md",
+          "bytes": 11254,
+          "sha256": "305ac84cfb3a6ad591639421a2470b3e044b4782bb9d710a1bd202ef5f73defe",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        }
+      ],
+      "applicableCiRefs": [
+        "verify_push",
+        "verify_pr",
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr",
+        "browser"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G5",
+        "IN",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Independent developer first read, installed clients, documentation and clean source reproduction.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-20",
+      "title": "Preserve existing financial, product and Circuit behavior",
+      "status": "Verified controlled",
+      "qualifiedScope": "Existing operator, inspector, financial and Circuit behavior preserved within the actual repository baseline.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "root_verify",
+          "command": "npm run verify",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "agent_skill",
+          "command": "npm run test:agent-skill",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "browser",
+          "command": "node scripts/build-public-release.mjs && \"$BROWSER_PYTHON\" scripts/test-public-control-tower.py --expected-revision \"$SOURCE_SHA\" --out \"$BROWSER_OUTPUT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "developer_reference",
+          "command": "node scripts/build-developer-reference.mjs --check",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Pass the real combined operator/browser/financial gates and inspect actual rendered screenshots.",
+        "Document core budget330000, ControlTower120000 and developer code70000/data1.2MB; no Gateway runtime/signer in browser.",
+        "Retain release-policy.enabled=false and keep source merge separate from public deployment."
+      ],
+      "observedResult": {
+        "ancestryResults": [
+          {
+            "id": "baseline_to_functional",
+            "ancestor": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+            "descendant": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+            "exitCode": 0
+          },
+          {
+            "id": "operator_ui_to_main",
+            "ancestor": "73ceb6caec2e145dc63b011342023125223de7fc",
+            "descendant": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+            "exitCode": 0
+          },
+          {
+            "id": "windows_operator_to_main",
+            "ancestor": "d3a48d14d2444ba250168b94cb9a7fd90faa81e1",
+            "descendant": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+            "exitCode": 0
+          }
+        ],
+        "browserStatus": "PASS",
+        "browserChecks": 74,
+        "browserPageErrors": 0,
+        "screenshotsInspected": {
+          "status": "COMPLETED",
+          "screenshotsInspected": 4,
+          "scope": "ACTUAL_RETAINED_DESKTOP_TWO_MOBILE_AND_PROTECTION_GAP_SCREENSHOTS",
+          "recordedBy": "DELIVERY_REVIEW"
+        },
+        "stagedTreeVerification": {
+          "command": "npm run verify",
+          "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+          "sourceAtExecution": "IDENTICAL_PRECOMMIT_STAGED_TREE",
+          "postCommitCleanRunClaimed": false,
+          "completionConfirmedByDeliveryLead": true,
+          "exitCode": 0,
+          "tests": 1010,
+          "passed": 1009,
+          "failed": 0,
+          "skipped": 1,
+          "skipMeaning": "Windows-only unsupported-platform constructor assertion is intentionally skipped on Linux.",
+          "originalLogBytes": 111913,
+          "originalLogSha256": "2666b8188814ddb2fba5889897e9bed81de1c7692203dd980fa2afc3be6d9ea7",
+          "originalLogMeaning": "Actual retained precommit staged-tree verification log; byte identity recorded without publishing raw host output. Exact-source Verify CI remains separately attributed.",
+          "originalLogPublic": false
+        },
+        "deliveryPolicyEnabled": false
+      },
+      "evidence": [
+        {
+          "file": "scripts/check-control-tower.mjs",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/scripts/check-control-tower.mjs",
+          "bytes": 3139,
+          "sha256": "9a1271486d907e4496c610eb65eb2d360f4c3cf4755c0e11aed4e8e2d9d4be4d",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        },
+        {
+          "file": ".do/release-policy.json",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/.do/release-policy.json",
+          "bytes": 74,
+          "sha256": "198b14e34d530e80735b060c99e29cc66476a564570c5ddf57534855d0cb3313",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        }
+      ],
+      "applicableCiRefs": [
+        "verify_push",
+        "verify_pr",
+        "browser"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G0",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "OB",
+        "CF",
+        "CR",
+        "IN",
+        "CT",
+        "Agent Skill",
+        "Circuit"
+      ],
+      "remainingLimitations": [
+        "No new public deployment or release-ref promotion."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Existing operator, inspector, financial and Circuit behavior preserved within the actual repository baseline.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-21",
+      "title": "Source-bound licensing and publication review",
+      "status": "Verified controlled",
+      "qualifiedScope": "Source-bound notice, distribution, confidentiality and original-evidence review.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "native_dependencies",
+          "command": "\"$HUMMINGBOT_PYTHON\" examples/hummingbot/native_dependencies.py --output \"$DEPENDENCY_INVENTORY\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "publication",
+          "command": "node scripts/open-agents/review-evidence.mjs \"$EVIDENCE_DIR\" \"$REVIEWED_DIR\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Preserve source/byte identities, original failed/blocked records, and original F7 archives.",
+        "Review only explicit portable files; preserve four machine-metadata unknowns with direct license-file review.",
+        "Retain safe original dependency rows without weakening the reviewer or presenting a projection as byte-original evidence."
+      ],
+      "observedResult": {
+        "publication": {
+          "status": "REVIEWED_PARTIAL",
+          "files": 42,
+          "totalBytes": 18567076,
+          "source": {
+            "sha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+            "tree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+            "dirty": false
+          }
+        },
+        "allArchiveMemberBytesVerified": true,
+        "dependencyLicenseReview": "examples/hummingbot/NATIVE_DEPENDENCY_LICENSES.md",
+        "originalF7ArchivesUnmodified": true
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/hummingbot-native-dependencies.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 154641,
+          "sha256": "7f4e192b864c223c4f5780e593916972e26a254aa3314db62e9c95eb9d09164d",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "gateway/publication-review.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 7034,
+          "sha256": "f9fbc09ad9b8a523fc6976cbd47da7a553fc2f9559c4c1cef4f899334c9f27ff",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "original-f7/publication-review.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 4467,
+          "sha256": "420298a55d8db571c21b75db6e54ace3b0bd547578d254488a381d5a13ec6596",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "first-read/publication-review.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 2152,
+          "sha256": "4c00d891603a1c2fd80bc820c546c566005e4e0d808e7d85a3f59c44acc4a117",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "docs/open-agents/SECURITY.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/docs/open-agents/SECURITY.md",
+          "bytes": 16119,
+          "sha256": "fab9b465b70a5a62d82b634ad1f3cf6a1d4524fe5563263e31c06778350d5543",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        },
+        {
+          "file": "examples/hummingbot/NATIVE_DEPENDENCY_LICENSES.md",
+          "url": "https://github.com/denchik37/aftercheck/blob/1e229a12a95ab87c0242901be6a6666f2aa85ac7/examples/hummingbot/NATIVE_DEPENDENCY_LICENSES.md",
+          "bytes": 2058,
+          "sha256": "e85ee17b3795fccce6899623d633eda240b669671710d4455603126b3f930f78",
+          "sourceBound": true,
+          "sourceMeaning": "CONTENT_AT_FUNCTIONAL_COMMIT_NOT_PROOF_OF_EXECUTION"
+        }
+      ],
+      "applicableCiRefs": [
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G6"
+      ],
+      "remainingLimitations": [
+        "No private session, credentials, executor keys, raw host logs, wheels or compiled runtime distribution; no blanket audit/compliance claim."
+      ],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Source-bound notice, distribution, confidentiality and original-evidence review.",
+          "status": "Verified controlled"
+        }
+      ]
+    },
+    {
+      "id": "OA-22",
+      "title": "Supported adoption capability and remaining scope",
+      "status": "Verified controlled",
+      "qualifiedScope": "Scoped usable native adoption with honest achieved, blocked, unsupported and undeployed distinctions.",
+      "sourceSha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+      "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+      "environmentRef": "#/environment",
+      "upstreamPinsRef": [
+        "hummingbot_strategy",
+        "hummingbot_current",
+        "gateway",
+        "condor",
+        "condor_docs",
+        "mcp_ts",
+        "mcp_python",
+        "local_uniswap",
+        "codex_host",
+        "codex_acp",
+        "gateway_sdk"
+      ],
+      "testCommands": [
+        {
+          "id": "root_verify",
+          "command": "npm run verify",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "native_principal",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs --output \"$PRINCIPAL_OUTPUT\" --condor-root \"$CONDOR_ROOT\" --condor-python \"$CONDOR_PYTHON\" --hummingbot-python \"$HUMMINGBOT_PYTHON\" --native-hummingbot-root \"$HUMMINGBOT_ROOT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "cached",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-cached-qualification.mjs --output \"$CACHED_OUTPUT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "executor",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-executor-boundaries.mjs --output \"$EXECUTOR_OUTPUT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "installed",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/installed-clients.mjs --native-gateway --python \"$CONDOR_PYTHON\" --output \"$INSTALLED_RESULT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "first_read",
+          "command": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/first-read.mjs --output \"$FIRST_READ_OUTPUT\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        },
+        {
+          "id": "publication",
+          "command": "node scripts/open-agents/review-evidence.mjs \"$EVIDENCE_DIR\" \"$REVIEWED_DIR\"",
+          "meaning": "Reproduction command; observed execution is bound separately by evidence/CI."
+        }
+      ],
+      "independentExpectations": [
+        "Accept only the source-bound qualified local scopes after required CI and original-evidence review.",
+        "Leave OA16 blocked and distinguish principal/cached/recovery timelines, historical F7 and public deployment."
+      ],
+      "observedResult": {
+        "principalClean": true,
+        "cachedClean": true,
+        "recoveryClean": true,
+        "modelDrivenQualified": false,
+        "publicDeploymentPerformed": false,
+        "requiredCiPending": []
+      },
+      "evidence": [
+        {
+          "file": "native-clean-originals/acceptance.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 343553,
+          "sha256": "a67d665af42a07d27c19b60e81b796d4409bad998f096c19a0ad998dbdb5e87a",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/adoption.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 16990,
+          "sha256": "acf6376ecb1c44cbfae4a136b0134f7247bdddce2ccc4c216448fdfb6c9c2774",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/gateway-cached-adoption.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 10950,
+          "sha256": "31364f03bd48300874f284d3232cc006a14b481a441dc7d2d93de16fad2704de",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "native-clean-originals/gateway-executor-boundaries.json",
+          "archive": "local-originals.tar.xz",
+          "bytes": 41527,
+          "sha256": "b71e36f055e5207307c7e06c86f5ffd45a65fe4f87a01c3fe2ccfb666efee66e",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "gateway/acceptance.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 343530,
+          "sha256": "b1b3eaea1b88eec52fbbb6930f867320039fd8e2651cc7ebfbdc80d8664a50b1",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        },
+        {
+          "file": "original-f7/acceptance.json",
+          "archive": "ci-interoperability-originals.tar.xz",
+          "bytes": 35924,
+          "sha256": "d4d4ce35ef533293bc24ed9a47a2f048806df0e159ee4934f9d08435a780bb5e",
+          "sourceBound": true,
+          "originalBytesPreserved": true
+        }
+      ],
+      "applicableCiRefs": [
+        "verify_push",
+        "verify_pr",
+        "interop_push",
+        "interop_pr",
+        "native_runtime_push",
+        "native_runtime_pr",
+        "browser"
+      ],
+      "failureHistoryRef": [
+        "../f71-development/history.json",
+        "../f71-condor/development-history.json"
+      ],
+      "inheritedGates": [
+        "G5",
+        "G6",
+        "IN",
+        "CT",
+        "Agent Skill"
+      ],
+      "remainingLimitations": [],
+      "acceptance": {
+        "acceptedForQualifiedScope": true,
+        "allAspirationalCapabilitiesAccepted": false,
+        "finalizationPending": false,
+        "scopeBlocked": false
+      },
+      "publication": {
+        "contentReviewed": true,
+        "originalBytesPreserved": true,
+        "reviewManifestSha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c",
+        "meaning": "Content review and provenance; not a new financial or model acceptance."
+      },
+      "subscopes": [
+        {
+          "scope": "Scoped usable native adoption with honest achieved, blocked, unsupported and undeployed distinctions.",
+          "status": "Verified controlled"
+        }
+      ]
+    }
+  ],
+  "commandVariables": {
+    "SOURCE_SHA": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+    "AFTERCHECK_ROOT": "Reviewed absolute checkout of the exact source",
+    "NODE_EXECUTABLE": "Trusted Node24 executable",
+    "CONDOR_ROOT": "Clean Condor checkout at 2d8f563667eaa1dcadc7ed7848a29a10d095df54",
+    "CONDOR_PYTHON": "Separate pinned Python3.12 environment from examples/condor/requirements.txt with local SDK as required",
+    "HUMMINGBOT_ROOT": "Pinned Hummingbot1fe83f7e78c380e5a6057d7eeac1e9abeabd8578 source with locally built native extensions",
+    "HUMMINGBOT_PYTHON": "Isolated Python3.12 environment from the122 pinned native requirements",
+    "DEPENDENCY_INVENTORY": "Fresh observed optional-runtime dependency inventory file",
+    "PRINCIPAL_OUTPUT": "Fresh controlled native integration output directory",
+    "PATH_A_OUTPUT": "Separate fresh original assigned-operation qualification output",
+    "CACHED_OUTPUT": "Separate fresh adapted cached-execution output",
+    "EXECUTOR_OUTPUT": "Separate fresh injected-failure executor qualification output",
+    "INSTALLED_RESULT": "Fresh installed-client qualification result file",
+    "FIRST_READ_OUTPUT": "Fresh four-read onboarding output directory",
+    "EVIDENCE_DIR": "Explicit portable original evidence directory",
+    "REVIEWED_DIR": "Fresh destination for the unchanged publication reviewer",
+    "BROWSER_PYTHON": "Pinned isolated browser test interpreter",
+    "BROWSER_OUTPUT": "Fresh browser report and screenshot directory",
+    "CODEX_ACP_ROOT": "Pinned optional @agentclientprotocol/codex-acp2.13.0 installation",
+    "CODEX_EXECUTABLE": "Existing supported authenticated CLI executable; no credential copying or auth-location changes",
+    "MODEL_PROBE_OUTPUT": "Fresh private startup-probe output; readiness alone never qualifies OA16"
+  },
+  "ciCapture": {
+    "file": "ci-functional.json",
+    "sha256": "0f88f9c9b234302d4837718a0487269083a4f0144bde8181189ad453071869b5",
+    "requiredCi": [
+      "verify_push",
+      "verify_pr",
+      "interop_push",
+      "interop_pr",
+      "native_runtime_push",
+      "native_runtime_pr"
+    ],
+    "pending": []
+  },
+  "deliveryReview": "Scoped native/deterministic qualification accepted; OA16 remains blocked; no product deployment.",
+  "finalization": {
+    "requested": true,
+    "requiredCiPending": [],
+    "modelGateBlocked": true,
+    "allAspirationalCapabilitiesAccepted": false
+  }
+}

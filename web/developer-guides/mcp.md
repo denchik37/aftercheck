@@ -1,3 +1,5 @@
+> Downloadable guide adapted from the [repository source](https://github.com/denchik37/aftercheck/blob/main/docs/open-agents/MCP.md). Relative links and images point to the current canonical `main` branch. Source and transformed output hashes are recorded separately in `developer-reference-manifest.json`; financial evidence retains the revisions stated below.
+
 # Local MCP financial tools
 
 Control Tower's optional MCP server exposes the established seven-tool financial
@@ -49,14 +51,14 @@ binding; changing client identity metadata cannot select another assignment.
 
 The financial request remains `aftercheck.agent-tool-request.v1`, response
 `aftercheck.agent-tool-response.v1`, interface version `1`. The common discovery
-schemas are in [`schemas.json`](../../src/agent-tools/schemas.json). Every mutation
+schemas are in [`schemas.json`](https://github.com/denchik37/aftercheck/blob/main/src/agent-tools/schemas.json). Every mutation
 uses the existing idempotency key, expected lane revision and expected journal
 head. Proposals preserve the `DEFAULT` and `OWNER_FLOOR` argument shapes.
 
 The additive `NATIVE_GATEWAY_V1` proposal mode also requires one bounded
 `externalPreparation` envelope. Negotiate it through
 `get_capabilities.data.extensions.nativeGatewayPreparation` and follow the
-[Gateway guide](GATEWAY.md). The envelope carries the actual unsigned target,
+[Gateway guide](https://github.com/denchik37/aftercheck/blob/main/docs/open-agents/GATEWAY.md). The envelope carries the actual unsigned target,
 calldata and value plus retained context; the common financial runtime checks
 them against the trusted assignment, exact environment and supported action.
 An actor, account, lane, endpoint, credential or profile cannot be independently

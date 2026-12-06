@@ -7,26 +7,29 @@ endorsement or qualification. Revalidate their exact source and maintenance
 status before new work. The original delivery remains in the
 [historical F7 acceptance](F7_ACCEPTANCE_2026-12-06.md).
 
-## Current iteration: finish F7.1 acceptance
+## Current iteration: qualified F7.1 profile
 
-The single native Gateway preparation seam is implemented and exercised in
-development. It is no longer an unstarted roadmap item. The complete native
+The single native Gateway preparation seam is implemented and qualified at
+clean source `1e229a12a95ab87c0242901be6a6666f2aa85ac7`. The complete native
 unsigned action reaches the existing financial authority through the additive
 `NATIVE_GATEWAY_V1` proposal variant, with the original seven tools and legacy
 request modes preserved. Actual compiled native Hummingbot participation,
 multi-step Condor routines, exact-byte local execution/settlement, a separate
 adapted native cached-execution scenario and fresh-process known-hash recovery
-have development evidence. Their timelines and profile limits remain distinct.
+have original clean-source evidence and successful exact-source CI. Their
+timelines and profile limits remain distinct.
 
-The immediate delivery work is source freeze, clean qualification, required CI,
-reviewed original evidence and actual repository compatibility. The owner
+The [acceptance matrix](evidence/f71-2026-12-06/acceptance.json) records 21
+accepted scoped OA gates and the blocked model-driven OA-16 gate. The owner
 identified main `a6183dd896b7eca25a5e6b21909c95efb169f3fc` and existing Control
 Tower as the baseline; original F7 head
 `7332e9b21cbcf1db0cf9719f44d77e02026acad4` descends from it. There is no separate
-unpublished F6 candidate to wait for. Successful final checks can satisfy the
-owner's conditional source-merge authorization while keeping OA-16 honestly
-blocked. The reviewed release policy remains disabled; merge does not imply
-automatic deployment or release-ref promotion.
+unpublished F6 candidate to wait for. Actual financial, operator, browser and
+prior-feature regressions passed against that combined source. Final delivery
+commit, merge and main-CI results are tracked in [PR #58](https://github.com/denchik37/aftercheck/pull/58),
+separately from the immutable functional evidence. The reviewed release policy
+remains disabled; merge does not imply automatic deployment or release-ref
+promotion.
 
 The native environment's 122-package metadata inventory and
 [direct license-file review](../../examples/hummingbot/NATIVE_DEPENDENCY_LICENSES.md)

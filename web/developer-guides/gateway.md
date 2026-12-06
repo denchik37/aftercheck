@@ -1,3 +1,5 @@
+> Downloadable guide adapted from the [repository source](https://github.com/denchik37/aftercheck/blob/main/docs/open-agents/GATEWAY.md). Relative links and images point to the current canonical `main` branch. Source and transformed output hashes are recorded separately in `developer-reference-manifest.json`; financial evidence retains the revisions stated below.
+
 # Import a native Gateway preparation
 
 Control Tower can assess a complete unsigned transaction produced by Hummingbot Gateway's pinned Uniswap preparation component. The scoped path keeps the external strategy, Gateway route construction, financial assessment, shared-capital reservation and external executor as separate participants.
@@ -18,13 +20,33 @@ The interface remains seven conceptual capabilities. Native import is an explici
 
 This component integration does not start the full Gateway HTTP service or expose a remote coordinator. The upstream preparation class, cache, deployment module, cached-execution function and Ethereum helper source are retained verbatim with source hashes and Apache-2.0 attribution in `integrations/gateway/upstream/` and `integrations/gateway/source.json`. Execution-only modules are separate from ordinary capture and every financial transport.
 
-The actual supported profile is the existing local Universal Router 2.1.2 deployment. Gateway's pinned SDK has a 2.1.1 command-version option and no 2.1.2 enum. A declared local deployment configuration maps the compatible six-field single-hop V3 exact-input encoding to that independently qualified local runtime. The native output is not rewritten. Existing decoding rejects other command layouts, and actual local execution is required to qualify the complete path.
+The actual supported profile is the existing local Universal Router 2.1.2 deployment. Gateway's pinned SDK has a 2.1.1 command-version option and no 2.1.2 enum. A declared local deployment configuration maps the compatible six-field single-hop V3 exact-input encoding to that independently qualified local runtime. The native output is not rewritten. Existing decoding rejects other command layouts. The clean qualification below imported, independently assessed and actually executed the unchanged supported native output.
 
-Consult the current [acceptance record](ACCEPTANCE.md) for the exact achieved source revision, executions, retained failures and remaining gates. A producer commit string or successful component import is not an end-to-end result.
+### Achieved source and separate execution scopes
+
+The achieved implementation is pinned to source
+`1e229a12a95ab87c0242901be6a6666f2aa85ac7`, tree
+`1b82b21ba4704679251f6db7259c3cbafe21fa97`. The clean local originals and
+independent CI originals retain separate environments, capture identities and
+transactions:
+
+| Qualification | Achieved result and evidence |
+| --- | --- |
+| Native preparation and complete primary lifecycle | Actual native Hummingbot strategy/compiled bases with adapted connector, Gateway denial then fresh preparation, shared capital, separate exact execution, independent `MATCH`/`PASS`, snapshot settlement and replay. Primary local transaction: `0x53d50d13f7c47206af7939c9b0a8af5829cc624a925a12442fd75ae4a5fe7fc9`. [Local originals manifest](https://github.com/denchik37/aftercheck/blob/main/docs/open-agents/evidence/f71-2026-12-06/local-originals-manifest.json). |
+| Independently rebuilt native runtime in CI | [Run 47637383139](https://github.com/denchik37/aftercheck/actions/runs/47637383139) passed at the same clean source, with its own complete primary lifecycle and five kernel-isolated package replays. Its transaction is `0x4514d7843d6e0345b2a9649ddd098e9a937e855b6a95d332ba4a98a8d6b78375`. [CI originals manifest](https://github.com/denchik37/aftercheck/blob/main/docs/open-agents/evidence/f71-2026-12-06/ci-native-originals-manifest.json). |
+| Adapted upstream native cached execution | Separate clean local `executeQuote` experiment, with the disclosed Permit2 deployment patch and checked dispatch port described below; independent `MATCH`/`PASS`, settlement and operation/capital replay. Transaction: `0xbb76bbbf5d93194302f99e2ded851cb9edfa56b8adcdb0ea6eeae4b8b3b010ba`. `gateway-cached-adoption.json` in the local originals. |
+| Installed client forwarding | The clean `installed-clients.json` verifies the installed TypeScript package and isolated Python distribution forwarding genuine captures, preserving exact envelopes/transactions and cross-transport historical duplicates, with no additional hold or swap. |
+
+The [demo ledger](https://github.com/denchik37/aftercheck/blob/main/docs/open-agents/DEMO.md#native-gateway-main-demonstration) records exact primary
+quantities and identities. Consult the current [acceptance record](https://github.com/denchik37/aftercheck/blob/main/docs/open-agents/ACCEPTANCE.md)
+for the complete gate assessment and retained failures. These achieved scopes
+do not include the full Gateway HTTP service, public-chain execution or a
+model-driven Condor turn. A producer commit string alone authenticates neither
+the producer nor the outcome.
 
 ## Install only the additional native preparation component
 
-Start from an operator-approved, reviewed Aftercheck checkout and the existing [local Control Tower setup](../control-tower/README.md). The Gateway component adds this isolated dependency installation:
+Start from an operator-approved, reviewed Aftercheck checkout and the existing [local Control Tower setup](https://github.com/denchik37/aftercheck/blob/main/docs/control-tower/README.md). The Gateway component adds this isolated dependency installation:
 
 ```bash
 npm --prefix integrations/gateway ci --ignore-scripts --no-audit --no-fund
@@ -74,21 +96,78 @@ The capture has a generated `captureId`. It is not represented as a public Gatew
 
 ## Submit the immutable envelope
 
-Parse the capture command's JSON output into `capture` in the trusted integration process; preserve its complete `envelope` without rebuilding the action. Read current references immediately before the mutation. Use a new stable idempotency key for each genuinely new preparation. The generic Python client can submit the explicitly versioned argument shape:
+The following complete Python example runs the reviewed capture command, saves
+and loads its original JSON, then submits the immutable envelope. Run it with
+the installed Python client after the operator has activated and registered the
+assignment. Replace the literal checkout, Node, binding and output paths with
+trusted operator startup configuration; none is selected by a tool response.
+The capture/output directory must already exist and be private. Fresh filenames
+preserve earlier captures and requests.
 
 ```python
+import json
+import subprocess
+from pathlib import Path
+from aftercheck_client import Client
+
+root = Path("/absolute/reviewed/aftercheck")
+node = "/absolute/path/to/node"
+binding = Path("/absolute/private/session/agent-clock/binding.json")
+capture_file = Path("/absolute/private/native-gateway-001.json")
+request_file = Path("/absolute/private/native-gateway-001-request.json")
+client = Client(aftercheck_root=str(root), config_file=str(binding),
+                node_executable=node)
+
+capabilities = client.get_capabilities()
+if capabilities["status"] != "CURRENT":
+    raise RuntimeError("CURRENT_CAPABILITIES_REQUIRED")
+extension = capabilities["data"].get("extensions", {}).get("nativeGatewayPreparation", {})
+if extension.get("supported") is not True or extension.get("value") != "NATIVE_GATEWAY_V1":
+    raise RuntimeError("NATIVE_GATEWAY_NOT_ADVERTISED")
+
+# Fixed argument array, no shell. This only captures unsigned preparation.
+completed = subprocess.run([
+    node, "--disable-warning=ExperimentalWarning", "--experimental-strip-types",
+    str(root / "integrations/gateway/capture-cli.mjs"),
+    "--config", str(binding), "--slippage-bps", "50",
+], cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+   check=True, timeout=120)
+if len(completed.stdout) > 1_000_000:
+    raise RuntimeError("GATEWAY_CAPTURE_RESPONSE_LIMIT")
+with capture_file.open("xb") as output:
+    output.write(completed.stdout)  # Keep the original producer response bytes.
+capture = json.loads(capture_file.read_text(encoding="utf-8"))
+
+# Current references are read after capture, immediately before the proposal.
 status = client.get_operation_status()
-assert status["status"] == "CURRENT"
-proposal = client.call("propose_swap", {
-    "idempotencyKey": "native-gateway-first-preparation",
+if status["status"] != "CURRENT":
+    raise RuntimeError("CURRENT_OPERATION_STATUS_REQUIRED")
+arguments = {
+    "idempotencyKey": "gateway-decision-001-prepare",
     "expectedLaneRevision": status["laneRevision"],
     "expectedJournalHead": status["journalHead"],
     "preparation": "NATIVE_GATEWAY_V1",
     "externalPreparation": capture["envelope"],
-})
+}
+request = {"schemaVersion": "aftercheck.agent-tool-request.v1",
+           "tool": "propose_swap", "arguments": arguments}
+with request_file.open("x", encoding="utf-8") as output:
+    json.dump(request, output, separators=(",", ":"), allow_nan=False)
+    output.write("\n")
+proposal = client.call("propose_swap", arguments)
+print(json.dumps(proposal, indent=2))
 ```
 
-The [canonical schema](../../src/agent-tools/schemas.json) and [envelope parser](../../src/gateway-preparation.ts) specify exact keys, limits, identities and raw-unit fields. The digest is SHA-256 of the existing canonical JSON representation of all envelope fields except `digest`. Hash integrity establishes content correspondence; it does not authenticate the producer or prove capture chronology.
+The 50 bps request is a fresh preparation under the frozen owner policy; its
+financial acceptability still comes from the actual response. Keep each complete
+envelope unchanged, including target, calldata and native value. Choose a new
+stable idempotency key and fresh filenames for a genuinely new decision. If the
+mutation times out or loses its response, retain the saved request/key and
+resolve its status before doing anything else; do not generate a new key and
+submit automatically. This example proposes only; reservation, handoff,
+execution and settlement are separate lifecycle steps below.
+
+The [canonical schema](https://github.com/denchik37/aftercheck/blob/main/src/agent-tools/schemas.json) and [envelope parser](https://github.com/denchik37/aftercheck/blob/main/src/gateway-preparation.ts) specify exact keys, limits, identities and raw-unit fields. The digest is SHA-256 of the existing canonical JSON representation of all envelope fields except `digest`. Hash integrity establishes content correspondence; it does not authenticate the producer or prove capture chronology.
 
 Import validates assignment and intent/policy/environment correspondence, complete bytes, capture freshness and independently observed quote context. The existing financial interpreter decodes the complete action and derives recipient, payer, route, encoded minimum and maximum executable debit. The producer does not submit an authoritative debit limit or verdict.
 
@@ -96,16 +175,28 @@ Recording a preparation is not favorable financial admission. Inspect the return
 
 ## A real protection gap and a fresh native correction
 
-The component smoke used the actual local market with the owner's floor fixed before capture. The resulting raw quantities were:
+The clean primary lifecycle at source `1e229a12a95ab87c0242901be6a6666f2aa85ac7`
+used the actual local market with the owner's floor fixed before capture. Its
+retained `adoption.json` and original gap/fresh captures establish these values:
 
 | Quantity | TEST-OUT raw units, 18 decimals |
 | --- | --- |
 | Owner minimum | `396000000000000000000000` |
 | Actual Quoter output | `398784096490231969549054` |
 | Native encoded minimum at 300 bps | `386820573595525010462582` |
+| Actual protection gap | `9179426404474989537418` |
 | Native encoded minimum after a fresh 50 bps request | `396790176007780809701308` |
+| Independently observed output after exact external execution | `398784096490231969549054` |
 
-These are component-run observations, not promises about another pool or later run. The first native minimum is below the owner floor even though the quote is favorable. The second comes from a new native Gateway call with a new capture identity. Aftercheck does not edit the first calldata or lower the owner's floor. Do not derive protection from Gateway's floating-point public display estimate: the native SDK calculation and decoded command bytes are authoritative for the action's actual protection.
+These are observations from the complete qualified local lifecycle, not promises
+about another pool or later run. The first native minimum is below the owner
+floor even though the quote is favorable. The second comes from a new native
+Gateway call with a new capture identity. Aftercheck does not edit the first
+calldata or lower the owner's floor. The unchanged admitted native bytes were
+then executed by the separate executor, independently observed and settled in
+the shared lane. Do not derive protection from Gateway's floating-point public
+display estimate: the native SDK calculation and decoded command bytes are
+authoritative for the action's actual protection.
 
 The unchanged DEXTrade threshold and exception/retry behavior can drive the process:
 
@@ -142,16 +233,16 @@ python3.12 -m pip --python /absolute/path/to/hummingbot-venv/bin/python install 
 
 The original build initially failed because this Python installation selected unavailable `clang++`; explicitly selecting installed GCC/G++ resolved it. The first native import with the latest allowed XRPL package failed due to a removed API. Applying the upstream environment's `xrpl-py==4.1.0` and `injective-py==1.12.0` pins resolved that import. Those failures and the successful runtime are retained separately; the original F7 missing-extension result remains historical.
 
-The optional [native-runtime workflow](../../.github/workflows/gateway-native-runtime.yml) checks out the exact proposed source revision, rebuilds the pinned upstream framework with two compiler workers and runs the full Gateway financial harness with that native Python environment. It also runs kernel-isolated replay, tamper checks and the unchanged evidence publication reviewer. Its artifact contains only explicitly listed reviewed files. This workflow is a qualification gate; its presence alone does not establish a successful CI result.
+The optional [native-runtime workflow](https://github.com/denchik37/aftercheck/blob/main/.github/workflows/gateway-native-runtime.yml) checks out the exact proposed source revision, rebuilds the pinned upstream framework with two compiler workers and runs the full Gateway financial harness with that native Python environment. It also runs kernel-isolated replay, tamper checks and the unchanged evidence publication reviewer. Its artifact contains only explicitly listed reviewed files. [Run 47637383139](https://github.com/denchik37/aftercheck/actions/runs/47637383139) actually passed this gate at the clean source above; its five-package replay and transaction remain separate from the local and cached-execution experiments. The result qualifies that source and scope, not an arbitrary later revision.
 
-The [observed dependency inventory](../../examples/hummingbot/native-dependencies.json) records all 122 package versions, installed metadata hashes, declared license expressions/classifiers, package/source links and license-file hashes. Regenerate it inside the same isolated environment:
+The [observed dependency inventory](https://github.com/denchik37/aftercheck/blob/main/examples/hummingbot/native-dependencies.json) records all 122 package versions, installed metadata hashes, declared license expressions/classifiers, package/source links and license-file hashes. Regenerate it inside the same isolated environment:
 
 ```bash
 /absolute/path/to/hummingbot-venv/bin/python examples/hummingbot/native_dependencies.py \
   --output output/hummingbot-native-dependencies.json
 ```
 
-Four packages in the recorded environment have no machine-readable license declaration in their installed metadata: `commlib-py`, `pandas-ta`, `pytoniq-core-fork` and `TA-Lib`. Their actual installed license files were read in the [separate direct review](../../examples/hummingbot/NATIVE_DEPENDENCY_LICENSES.md): MIT for the first three and BSD-2-Clause for TA-Lib, with original file hashes retained. The metadata inventory remains unchanged; missing machine-readable declarations do not mean absent license files. The repository ships pins, inventory and integration code, not the Python environment, dependency wheels or compiled Hummingbot binaries. This is not a blanket license-compliance claim. Upstream Hummingbot and the retained Gateway source keep their Apache-2.0 attribution.
+Four packages in the recorded environment have no machine-readable license declaration in their installed metadata: `commlib-py`, `pandas-ta`, `pytoniq-core-fork` and `TA-Lib`. Their actual installed license files were read in the [separate direct review](https://github.com/denchik37/aftercheck/blob/main/examples/hummingbot/NATIVE_DEPENDENCY_LICENSES.md): MIT for the first three and BSD-2-Clause for TA-Lib, with original file hashes retained. The metadata inventory remains unchanged; missing machine-readable declarations do not mean absent license files. The repository ships pins, inventory and integration code, not the Python environment, dependency wheels or compiled Hummingbot binaries. This is not a blanket license-compliance claim. Upstream Hummingbot and the retained Gateway source keep their Apache-2.0 attribution.
 
 ## Complete the financial lifecycle
 
@@ -169,9 +260,9 @@ node --disable-warning=ExperimentalWarning --experimental-strip-types \
   --condor-python /absolute/path/to/condor-venv/bin/python
 ```
 
-Use a fresh output directory. The harness composes native Gateway/Hummingbot participation, the already qualified Condor routine, another transport, exact local execution, observation, settlement and evidence. Follow the [Condor guide](CONDOR.md) for its pinned source/dependencies. An unavailable optional model credential does not prevent this deterministic financial experiment.
+Use a fresh output directory. The harness composes native Gateway/Hummingbot participation, the already qualified Condor routine, another transport, exact local execution, observation, settlement and evidence. Follow the [Condor guide](https://github.com/denchik37/aftercheck/blob/main/docs/open-agents/CONDOR.md) for its pinned source/dependencies. An unavailable optional model credential does not prevent this deterministic financial experiment.
 
-An existing harness output directory is refused before a scenario starts. The [standard interoperability workflow](../../.github/workflows/open-agents.yml) retains the original F7 scenario and separately runs this native preparation scenario, cached execution and adversarial executor recovery. It copies only the ten explicitly named execution evidence files, preserves their separate transaction identities and refuses overwrites. Its combined kernel replay uses `--include-gateway-execution` to require all four additional operation/capital packages alongside the five primary packages; a missing package fails the run. The optional compiled-framework workflow retains its own five-package primary scope.
+An existing harness output directory is refused before a scenario starts. The [standard interoperability workflow](https://github.com/denchik37/aftercheck/blob/main/.github/workflows/open-agents.yml) retains the original F7 scenario and separately runs this native preparation scenario, cached execution and adversarial executor recovery. It copies only the ten explicitly named execution evidence files, preserves their separate transaction identities and refuses overwrites. Its combined kernel replay uses `--include-gateway-execution` to require all four additional operation/capital packages alongside the five primary packages; a missing package fails the run. The optional compiled-framework workflow retains its own five-package primary scope.
 
 Portable operation packages retain the native envelope and recompute financial findings offline. Full-lane capital packages remain separately operator-controlled. Raw native component observations supplement this evidence; they do not replace the independently observed outcome or capital replay.
 

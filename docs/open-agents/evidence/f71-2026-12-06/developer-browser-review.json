@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "aftercheck.developer-browser-visual-review.v1",
+  "status": "PASS",
+  "reviewScope": "ACTUAL_CI_SCREENSHOTS_AND_RETAINED_REFERENCE_INTERACTIONS",
+  "sourceRevision": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+  "sourceTree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+  "workingTreeDirty": false,
+  "runId": 47637387106,
+  "jobId": 146043611082,
+  "artifactId": 15982716886,
+  "artifactSha256": "bc3d55719f1a6c1c6a1cdde257c4b4f992c02c4c888c6439c861b857c2395277",
+  "browserReportSha256": "fbbf9360f21d56f6fef991001de76965d07fce09d2d65ba65ddd7cf4a44ad449",
+  "automatedChecks": 74,
+  "browserVersion": "151.0.7922.34",
+  "playwrightVersion": "1.62.0",
+  "screenshots": [
+    {
+      "file": "developers-desktop.png",
+      "sha256": "cba020cb5c545cffd74e149cc5a4427f3a82352070ed96756b50b6ff4b9553c8",
+      "width": 1440,
+      "height": 1080,
+      "visuallyInspected": true
+    },
+    {
+      "file": "developers-protection-gap.png",
+      "sha256": "1983b8661baecab56babb52ee5cb7dc1b8e76cbbb2ddfb601b7d28310cdc6c3b",
+      "width": 1440,
+      "height": 1080,
+      "visuallyInspected": true
+    },
+    {
+      "file": "developers-mobile-390.png",
+      "sha256": "66d2f7610c7eb5c20a283112e7f46c35183a702ad1ae3c9591812e14711011b6",
+      "width": 390,
+      "height": 5353,
+      "visuallyInspected": true
+    },
+    {
+      "file": "developers-mobile-320.png",
+      "sha256": "7e97e71e8d45e1badd9e0ff56bd736902a1b967af3c9e5737ca4855e5c50f3fa",
+      "width": 320,
+      "height": 5916,
+      "visuallyInspected": true
+    }
+  ],
+  "sourceAssets": [
+    {
+      "file": "web/developers.html",
+      "sha256": "10faacd40a5f56eed1806466a12cc0ce52e95759bdb8b57c6dc64ff5e11c739b",
+      "bytes": 12637
+    },
+    {
+      "file": "web/developers.css",
+      "sha256": "e0580a8345bc9c3b723d0a37a0eeb8470a6128c715cba7460eeb9fb9012b8556",
+      "bytes": 9185
+    },
+    {
+      "file": "web/developers.js",
+      "sha256": "b4e81beb468b2b750df1e37e5e20f79ba499530e617aaa138767bd99b1931460",
+      "bytes": 18164
+    },
+    {
+      "file": "web/developer-reference.json",
+      "sha256": "c4cbf6eaf56ff5f8918f1a6c73905bb0b84eccc52d1f7fd81f091cc11664d8ad",
+      "bytes": 444351
+    },
+    {
+      "file": "web/developer-schemas.json",
+      "sha256": "0e8765e4f4a0984a55e51dbe2376e850efc6f18fd130394e23a7d8bb8f13ecce",
+      "bytes": 60462
+    },
+    {
+      "file": "web/developer-reference-manifest.json",
+      "sha256": "1b545bb0c6a8bc15304326dcd6701fe180740c62f1b3f9a90fe34a5d9d739b15",
+      "bytes": 3801
+    },
+    {
+      "file": "scripts/open-agents/developer-browser.py",
+      "sha256": "d294f5519e6907a912416ee8511aa4e548b6afcc23be73a2b06e66f867400d2d",
+      "bytes": 12176
+    },
+    {
+      "file": "scripts/open-agents/review-developer-browser.mjs",
+      "sha256": "c6ffac2bdae392f536b97912543dbc2b45058f15902ac6ea624addfcdd2a88bb",
+      "bytes": 9501
+    }
+  ],
+  "downloadExactlyMatchesSourceRetainedResponse": true,
+  "pageErrors": 0,
+  "externalRequests": 0,
+  "financialApiRequests": 0,
+  "visualFindings": [
+    "Desktop1440x1080: native Control Tower navigation, hierarchy, code examples and controls render clearly with no overlap or clipping.",
+    "Protection-gap view: original retained floor/gap and capital-refusal cards are legible, correctly labeled and source provenance is visible.",
+    "Mobile390: navigation, runtime tabs, seven capabilities, code, retained response, depth cards and guide downloads fit the viewport.",
+    "Mobile320: content remains fully visible with no horizontal overflow; long method names and example paths soft-wrap. No material visual issue observed."
+  ],
+  "limitations": [
+    "The static reference browser run invokes no financial API or live session. It proves browser behavior and source correspondence, not new financial execution.",
+    "Keyboard selection, control names and landmarks were exercised; no complete assistive-technology audit is claimed."
+  ]
+}

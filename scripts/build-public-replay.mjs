@@ -1,4 +1,4 @@
-// Additive pure replay graph. Existing inspector/outcome assets and budget stay intact.
+// Additive pure replay graph; existing inspector/outcome behavior retains its regression gates.
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,readdirSync,mkdirSync,existsSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';

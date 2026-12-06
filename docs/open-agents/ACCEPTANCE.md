@@ -1,126 +1,65 @@
 # F7.1 acceptance — native Gateway financial coordination
 
-**Current verdict: implemented and exercised in development; final clean-source
-qualification, required CI and publication review are pending.** Native Gateway
-exact-action import, compiled native Hummingbot participation, actual Condor
-routine continuation, separate adapted cached execution and known-hash recovery
-have development evidence. OA-16 remains blocked before a genuine Condor model
-turn. No F7.1 deployment or final acceptance is claimed here.
+**The scoped native Gateway and deterministic runtime profile is accepted at the pinned functional source; OA-16 remains blocked.**
 
-The [F7.1 delivery report](F71_DELIVERY.md) contains the current 22-row OA matrix,
-source/status distinctions, execution scopes, reviewed budget decisions and
-merge criteria. The [native Gateway guide](GATEWAY.md) provides the executable
-integration path. The [security coverage addendum](SECURITY_COVERAGE.md#f71-native-preparation-and-runtime-addendum)
-maps its actual, synthetic and inherited assertions.
+Functional source: `1e229a12a95ab87c0242901be6a6666f2aa85ac7`; tree `1b82b21ba4704679251f6db7259c3cbafe21fa97`. The primary, cached and recovery runs explicitly recorded a clean checkout. Main `a6183dd896b7eca25a5e6b21909c95efb169f3fc` and the existing Control Tower are the owner-identified compatibility baseline; actual operator-feature ancestry is recorded in the matrix.
 
-## Current baseline and qualification scope
+## Actual independent timelines
 
-| Record | Current meaning |
-| --- | --- |
-| Main / existing Control Tower baseline | `a6183dd896b7eca25a5e6b21909c95efb169f3fc` |
-| Starting F7 delivery / PR head | `7332e9b21cbcf1db0cf9719f44d77e02026acad4`, review PR [#58](https://github.com/denchik37/aftercheck/pull/58) |
-| Current F7.1 evidence | Development runs against that base plus recorded working-tree/source hashes; explicitly dirty source |
-| Final F7.1 commit/tree and CI | Pending; original F7 CI cannot substitute for them |
-| Operating profile | Cooperative local processes on Linux, Node 24 and Python 3.12; disposable chain-31337 test assets and the existing narrow supported action |
-| Deployment state | [Release policy](../../.do/release-policy.json) deliberately `enabled: false`; source merge and public delivery remain separate |
+| Scope | Transaction | Result |
+| --- | --- | --- |
+| Principal native Gateway preparation, compiled Hummingbot, Condor and shared capital | `0x53d50d13f7c47206af7939c9b0a8af5829cc624a925a12442fd75ae4a5fe7fc9` | Exact imported bytes; MATCH/PASS; snapshot settles Clock and retains Tide's 200,000 TEST-IN hold |
+| Adapted native cached executeQuote | `0xbb76bbbf5d93194302f99e2ded851cb9edfa56b8adcdb0ea6eeae4b8b3b010ba` | Same native cache/action, disclosed local Permit2 patch, independent MATCH/PASS and settlement |
+| Injected post-send component failure with fresh executor process | `0xadc68656939160fbadaf1f136a2d12d737b9716e1f377517b3c330adec2ebdba` | 12 rejected dispatch attempts, one send, same known hash/attempt/preparation on recovery, no second nonce |
 
-The owner identified the repository and existing Control Tower as the current
-compatibility candidate. Main is an ancestor of the starting F7 head; the
-operator UI and Windows operator-path feature commits are already ancestors of
-main. OA-01/OA-20 require the combined source's actual operator/browser/financial
-regressions. A separate inaccessible private candidate is not a current blocker.
-No unpublished implementation is inferred or reconstructed.
+The principal and cached scenarios debit 400,000 TEST-IN and observe `398784096490231969549054` raw TEST-OUT. Their final balance/reserve/held/available are 600,000 / 400,000 / 200,000 / 0. The independent single-participant recovery closes its hold and leaves 200,000 available. These histories must remain separate.
 
-The seven financial tools retain interface version 1 and existing request forms.
-The negotiated `NATIVE_GATEWAY_V1` proposal carries a bounded untrusted complete
-unsigned action for the existing assignment. Common F1/F2/F3 validation,
-execution binding, outcome observation and atomic shared-capital settlement
-remain authoritative. Source claims and native display amounts never establish
-admission, debit or PASS. Signing, approvals and broadcast stay in the separately
-authorized executor; these tools do not gain execution authority.
+The real native first action encoded `386820573595525010462582` raw minimum, producing a `9179426404474989537418` raw gap below the unchanged `396000000000000000000000` owner floor. A fresh Gateway action encodes `396790176007780809701308` and closes the protection gap without changing policy. These are native F7.1 values, not the historical F7 Path A example.
 
-## Distinct achieved development scopes
+## Verification and CI
 
-The principal scenario uses genuine Gateway-prepared bytes and actual compiled
-Hummingbot strategy/runtime components, consumes a protection-gap denial,
-re-prepares without changing owner policy, shares capacity with Condor and
-TypeScript/MCP participants, and reaches exact-byte external execution,
-independent observation and canonical snapshot settlement. Real Condor follow-up
-invocations observe held, awaiting-snapshot and closed states in the same journal.
+Nine original financial packages reproduce with kernel sockets/io_uring denied; six tamper cases pass their rejection expectations. Installed Python/TypeScript native imports and four-read onboarding have clean-source evidence. Developer browser CI reports 74 checks, no page errors and four inspected screenshots. The root verification count of 1010 total / 1009 pass / one platform skip belongs to the identical precommit staged tree; completed exact-source CI is recorded separately below.
 
-A separate cached-execution scenario invokes retained Gateway `executeQuote`
-with the same in-process native quote/cache, an explicit local Permit2 address
-patch and original confirmation helpers. A further separate boundary scenario
-rejects 12 dispatch attempts around one real send, injects a component exception
-after the known hash is durably recorded, and reopens the state in a fresh
-executor CLI process without resubmitting. These are separate environments and
-transactions, not one stitched demonstration. Full HTTP Gateway, native pending
-or replacement recovery, unknown submission after hard kill and host power-loss
-fault injection remain outside the established scope.
+| CI scope | Run | Observed state |
+| --- | --- | --- |
+| Verify — push | [47637382873](https://github.com/denchik37/aftercheck/actions/runs/47637382873) | completed / success |
+| Open agent interoperability — push | [47637382904](https://github.com/denchik37/aftercheck/actions/runs/47637382904) | completed / success |
+| Native Gateway and Hummingbot runtime — push | [47637383139](https://github.com/denchik37/aftercheck/actions/runs/47637383139) | completed / success |
+| Verify — PR | [47637387146](https://github.com/denchik37/aftercheck/actions/runs/47637387146) | completed / success |
+| Open agent interoperability — PR | [47637387106](https://github.com/denchik37/aftercheck/actions/runs/47637387106) | completed / success |
+| Native Gateway and Hummingbot runtime — PR | [47637387209](https://github.com/denchik37/aftercheck/actions/runs/47637387209) | completed / success |
+| Optional CRE — PR | [47637387084](https://github.com/denchik37/aftercheck/actions/runs/47637387084) | completed / success |
+| Developer browser job (same interoperability run) | [47637387106](https://github.com/denchik37/aftercheck/actions/runs/47637387106) | completed / success |
 
-The actual Condor ACP/Codex startup attempt failed with read-only runtime state
-before session/model or financial tool events despite documented writable
-SQLite/log configuration. Its [retained evidence](evidence/f71-condor/model-startup.json)
-is a blocker record. A deterministic routine, supported bridge or successful
-startup alone cannot satisfy OA-16.
+## Scope, model and release limits
 
-## Dependency and publication review
+The actual prior Condor ACP/Codex startup failed with read-only runtime state before model/session/tool evidence. OA-16 is blocked. Deterministic RoutineStore/JournalManager continuation is qualified separately. The full HTTP Gateway server, ordinary funded wallet, native pending/replacement/unknown-submission hard-kill recovery and host power-loss fault injection are not established.
 
-The optional native Hummingbot environment has 122 pinned distributions in the
-[observed inventory](../../examples/hummingbot/native-dependencies.json).
-Four lack machine-readable installed license declarations; their actual license
-files were read separately and are recorded in the
-[direct review](../../examples/hummingbot/NATIVE_DEPENDENCY_LICENSES.md): three
-MIT packages and TA-Lib under BSD-2-Clause. The original metadata unknowns remain
-unchanged. This is a scoped provenance/notice review, not a blanket compliance
-claim. The repository ships pins, inventory and integration code, not that
-Python environment, dependency wheels or compiled Hummingbot binaries.
+The local native inventory contains 122 pinned distributions and four missing machine declarations, whose actual license files have a separate direct MIT/BSD review. The native CI inventory observes those 122 plus the project's own installed SDK; it does not invent an upstream dependency. No wheels, environment or compiled Hummingbot binaries are redistributed.
 
-A development publication rejection caused by a dependency name used as a
-sensitive JSON key was fixed at the producer by using distribution/version rows.
-The unchanged reviewer accepted a separately labeled lossless public projection;
-original development bytes/hashes were preserved. Final clean qualification must
-emit the safe schema directly and retain reviewed original financial packages,
-transcripts, source identities and failure history. See [SECURITY.md](SECURITY.md).
+The seven financial tools retain interface 1 and advisory authority. Public delivery remains disabled by `.do/release-policy.json`; source merge is separate from product deployment and release-ref promotion. Original F7 and dirty development histories remain unchanged.
 
-The [F7.1 development history](evidence/f71-development/history.json) and
-[original development records](evidence/f71-development/originals.tar.xz) retain
-the failed/partial runs, dirty-source acceptance metadata, setup failures and
-explicit projection records with their byte hashes. Related Condor and Gateway
-histories remain linked from that record. These are development evidence, not
-final acceptance. The planned final directory is
-`docs/open-agents/evidence/f71-2026-12-06/`, retaining the existing
-`aftercheck.open-agents-acceptance.v1` schema and OA-01–OA-22 IDs; its clean-source
-and CI result is still pending.
+## Original evidence
 
-## Finalization and merge
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [local-originals.tar.xz](evidence/f71-2026-12-06/local-originals.tar.xz) | 169396 | `c04f4fbc0601abb7259153be94719a9d7f0e93d482479a89bd0ec7d83da54b48` |
+| [developer-browser-originals.tar.xz](evidence/f71-2026-12-06/developer-browser-originals.tar.xz) | 1066632 | `16fd52b5df15afcc933dcbb272ebbd6dfcd85cfbc62987ffd00e90996d3805a2` |
+| [ci-native-originals.tar.xz](evidence/f71-2026-12-06/ci-native-originals.tar.xz) | 128704 | `3772fcd1a4bfb1c58e18b0758104b5f77cfc6ffa595a91c251e2c6be467388db` |
+| [ci-interoperability-originals.tar.xz](evidence/f71-2026-12-06/ci-interoperability-originals.tar.xz) | 185580 | `a1b344e6a878bf96c20e40c033db17374ab736920ceaa105ffb377c7e6cf4383` |
 
-Use the concrete criteria in [F71_DELIVERY.md](F71_DELIVERY.md#merge-and-finalization-criteria):
-freeze and identify clean source/generated assets; run the applicable full
-verification, native/runtime/transport and independent replay gates; record
-completed required CI; review actual diffs, notices and original output; then
-update the source-bound acceptance result. The owner conditionally authorized
-merging good, complete work. OA-16 must remain explicitly blocked unless its real
-model evidence is produced; it cannot be silently counted as a pass.
+The [machine matrix](evidence/f71-2026-12-06/acceptance.json) is the detailed acceptance record. It retains the existing schema and OA-01–OA-22 identities, with exact source, commands, expectations, original byte references and limitations. This is an immutable functional acceptance snapshot. The later evidence/documentation commit cannot embed its own SHA. Exact final delivery, merge and main CI are recorded in [PR 58](https://github.com/denchik37/aftercheck/pull/58), without changing the functional attribution above.
 
-The delivery switch remains disabled. No public deployment, release-ref
-promotion, provider endorsement, audit or production-protection claim follows
-from a source merge or disposable local success.
+## Delivery and developer entry points
 
-## Preserved original F7 history
+See [F71_DELIVERY.md](F71_DELIVERY.md) for runtime depth, compatibility,
+autonomous decisions, preserved failures and the release hold.
+[PR #58](https://github.com/denchik37/aftercheck/pull/58) records the exact final
+delivery head, its CI, merge and main-CI results separately from this immutable
+functional snapshot. Source merge does not update a deployed release.
 
-The [original F7 acceptance document](F7_ACCEPTANCE_2026-12-06.md) is a byte-exact
-copy from `7332e9b21cbcf1db0cf9719f44d77e02026acad4`:
-SHA-256 `aa40d20381ad2639ec799bc0725f190cb7113b6b08f597b9954528e79ed4c177`.
-It preserves the former Path A scope, original unsupported Gateway decision,
-missing compiled-runtime result, former F6 blocker and original CI identities.
-Those records explain what that source established; they are not current F7.1
-support statements.
-
-The original [machine acceptance matrix](evidence/2026-12-06/acceptance.json),
-[source manifest](evidence/2026-12-06/source-manifest.json),
-[local originals](evidence/2026-12-06/local-originals.tar.xz),
-[CI originals](evidence/2026-12-06/ci-originals.tar.xz) and their manifests remain
-unchanged. Original bytes, original failures and new development observations
-retain their own provenance. Future acceptance updates must add observed F7.1
-results without rewriting that history.
+Start with [QUICKSTART.md](QUICKSTART.md), explore the
+[seven capabilities](CAPABILITIES.md), follow the
+[native Gateway guide](GATEWAY.md), or use the
+[recording-ready demo](DEMO.md). Original F7 support and failures remain in the
+[unchanged historical acceptance](F7_ACCEPTANCE_2026-12-06.md).

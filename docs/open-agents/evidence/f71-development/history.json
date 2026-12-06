@@ -169,11 +169,19 @@
       "bytes": 109501,
       "description": "1010 tests ran:1008 passed,1 failed,1 Windows-only skip. The sole failure was PUBLIC_BUILD_SOURCE_GRAPH_STALE while developer guide sources changed before final regeneration; no financial test failed. Final source qualification follows regenerated assets.",
       "rawLogPublished": false
+    },
+    {
+      "name": "f71-verify-final-development.log",
+      "sha256": "2666b8188814ddb2fba5889897e9bed81de1c7692203dd980fa2afc3be6d9ea7",
+      "bytes": 111913,
+      "description": "Full npm run verify passed on the identical precommit staged tree 1b82b21ba4704679251f6db7259c3cbafe21fa97: 1010 total, 1009 passed, zero failed, one Windows-only skip. This is not relabeled a clean postcommit execution; exact-source CI and later clean financial evidence are separate.",
+      "rawLogPublished": false
     }
   ],
   "relatedHistories": [
     "../../../../integrations/gateway/development.json",
-    "../f71-condor/manifest.json"
+    "../f71-condor/manifest.json",
+    "installed-client-failures.json"
   ],
   "archive": {
     "file": "originals.tar.xz",

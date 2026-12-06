@@ -1,4 +1,4 @@
-// Separate publication budget: the original inspector/outcome 320 kB gate stays unchanged.
+// Separate UI publication budgets; the shared browser core is checked by build-browser.mjs.
 import {readFileSync, lstatSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';

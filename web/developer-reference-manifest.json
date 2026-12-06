@@ -1,6 +1,6 @@
 {
   "schemaVersion": "aftercheck.developer-reference-build.v1",
-  "generatorSha256": "55d7fa37315512b68cb384522b1b9ab8582b037d9a90e6fb1ae2d0e981240118",
+  "generatorSha256": "8d247e7af43226c97e94dd3d9887b9a03fe72901bf9b8ea4d353aa55e5022899",
   "retainedSource": {
     "commit": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
     "archivePath": "docs/open-agents/evidence/2026-12-06/local-originals.tar.xz",
@@ -17,6 +17,54 @@
     ]
   },
   "financialResponses": "ORIGINAL_RETAINED_VALUES_WITH_SOURCE_MEMBER_AND_INDEX",
+  "guidePublication": {
+    "transformation": "REPOSITORY_MARKDOWN_LINKS_V1",
+    "repository": "denchik37/aftercheck",
+    "ref": "main",
+    "refMeaning": "CURRENT_DOCUMENTATION_NAVIGATION_NOT_FINANCIAL_EVIDENCE_SOURCE",
+    "sourceHashes": "sources",
+    "outputHashes": "assets",
+    "originalGuideBytesPreserved": false,
+    "codeExamples": "FENCED_AND_INLINE_CODE_PRESERVED",
+    "financialJson": "UNCHANGED",
+    "guides": [
+      {
+        "source": "docs/open-agents/QUICKSTART.md",
+        "output": "developer-guides/quickstart.md",
+        "relocatedLinks": 0
+      },
+      {
+        "source": "docs/open-agents/CAPABILITIES.md",
+        "output": "developer-guides/capabilities.md",
+        "relocatedLinks": 0
+      },
+      {
+        "source": "docs/open-agents/DEMO.md",
+        "output": "developer-guides/demo.md",
+        "relocatedLinks": 7
+      },
+      {
+        "source": "docs/open-agents/GATEWAY.md",
+        "output": "developer-guides/gateway.md",
+        "relocatedLinks": 12
+      },
+      {
+        "source": "docs/open-agents/HUMMINGBOT.md",
+        "output": "developer-guides/hummingbot.md",
+        "relocatedLinks": 9
+      },
+      {
+        "source": "docs/open-agents/CONDOR.md",
+        "output": "developer-guides/condor.md",
+        "relocatedLinks": 9
+      },
+      {
+        "source": "docs/open-agents/MCP.md",
+        "output": "developer-guides/mcp.md",
+        "relocatedLinks": 2
+      }
+    ]
+  },
   "sources": [
     {
       "path": "docs/open-agents/evidence/2026-12-06/local-originals.tar.xz",
@@ -36,11 +84,11 @@
     },
     {
       "path": "docs/open-agents/DEMO.md",
-      "sha256": "305ac84cfb3a6ad591639421a2470b3e044b4782bb9d710a1bd202ef5f73defe"
+      "sha256": "1c9c6d51d6f5e5fdd4eaefcb0d8893e5bdb1a75db120418baf8ecbec759c8199"
     },
     {
       "path": "docs/open-agents/GATEWAY.md",
-      "sha256": "4b9fcbc27c31fb55979b95839d9fbf4f5eceb2375dd1a8611fb2b6f730483904"
+      "sha256": "f528ed439f154fd03080cf858a45ba01b9481c1f0d24f14a36173c1eb17c2aac"
     },
     {
       "path": "docs/open-agents/HUMMINGBOT.md",
@@ -73,38 +121,38 @@
     },
     {
       "path": "developer-guides/quickstart.md",
-      "bytes": 7266,
-      "sha256": "c958261545f6893a1a6f65dcaff4852d4d824d67ded87867df464cc075fa10ab"
+      "bytes": 7636,
+      "sha256": "69259acc368aca1f343a18145c8d9cf59d1605dd2c7e40ba1d3a2b587fb1f569"
     },
     {
       "path": "developer-guides/capabilities.md",
-      "bytes": 7681,
-      "sha256": "c52cea3ed5f761bc1fcdc96a75efcfbe96ead0efee68bab05a62f1e872596050"
+      "bytes": 8053,
+      "sha256": "4785ee8e97ce9c1ca195a13190d897cd44fe50a2627bb1918640a68871518123"
     },
     {
       "path": "developer-guides/demo.md",
-      "bytes": 11254,
-      "sha256": "305ac84cfb3a6ad591639421a2470b3e044b4782bb9d710a1bd202ef5f73defe"
+      "bytes": 17538,
+      "sha256": "59e742687ef02b0d668f3125c7b9420a6b77eee227f77513331aa941211c0532"
     },
     {
       "path": "developer-guides/gateway.md",
-      "bytes": 23905,
-      "sha256": "4b9fcbc27c31fb55979b95839d9fbf4f5eceb2375dd1a8611fb2b6f730483904"
+      "bytes": 30489,
+      "sha256": "5938a647c68bd2f171398008bd9877dd55d52ca2abae30b39087936e5a86636f"
     },
     {
       "path": "developer-guides/hummingbot.md",
-      "bytes": 19186,
-      "sha256": "f2514959cbfb2d337340fca4fdc183729a2203c4633b5ebc5099f500b0596aa6"
+      "bytes": 20029,
+      "sha256": "01df4798863ccd3cfe9a9783f7aba4fe7cec6e3a993c84234344871038be2f01"
     },
     {
       "path": "developer-guides/condor.md",
-      "bytes": 21713,
-      "sha256": "ed21edbe4e960d14dd6ef5006cf92f47efc3bd519348682d36ff22e1634e2452"
+      "bytes": 22567,
+      "sha256": "b385883a3d79dfb964e21f911cdff9768f5e69ca0703ea4daf280dd00a56a864"
     },
     {
       "path": "developer-guides/mcp.md",
-      "bytes": 10827,
-      "sha256": "f504fe54fa0c076a3d56dd2ed20d50ef3e8548eb8d3262963c28a66c3dc87d10"
+      "bytes": 11301,
+      "sha256": "a176d5d7f8b969b556c84a9ee0ad92afd301c95e7dcb0c4754732909c7631675"
     }
   ]
 }

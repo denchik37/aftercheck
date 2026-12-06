@@ -9,6 +9,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {deflateSync} from 'node:zlib';
 import {inspectDeveloperPng, reviewDeveloperBrowser} from '../scripts/open-agents/review-developer-browser.mjs';
+import {GUIDE_PUBLICATION, renderDownloadedGuide} from '../scripts/build-developer-reference.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -33,6 +34,52 @@ function failedReport(screenshots=[]){const git=(...args)=>execFileSync('git',ar
 async function fixture(t){const base=await mkdtemp(join(tmpdir(),'aftercheck-developer-publication-'));t.after(()=>rm(base,{recursive:true,force:true}));
   const input=join(base,'input'),output=join(base,'reviewed');await mkdir(input);return {base,input,output};}
 async function report(input,value=failedReport()){await writeFile(join(input,'developer-browser.json'),JSON.stringify(value)+'\n');}
+
+test('downloaded guides resolve sibling, source, directory, evidence and image links from the source document',()=>{
+  const source='docs/open-agents/GATEWAY.md',base='https://github.com/denchik37/aftercheck';
+  const input='[Guide](DEMO.md#native-gateway-main-demonstration)\n'+
+    '[`Schema`](../../src/agent-tools/schemas.json?plain=1)\n'+
+    '[Directory](../../examples/condor)\n'+
+    '[Archive](<evidence/f71-2026-12-06/local-originals.tar.xz> "Originals")\n'+
+    '![Desktop](evidence/f71-2026-12-06/developers-desktop.png)\n'+
+    '[evidence]: evidence/f71-2026-12-06/local-originals-manifest.json "Manifest"\n';
+  const result=renderDownloadedGuide(source,input);
+  assert.equal(result.relocatedLinks,6);
+  assert.ok(result.text.includes('[Guide]('+base+'/blob/main/docs/open-agents/DEMO.md#native-gateway-main-demonstration)'));
+  assert.ok(result.text.includes('[`Schema`]('+base+'/blob/main/src/agent-tools/schemas.json?plain=1)'));
+  assert.ok(result.text.includes('[Directory]('+base+'/tree/main/examples/condor)'));
+  assert.ok(result.text.includes('[Archive](<'+base+'/blob/main/docs/open-agents/evidence/f71-2026-12-06/local-originals.tar.xz> "Originals")'));
+  assert.ok(result.text.includes('![Desktop](https://raw.githubusercontent.com/denchik37/aftercheck/main/docs/open-agents/evidence/f71-2026-12-06/developers-desktop.png)'));
+  assert.ok(result.text.includes('[evidence]: '+base+'/blob/main/docs/open-agents/evidence/f71-2026-12-06/local-originals-manifest.json "Manifest"'));
+  assert.throws(()=>renderDownloadedGuide(source,'[Outside](../../../private.md)'),/DEVELOPER_GUIDE_LINK_PATH/);
+});
+
+test('guide relocation preserves fenced JSON/code, inline examples, escaped links, absolute URLs and local anchors',()=>{
+  const input='[External](https://example.test/a?b=1#c) [Local](#section)\n'+
+    '`[literal](unavailable.md)` and ``[literal](other.md)``\n'+
+    '\\[escaped](unavailable.md)\n'+
+    '```json\n{"data":"[original](unavailable.md)","amountRaw":"400000000000000000000000"}\n```\n'+
+    '  ~~~~sh\nprintf "[example](unavailable.md)"\n  ~~~~~\n';
+  const result=renderDownloadedGuide('docs/open-agents/GATEWAY.md',input);
+  assert.equal(result.relocatedLinks,0);
+  assert.ok(result.text.endsWith(input),'The original example and absolute-link bytes remain intact');
+});
+
+test('published guide manifests distinguish original sources from transformed downloads and preserve every fenced example',async()=>{
+  const manifest=JSON.parse(await readFile(join(root,'web/developer-reference-manifest.json'),'utf8'));
+  const {guides,...policy}=manifest.guidePublication;
+  assert.deepEqual(policy,GUIDE_PUBLICATION);
+  assert.equal(guides.length,7);
+  const fences=text=>[...text.matchAll(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[ \t]*$/gm)].map(match=>match[0]);
+  for(const guide of guides){
+    const source=await readFile(join(root,guide.source)),output=await readFile(join(root,'web',guide.output));
+    assert.equal(digest(source),manifest.sources.find(row=>row.path===guide.source).sha256);
+    assert.equal(digest(output),manifest.assets.find(row=>row.path===guide.output).sha256);
+    assert.ok(output.toString().startsWith('> Downloadable guide adapted from the [repository source](https://github.com/denchik37/aftercheck/blob/main/'));
+    assert.deepEqual(fences(output.toString()),fences(source.toString()),guide.source);
+    assert.equal(renderDownloadedGuide(guide.source,source.toString()).text,output.toString());
+  }
+});
 
 test('developer publication accepts bounded standard PNG and rejects hidden metadata, corrupt or trailing payloads',()=>{
   assert.deepEqual(inspectDeveloperPng(validPng,'developers-desktop.png'),{width:1440,height:1080});
