@@ -1,0 +1,543 @@
+{
+  "schemaVersion": "aftercheck.hummingbot-native-runtime.v1",
+  "repository": "https://github.com/hummingbot/hummingbot",
+  "revision": "1fe83f7e78c380e5a6057d7eeac1e9abeabd8578",
+  "sourceSha256": {
+    "scripts/amm_trade_example.py": "6203da1faf57c57cd4830c0d6d9a54dcbfd0c64435aefd284cf2b0aec95f0faa",
+    "hummingbot/strategy/script_strategy_base.py": "5a6674c49cc0671946a5ab79593bc7362a8a381a5f58e995ef3ddfbc57d57825",
+    "hummingbot/strategy/strategy_py_base.pyx": "f8e9da05d5d9062b8ffb5083b10173721ec0d28c33df031b618f6fd580cdef99",
+    "hummingbot/strategy/strategy_base.pyx": "6e9f72eb8bd8595f0a3f3aa245062d6fbf76671a8278ff14158efceaa2e50a01",
+    "hummingbot/connector/connector_base.pyx": "846af2aacd322301198eac39d9eece4180bd00b1dff4c205b34c880c7110ed08",
+    "hummingbot/core/time_iterator.pyx": "9062a5e57b3fe87237740b446f757d3db46ddd0a1d393324383501d2d53a371d",
+    "hummingbot/core/pubsub.pyx": "1a5fc3217248b377a52613113a8a38920decf5b07a148920cb1126c8befb3540",
+    "hummingbot/core/utils/async_utils.py": "677cb7e0c784f727a2382c54c7d670398d5c9a6606f64bb053b36c1170d2a557",
+    "setup.py": "c407e7093ff3f1b66b83a46cb1e94c80f120b852605f20b7f0a307bb8c6c0d5c",
+    "setup/environment.yml": "a0269454d1d97af13aaf123e199be91a1a4be4b1a791c8beffa9fa26a0c13025"
+  },
+  "binarySha256": {
+    "hummingbot/connector/connector_base.cpython-312-x86_64-linux-gnu.so": "2146b87f20606607b79079162e0b1acbd0114041bb972e9bd3a100da3ddbcaea",
+    "hummingbot/strategy/strategy_py_base.cpython-312-x86_64-linux-gnu.so": "e2a1bafbfac514b14cd3ad58c2e090a9bf886de31e4a5ea30f33460ffed1101a",
+    "hummingbot/strategy/strategy_base.cpython-312-x86_64-linux-gnu.so": "ab4a8822db19baa72375daf60ea734ad8b83b105821061fdf5b43e0b416b4b5c",
+    "hummingbot/core/time_iterator.cpython-312-x86_64-linux-gnu.so": "94bf3a2aee92dd397f13f3772d301ace267bccd0ce4e91155f923b5db8acafa1",
+    "hummingbot/core/pubsub.cpython-312-x86_64-linux-gnu.so": "c4d006fc004afabf50d1552f767ec5968f862eb387c8ed1e81584671e1e85ae4",
+    "hummingbot/core/event/event_logger.cpython-312-x86_64-linux-gnu.so": "50c1bb9205c7a1a568a2fd5379b9cf4f9a887fb1fd43df1392c02c53e659c7b8",
+    "hummingbot/core/event/event_reporter.cpython-312-x86_64-linux-gnu.so": "85f48cf25d5383cbb83c66e74a00e807fda273b5c2dfae7b1d04f2b53b54d0d4"
+  },
+  "python": "3.12.16",
+  "dependencies": [
+    {
+      "distribution": "Cython",
+      "version": "3.0.12"
+    },
+    {
+      "distribution": "Deprecated",
+      "version": "1.3.1"
+    },
+    {
+      "distribution": "ECPy",
+      "version": "1.2.5"
+    },
+    {
+      "distribution": "PyJWT",
+      "version": "2.15.1"
+    },
+    {
+      "distribution": "PyNaCl",
+      "version": "1.6.2"
+    },
+    {
+      "distribution": "PyYAML",
+      "version": "6.0.4"
+    },
+    {
+      "distribution": "Pygments",
+      "version": "2.21.0"
+    },
+    {
+      "distribution": "SQLAlchemy",
+      "version": "2.1.10"
+    },
+    {
+      "distribution": "TA-Lib",
+      "version": "0.8.4"
+    },
+    {
+      "distribution": "aiohappyeyeballs",
+      "version": "2.7.1"
+    },
+    {
+      "distribution": "aiohttp",
+      "version": "3.14.5"
+    },
+    {
+      "distribution": "aioprocessing",
+      "version": "2.0.1"
+    },
+    {
+      "distribution": "aioresponses",
+      "version": "0.7.9"
+    },
+    {
+      "distribution": "aiosignal",
+      "version": "1.4.0"
+    },
+    {
+      "distribution": "aiounittest",
+      "version": "1.5.0"
+    },
+    {
+      "distribution": "annotated-types",
+      "version": "0.8.0"
+    },
+    {
+      "distribution": "anyio",
+      "version": "4.16.0"
+    },
+    {
+      "distribution": "asn1crypto",
+      "version": "1.5.1"
+    },
+    {
+      "distribution": "async-timeout",
+      "version": "4.0.3"
+    },
+    {
+      "distribution": "asyncssh",
+      "version": "2.24.2"
+    },
+    {
+      "distribution": "attrs",
+      "version": "26.1.0"
+    },
+    {
+      "distribution": "base58",
+      "version": "2.1.1"
+    },
+    {
+      "distribution": "bech32",
+      "version": "1.2.0"
+    },
+    {
+      "distribution": "bidict",
+      "version": "0.24.1"
+    },
+    {
+      "distribution": "bip32",
+      "version": "5.0.0"
+    },
+    {
+      "distribution": "bip_utils",
+      "version": "2.14.1"
+    },
+    {
+      "distribution": "bitarray",
+      "version": "3.12.5"
+    },
+    {
+      "distribution": "cachetools",
+      "version": "8.0.5"
+    },
+    {
+      "distribution": "cbor2",
+      "version": "6.3.0"
+    },
+    {
+      "distribution": "cchecksum",
+      "version": "0.4.6"
+    },
+    {
+      "distribution": "certifi",
+      "version": "2026.11.20"
+    },
+    {
+      "distribution": "cffi",
+      "version": "2.1.1"
+    },
+    {
+      "distribution": "charset-normalizer",
+      "version": "3.5.3"
+    },
+    {
+      "distribution": "ckzg",
+      "version": "2.1.8"
+    },
+    {
+      "distribution": "coincurve",
+      "version": "20.0.0"
+    },
+    {
+      "distribution": "commlib-py",
+      "version": "0.11.5"
+    },
+    {
+      "distribution": "cryptography",
+      "version": "51.0.1"
+    },
+    {
+      "distribution": "cytoolz",
+      "version": "1.2.0"
+    },
+    {
+      "distribution": "ecdsa",
+      "version": "0.19.2"
+    },
+    {
+      "distribution": "ed25519-blake2b-fork",
+      "version": "1.4.2"
+    },
+    {
+      "distribution": "eip712",
+      "version": "0.3.4"
+    },
+    {
+      "distribution": "eth-account",
+      "version": "0.14.0"
+    },
+    {
+      "distribution": "eth-hash",
+      "version": "0.8.0"
+    },
+    {
+      "distribution": "eth-keyfile",
+      "version": "0.10.0"
+    },
+    {
+      "distribution": "eth-keys",
+      "version": "0.8.0"
+    },
+    {
+      "distribution": "eth-pydantic-types",
+      "version": "0.2.10"
+    },
+    {
+      "distribution": "eth-rlp",
+      "version": "3.0.0"
+    },
+    {
+      "distribution": "eth-typing",
+      "version": "6.0.0"
+    },
+    {
+      "distribution": "eth-utils",
+      "version": "6.0.0"
+    },
+    {
+      "distribution": "eth_abi",
+      "version": "6.0.0"
+    },
+    {
+      "distribution": "frozenlist",
+      "version": "1.8.0"
+    },
+    {
+      "distribution": "grpcio",
+      "version": "1.86.0"
+    },
+    {
+      "distribution": "grpcio-tools",
+      "version": "1.71.2"
+    },
+    {
+      "distribution": "h11",
+      "version": "0.16.0"
+    },
+    {
+      "distribution": "hdwallets",
+      "version": "0.1.2"
+    },
+    {
+      "distribution": "hexbytes",
+      "version": "2.0.0"
+    },
+    {
+      "distribution": "hiredis",
+      "version": "3.5.0"
+    },
+    {
+      "distribution": "httpcore",
+      "version": "1.0.9"
+    },
+    {
+      "distribution": "httpx",
+      "version": "0.28.1"
+    },
+    {
+      "distribution": "idna",
+      "version": "3.21"
+    },
+    {
+      "distribution": "injective-py",
+      "version": "1.12.0"
+    },
+    {
+      "distribution": "llvmlite",
+      "version": "0.44.0"
+    },
+    {
+      "distribution": "markdown-it-py",
+      "version": "4.3.0"
+    },
+    {
+      "distribution": "mdurl",
+      "version": "0.1.2"
+    },
+    {
+      "distribution": "mnemonic",
+      "version": "0.21"
+    },
+    {
+      "distribution": "more-itertools",
+      "version": "11.2.1"
+    },
+    {
+      "distribution": "msgpack-python",
+      "version": "0.5.6"
+    },
+    {
+      "distribution": "multidict",
+      "version": "7.2.1"
+    },
+    {
+      "distribution": "numba",
+      "version": "0.61.2"
+    },
+    {
+      "distribution": "numpy",
+      "version": "2.2.6"
+    },
+    {
+      "distribution": "objgraph",
+      "version": "3.7.0"
+    },
+    {
+      "distribution": "packaging",
+      "version": "26.4"
+    },
+    {
+      "distribution": "paho-mqtt",
+      "version": "1.6.1"
+    },
+    {
+      "distribution": "pandas",
+      "version": "3.1.2"
+    },
+    {
+      "distribution": "pandas-ta",
+      "version": "0.4.71b0"
+    },
+    {
+      "distribution": "parsimonious",
+      "version": "0.10.0"
+    },
+    {
+      "distribution": "pika",
+      "version": "1.5.1"
+    },
+    {
+      "distribution": "prompt_toolkit",
+      "version": "3.0.53"
+    },
+    {
+      "distribution": "propcache",
+      "version": "0.5.4"
+    },
+    {
+      "distribution": "protobuf",
+      "version": "5.29.6"
+    },
+    {
+      "distribution": "psutil",
+      "version": "7.2.2"
+    },
+    {
+      "distribution": "py-ecc",
+      "version": "8.0.0"
+    },
+    {
+      "distribution": "py-sr25519-bindings",
+      "version": "0.2.4"
+    },
+    {
+      "distribution": "pycparser",
+      "version": "3.12"
+    },
+    {
+      "distribution": "pycryptodome",
+      "version": "3.24.1"
+    },
+    {
+      "distribution": "pycryptodomex",
+      "version": "3.24.2"
+    },
+    {
+      "distribution": "pydantic",
+      "version": "2.14.4"
+    },
+    {
+      "distribution": "pydantic_core",
+      "version": "2.50.5"
+    },
+    {
+      "distribution": "pyperclip",
+      "version": "1.11.0"
+    },
+    {
+      "distribution": "python-dateutil",
+      "version": "4.0.0"
+    },
+    {
+      "distribution": "pytoniq-core-fork",
+      "version": "0.1.48"
+    },
+    {
+      "distribution": "pyunormalize",
+      "version": "18.0.0"
+    },
+    {
+      "distribution": "redis",
+      "version": "5.3.1"
+    },
+    {
+      "distribution": "regex",
+      "version": "2026.12.2"
+    },
+    {
+      "distribution": "requests",
+      "version": "2.34.2"
+    },
+    {
+      "distribution": "rich",
+      "version": "13.9.4"
+    },
+    {
+      "distribution": "rlp",
+      "version": "5.0.0"
+    },
+    {
+      "distribution": "ruamel.yaml",
+      "version": "0.19.1"
+    },
+    {
+      "distribution": "safe-pysha3",
+      "version": "1.0.7"
+    },
+    {
+      "distribution": "scalecodec",
+      "version": "1.2.12"
+    },
+    {
+      "distribution": "scipy",
+      "version": "1.18.1"
+    },
+    {
+      "distribution": "setuptools",
+      "version": "80.8.0"
+    },
+    {
+      "distribution": "six",
+      "version": "1.17.0"
+    },
+    {
+      "distribution": "tabulate",
+      "version": "0.10.0"
+    },
+    {
+      "distribution": "toolz",
+      "version": "1.2.0"
+    },
+    {
+      "distribution": "tqdm",
+      "version": "4.70.1"
+    },
+    {
+      "distribution": "types-Deprecated",
+      "version": "1.3.1.20260928"
+    },
+    {
+      "distribution": "types-requests",
+      "version": "2.31.0.6"
+    },
+    {
+      "distribution": "types-urllib3",
+      "version": "1.26.25.14"
+    },
+    {
+      "distribution": "typing-inspection",
+      "version": "0.4.5"
+    },
+    {
+      "distribution": "typing_extensions",
+      "version": "4.16.0"
+    },
+    {
+      "distribution": "tzdata",
+      "version": "2026.6"
+    },
+    {
+      "distribution": "ujson",
+      "version": "5.13.0"
+    },
+    {
+      "distribution": "urllib3",
+      "version": "1.26.20"
+    },
+    {
+      "distribution": "wcwidth",
+      "version": "0.9.6"
+    },
+    {
+      "distribution": "web3",
+      "version": "7.16.0"
+    },
+    {
+      "distribution": "websockets",
+      "version": "15.0.1"
+    },
+    {
+      "distribution": "wheel",
+      "version": "0.45.1"
+    },
+    {
+      "distribution": "wrapt",
+      "version": "2.5.2"
+    },
+    {
+      "distribution": "x25519",
+      "version": "0.0.2"
+    },
+    {
+      "distribution": "xrpl-py",
+      "version": "4.1.0"
+    },
+    {
+      "distribution": "yarl",
+      "version": "1.25.1"
+    }
+  ],
+  "strategyClass": "scripts.amm_trade_example.DEXTrade",
+  "mro": [
+    "scripts.amm_trade_example.DEXTrade",
+    "hummingbot.strategy.script_strategy_base.ScriptStrategyBase",
+    "hummingbot.strategy.strategy_py_base.StrategyPyBase",
+    "hummingbot.strategy.strategy_base.StrategyBase",
+    "hummingbot.core.time_iterator.TimeIterator",
+    "hummingbot.core.pubsub.PubSub",
+    "builtins.object"
+  ],
+  "scope": "NATIVE_UPSTREAM_STRATEGY_AND_COMPILED_BASES_WITH_ADAPTED_CONNECTOR",
+  "interactiveClientStarted": false,
+  "nativeExchangeConnectorStarted": false,
+  "nativeGatewayBroadcast": false,
+  "strategyMethodsModified": false,
+  "baseClassesReplaced": false,
+  "nativeAsyncUtilityReplaced": false,
+  "build": {
+    "source": "original upstream setup.py build_ext --inplace",
+    "compiler": "CC=gcc CXX=g++",
+    "workers": 2,
+    "WITHOUT_CYTHON_OPTIMIZATIONS": "1",
+    "sourceModified": false,
+    "scope": "Optional native framework; interactive client and real exchange connector are not started"
+  },
+  "reproduction": "examples/hummingbot/build_native.py"
+}

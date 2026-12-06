@@ -1,0 +1,4536 @@
+{
+  "schemaVersion": "aftercheck.hummingbot-native-dependencies.v1",
+  "scope": "Observed metadata and license-file identities for the optional native Python environment; no redistribution or compliance determination",
+  "requirements": {
+    "file": "examples/hummingbot/native-requirements.txt",
+    "sha256": "32455907db33f90981538374ee51454a11b4556724fd48d8ad5840f6d79bbacc"
+  },
+  "python": "3.12.16",
+  "platform": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "upstream": {
+    "repository": "https://github.com/hummingbot/hummingbot",
+    "revision": "1fe83f7e78c380e5a6057d7eeac1e9abeabd8578",
+    "license": "Apache-2.0",
+    "licenseReference": "https://github.com/hummingbot/hummingbot/blob/1fe83f7e78c380e5a6057d7eeac1e9abeabd8578/LICENSE"
+  },
+  "packageCount": 122,
+  "unknownLicenseMetadataCount": 4,
+  "unknownLicenseMetadata": [
+    {
+      "distribution": "commlib-py",
+      "version": "0.11.5",
+      "reason": "NO_LICENSE_DECLARATION_IN_INSTALLED_METADATA",
+      "licenseFilesRetainedByHash": 2
+    },
+    {
+      "distribution": "pandas-ta",
+      "version": "0.4.71b0",
+      "reason": "NO_LICENSE_DECLARATION_IN_INSTALLED_METADATA",
+      "licenseFilesRetainedByHash": 1
+    },
+    {
+      "distribution": "pytoniq-core-fork",
+      "version": "0.1.48",
+      "reason": "NO_LICENSE_DECLARATION_IN_INSTALLED_METADATA",
+      "licenseFilesRetainedByHash": 1
+    },
+    {
+      "distribution": "TA-Lib",
+      "version": "0.8.4",
+      "reason": "NO_LICENSE_DECLARATION_IN_INSTALLED_METADATA",
+      "licenseFilesRetainedByHash": 1
+    }
+  ],
+  "packages": [
+    {
+      "distribution": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "PSF-2.0",
+        "bytes": 7,
+        "sha256": "606b04e71db9ca7a05d4fcb08cc69001946922a9b909de4932413ea640da9486",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Python Software Foundation License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "aiohappyeyeballs-2.7.1.dist-info/licenses/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        }
+      ],
+      "installedMetadataSha256": "e68d1bf48aec9dcc2767343dedec25e12860085cba180e10bc3d3bdd031602ba",
+      "packageVersionReference": "https://pypi.org/project/aiohappyeyeballs/2.7.1/",
+      "projectReferences": [
+        {
+          "relation": "Bug Tracker",
+          "url": "https://github.com/aio-libs/aiohappyeyeballs/issues"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/aio-libs/aiohappyeyeballs/blob/main/CHANGELOG.md"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://aiohappyeyeballs.readthedocs.io"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/aio-libs/aiohappyeyeballs"
+        }
+      ]
+    },
+    {
+      "distribution": "aiohttp",
+      "version": "3.14.5",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "Apache-2.0 AND MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "aiohttp-3.14.5.dist-info/licenses/LICENSE.txt",
+          "bytes": 11313,
+          "sha256": "2e4be5fc6c4c72a466fcb665d726e049a6891981fe536c4f04b6366749461d23"
+        },
+        {
+          "distributionRelativePath": "aiohttp-3.14.5.dist-info/licenses/vendor/llhttp/LICENSE",
+          "bytes": 1069,
+          "sha256": "628168d68bb5a8a17e0bbefb3bd74e326e1edc20583d76f52f457c82c921867d"
+        }
+      ],
+      "installedMetadataSha256": "50b29a2268649f7ce5b22c0a41b60896d246fee58e2a74b468f66848e469834c",
+      "packageVersionReference": "https://pypi.org/project/aiohttp/3.14.5/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/aio-libs/aiohttp"
+        },
+        {
+          "relation": "Chat: Matrix",
+          "url": "https://matrix.to/#/#aio-libs:matrix.org"
+        },
+        {
+          "relation": "Chat: Matrix Space",
+          "url": "https://matrix.to/#/#aio-libs-space:matrix.org"
+        },
+        {
+          "relation": "Coverage: codecov",
+          "url": "https://codecov.io/github/aio-libs/aiohttp"
+        },
+        {
+          "relation": "Docs: Changelog",
+          "url": "https://docs.aiohttp.org/en/stable/changes.html"
+        },
+        {
+          "relation": "Docs: RTD",
+          "url": "https://docs.aiohttp.org"
+        },
+        {
+          "relation": "GitHub: issues",
+          "url": "https://github.com/aio-libs/aiohttp/issues"
+        },
+        {
+          "relation": "GitHub: repo",
+          "url": "https://github.com/aio-libs/aiohttp"
+        }
+      ]
+    },
+    {
+      "distribution": "aioprocessing",
+      "version": "2.0.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "aioprocessing-2.0.1.dist-info/LICENSE.txt",
+          "bytes": 1519,
+          "sha256": "53c809e8f0b91a68a39477e5fbdf77fe2b74dd6a1647c2dd9b7b22fed135239e"
+        }
+      ],
+      "installedMetadataSha256": "a2da3e9dc4923b078b3b8e973bdf8ce1883d58560388b828f1820b191305c527",
+      "packageVersionReference": "https://pypi.org/project/aioprocessing/2.0.1/",
+      "projectReferences": [
+        {
+          "relation": "Home",
+          "url": "https://github.com/dano/aioprocessing"
+        }
+      ]
+    },
+    {
+      "distribution": "aioresponses",
+      "version": "0.7.9",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "aioresponses-0.7.9.dist-info/licenses/LICENSE",
+          "bytes": 1067,
+          "sha256": "e8f99d8075355529b48388a9787173e21008985e3a80676d6968527067851cdd"
+        }
+      ],
+      "installedMetadataSha256": "dc2d79617dae1bac6a9c7fca6cb35f35d17419f9fd197a57c26b2d90b7f752db",
+      "packageVersionReference": "https://pypi.org/project/aioresponses/0.7.9/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/pnuckowski/aioresponses"
+        }
+      ]
+    },
+    {
+      "distribution": "aiosignal",
+      "version": "1.4.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache 2.0",
+        "bytes": 10,
+        "sha256": "cf989ea142f203f532233fa944ee1d8d5acfe6f6875e4d611f515ee108ba26df",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "aiosignal-1.4.0.dist-info/licenses/LICENSE",
+          "bytes": 11332,
+          "sha256": "6fd5243e92dd7f98ec69c7ac377728e74905709ff527a5bf98d6d0263c04f5b6"
+        }
+      ],
+      "installedMetadataSha256": "09247ef1da8bc696728d47130e702e4307f6f7d101d6c485bff9f3a71ce7008d",
+      "packageVersionReference": "https://pypi.org/project/aiosignal/1.4.0/",
+      "projectReferences": [
+        {
+          "relation": "Chat: Gitter",
+          "url": "https://gitter.im/aio-libs/Lobby"
+        },
+        {
+          "relation": "CI: GitHub Actions",
+          "url": "https://github.com/aio-libs/aiosignal/actions"
+        },
+        {
+          "relation": "Coverage: codecov",
+          "url": "https://codecov.io/github/aio-libs/aiosignal"
+        },
+        {
+          "relation": "Docs: RTD",
+          "url": "https://docs.aiosignal.org"
+        },
+        {
+          "relation": "GitHub: issues",
+          "url": "https://github.com/aio-libs/aiosignal/issues"
+        },
+        {
+          "relation": "GitHub: repo",
+          "url": "https://github.com/aio-libs/aiosignal"
+        }
+      ]
+    },
+    {
+      "distribution": "aiounittest",
+      "version": "1.5.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "aiounittest-1.5.0.dist-info/LICENSE",
+          "bytes": 1079,
+          "sha256": "c252bd93cfc58f1964d945ac667e1dd194b0a5683e05528240fb7c82f56af2f5"
+        }
+      ],
+      "installedMetadataSha256": "2ddd1bf01e050f2e5d50c51a413bc0c9a1916c89ca4df1c5c3f1a5c40cda00fb",
+      "packageVersionReference": "https://pypi.org/project/aiounittest/1.5.0/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/kwarunek/aiounittest"
+        }
+      ]
+    },
+    {
+      "distribution": "annotated-types",
+      "version": "0.8.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "annotated_types-0.8.0.dist-info/licenses/LICENSE",
+          "bytes": 1083,
+          "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d"
+        }
+      ],
+      "installedMetadataSha256": "614985b278f601b8ef863f82783b991cc3ada4b89f592eb71c7c48c5f2ef2298",
+      "packageVersionReference": "https://pypi.org/project/annotated-types/0.8.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/annotated-types/annotated-types"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/annotated-types/annotated-types"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/annotated-types/annotated-types/releases"
+        }
+      ]
+    },
+    {
+      "distribution": "anyio",
+      "version": "4.16.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "anyio-4.16.0.dist-info/licenses/LICENSE",
+          "bytes": 1081,
+          "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0"
+        }
+      ],
+      "installedMetadataSha256": "b184ac9cd097e2bb7f90d42799346cc91c276095d000d95d7f7ddd407d0c887e",
+      "packageVersionReference": "https://pypi.org/project/anyio/4.16.0/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://anyio.readthedocs.io/en/latest/"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://anyio.readthedocs.io/en/stable/versionhistory.html"
+        },
+        {
+          "relation": "Source code",
+          "url": "https://github.com/agronholm/anyio"
+        },
+        {
+          "relation": "Issue tracker",
+          "url": "https://github.com/agronholm/anyio/issues"
+        }
+      ]
+    },
+    {
+      "distribution": "asn1crypto",
+      "version": "1.5.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "asn1crypto-1.5.1.dist-info/LICENSE",
+          "bytes": 1075,
+          "sha256": "29c3425e5da53ab842273e5f2f2f068ce2e35df4260f7fa156aa1ac6bed02433"
+        }
+      ],
+      "installedMetadataSha256": "29112bfcab83d0af2e494a5de4e95e71c51e1113255d7f82536160366550f194",
+      "packageVersionReference": "https://pypi.org/project/asn1crypto/1.5.1/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/wbond/asn1crypto"
+        }
+      ]
+    },
+    {
+      "distribution": "async-timeout",
+      "version": "4.0.3",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache 2",
+        "bytes": 8,
+        "sha256": "de7eeb1ec534ce5704b4fb4b0aba9ea51b7756ebc914f1b57b060817ae01c6ff",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "async_timeout-4.0.3.dist-info/LICENSE",
+          "bytes": 568,
+          "sha256": "e18d7bb8f513e2c46bb585c94b585bd30720dd3ccb21ddb0786f72d16658f92c"
+        }
+      ],
+      "installedMetadataSha256": "59055c9c32174369ed79b726faf62384d2e0fd531e4d6c35dff45e4fe537e89e",
+      "packageVersionReference": "https://pypi.org/project/async-timeout/4.0.3/",
+      "projectReferences": [
+        {
+          "relation": "Chat: Gitter",
+          "url": "https://gitter.im/aio-libs/Lobby"
+        },
+        {
+          "relation": "CI: GitHub Actions",
+          "url": "https://github.com/aio-libs/async-timeout/actions"
+        },
+        {
+          "relation": "Coverage: codecov",
+          "url": "https://codecov.io/github/aio-libs/async-timeout"
+        },
+        {
+          "relation": "GitHub: issues",
+          "url": "https://github.com/aio-libs/async-timeout/issues"
+        },
+        {
+          "relation": "GitHub: repo",
+          "url": "https://github.com/aio-libs/async-timeout"
+        }
+      ]
+    },
+    {
+      "distribution": "asyncssh",
+      "version": "2.24.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "EPL-2.0 OR GPL-2.0-or-later",
+        "bytes": 27,
+        "sha256": "cd7baa28ae2994dfa13a23a053016862f7a2f900ce8af3a8d3b39e76b93b1160",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "asyncssh-2.24.2.dist-info/licenses/LICENSE",
+          "bytes": 14197,
+          "sha256": "8c349f80764d0648e645f41ef23772a70c995a0924b5235f735f4a3d09df127c"
+        }
+      ],
+      "installedMetadataSha256": "bdf465da11b17e8e0f7f71a88bee681dad4c82b44b9092947824c5999282a455",
+      "packageVersionReference": "https://pypi.org/project/asyncssh/2.24.2/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "http://asyncssh.timeheart.net"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://asyncssh.readthedocs.io"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/ronf/asyncssh"
+        },
+        {
+          "relation": "Tracker",
+          "url": "https://github.com/ronf/asyncssh/issues"
+        }
+      ]
+    },
+    {
+      "distribution": "attrs",
+      "version": "26.1.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "attrs-26.1.0.dist-info/licenses/LICENSE",
+          "bytes": 1109,
+          "sha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+        }
+      ],
+      "installedMetadataSha256": "4cd40e690f23bf37cbcad34efd6758e062df1df07c86833f7e3ce95bf1fa38cc",
+      "packageVersionReference": "https://pypi.org/project/attrs/26.1.0/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://www.attrs.org/"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://www.attrs.org/en/stable/changelog.html"
+        },
+        {
+          "relation": "GitHub",
+          "url": "https://github.com/python-attrs/attrs"
+        },
+        {
+          "relation": "Funding",
+          "url": "https://github.com/sponsors/hynek"
+        }
+      ]
+    },
+    {
+      "distribution": "base58",
+      "version": "2.1.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "base58-2.1.1.dist-info/COPYING",
+          "bytes": 1057,
+          "sha256": "cf4694f040b7a31cd8ec3dbcd0b583a601c0d4c37de016be7aa0a06e3a6a3a54"
+        }
+      ],
+      "installedMetadataSha256": "38c5ab1eac132605f2a4e712d13771dd7044499e58e2d7ab5cf5017e0d3b55dd",
+      "packageVersionReference": "https://pypi.org/project/base58/2.1.1/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/keis/base58"
+        }
+      ]
+    },
+    {
+      "distribution": "bech32",
+      "version": "1.2.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "bech32-1.2.0.dist-info/LICENSE",
+          "bytes": 1057,
+          "sha256": "080936155ec597fb6000967f263244d754e783c7529bbb589a5087b88a9f7a1f"
+        }
+      ],
+      "installedMetadataSha256": "8aae3358d70a4f2b94f4e0912cf1ce50c1234d0b122d12c854db03880a178249",
+      "packageVersionReference": "https://pypi.org/project/bech32/1.2.0/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/fiatjaf/bech32"
+        }
+      ]
+    },
+    {
+      "distribution": "bidict",
+      "version": "0.24.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MPL-2.0",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "bidict-0.24.1.dist-info/licenses/LICENSE",
+          "bytes": 16784,
+          "sha256": "099b9dcb04485b32cf93aba82b303e099bcf98ab2476fae716d22c930fd6b915"
+        }
+      ],
+      "installedMetadataSha256": "4a9d5db740772c2bbfc878bb9c56fdc03b6122cda00b9743ce13a6e8ca7031ef",
+      "packageVersionReference": "https://pypi.org/project/bidict/0.24.1/",
+      "projectReferences": [
+        {
+          "relation": "Changelog",
+          "url": "https://bidict.readthedocs.io/changelog.html"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://bidict.readthedocs.io"
+        },
+        {
+          "relation": "Sponsor",
+          "url": "https://bidict.readthedocs.io/#sponsoring"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/jab/bidict"
+        }
+      ]
+    },
+    {
+      "distribution": "bip32",
+      "version": "5.0.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "BSD-3-Clause",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "bip32-5.0.0.dist-info/licenses/LICENCE",
+          "bytes": 1523,
+          "sha256": "ba32f1ce36d4b107164ff3b70f145eca686e6e5e74f9080f628545ebe9209dcc"
+        }
+      ],
+      "installedMetadataSha256": "1f5c408470ef20b53d8a9d67d122f4e3c1aee9d6710d8a94817f20638a3f816c",
+      "packageVersionReference": "https://pypi.org/project/bip32/5.0.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/darosior/python-bip32"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/darosior/python-bip32"
+        },
+        {
+          "relation": "Issues",
+          "url": "https://github.com/darosior/python-bip32/issues"
+        },
+        {
+          "relation": "Bug Tracker",
+          "url": "https://github.com/darosior/python-bip32/issues"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/darosior/python-bip32/tree/master/CHANGELOG.md"
+        }
+      ]
+    },
+    {
+      "distribution": "bip_utils",
+      "version": "2.14.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "bip_utils-2.14.1.dist-info/licenses/LICENSE",
+          "bytes": 1076,
+          "sha256": "c777215f76ba8ace79ff4937409218f4279d6d9a873225e9c55a724d6596cf5d"
+        }
+      ],
+      "installedMetadataSha256": "776e6bd7609de202888feb9d0b135eb3af8bfcb366ad19e66060c2f56337c6ef",
+      "packageVersionReference": "https://pypi.org/project/bip_utils/2.14.1/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/ebellocchia/bip_utils"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/ebellocchia/bip_utils/blob/master/CHANGELOG.md"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/ebellocchia/bip_utils"
+        },
+        {
+          "relation": "Download",
+          "url": "https://github.com/ebellocchia/bip_utils/archive/v{version}.tar.gz"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://ebellocchia.github.io/bip_utils/"
+        }
+      ]
+    },
+    {
+      "distribution": "bitarray",
+      "version": "3.12.5",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "PSF-2.0",
+        "bytes": 7,
+        "sha256": "606b04e71db9ca7a05d4fcb08cc69001946922a9b909de4932413ea640da9486",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "bitarray-3.12.5.dist-info/licenses/LICENSE",
+          "bytes": 2412,
+          "sha256": "e19b1180b6ee73307a8545716be9b36318cf4f926aaf3eb43f7fde3396a102dd"
+        }
+      ],
+      "installedMetadataSha256": "df373f93fec1d9b568a57301214bcaac3abae2c8cb1bea5f03e0b9e8e2dc4be2",
+      "packageVersionReference": "https://pypi.org/project/bitarray/3.12.5/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/ilanschnell/bitarray"
+        }
+      ]
+    },
+    {
+      "distribution": "cachetools",
+      "version": "8.0.5",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "cachetools-8.0.5.dist-info/licenses/LICENSE",
+          "bytes": 1085,
+          "sha256": "28c000b52b0ee27138a68ef778227e4057046e86b65f62f1cacb99b0cc49e0d2"
+        }
+      ],
+      "installedMetadataSha256": "aa4082788f643999f4f29d1bf60b89e55aee8c904a6e30ebae557be0e7684793",
+      "packageVersionReference": "https://pypi.org/project/cachetools/8.0.5/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/tkem/cachetools/"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://cachetools.readthedocs.io/en/stable/"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/tkem/cachetools/"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/tkem/cachetools/"
+        },
+        {
+          "relation": "Issues",
+          "url": "https://github.com/tkem/cachetools/issues"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/tkem/cachetools/blob/master/CHANGELOG.rst"
+        }
+      ]
+    },
+    {
+      "distribution": "cbor2",
+      "version": "6.3.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "cbor2-6.3.0.dist-info/licenses/LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "a6afd126d8f545a15166a22f25fadff4b9fb4978bbdd17e97d97d950b66d2fef"
+        }
+      ],
+      "installedMetadataSha256": "4fdfd1800b9bed4f10c587e01e3b27de339a4d5ae030163a98740d69b108af37",
+      "packageVersionReference": "https://pypi.org/project/cbor2/6.3.0/",
+      "projectReferences": [
+        {
+          "relation": "Changelog",
+          "url": "https://cbor2.readthedocs.io/en/latest/versionhistory.html"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://cbor2.readthedocs.org/en/latest/"
+        },
+        {
+          "relation": "Source Code",
+          "url": "https://github.com/agronholm/cbor2"
+        },
+        {
+          "relation": "Issue Tracker",
+          "url": "https://github.com/agronholm/cbor2/issues"
+        }
+      ]
+    },
+    {
+      "distribution": "cchecksum",
+      "version": "0.4.6",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "cchecksum-0.4.6.dist-info/licenses/LICENSE",
+          "bytes": 1070,
+          "sha256": "a9a9315cdd81df4ef20fa4f79afcf147badec9a8a1f56c8b8292e803742859d2"
+        }
+      ],
+      "installedMetadataSha256": "0477297d72af4795cacd5070980ce07782d14df505726ec6e5edf7a64f2cb8ad",
+      "packageVersionReference": "https://pypi.org/project/cchecksum/0.4.6/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/BobTheBuidler/cchecksum"
+        }
+      ]
+    },
+    {
+      "distribution": "certifi",
+      "version": "2026.11.20",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MPL-2.0",
+        "bytes": 7,
+        "sha256": "09962c1dc23fac80a0e5a88b2eb7051b74a6443a568ca2a045a4ec2fb82aeee5",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "certifi-2026.11.20.dist-info/licenses/LICENSE",
+          "bytes": 989,
+          "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+        }
+      ],
+      "installedMetadataSha256": "940f90089b8c6f2bbd0fa6e93a66634289853a5bc1453e9f9b88ae53859a2553",
+      "packageVersionReference": "https://pypi.org/project/certifi/2026.11.20/",
+      "projectReferences": [
+        {
+          "relation": "Source",
+          "url": "https://github.com/certifi/python-certifi"
+        }
+      ]
+    },
+    {
+      "distribution": "cffi",
+      "version": "2.1.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT-0",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "cffi-2.1.1.dist-info/licenses/LICENSE",
+          "bytes": 1123,
+          "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63"
+        }
+      ],
+      "installedMetadataSha256": "558bafb9093a8e790175d9ecff9688382981d744877dad86fd6770db0f4dc918",
+      "packageVersionReference": "https://pypi.org/project/cffi/2.1.1/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://cffi.readthedocs.io/"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://cffi.readthedocs.io/en/latest/whatsnew.html"
+        },
+        {
+          "relation": "Download",
+          "url": "https://github.com/python-cffi/cffi/releases"
+        },
+        {
+          "relation": "Contact",
+          "url": "https://groups.google.com/forum/#!forum/python-cffi"
+        },
+        {
+          "relation": "Source Code",
+          "url": "https://github.com/python-cffi/cffi"
+        },
+        {
+          "relation": "Issue Tracker",
+          "url": "https://github.com/python-cffi/cffi/issues"
+        }
+      ]
+    },
+    {
+      "distribution": "charset-normalizer",
+      "version": "3.5.3",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "charset_normalizer-3.5.3.dist-info/licenses/LICENSE",
+          "bytes": 1071,
+          "sha256": "6d0d41bfe170ac6c7dc248c9a63e254d0fb45a60d50a8257d0af92c6e249b887"
+        }
+      ],
+      "installedMetadataSha256": "e2670ffc491022ebfae4daab957be0b54fdde29dabbdfea1e104c58d664f98e3",
+      "packageVersionReference": "https://pypi.org/project/charset-normalizer/3.5.3/",
+      "projectReferences": [
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/jawah/charset_normalizer/blob/master/CHANGELOG.md"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://charset-normalizer.readthedocs.io/"
+        },
+        {
+          "relation": "Code",
+          "url": "https://github.com/jawah/charset_normalizer"
+        },
+        {
+          "relation": "Issue tracker",
+          "url": "https://github.com/jawah/charset_normalizer/issues"
+        }
+      ]
+    },
+    {
+      "distribution": "ckzg",
+      "version": "2.1.8",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache-2.0",
+        "bytes": 10,
+        "sha256": "2af71558e438db0b73a20beab92dc278a94e1bbe974c00c1a33e3ab62d53a608",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "ckzg-2.1.8.dist-info/licenses/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "installedMetadataSha256": "e19db61e0319cb4b3c2f0e03862c68bfc4a18ef3cde65d8ee4653b797b86b631",
+      "packageVersionReference": "https://pypi.org/project/ckzg/2.1.8/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/ethereum/c-kzg-4844"
+        }
+      ]
+    },
+    {
+      "distribution": "coincurve",
+      "version": "20.0.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT OR Apache-2.0",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License",
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "coincurve-20.0.0.dist-info/licenses/LICENSE-APACHE",
+          "bytes": 9748,
+          "sha256": "cebfb5eab4eff50df87c3c5e7eb11a634d0fa32bb4b6380800f82fae606599ae"
+        },
+        {
+          "distributionRelativePath": "coincurve-20.0.0.dist-info/licenses/LICENSE-MIT",
+          "bytes": 1065,
+          "sha256": "d502748a33db7ade1318e37f0b5f219f478330ed74a673e387756e53fb516715"
+        }
+      ],
+      "installedMetadataSha256": "8400cfbebb54fce8dc316f1d3a8a2b7d7251ec469612fa10edb6814f55aa495e",
+      "packageVersionReference": "https://pypi.org/project/coincurve/20.0.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/ofek/coincurve"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://ofek.dev/coincurve/"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/ofek/coincurve"
+        },
+        {
+          "relation": "Bug Tracker",
+          "url": "https://github.com/ofek/coincurve/issues"
+        }
+      ]
+    },
+    {
+      "distribution": "commlib-py",
+      "version": "0.11.5",
+      "licenseMetadataStatus": "UNKNOWN",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "commlib_py-0.11.5.dist-info/LICENSE",
+          "bytes": 1082,
+          "sha256": "0624324aedde08b32d242e6e21cebc7527767b0bf9aa8bb014b7d6eed4a626e1"
+        },
+        {
+          "distributionRelativePath": "commlib_py-0.11.5.dist-info/LICENSE.txt",
+          "bytes": 1082,
+          "sha256": "0624324aedde08b32d242e6e21cebc7527767b0bf9aa8bb014b7d6eed4a626e1"
+        }
+      ],
+      "installedMetadataSha256": "026b5f47242cf0c2ebe266e5fabb71090f99d52074d03b55dd1c29f194c4b693",
+      "packageVersionReference": "https://pypi.org/project/commlib-py/0.11.5/",
+      "projectReferences": []
+    },
+    {
+      "distribution": "cryptography",
+      "version": "51.0.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "Apache-2.0 OR BSD-3-Clause",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "cryptography-51.0.1.dist-info/licenses/LICENSE",
+          "bytes": 197,
+          "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb"
+        },
+        {
+          "distributionRelativePath": "cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+          "bytes": 11360,
+          "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+        },
+        {
+          "distributionRelativePath": "cryptography-51.0.1.dist-info/licenses/LICENSE.BSD",
+          "bytes": 1532,
+          "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb"
+        }
+      ],
+      "installedMetadataSha256": "ded529ae70bd0d96088af3745376f28a814adf41f465b5ec89d482dc112eed00",
+      "packageVersionReference": "https://pypi.org/project/cryptography/51.0.1/",
+      "projectReferences": [
+        {
+          "relation": "changelog",
+          "url": "https://cryptography.io/en/latest/changelog/"
+        },
+        {
+          "relation": "documentation",
+          "url": "https://cryptography.io/"
+        },
+        {
+          "relation": "homepage",
+          "url": "https://github.com/pyca/cryptography"
+        },
+        {
+          "relation": "issues",
+          "url": "https://github.com/pyca/cryptography/issues"
+        },
+        {
+          "relation": "source",
+          "url": "https://github.com/pyca/cryptography/"
+        }
+      ]
+    },
+    {
+      "distribution": "Cython",
+      "version": "3.0.12",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache-2.0",
+        "bytes": 10,
+        "sha256": "2af71558e438db0b73a20beab92dc278a94e1bbe974c00c1a33e3ab62d53a608",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "Cython-3.0.12.dist-info/COPYING.txt",
+          "bytes": 756,
+          "sha256": "e1eb1c49a8508e8173dac30157e4a6439a44ad8846194746c424fbc3fc2b95d7"
+        },
+        {
+          "distributionRelativePath": "Cython-3.0.12.dist-info/LICENSE.txt",
+          "bytes": 10174,
+          "sha256": "9568a2b155e66ac3e0ba1fd80b52b827b9460e6cf6f233125e7cbca8e206ddc3"
+        }
+      ],
+      "installedMetadataSha256": "7b4408fd251482dc0a3592d8632929a4d530394507e2310820b763411de9c54b",
+      "packageVersionReference": "https://pypi.org/project/Cython/3.0.12/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://cython.readthedocs.io/"
+        },
+        {
+          "relation": "Donate",
+          "url": "https://cython.readthedocs.io/en/latest/src/donating.html"
+        },
+        {
+          "relation": "Source Code",
+          "url": "https://github.com/cython/cython"
+        },
+        {
+          "relation": "Bug Tracker",
+          "url": "https://github.com/cython/cython/issues"
+        },
+        {
+          "relation": "User Group",
+          "url": "https://groups.google.com/g/cython-users"
+        },
+        {
+          "relation": "Home-page",
+          "url": "https://cython.org/"
+        }
+      ]
+    },
+    {
+      "distribution": "cytoolz",
+      "version": "1.2.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "BSD-3-Clause",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "cytoolz-1.2.0.dist-info/licenses/LICENSE.txt",
+          "bytes": 1494,
+          "sha256": "e8447f3095a6bcc4d9f8c814c5a78977bf435c9103769dfecb66dfc8ebfcbc25"
+        }
+      ],
+      "installedMetadataSha256": "e4ca3e857e0e3adcb2faa7b5227f400bb699bb918d70c6474141092b28972946",
+      "packageVersionReference": "https://pypi.org/project/cytoolz/1.2.0/",
+      "projectReferences": [
+        {
+          "relation": "homepage",
+          "url": "https://github.com/pytoolz/cytoolz"
+        },
+        {
+          "relation": "repository",
+          "url": "https://github.com/pytoolz/cytoolz"
+        },
+        {
+          "relation": "documentation",
+          "url": "https://toolz.readthedocs.io/en/latest/"
+        },
+        {
+          "relation": "changelog",
+          "url": "https://github.com/pytoolz/cytoolz/releases"
+        }
+      ]
+    },
+    {
+      "distribution": "Deprecated",
+      "version": "1.3.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "deprecated-1.3.1.dist-info/licenses/LICENSE.rst",
+          "bytes": 1081,
+          "sha256": "1e83edd15be419b5d5bde372e325e527ff4f9915f548e7c75314b41f6699e83c"
+        }
+      ],
+      "installedMetadataSha256": "409767ac23878c1c694888ce4acc43dab6b37efa2b40499567fb5c7d9dce5852",
+      "packageVersionReference": "https://pypi.org/project/Deprecated/1.3.1/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://deprecated.readthedocs.io/en/latest/"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/laurent-laporte-pro/deprecated"
+        },
+        {
+          "relation": "Bug Tracker",
+          "url": "https://github.com/laurent-laporte-pro/deprecated/issues"
+        }
+      ]
+    },
+    {
+      "distribution": "ecdsa",
+      "version": "0.19.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "ecdsa-0.19.2.dist-info/LICENSE",
+          "bytes": 1147,
+          "sha256": "3eca9845773d2e5b8cc9d8c119d345f00a4806e4bd660d4a3d6cdf9c0e9d8bb2"
+        }
+      ],
+      "installedMetadataSha256": "c0a5fc4c1adcc37bfb1cf466881e09cd0680524369c87a8094a71fac758bdf92",
+      "packageVersionReference": "https://pypi.org/project/ecdsa/0.19.2/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "http://github.com/tlsfuzzer/python-ecdsa"
+        }
+      ]
+    },
+    {
+      "distribution": "ECPy",
+      "version": "1.2.5",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache License - Version 2.0",
+        "bytes": 28,
+        "sha256": "c72f3b04b158b630fc18f4751784d76fd069ae8db7f305fc96efca6c31579dbf",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "ECPy-1.2.5.dist-info/LICENSE",
+          "bytes": 11357,
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+        }
+      ],
+      "installedMetadataSha256": "811461d44a7ec086f926a3cdabfa8414869e9c5f6a8e5f002d94f951f8017d50",
+      "packageVersionReference": "https://pypi.org/project/ECPy/1.2.5/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/cslashm/ECPy"
+        }
+      ]
+    },
+    {
+      "distribution": "ed25519-blake2b-fork",
+      "version": "1.4.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "ed25519_blake2b_fork-1.4.2.dist-info/licenses/LICENSE",
+          "bytes": 1152,
+          "sha256": "13afcd5c69b47ca8162300950c5ad364951e1a9de802c29f6c8268fe017453f8"
+        }
+      ],
+      "installedMetadataSha256": "e9f444300992f5009169d9eaa290f0f5cbfe6b59c9820660025e720586590cf0",
+      "packageVersionReference": "https://pypi.org/project/ed25519-blake2b-fork/1.4.2/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/ebellocchia/python-ed25519-blake2b"
+        }
+      ]
+    },
+    {
+      "distribution": "eip712",
+      "version": "0.3.4",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "Apache-2.0",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "eip712-0.3.4.dist-info/licenses/LICENSE",
+          "bytes": 11342,
+          "sha256": "c0a568bb38a65e665e6828f77f8f15b9ad2f93dd54e2f8ebaedd80c74bb7a81b"
+        }
+      ],
+      "installedMetadataSha256": "cb92cf3aabebee774f2200e96d5fa374b8fe5932773dee31d85c5861a22c1dfa",
+      "packageVersionReference": "https://pypi.org/project/eip712/0.3.4/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/ApeWorX/eip712"
+        }
+      ]
+    },
+    {
+      "distribution": "eth-account",
+      "version": "0.14.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "eth_account-0.14.0.dist-info/licenses/LICENSE",
+          "bytes": 1095,
+          "sha256": "13d2884c02755253a17800472a7d6062a9b84a41a46babf1c6d40a1fde1f0537"
+        }
+      ],
+      "installedMetadataSha256": "bd7c879248b4f5fd19ad5b06bb81e3a7749858d13cf6f7826920e4ac65e29eb3",
+      "packageVersionReference": "https://pypi.org/project/eth-account/0.14.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/ApeWorX/eth-account"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/ApeWorX/eth-account.git"
+        },
+        {
+          "relation": "Issues",
+          "url": "https://github.com/ApeWorX/eth-account/issues"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://eth-account.readthedocs.io/"
+        }
+      ]
+    },
+    {
+      "distribution": "eth-hash",
+      "version": "0.8.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "eth_hash-0.8.0.dist-info/licenses/LICENSE",
+          "bytes": 1095,
+          "sha256": "7b19be588a3307e22e58d7cc2b8b786a3c3f0db4157653af4c84647478f48551"
+        }
+      ],
+      "installedMetadataSha256": "b6e8caf81e873a864d7024d406acad86d5722d6efae6a5bbf034871ab4bf68bf",
+      "packageVersionReference": "https://pypi.org/project/eth-hash/0.8.0/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/ethereum/eth-hash"
+        }
+      ]
+    },
+    {
+      "distribution": "eth-keyfile",
+      "version": "0.10.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "eth_keyfile-0.10.0.dist-info/licenses/LICENSE",
+          "bytes": 1095,
+          "sha256": "493ab39d0e80f0e789ca53eb4c0edd96c32d1f48ac410c9b4659c364e28656b3"
+        }
+      ],
+      "installedMetadataSha256": "0ec3beb6eed5509fd874da471fe2cacfe70284f25318331b996e0990197a50d3",
+      "packageVersionReference": "https://pypi.org/project/eth-keyfile/0.10.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/ApeWorX/eth-keyfile"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/ApeWorX/eth-keyfile.git"
+        },
+        {
+          "relation": "Issues",
+          "url": "https://github.com/ApeWorX/eth-keyfile/issues"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/ApeWorX/eth-keyfile/blob/main/CHANGELOG.rst"
+        }
+      ]
+    },
+    {
+      "distribution": "eth-keys",
+      "version": "0.8.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "eth_keys-0.8.0.dist-info/licenses/LICENSE",
+          "bytes": 1095,
+          "sha256": "493ab39d0e80f0e789ca53eb4c0edd96c32d1f48ac410c9b4659c364e28656b3"
+        }
+      ],
+      "installedMetadataSha256": "8e229ab158ff968889eb8cfb329d04e6f47acfd64cfec9d547b7a9416331f9eb",
+      "packageVersionReference": "https://pypi.org/project/eth-keys/0.8.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/ApeWorX/eth-keys"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/ApeWorX/eth-keys.git"
+        },
+        {
+          "relation": "Issues",
+          "url": "https://github.com/ApeWorX/eth-keys/issues"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/ApeWorX/eth-keys/blob/main/CHANGELOG.rst"
+        }
+      ]
+    },
+    {
+      "distribution": "eth-pydantic-types",
+      "version": "0.2.10",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "Apache-2.0",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "eth_pydantic_types-0.2.10.dist-info/licenses/LICENSE",
+          "bytes": 11342,
+          "sha256": "c0a568bb38a65e665e6828f77f8f15b9ad2f93dd54e2f8ebaedd80c74bb7a81b"
+        }
+      ],
+      "installedMetadataSha256": "0f5e1cf1daa38e4857a454472b05ea64c6a07a7f7536f550210b0d896ee0d5fe",
+      "packageVersionReference": "https://pypi.org/project/eth-pydantic-types/0.2.10/",
+      "projectReferences": [
+        {
+          "relation": "Repository",
+          "url": "https://github.com/ApeWorX/eth-pydantic-types"
+        },
+        {
+          "relation": "Issues",
+          "url": "https://github.com/ApeWorX/eth-pydantic-types/issues"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://docs.apeworx.io/eth-pydantic-types"
+        }
+      ]
+    },
+    {
+      "distribution": "eth-rlp",
+      "version": "3.0.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "eth_rlp-3.0.0.dist-info/licenses/LICENSE",
+          "bytes": 1095,
+          "sha256": "7b19be588a3307e22e58d7cc2b8b786a3c3f0db4157653af4c84647478f48551"
+        }
+      ],
+      "installedMetadataSha256": "4909c8e7f99c6ac425cb674bd0edc40270dfd600c634f182e32c80bb65468f7f",
+      "packageVersionReference": "https://pypi.org/project/eth-rlp/3.0.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/ApeWorX/eth-rlp"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/ApeWorX/eth-rlp.git"
+        },
+        {
+          "relation": "Issues",
+          "url": "https://github.com/ApeWorX/eth-rlp/issues"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://eth-rlp.readthedocs.io/"
+        }
+      ]
+    },
+    {
+      "distribution": "eth-typing",
+      "version": "6.0.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "eth_typing-6.0.0.dist-info/licenses/LICENSE",
+          "bytes": 1095,
+          "sha256": "7b19be588a3307e22e58d7cc2b8b786a3c3f0db4157653af4c84647478f48551"
+        }
+      ],
+      "installedMetadataSha256": "69f0dd322943800bc1dbc8edb4769de94e5e6ae477202bb35f6a197833fdaf34",
+      "packageVersionReference": "https://pypi.org/project/eth-typing/6.0.0/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/ethereum/eth-typing"
+        }
+      ]
+    },
+    {
+      "distribution": "eth-utils",
+      "version": "6.0.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "eth_utils-6.0.0.dist-info/licenses/LICENSE",
+          "bytes": 1095,
+          "sha256": "493ab39d0e80f0e789ca53eb4c0edd96c32d1f48ac410c9b4659c364e28656b3"
+        }
+      ],
+      "installedMetadataSha256": "6761b51e6def925bb16ca323d2a16163bb6c9b16a166c0fdd3ccff0edf821a48",
+      "packageVersionReference": "https://pypi.org/project/eth-utils/6.0.0/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/ethereum/eth-utils"
+        }
+      ]
+    },
+    {
+      "distribution": "eth_abi",
+      "version": "6.0.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "eth_abi-6.0.0.dist-info/licenses/LICENSE",
+          "bytes": 1106,
+          "sha256": "3ffceb8556b43972befd7b80d1117777783030b5d1481927d9f5ab682e0214ba"
+        }
+      ],
+      "installedMetadataSha256": "72264ca05f6309845a2e5073338abb7a15d848f702148896b115f4eaef915273",
+      "packageVersionReference": "https://pypi.org/project/eth_abi/6.0.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/ApeWorX/eth-abi"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/ApeWorX/eth-abi.git"
+        },
+        {
+          "relation": "Issues",
+          "url": "https://github.com/ApeWorX/eth-abi/issues"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://eth-abi.readthedocs.io/"
+        },
+        {
+          "relation": "Funding",
+          "url": "https://github.com/sponsors/ApeWorX"
+        }
+      ]
+    },
+    {
+      "distribution": "frozenlist",
+      "version": "1.8.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache-2.0",
+        "bytes": 10,
+        "sha256": "2af71558e438db0b73a20beab92dc278a94e1bbe974c00c1a33e3ab62d53a608",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "frozenlist-1.8.0.dist-info/licenses/LICENSE",
+          "bytes": 11332,
+          "sha256": "6fd5243e92dd7f98ec69c7ac377728e74905709ff527a5bf98d6d0263c04f5b6"
+        }
+      ],
+      "installedMetadataSha256": "946c22dc9f7e2c76f2d698f00a4306dbe49a820e2b3f1a0e22fe5286cbec35f1",
+      "packageVersionReference": "https://pypi.org/project/frozenlist/1.8.0/",
+      "projectReferences": [
+        {
+          "relation": "Chat: Matrix",
+          "url": "https://matrix.to/#/#aio-libs:matrix.org"
+        },
+        {
+          "relation": "Chat: Matrix Space",
+          "url": "https://matrix.to/#/#aio-libs-space:matrix.org"
+        },
+        {
+          "relation": "CI: Github Actions",
+          "url": "https://github.com/aio-libs/frozenlist/actions"
+        },
+        {
+          "relation": "Code of Conduct",
+          "url": "https://github.com/aio-libs/.github/blob/master/CODE_OF_CONDUCT.md"
+        },
+        {
+          "relation": "Coverage: codecov",
+          "url": "https://codecov.io/github/aio-libs/frozenlist"
+        },
+        {
+          "relation": "Docs: Changelog",
+          "url": "https://github.com/aio-libs/frozenlist/blob/master/CHANGES.rst#changelog"
+        },
+        {
+          "relation": "Docs: RTD",
+          "url": "https://frozenlist.aio-libs.org"
+        },
+        {
+          "relation": "GitHub: issues",
+          "url": "https://github.com/aio-libs/frozenlist/issues"
+        },
+        {
+          "relation": "GitHub: repo",
+          "url": "https://github.com/aio-libs/frozenlist"
+        }
+      ]
+    },
+    {
+      "distribution": "grpcio",
+      "version": "1.86.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "Apache-2.0",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "grpcio-1.86.0.dist-info/licenses/LICENSE",
+          "bytes": 30191,
+          "sha256": "58c86a3f2b5cca0ebdf9ed3e7f4e6dc38e3b38796d8c3dc92064c62a4e39d0dd"
+        }
+      ],
+      "installedMetadataSha256": "bf35e2d67c5033f34a3f686a6af33fd9e8fa9c727ad73040f6bb575ad32cd70f",
+      "packageVersionReference": "https://pypi.org/project/grpcio/1.86.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://grpc.io"
+        },
+        {
+          "relation": "Source Code",
+          "url": "https://github.com/grpc/grpc"
+        },
+        {
+          "relation": "Bug Tracker",
+          "url": "https://github.com/grpc/grpc/issues"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://grpc.github.io/grpc/python"
+        }
+      ]
+    },
+    {
+      "distribution": "grpcio-tools",
+      "version": "1.71.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache License 2.0",
+        "bytes": 18,
+        "sha256": "e99dd4b311146507c3d0a887ca12e50387fe644c8aaa86cb500b50c068062543",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licenseFiles": [],
+      "installedMetadataSha256": "8db29b74857d04b341d52a5343233632c89338eb34db13f98dda9ceb8e0ba973",
+      "packageVersionReference": "https://pypi.org/project/grpcio-tools/1.71.2/",
+      "projectReferences": [
+        {
+          "relation": "Source Code",
+          "url": "https://github.com/grpc/grpc/tree/master/tools/distrib/python/grpcio_tools"
+        },
+        {
+          "relation": "Bug Tracker",
+          "url": "https://github.com/grpc/grpc/issues"
+        },
+        {
+          "relation": "Home-page",
+          "url": "https://grpc.io"
+        }
+      ]
+    },
+    {
+      "distribution": "h11",
+      "version": "0.16.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "h11-0.16.0.dist-info/licenses/LICENSE.txt",
+          "bytes": 1124,
+          "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361"
+        }
+      ],
+      "installedMetadataSha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64",
+      "packageVersionReference": "https://pypi.org/project/h11/0.16.0/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/python-hyper/h11"
+        }
+      ]
+    },
+    {
+      "distribution": "hdwallets",
+      "version": "0.1.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "BSD-3-Clause",
+        "bytes": 12,
+        "sha256": "118dbcd2d5c9f9b296a9ede9fcc469c5840f7b98ad2c88461055bf2ceda38037",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "hdwallets-0.1.2.dist-info/LICENSE",
+          "bytes": 1523,
+          "sha256": "ba32f1ce36d4b107164ff3b70f145eca686e6e5e74f9080f628545ebe9209dcc"
+        }
+      ],
+      "installedMetadataSha256": "5af9641e09ca889ef21cc67a19b4c93647eb7ef938b5b310ccaaddc8969c2056",
+      "packageVersionReference": "https://pypi.org/project/hdwallets/0.1.2/",
+      "projectReferences": [
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/hukkinj1/hdwallets/blob/master/CHANGELOG.md"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/hukkinj1/hdwallets"
+        }
+      ]
+    },
+    {
+      "distribution": "hexbytes",
+      "version": "2.0.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "hexbytes-2.0.0.dist-info/licenses/LICENSE",
+          "bytes": 1095,
+          "sha256": "13d2884c02755253a17800472a7d6062a9b84a41a46babf1c6d40a1fde1f0537"
+        }
+      ],
+      "installedMetadataSha256": "7f62ccfe7fb338ac24e6b51114ffcbc7ca0ae5d98874bebe79092214a21623b5",
+      "packageVersionReference": "https://pypi.org/project/hexbytes/2.0.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/ApeWorX/hexbytes"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/ApeWorX/hexbytes.git"
+        },
+        {
+          "relation": "Issues",
+          "url": "https://github.com/ApeWorX/hexbytes/issues"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://hexbytes.readthedocs.io/"
+        }
+      ]
+    },
+    {
+      "distribution": "hiredis",
+      "version": "3.5.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "hiredis-3.5.0.dist-info/licenses/LICENSE",
+          "bytes": 1095,
+          "sha256": "3256b5b77e98aa34ff31a4d2c2c10f7f177b0f3058753a6044430a168987353b"
+        }
+      ],
+      "installedMetadataSha256": "8d70ef9f8de39d377786a06b1e5289010478748eaf08755fb64d06545c59d4d0",
+      "packageVersionReference": "https://pypi.org/project/hiredis/3.5.0/",
+      "projectReferences": [
+        {
+          "relation": "Changes",
+          "url": "https://github.com/redis/hiredis-py/releases"
+        },
+        {
+          "relation": "Issue tracker",
+          "url": "https://github.com/redis/hiredis-py/issues"
+        },
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/redis/hiredis-py"
+        }
+      ]
+    },
+    {
+      "distribution": "httpcore",
+      "version": "1.0.9",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "BSD-3-Clause",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+          "bytes": 1518,
+          "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5"
+        }
+      ],
+      "installedMetadataSha256": "fe2d4fda6199128978779e0cf27f3c045c531863fcdd987eacc74f3a18d41c21",
+      "packageVersionReference": "https://pypi.org/project/httpcore/1.0.9/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://www.encode.io/httpcore"
+        },
+        {
+          "relation": "Homepage",
+          "url": "https://www.encode.io/httpcore/"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/encode/httpcore"
+        }
+      ]
+    },
+    {
+      "distribution": "httpx",
+      "version": "0.28.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "BSD-3-Clause",
+        "bytes": 12,
+        "sha256": "118dbcd2d5c9f9b296a9ede9fcc469c5840f7b98ad2c88461055bf2ceda38037",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "httpx-0.28.1.dist-info/licenses/LICENSE.md",
+          "bytes": 1508,
+          "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+        }
+      ],
+      "installedMetadataSha256": "febb9b0f8f3e80d57c8199c304f35c4336e8581d1d18d7983c92766b82793b25",
+      "packageVersionReference": "https://pypi.org/project/httpx/0.28.1/",
+      "projectReferences": [
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/encode/httpx/blob/master/CHANGELOG.md"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://www.python-httpx.org"
+        },
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/encode/httpx"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/encode/httpx"
+        }
+      ]
+    },
+    {
+      "distribution": "idna",
+      "version": "3.21",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "BSD-3-Clause",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "idna-3.21.dist-info/licenses/LICENSE.md",
+          "bytes": 1541,
+          "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+        }
+      ],
+      "installedMetadataSha256": "d139d2b2726f277fe22152598eb8ff622e31d723a5afe021308d50e6cbb62647",
+      "packageVersionReference": "https://pypi.org/project/idna/3.21/",
+      "projectReferences": [
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/kjd/idna/blob/master/HISTORY.md"
+        },
+        {
+          "relation": "Issue tracker",
+          "url": "https://github.com/kjd/idna/issues"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/kjd/idna"
+        }
+      ]
+    },
+    {
+      "distribution": "injective-py",
+      "version": "1.12.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache-2.0",
+        "bytes": 10,
+        "sha256": "2af71558e438db0b73a20beab92dc278a94e1bbe974c00c1a33e3ab62d53a608",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "injective_py-1.12.0.dist-info/licenses/LICENSE.md",
+          "bytes": 11432,
+          "sha256": "191a7f4c6879719369807b4ca246d61137b38e83efa0efd861846c0871008984"
+        },
+        {
+          "distributionRelativePath": "injective_py-1.12.0.dist-info/licenses/NOTICE.md",
+          "bytes": 450,
+          "sha256": "c7c300e89408265c57979473a0c7125c66a418edc2348cc7353b54c9ffdaab02"
+        }
+      ],
+      "installedMetadataSha256": "e5b52b1bd3e1a5f1c98397c0b16bf34837c98dd9e11c35e5e247b2e8d24997c5",
+      "packageVersionReference": "https://pypi.org/project/injective-py/1.12.0/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://api.injective.exchange/"
+        },
+        {
+          "relation": "Homepage",
+          "url": "https://injectivelabs.org/"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/InjectiveLabs/sdk-python"
+        }
+      ]
+    },
+    {
+      "distribution": "llvmlite",
+      "version": "0.44.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "BSD",
+        "bytes": 3,
+        "sha256": "49d9777da612e1f4e9269fa9f93ea324a66f9dcc7722ad812de124ef3f266d93",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "llvmlite-0.44.0.dist-info/LICENSE",
+          "bytes": 1298,
+          "sha256": "4b9a7264b0113a7b326ee84fc244b73991b535b4833e4a56d58750f2a72250dc"
+        },
+        {
+          "distributionRelativePath": "llvmlite-0.44.0.dist-info/LICENSE.thirdparty",
+          "bytes": 12561,
+          "sha256": "dc527293cfc2e4b4d59042e0b204667162845d8548651932f5a9d2f4adfc928b"
+        }
+      ],
+      "installedMetadataSha256": "f4816ecc0e9b81c36608b12df0e125059f06c1f160610a7800dfb16d60a65908",
+      "packageVersionReference": "https://pypi.org/project/llvmlite/0.44.0/",
+      "projectReferences": [
+        {
+          "relation": "Source",
+          "url": "https://github.com/numba/llvmlite"
+        },
+        {
+          "relation": "Home-page",
+          "url": "http://llvmlite.readthedocs.io"
+        }
+      ]
+    },
+    {
+      "distribution": "markdown-it-py",
+      "version": "4.3.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "markdown_it_py-4.3.0.dist-info/licenses/LICENSE",
+          "bytes": 1078,
+          "sha256": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484"
+        },
+        {
+          "distributionRelativePath": "markdown_it_py-4.3.0.dist-info/licenses/LICENSE.markdown-it",
+          "bytes": 1073,
+          "sha256": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473"
+        }
+      ],
+      "installedMetadataSha256": "d681c81bdf30501ff38f4ada3902d04c447c0949058eea47011308e301e9ef3e",
+      "packageVersionReference": "https://pypi.org/project/markdown-it-py/4.3.0/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://markdown-it-py.readthedocs.io"
+        },
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/executablebooks/markdown-it-py"
+        }
+      ]
+    },
+    {
+      "distribution": "mdurl",
+      "version": "0.1.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "mdurl-0.1.2.dist-info/LICENSE",
+          "bytes": 2338,
+          "sha256": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955"
+        }
+      ],
+      "installedMetadataSha256": "b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d",
+      "packageVersionReference": "https://pypi.org/project/mdurl/0.1.2/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/executablebooks/mdurl"
+        }
+      ]
+    },
+    {
+      "distribution": "mnemonic",
+      "version": "0.21",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "mnemonic-0.21.dist-info/LICENSE",
+          "bytes": 1084,
+          "sha256": "d5e3c7c62a84e80073201e2f6e5130e9e6804fa05f8ac4f8b26a13c7d3969697"
+        }
+      ],
+      "installedMetadataSha256": "d08b698f78f5ecd287a1fba3ed30ab87f4dbc74a3880f0cf50e3a39af3a01d78",
+      "packageVersionReference": "https://pypi.org/project/mnemonic/0.21/",
+      "projectReferences": []
+    },
+    {
+      "distribution": "more-itertools",
+      "version": "11.2.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "more_itertools-11.2.1.dist-info/licenses/LICENSE",
+          "bytes": 1053,
+          "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46"
+        }
+      ],
+      "installedMetadataSha256": "8c558bfab61818450e78db4018281f8f7b22115e681cd53ae1d9d4931be54f15",
+      "packageVersionReference": "https://pypi.org/project/more-itertools/11.2.1/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://more-itertools.readthedocs.io/en/stable/"
+        },
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/more-itertools/more-itertools"
+        }
+      ]
+    },
+    {
+      "distribution": "msgpack-python",
+      "version": "0.5.6",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache 2.0",
+        "bytes": 10,
+        "sha256": "cf989ea142f203f532233fa944ee1d8d5acfe6f6875e4d611f515ee108ba26df",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "msgpack_python-0.5.6.dist-info/licenses/COPYING",
+          "bytes": 614,
+          "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427"
+        }
+      ],
+      "installedMetadataSha256": "7dfc458d202c8de06efe2633179b08f55aff48254c38c20aefbe778f7b84afc0",
+      "packageVersionReference": "https://pypi.org/project/msgpack-python/0.5.6/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "http://msgpack.org/"
+        }
+      ]
+    },
+    {
+      "distribution": "multidict",
+      "version": "7.2.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "Apache-2.0",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "multidict-7.2.1.dist-info/licenses/LICENSE",
+          "bytes": 11313,
+          "sha256": "2e4be5fc6c4c72a466fcb665d726e049a6891981fe536c4f04b6366749461d23"
+        }
+      ],
+      "installedMetadataSha256": "679ab105e4019e3f8923f30b19ea5cbf358e21d8a1832ea3f2b6755112ac9276",
+      "packageVersionReference": "https://pypi.org/project/multidict/7.2.1/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/aio-libs/multidict"
+        },
+        {
+          "relation": "Chat: Matrix",
+          "url": "https://matrix.to/#/#aio-libs:matrix.org"
+        },
+        {
+          "relation": "Chat: Matrix Space",
+          "url": "https://matrix.to/#/#aio-libs-space:matrix.org"
+        },
+        {
+          "relation": "CI: GitHub",
+          "url": "https://github.com/aio-libs/multidict/actions"
+        },
+        {
+          "relation": "Code of Conduct",
+          "url": "https://github.com/aio-libs/.github/blob/master/CODE_OF_CONDUCT.md"
+        },
+        {
+          "relation": "Coverage: codecov",
+          "url": "https://codecov.io/github/aio-libs/multidict"
+        },
+        {
+          "relation": "Docs: Changelog",
+          "url": "https://multidict.aio-libs.org/en/latest/changes/"
+        },
+        {
+          "relation": "Docs: RTD",
+          "url": "https://multidict.aio-libs.org"
+        },
+        {
+          "relation": "GitHub: issues",
+          "url": "https://github.com/aio-libs/multidict/issues"
+        },
+        {
+          "relation": "GitHub: repo",
+          "url": "https://github.com/aio-libs/multidict"
+        }
+      ]
+    },
+    {
+      "distribution": "numba",
+      "version": "0.61.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "BSD",
+        "bytes": 3,
+        "sha256": "49d9777da612e1f4e9269fa9f93ea324a66f9dcc7722ad812de124ef3f266d93",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "numba-0.61.2.dist-info/licenses/LICENSE",
+          "bytes": 1286,
+          "sha256": "3a70e0a21cad03147246f6363d07bf76fae216c72779707f4ae5db06bcacf067"
+        }
+      ],
+      "installedMetadataSha256": "d55da869705c827d3e333636fd151705921ca1cb26390381c134d2ddf9a4a162",
+      "packageVersionReference": "https://pypi.org/project/numba/0.61.2/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://numba.pydata.org"
+        }
+      ]
+    },
+    {
+      "distribution": "numpy",
+      "version": "2.2.6",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": null,
+        "bytes": 48538,
+        "sha256": "45f38ae6f3814883f806774782402908676a23896bc10f90b3ac6832ca7a8eae",
+        "fullTextInDistributionMetadata": true
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "numpy-2.2.6.dist-info/LICENSE.txt",
+          "bytes": 47755,
+          "sha256": "c002bd26de7dc7aa464250a0de063d58fe55974452e4389e5c21c350a820bf06"
+        },
+        {
+          "distributionRelativePath": "numpy/_core/include/numpy/random/LICENSE.txt",
+          "bytes": 1018,
+          "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec"
+        },
+        {
+          "distributionRelativePath": "numpy/ma/LICENSE",
+          "bytes": 1593,
+          "sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6"
+        },
+        {
+          "distributionRelativePath": "numpy/random/LICENSE.md",
+          "bytes": 3511,
+          "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f"
+        }
+      ],
+      "installedMetadataSha256": "22d648f53848429464ca643b40d73b49a920d47876fc77c395d4dca4e834904a",
+      "packageVersionReference": "https://pypi.org/project/numpy/2.2.6/",
+      "projectReferences": [
+        {
+          "relation": "homepage",
+          "url": "https://numpy.org"
+        },
+        {
+          "relation": "documentation",
+          "url": "https://numpy.org/doc/"
+        },
+        {
+          "relation": "source",
+          "url": "https://github.com/numpy/numpy"
+        },
+        {
+          "relation": "download",
+          "url": "https://pypi.org/project/numpy/#files"
+        },
+        {
+          "relation": "tracker",
+          "url": "https://github.com/numpy/numpy/issues"
+        },
+        {
+          "relation": "release notes",
+          "url": "https://numpy.org/doc/stable/release"
+        }
+      ]
+    },
+    {
+      "distribution": "objgraph",
+      "version": "3.7.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "objgraph-3.7.0.dist-info/licenses/LICENSE",
+          "bytes": 1072,
+          "sha256": "82e6ab405e42bc58c3c23422533c27323e4b100ca63f6710f064141880c573da"
+        }
+      ],
+      "installedMetadataSha256": "f9b3dcb063ff76b3f609726c080bb3c2a7b0b1b051fc94d00b9ce644620885a2",
+      "packageVersionReference": "https://pypi.org/project/objgraph/3.7.0/",
+      "projectReferences": [
+        {
+          "relation": "Source",
+          "url": "https://github.com/mgedmin/objgraph"
+        },
+        {
+          "relation": "Home-page",
+          "url": "https://mg.pov.lt/objgraph/"
+        }
+      ]
+    },
+    {
+      "distribution": "packaging",
+      "version": "26.4",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "Apache-2.0 OR BSD-2-Clause",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "packaging-26.4.dist-info/licenses/LICENSE",
+          "bytes": 197,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "distributionRelativePath": "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "distributionRelativePath": "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+          "bytes": 1344,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        }
+      ],
+      "installedMetadataSha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62",
+      "packageVersionReference": "https://pypi.org/project/packaging/26.4/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://packaging.pypa.io/"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/pypa/packaging"
+        }
+      ]
+    },
+    {
+      "distribution": "paho-mqtt",
+      "version": "1.6.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Eclipse Public License v2.0 / Eclipse Distribution License v1.0",
+        "bytes": 63,
+        "sha256": "0fc45641f97e6a444735597707acf8b0e0c308d0b3b32ea03c3ee3dbce7879eb",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "paho_mqtt-1.6.1.dist-info/licenses/LICENSE.txt",
+          "bytes": 156,
+          "sha256": "66408b049249c3bdb0ba1ed285f5422ce67e371d40151bebd4d806af454ffe7c"
+        }
+      ],
+      "installedMetadataSha256": "fa0afce6e086d9f99331e99e8364993d9f03783e1dd60a5069379b56d3a5deea",
+      "packageVersionReference": "https://pypi.org/project/paho-mqtt/1.6.1/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "http://eclipse.org/paho"
+        }
+      ]
+    },
+    {
+      "distribution": "pandas",
+      "version": "3.1.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "BSD-3-Clause",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pandas-3.1.2.dist-info/licenses/LICENSE",
+          "bytes": 1634,
+          "sha256": "9850f6b5bdef7346503065807b878deb8058b976c5c329f4c4d23bf4796ce9ae"
+        },
+        {
+          "distributionRelativePath": "pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-APACHE",
+          "bytes": 10767,
+          "sha256": "097a889aa954d04e088b790b10a4014d6189561d0a6013935a73ce3d4ddaaf06"
+        },
+        {
+          "distributionRelativePath": "pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-BOOST",
+          "bytes": 1337,
+          "sha256": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b"
+        },
+        {
+          "distributionRelativePath": "pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-MIT",
+          "bytes": 1079,
+          "sha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6"
+        }
+      ],
+      "installedMetadataSha256": "463b38570e8d529533e710e4026aba73a541a3a40a3edbbad31a6c68a30f0e49",
+      "packageVersionReference": "https://pypi.org/project/pandas/3.1.2/",
+      "projectReferences": [
+        {
+          "relation": "homepage",
+          "url": "https://pandas.pydata.org"
+        },
+        {
+          "relation": "source",
+          "url": "https://github.com/pandas-dev/pandas"
+        },
+        {
+          "relation": "documentation",
+          "url": "https://pandas.pydata.org/docs/"
+        },
+        {
+          "relation": "changelog",
+          "url": "https://pandas.pydata.org/docs/whatsnew/index.html"
+        },
+        {
+          "relation": "issues",
+          "url": "https://github.com/pandas-dev/pandas/issues"
+        },
+        {
+          "relation": "funding",
+          "url": "https://opencollective.com/pandas"
+        }
+      ]
+    },
+    {
+      "distribution": "pandas-ta",
+      "version": "0.4.71b0",
+      "licenseMetadataStatus": "UNKNOWN",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pandas_ta-0.4.71b0.dist-info/licenses/LICENSE",
+          "bytes": 1081,
+          "sha256": "d30ea18da853c0dc036c056f402bc865c90d12ca253f7c6af180fb995dfd075e"
+        }
+      ],
+      "installedMetadataSha256": "ff8596236008529844f339efe592743b529f6bf9ebaad9ce5a492272a27da399",
+      "packageVersionReference": "https://pypi.org/project/pandas-ta/0.4.71b0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://www.pandas-ta.dev"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://www.pandas-ta.dev/api"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/twopirllc/pandas-ta"
+        }
+      ]
+    },
+    {
+      "distribution": "parsimonious",
+      "version": "0.10.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "parsimonious-0.10.0.dist-info/LICENSE",
+          "bytes": 1053,
+          "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46"
+        }
+      ],
+      "installedMetadataSha256": "065697ea6a1208432c2be15283465c7afa32f71e51ffffd3e3fcb35212b9e760",
+      "packageVersionReference": "https://pypi.org/project/parsimonious/0.10.0/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/erikrose/parsimonious"
+        }
+      ]
+    },
+    {
+      "distribution": "pika",
+      "version": "1.5.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "BSD-3-Clause",
+        "bytes": 12,
+        "sha256": "118dbcd2d5c9f9b296a9ede9fcc469c5840f7b98ad2c88461055bf2ceda38037",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pika-1.5.1.dist-info/licenses/LICENSE",
+          "bytes": 1552,
+          "sha256": "db51de442345dc7a36f39a987c5715831f0a7f2d2583ae6329014d0c322f62b9"
+        }
+      ],
+      "installedMetadataSha256": "fa1c704c212a908c5d9b94ddaad750731f582aebe6ceb8637f107121d35b17c5",
+      "packageVersionReference": "https://pypi.org/project/pika/1.5.1/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://pika.github.io/pika/"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://pika.github.io/pika/"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/pika/pika"
+        }
+      ]
+    },
+    {
+      "distribution": "prompt_toolkit",
+      "version": "3.0.53",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "prompt_toolkit-3.0.53.dist-info/licenses/LICENSE",
+          "bytes": 1493,
+          "sha256": "303574d9bdd85c757d6025017942bf17baeedf2778f62bd7f425d07d880f4c4a"
+        }
+      ],
+      "installedMetadataSha256": "d04994e4401b88abf884ca54fb3b85e50a8b4fb1fde1ed7eb3ece9d8bf5459a9",
+      "packageVersionReference": "https://pypi.org/project/prompt_toolkit/3.0.53/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/prompt-toolkit/python-prompt-toolkit"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://python-prompt-toolkit.readthedocs.io/en/stable/"
+        }
+      ]
+    },
+    {
+      "distribution": "propcache",
+      "version": "0.5.4",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache-2.0",
+        "bytes": 10,
+        "sha256": "2af71558e438db0b73a20beab92dc278a94e1bbe974c00c1a33e3ab62d53a608",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "propcache-0.5.4.dist-info/licenses/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "distributionRelativePath": "propcache-0.5.4.dist-info/licenses/NOTICE",
+          "bytes": 609,
+          "sha256": "56d6ac6c8105c0a51304c21db060e361af9a8ea0af9a75c239c28b5d13693838"
+        }
+      ],
+      "installedMetadataSha256": "6ed3bac0ad43050ceaf8bd09878ba3d673c94c4da0d4498f903f86c36cc6fb57",
+      "packageVersionReference": "https://pypi.org/project/propcache/0.5.4/",
+      "projectReferences": [
+        {
+          "relation": "Chat: Matrix",
+          "url": "https://matrix.to/#/#aio-libs:matrix.org"
+        },
+        {
+          "relation": "Chat: Matrix Space",
+          "url": "https://matrix.to/#/#aio-libs-space:matrix.org"
+        },
+        {
+          "relation": "Code of Conduct",
+          "url": "https://github.com/aio-libs/.github/blob/master/CODE_OF_CONDUCT.md"
+        },
+        {
+          "relation": "Coverage: codecov",
+          "url": "https://codecov.io/github/aio-libs/propcache"
+        },
+        {
+          "relation": "Docs: Changelog",
+          "url": "https://propcache.readthedocs.io/en/latest/changes/"
+        },
+        {
+          "relation": "Docs: RTD",
+          "url": "https://propcache.readthedocs.io"
+        },
+        {
+          "relation": "GitHub: issues",
+          "url": "https://github.com/aio-libs/propcache/issues"
+        },
+        {
+          "relation": "GitHub: repo",
+          "url": "https://github.com/aio-libs/propcache"
+        }
+      ]
+    },
+    {
+      "distribution": "protobuf",
+      "version": "5.29.6",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "3-Clause BSD License",
+        "bytes": 20,
+        "sha256": "15934bcfcb57d72b1b73d913180ce7f86d2773c32725efa41ddb6b14e143cb84",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "protobuf-5.29.6.dist-info/LICENSE",
+          "bytes": 1732,
+          "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+        }
+      ],
+      "installedMetadataSha256": "8e811259fb97e22f1cb789dab33d4059605cb5476b78310394e774aa1ea0752d",
+      "packageVersionReference": "https://pypi.org/project/protobuf/5.29.6/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://developers.google.com/protocol-buffers/"
+        }
+      ]
+    },
+    {
+      "distribution": "psutil",
+      "version": "7.2.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "BSD-3-Clause",
+        "bytes": 12,
+        "sha256": "118dbcd2d5c9f9b296a9ede9fcc469c5840f7b98ad2c88461055bf2ceda38037",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "psutil-7.2.2.dist-info/LICENSE",
+          "bytes": 1548,
+          "sha256": "b89c063b3786e28e0c0a38f1931db61fed35e69dd2a2966fbecffee0f46c8d10"
+        }
+      ],
+      "installedMetadataSha256": "525f8ba78523cf7bc3759d62a105e7c57fd679ea702402b9449fb0746aa0217f",
+      "packageVersionReference": "https://pypi.org/project/psutil/7.2.2/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/giampaolo/psutil"
+        }
+      ]
+    },
+    {
+      "distribution": "py-ecc",
+      "version": "8.0.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "py_ecc-8.0.0.dist-info/licenses/LICENSE",
+          "bytes": 1083,
+          "sha256": "29e1254f1df58829e3474ab81752b18097d2086f890843f0235331ac953af9ba"
+        }
+      ],
+      "installedMetadataSha256": "de07e3c1ad68a1d9de804bcfd47fa496798c19ac5f605c76f4c47b6478a0b396",
+      "packageVersionReference": "https://pypi.org/project/py-ecc/8.0.0/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/ethereum/py_ecc"
+        }
+      ]
+    },
+    {
+      "distribution": "py-sr25519-bindings",
+      "version": "0.2.4",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "py_sr25519_bindings-0.2.4.dist-info/licenses/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "installedMetadataSha256": "afc582cc59323a84074bcb6a5de70308180f1269dde33c07c6e64e1aa84fbe3f",
+      "packageVersionReference": "https://pypi.org/project/py-sr25519-bindings/0.2.4/",
+      "projectReferences": [
+        {
+          "relation": "homepage",
+          "url": "https://github.com/polkascan/py-sr25519-bindings"
+        },
+        {
+          "relation": "repository",
+          "url": "https://github.com/polkascan/py-sr25519-bindings"
+        },
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/JAMdotTech/py-sr25519"
+        }
+      ]
+    },
+    {
+      "distribution": "pycparser",
+      "version": "3.12",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "BSD-3-Clause",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pycparser-3.12.dist-info/licenses/LICENSE",
+          "bytes": 1543,
+          "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90"
+        }
+      ],
+      "installedMetadataSha256": "ad8db5fe2b0e0a3b0e8419fe5041b80be92470a40b06bd9c1462a0a8bb637c92",
+      "packageVersionReference": "https://pypi.org/project/pycparser/3.12/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/eliben/pycparser"
+        }
+      ]
+    },
+    {
+      "distribution": "pycryptodome",
+      "version": "3.24.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "BSD, Public Domain",
+        "bytes": 18,
+        "sha256": "d4eee7e567371ef121abe62eaf7c4f2fbb1a47bc21e1ddab65e429c90b36191d",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: BSD License",
+        "License :: Public Domain"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pycryptodome-3.24.1.dist-info/LICENSE.rst",
+          "bytes": 2926,
+          "sha256": "4e04660d77c1c64e89d79537919fb8240fa21484a7e3db29f358b2c7f84ea073"
+        }
+      ],
+      "installedMetadataSha256": "3243b5ecd58448ffb42db1f762b0cfb34375b99adba0679fc609dac20247c792",
+      "packageVersionReference": "https://pypi.org/project/pycryptodome/3.24.1/",
+      "projectReferences": [
+        {
+          "relation": "Source",
+          "url": "https://github.com/Legrandin/pycryptodome/"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://www.pycryptodome.org/src/changelog"
+        },
+        {
+          "relation": "Home-page",
+          "url": "https://www.pycryptodome.org"
+        }
+      ]
+    },
+    {
+      "distribution": "pycryptodomex",
+      "version": "3.24.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "BSD, Public Domain",
+        "bytes": 18,
+        "sha256": "d4eee7e567371ef121abe62eaf7c4f2fbb1a47bc21e1ddab65e429c90b36191d",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: BSD License",
+        "License :: Public Domain"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pycryptodomex-3.24.2.dist-info/LICENSE.rst",
+          "bytes": 2926,
+          "sha256": "4e04660d77c1c64e89d79537919fb8240fa21484a7e3db29f358b2c7f84ea073"
+        }
+      ],
+      "installedMetadataSha256": "5251446c1e72244c1229239610cd914e521c6e34b51ab719d702c51bca898858",
+      "packageVersionReference": "https://pypi.org/project/pycryptodomex/3.24.2/",
+      "projectReferences": [
+        {
+          "relation": "Source",
+          "url": "https://github.com/Legrandin/pycryptodome/"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://www.pycryptodome.org/src/changelog"
+        },
+        {
+          "relation": "Home-page",
+          "url": "https://www.pycryptodome.org"
+        }
+      ]
+    },
+    {
+      "distribution": "pydantic",
+      "version": "2.14.4",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pydantic-2.14.4.dist-info/licenses/LICENSE",
+          "bytes": 1129,
+          "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
+        }
+      ],
+      "installedMetadataSha256": "8f5e54d1880bfcdd9a002ae23f584484f73347b8e67b9c0697fd2a450dc2baae",
+      "packageVersionReference": "https://pypi.org/project/pydantic/2.14.4/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/pydantic/pydantic"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://pydantic.dev/docs/validation/latest/get-started/"
+        },
+        {
+          "relation": "Funding",
+          "url": "https://github.com/sponsors/samuelcolvin"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/pydantic/pydantic"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://pydantic.dev/docs/validation/latest/get-started/changelog/"
+        }
+      ]
+    },
+    {
+      "distribution": "pydantic_core",
+      "version": "2.50.5",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pydantic_core-2.50.5.dist-info/licenses/LICENSE",
+          "bytes": 1080,
+          "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a"
+        }
+      ],
+      "installedMetadataSha256": "e2974df53f117ed0aa9af6b0ca3de6ee75ec50e774cf8a7499c8f80eaca07b75",
+      "packageVersionReference": "https://pypi.org/project/pydantic_core/2.50.5/",
+      "projectReferences": [
+        {
+          "relation": "Funding",
+          "url": "https://github.com/sponsors/samuelcolvin"
+        },
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/pydantic"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/pydantic/pydantic/tree/main/pydantic-core"
+        },
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/pydantic/pydantic"
+        }
+      ]
+    },
+    {
+      "distribution": "Pygments",
+      "version": "2.21.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "BSD-2-Clause",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pygments-2.21.0.dist-info/licenses/LICENSE",
+          "bytes": 1331,
+          "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+        }
+      ],
+      "installedMetadataSha256": "1dde075570136774c706bf0009183a793fe0ee262e4a5590cc6eff8453eedd43",
+      "packageVersionReference": "https://pypi.org/project/Pygments/2.21.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://pygments.org"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://pygments.org/docs"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/pygments/pygments"
+        },
+        {
+          "relation": "Bug Tracker",
+          "url": "https://github.com/pygments/pygments/issues"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/pygments/pygments/blob/master/CHANGES"
+        }
+      ]
+    },
+    {
+      "distribution": "PyJWT",
+      "version": "2.15.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pyjwt-2.15.1.dist-info/licenses/LICENSE",
+          "bytes": 1085,
+          "sha256": "797a7a20231d4c433e9f1911db1731d06b5828b98f499819a034f7c0f56f5ce5"
+        }
+      ],
+      "installedMetadataSha256": "1ea0c9f139b8c928276b3628af165955f6f764491448a6ad8f103cdcbb382da3",
+      "packageVersionReference": "https://pypi.org/project/PyJWT/2.15.1/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/jpadilla/pyjwt"
+        }
+      ]
+    },
+    {
+      "distribution": "PyNaCl",
+      "version": "1.6.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache-2.0",
+        "bytes": 10,
+        "sha256": "2af71558e438db0b73a20beab92dc278a94e1bbe974c00c1a33e3ab62d53a608",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pynacl-1.6.2.dist-info/licenses/LICENSE",
+          "bytes": 9694,
+          "sha256": "d3174ad63e721d4c9dccb8ad4320848992d314369bc46319720b5802c9153fe9"
+        },
+        {
+          "distributionRelativePath": "pynacl-1.6.2.dist-info/licenses/licenses/LICENSE.libsodium.txt",
+          "bytes": 823,
+          "sha256": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683"
+        }
+      ],
+      "installedMetadataSha256": "143914f93191bef3bff7ba953dea6a38fb05f7f9e38e2a2e6ae31bd14ba81709",
+      "packageVersionReference": "https://pypi.org/project/PyNaCl/1.6.2/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/pyca/pynacl"
+        },
+        {
+          "relation": "Bug Tracker",
+          "url": "https://github.com/pyca/pynacl/issues"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://pynacl.readthedocs.io"
+        },
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/pyca/pynacl/"
+        }
+      ]
+    },
+    {
+      "distribution": "pyperclip",
+      "version": "1.11.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "BSD",
+        "bytes": 3,
+        "sha256": "49d9777da612e1f4e9269fa9f93ea324a66f9dcc7722ad812de124ef3f266d93",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pyperclip-1.11.0.dist-info/licenses/LICENSE.txt",
+          "bytes": 1487,
+          "sha256": "a72b0acc9389e4c17ced890ef1b03455e04978d39e25636099b93efb76b74ead"
+        }
+      ],
+      "installedMetadataSha256": "2493839e0751761f27d39aa6d5c5dfd1df839c45da8f328aba4ae4102868b825",
+      "packageVersionReference": "https://pypi.org/project/pyperclip/1.11.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/asweigart/pyperclip"
+        }
+      ]
+    },
+    {
+      "distribution": "python-dateutil",
+      "version": "4.0.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "BSD-3-Clause",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "python_dateutil-4.0.0.dist-info/licenses/LICENSE",
+          "bytes": 2889,
+          "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e"
+        }
+      ],
+      "installedMetadataSha256": "39adffb0c736bb6b6839f89fd158bb9b9ad54a3a795e0ea2ea53e79e1f821907",
+      "packageVersionReference": "https://pypi.org/project/python-dateutil/4.0.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/dateutil/dateutil"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://dateutil.readthedocs.io/en/stable/"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/dateutil/dateutil"
+        }
+      ]
+    },
+    {
+      "distribution": "pytoniq-core-fork",
+      "version": "0.1.48",
+      "licenseMetadataStatus": "UNKNOWN",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pytoniq_core_fork-0.1.48.dist-info/licenses/LICENSE",
+          "bytes": 1072,
+          "sha256": "3a133436a33ce93489e0084c5236a06229aefbc3d1b64fc276e5538243abe1cd"
+        }
+      ],
+      "installedMetadataSha256": "db31c077646c481d48a725f5bd023d5dbb3fd673f36169be5bd185304b87543e",
+      "packageVersionReference": "https://pypi.org/project/pytoniq-core-fork/0.1.48/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/ebellocchia/pytoniq-core"
+        }
+      ]
+    },
+    {
+      "distribution": "pyunormalize",
+      "version": "18.0.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pyunormalize-18.0.0.dist-info/licenses/LICENSE",
+          "bytes": 1077,
+          "sha256": "11d5a65aaa998b2b3d312fef16b2a5111192c8e08460eed872d8c93640cf585f"
+        }
+      ],
+      "installedMetadataSha256": "aba83930350e17f982db4a2a0ef6fdd64ab405460eed648df46c41d2d50b23d7",
+      "packageVersionReference": "https://pypi.org/project/pyunormalize/18.0.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/mlodewijck/pyunormalize"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/mlodewijck/pyunormalize"
+        },
+        {
+          "relation": "Issues",
+          "url": "https://github.com/mlodewijck/pyunormalize/issues"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/mlodewijck/pyunormalize/blob/main/CHANGELOG.md"
+        }
+      ]
+    },
+    {
+      "distribution": "PyYAML",
+      "version": "6.0.4",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "pyyaml-6.0.4.dist-info/licenses/LICENSE",
+          "bytes": 1101,
+          "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+        }
+      ],
+      "installedMetadataSha256": "ad52ca347a4edcd0d4e10b51cd2e6e7107842313fa10c9206a70ce44ed65a760",
+      "packageVersionReference": "https://pypi.org/project/PyYAML/6.0.4/",
+      "projectReferences": [
+        {
+          "relation": "Bug Tracker",
+          "url": "https://github.com/yaml/pyyaml/issues"
+        },
+        {
+          "relation": "CI",
+          "url": "https://github.com/yaml/pyyaml/actions"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://pyyaml.org/wiki/PyYAMLDocumentation"
+        },
+        {
+          "relation": "Mailing lists",
+          "url": "http://lists.sourceforge.net/lists/listinfo/yaml-core"
+        },
+        {
+          "relation": "Source Code",
+          "url": "https://github.com/yaml/pyyaml"
+        },
+        {
+          "relation": "Home-page",
+          "url": "https://pyyaml.org/"
+        }
+      ]
+    },
+    {
+      "distribution": "redis",
+      "version": "5.3.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "redis-5.3.1.dist-info/LICENSE",
+          "bytes": 1074,
+          "sha256": "a57b250a5bf03d7afe55b74063313f2adb7b00d546c0ab149a89398333fe3cc8"
+        }
+      ],
+      "installedMetadataSha256": "71cac2ab27f057e87818c8428343d40e595dc302f5d123b07165f41b52da271a",
+      "packageVersionReference": "https://pypi.org/project/redis/5.3.1/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://redis.readthedocs.io/en/latest/"
+        },
+        {
+          "relation": "Changes",
+          "url": "https://github.com/redis/redis-py/releases"
+        },
+        {
+          "relation": "Code",
+          "url": "https://github.com/redis/redis-py"
+        },
+        {
+          "relation": "Issue tracker",
+          "url": "https://github.com/redis/redis-py/issues"
+        }
+      ]
+    },
+    {
+      "distribution": "regex",
+      "version": "2026.12.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "Apache-2.0 AND CNRI-Python",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "regex-2026.12.2.dist-info/licenses/LICENSE.txt",
+          "bytes": 11584,
+          "sha256": "bff55ef4cdcc8c14ce259f8e8ab60e264418440d6335f4dc138273fbd506144d"
+        }
+      ],
+      "installedMetadataSha256": "f4eebc2f2077fd13d5b622b2ee6137f7bbda5227ec2de2320befd0bae34d6282",
+      "packageVersionReference": "https://pypi.org/project/regex/2026.12.2/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/mrabarnett/mrab-regex"
+        }
+      ]
+    },
+    {
+      "distribution": "requests",
+      "version": "2.34.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache-2.0",
+        "bytes": 10,
+        "sha256": "2af71558e438db0b73a20beab92dc278a94e1bbe974c00c1a33e3ab62d53a608",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "requests-2.34.2.dist-info/licenses/LICENSE",
+          "bytes": 10142,
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+        },
+        {
+          "distributionRelativePath": "requests-2.34.2.dist-info/licenses/NOTICE",
+          "bytes": 38,
+          "sha256": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc"
+        }
+      ],
+      "installedMetadataSha256": "8c384ba3e979480faae2859d3c5e6c1276dd2c3616e322e124d52c8cfc556f27",
+      "packageVersionReference": "https://pypi.org/project/requests/2.34.2/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://requests.readthedocs.io"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/psf/requests"
+        }
+      ]
+    },
+    {
+      "distribution": "rich",
+      "version": "13.9.4",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "rich-13.9.4.dist-info/LICENSE",
+          "bytes": 1056,
+          "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15"
+        }
+      ],
+      "installedMetadataSha256": "760dbd01312b9b05b786a3846c8b26596d98e227a1dfcc3df2bf65f0c7c8ac62",
+      "packageVersionReference": "https://pypi.org/project/rich/13.9.4/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://rich.readthedocs.io/en/latest/"
+        },
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/Textualize/rich"
+        }
+      ]
+    },
+    {
+      "distribution": "rlp",
+      "version": "5.0.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "rlp-5.0.0.dist-info/licenses/LICENSE",
+          "bytes": 1088,
+          "sha256": "79f663f43dae27c6f1633676aebdaf44a7459b27f985a75f38d0b06c0f715d5f"
+        }
+      ],
+      "installedMetadataSha256": "958441438029f3f0efe504613c840a3df31e4cdd9db768de792625e053756b69",
+      "packageVersionReference": "https://pypi.org/project/rlp/5.0.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/ApeWorX/pyrlp"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/ApeWorX/pyrlp.git"
+        },
+        {
+          "relation": "Issues",
+          "url": "https://github.com/ApeWorX/pyrlp/issues"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://pyrlp.readthedocs.io/"
+        }
+      ]
+    },
+    {
+      "distribution": "ruamel.yaml",
+      "version": "0.19.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "ruamel_yaml-0.19.1.dist-info/licenses/LICENSE",
+          "bytes": 1121,
+          "sha256": "3e7632bb0dc1150f15f8161f5eec48dec8a99aaa1dfc9e8f63c02931e0fba7f8"
+        }
+      ],
+      "installedMetadataSha256": "1ecd311518266882ede8804686f758255d6dff89a71a646bb6970a69615e39f6",
+      "packageVersionReference": "https://pypi.org/project/ruamel.yaml/0.19.1/",
+      "projectReferences": [
+        {
+          "relation": "Home",
+          "url": "https://sourceforge.net/p/ruamel-yaml/"
+        },
+        {
+          "relation": "Source",
+          "url": "https://sourceforge.net/p/ruamel-yaml/code/ci/default/tree/"
+        },
+        {
+          "relation": "Tracker",
+          "url": "https://sourceforge.net/p/ruamel-yaml/tickets/"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://yaml.dev/doc/ruamel.yaml"
+        }
+      ]
+    },
+    {
+      "distribution": "safe-pysha3",
+      "version": "1.0.7",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "PSFL (Keccak: CC0 1.0 Universal)",
+        "bytes": 32,
+        "sha256": "59120cbe7e76ab67f8a25d3e29d051d735c516306844262fed36f9e141f43772",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Python Software Foundation License",
+        "License :: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "safe_pysha3-1.0.7.dist-info/licenses/LICENSE",
+          "bytes": 2409,
+          "sha256": "b80ce9da8c42a1f91079627fbbe2bf27210ae108a0ffe5f077d5b08e076c24c8"
+        }
+      ],
+      "installedMetadataSha256": "1ad5a8e76dfb4420262d03b0b967562ca645cccb96876ea2d678df97fc002215",
+      "packageVersionReference": "https://pypi.org/project/safe-pysha3/1.0.7/",
+      "projectReferences": [
+        {
+          "relation": "Source",
+          "url": "https://github.com/5afe/pysha3"
+        },
+        {
+          "relation": "Issues",
+          "url": "https://github.com/5afe/pysha3/issues"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/5afe/pysha3/blob/master/CHANGES.txt"
+        }
+      ]
+    },
+    {
+      "distribution": "scalecodec",
+      "version": "1.2.12",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "scalecodec-1.2.12.dist-info/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "installedMetadataSha256": "89822b5162448957206dec965772297d781ea6e563c6ea3e6ff2be4846fbd321",
+      "packageVersionReference": "https://pypi.org/project/scalecodec/1.2.12/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/polkascan/py-scale-codec"
+        }
+      ]
+    },
+    {
+      "distribution": "scipy",
+      "version": "1.18.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": null,
+        "bytes": 47567,
+        "sha256": "2a463073ea6816d22b763c8e2f03886f4e8bf4f2a234f3c9267401d688588d17",
+        "fullTextInDistributionMetadata": true
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "scipy-1.18.1.dist-info/LICENSE.txt",
+          "bytes": 46845,
+          "sha256": "17e7db9ffa4913121fa2df484633a362456a482da736c99db4711a98473770ea"
+        },
+        {
+          "distributionRelativePath": "scipy/_lib/_uarray/LICENSE",
+          "bytes": 1514,
+          "sha256": "c80c39b5fce06ba4897e14e0b0a88b54458334d951eb1361402ffad2cfb863b4"
+        },
+        {
+          "distributionRelativePath": "scipy/fft/_duccfft/LICENSE.md",
+          "bytes": 1498,
+          "sha256": "c254b2b5fd30ae3c89d36ba061730563b9760fca04f1b746a1b2c3157da2c789"
+        },
+        {
+          "distributionRelativePath": "scipy/integrate/LICENSE_DOP",
+          "bytes": 3572,
+          "sha256": "ed9bf58c6d74d3fad9d92d1d67d9bff8141d8ab60de784516b0711364fd43357"
+        },
+        {
+          "distributionRelativePath": "scipy/spatial/qhull_src/COPYING_QHULL.txt",
+          "bytes": 1720,
+          "sha256": "106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d"
+        }
+      ],
+      "installedMetadataSha256": "6d1ebfbce110009e25e8249fea05e21c0449735144e9bd8df1a52931f957c1ea",
+      "packageVersionReference": "https://pypi.org/project/scipy/1.18.1/",
+      "projectReferences": [
+        {
+          "relation": "homepage",
+          "url": "https://scipy.org/"
+        },
+        {
+          "relation": "documentation",
+          "url": "https://docs.scipy.org/doc/scipy/"
+        },
+        {
+          "relation": "source",
+          "url": "https://github.com/scipy/scipy"
+        },
+        {
+          "relation": "download",
+          "url": "https://github.com/scipy/scipy/releases"
+        },
+        {
+          "relation": "tracker",
+          "url": "https://github.com/scipy/scipy/issues"
+        }
+      ]
+    },
+    {
+      "distribution": "setuptools",
+      "version": "80.8.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "setuptools-80.8.0.dist-info/licenses/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+          "bytes": 7634,
+          "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/importlib_metadata-8.0.0.dist-info/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/inflect-7.3.1.dist-info/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/jaraco.collections-5.1.0.dist-info/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/jaraco.context-5.3.0.dist-info/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/jaraco.functools-4.0.1.dist-info/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/jaraco.text-3.12.1.dist-info/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/more_itertools-10.3.0.dist-info/LICENSE",
+          "bytes": 1053,
+          "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/packaging-24.2.dist-info/LICENSE",
+          "bytes": 197,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/packaging-24.2.dist-info/LICENSE.APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/packaging-24.2.dist-info/LICENSE.BSD",
+          "bytes": 1344,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/platformdirs-4.2.2.dist-info/licenses/LICENSE",
+          "bytes": 1089,
+          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/tomli-2.0.1.dist-info/LICENSE",
+          "bytes": 1072,
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/typeguard-4.3.0.dist-info/LICENSE",
+          "bytes": 1130,
+          "sha256": "6163f7987dfb38d6bc320ce2b70b2f02b862bc41126516d552ef1cd43247e758"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/typing_extensions-4.12.2.dist-info/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/wheel-0.45.1.dist-info/LICENSE.txt",
+          "bytes": 1107,
+          "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/wheel/vendored/packaging/LICENSE",
+          "bytes": 197,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/wheel/vendored/packaging/LICENSE.APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/wheel/vendored/packaging/LICENSE.BSD",
+          "bytes": 1344,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        },
+        {
+          "distributionRelativePath": "setuptools/_vendor/zipp-3.19.2.dist-info/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "distributionRelativePath": "setuptools/config/NOTICE",
+          "bytes": 493,
+          "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8"
+        },
+        {
+          "distributionRelativePath": "setuptools/config/_validate_pyproject/NOTICE",
+          "bytes": 18737,
+          "sha256": "5d300dbfa643138b013b75ac9caeee591f951b8b0ee24288c34ccd926c4780c8"
+        }
+      ],
+      "installedMetadataSha256": "508ae4fe43081c64b0b0a2828588b3a8cc3430c6693d1676662569400b0dfdb1",
+      "packageVersionReference": "https://pypi.org/project/setuptools/80.8.0/",
+      "projectReferences": [
+        {
+          "relation": "Source",
+          "url": "https://github.com/pypa/setuptools"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://setuptools.pypa.io/"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://setuptools.pypa.io/en/stable/history.html"
+        }
+      ]
+    },
+    {
+      "distribution": "six",
+      "version": "1.17.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "six-1.17.0.dist-info/LICENSE",
+          "bytes": 1066,
+          "sha256": "4375ba20e2b9c6c4e7cad2940a628fd90e95cc3d50ee92aae755715d8ba1fbd0"
+        }
+      ],
+      "installedMetadataSha256": "562042078c2752549f6d8a7c86dbc5dd708088a7be6d80672ec7b07100b72468",
+      "packageVersionReference": "https://pypi.org/project/six/1.17.0/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/benjaminp/six"
+        }
+      ]
+    },
+    {
+      "distribution": "SQLAlchemy",
+      "version": "2.1.10",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "sqlalchemy-2.1.10.dist-info/licenses/LICENSE",
+          "bytes": 1100,
+          "sha256": "e862bb5b904fb5513c3e14288d7a25a12eb0ecc7847a0a965d310e9a955e7cb9"
+        }
+      ],
+      "installedMetadataSha256": "888bd188ee5c787013f1171cf5f1e99ea73c65743e57ca0a5147645f329cc6a4",
+      "packageVersionReference": "https://pypi.org/project/SQLAlchemy/2.1.10/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://www.sqlalchemy.org"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://docs.sqlalchemy.org"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://docs.sqlalchemy.org/latest/changelog/index.html"
+        },
+        {
+          "relation": "Source Code",
+          "url": "https://github.com/sqlalchemy/sqlalchemy"
+        },
+        {
+          "relation": "Issue Tracker",
+          "url": "https://github.com/sqlalchemy/sqlalchemy/issues"
+        },
+        {
+          "relation": "Discussions",
+          "url": "https://github.com/sqlalchemy/sqlalchemy/discussions"
+        }
+      ]
+    },
+    {
+      "distribution": "TA-Lib",
+      "version": "0.8.4",
+      "licenseMetadataStatus": "UNKNOWN",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "ta_lib-0.8.4.dist-info/licenses/LICENSE",
+          "bytes": 1269,
+          "sha256": "78dbb65a3526ca5cf3c9eb8a0648d6293651ca40f6d414a626b45ef2406ae5d0"
+        }
+      ],
+      "installedMetadataSha256": "daf77be055242ce79ddc160a2f708be1b73e4fc744fb09acce851e211ed56642",
+      "packageVersionReference": "https://pypi.org/project/TA-Lib/0.8.4/",
+      "projectReferences": [
+        {
+          "relation": "homepage",
+          "url": "http://github.com/ta-lib/ta-lib-python"
+        },
+        {
+          "relation": "download",
+          "url": "https://github.com/ta-lib/ta-lib-python/releases"
+        },
+        {
+          "relation": "TA-Lib C",
+          "url": "https://github.com/TA-Lib/ta-lib"
+        }
+      ]
+    },
+    {
+      "distribution": "tabulate",
+      "version": "0.10.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "tabulate-0.10.0.dist-info/licenses/LICENSE",
+          "bytes": 1080,
+          "sha256": "cdfab50d37d8ead06468fb76a3abafcd05c16749ec8a18eebfa50fd48c7cb2d2"
+        }
+      ],
+      "installedMetadataSha256": "38dfc6db689745ff4c3890b3c30ef7e5d0b156fdbeeb765b9027fd917043d84b",
+      "packageVersionReference": "https://pypi.org/project/tabulate/0.10.0/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/astanin/python-tabulate"
+        }
+      ]
+    },
+    {
+      "distribution": "toolz",
+      "version": "1.2.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "BSD-3-Clause",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "toolz-1.2.0.dist-info/licenses/LICENSE.txt",
+          "bytes": 1492,
+          "sha256": "053664057b295b2f0c1332291a77102f01a099d87926e449e08a117eea9660bf"
+        }
+      ],
+      "installedMetadataSha256": "d4f718dcebfaec34c8073aec7ab43c6de48112a65149899c29963a7e94302f7b",
+      "packageVersionReference": "https://pypi.org/project/toolz/1.2.0/",
+      "projectReferences": [
+        {
+          "relation": "homepage",
+          "url": "https://github.com/pytoolz/toolz"
+        },
+        {
+          "relation": "repository",
+          "url": "https://github.com/pytoolz/toolz"
+        },
+        {
+          "relation": "documentation",
+          "url": "https://toolz.readthedocs.io/en/latest/"
+        },
+        {
+          "relation": "changelog",
+          "url": "https://github.com/pytoolz/toolz/releases"
+        }
+      ]
+    },
+    {
+      "distribution": "tqdm",
+      "version": "4.70.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MPL-2.0 AND MIT",
+        "bytes": 15,
+        "sha256": "497716e0cebf8fb1944bbac349083f8ba656e10320c3f9811a955fc8786d0cc1",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "tqdm-4.70.1.dist-info/licenses/LICENCE",
+          "bytes": 1985,
+          "sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de"
+        }
+      ],
+      "installedMetadataSha256": "a5da70b966afea3a759716041bad7187f2ece02c22348cf9e7c0a512bbf15f57",
+      "packageVersionReference": "https://pypi.org/project/tqdm/4.70.1/",
+      "projectReferences": [
+        {
+          "relation": "homepage",
+          "url": "https://tqdm.github.io"
+        },
+        {
+          "relation": "repository",
+          "url": "https://github.com/tqdm/tqdm"
+        },
+        {
+          "relation": "changelog",
+          "url": "https://tqdm.github.io/releases"
+        },
+        {
+          "relation": "wiki",
+          "url": "https://github.com/tqdm/tqdm/wiki"
+        }
+      ]
+    },
+    {
+      "distribution": "types-Deprecated",
+      "version": "1.3.1.20260928",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "Apache-2.0",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "types_deprecated-1.3.1.20260928.dist-info/licenses/LICENSE",
+          "bytes": 12657,
+          "sha256": "295f8538c94ae5c3043301cf7cff1c852dab6a786a8ddee471e061b40d5ecabe"
+        }
+      ],
+      "installedMetadataSha256": "b98fd961f0853c19d76dd1b0f4b19bdefe6a3f78a7df6fa0cbaf21c2b6660907",
+      "packageVersionReference": "https://pypi.org/project/types-Deprecated/1.3.1.20260928/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/python/typeshed"
+        },
+        {
+          "relation": "GitHub",
+          "url": "https://github.com/python/typeshed"
+        },
+        {
+          "relation": "Changes",
+          "url": "https://github.com/typeshed-internal/stub_uploader/blob/main/data/changelogs/Deprecated.md"
+        },
+        {
+          "relation": "Issue tracker",
+          "url": "https://github.com/python/typeshed/issues"
+        },
+        {
+          "relation": "Chat",
+          "url": "https://gitter.im/python/typing"
+        }
+      ]
+    },
+    {
+      "distribution": "types-requests",
+      "version": "2.31.0.6",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache-2.0 license",
+        "bytes": 18,
+        "sha256": "62d28665bf7f79a2d9832cbafc659cd9b63fba151b0d11c97ae6035017d91289",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licenseFiles": [],
+      "installedMetadataSha256": "c0db69bb95de41dcbc8e0f64a0bae857f3cb50c11a59c9b0569d4203dc3ee1ef",
+      "packageVersionReference": "https://pypi.org/project/types-requests/2.31.0.6/",
+      "projectReferences": [
+        {
+          "relation": "GitHub",
+          "url": "https://github.com/python/typeshed"
+        },
+        {
+          "relation": "Changes",
+          "url": "https://github.com/typeshed-internal/stub_uploader/blob/main/data/changelogs/requests.md"
+        },
+        {
+          "relation": "Issue tracker",
+          "url": "https://github.com/python/typeshed/issues"
+        },
+        {
+          "relation": "Chat",
+          "url": "https://gitter.im/python/typing"
+        }
+      ]
+    },
+    {
+      "distribution": "types-urllib3",
+      "version": "1.26.25.14",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache-2.0 license",
+        "bytes": 18,
+        "sha256": "62d28665bf7f79a2d9832cbafc659cd9b63fba151b0d11c97ae6035017d91289",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licenseFiles": [],
+      "installedMetadataSha256": "7d17eacbb2a671d8de5fb20c9645fe623eb3701100ecab84c627b498cdf764df",
+      "packageVersionReference": "https://pypi.org/project/types-urllib3/1.26.25.14/",
+      "projectReferences": [
+        {
+          "relation": "GitHub",
+          "url": "https://github.com/python/typeshed"
+        },
+        {
+          "relation": "Changes",
+          "url": "https://github.com/typeshed-internal/stub_uploader/blob/main/data/changelogs/urllib3.md"
+        },
+        {
+          "relation": "Issue tracker",
+          "url": "https://github.com/python/typeshed/issues"
+        },
+        {
+          "relation": "Chat",
+          "url": "https://gitter.im/python/typing"
+        }
+      ]
+    },
+    {
+      "distribution": "typing-inspection",
+      "version": "0.4.5",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "MIT",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "typing_inspection-0.4.5.dist-info/licenses/LICENSE",
+          "bytes": 1090,
+          "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3"
+        }
+      ],
+      "installedMetadataSha256": "7306933907768b0098784e56dfd678242f52383ff3e35c10a4c150539393d6ec",
+      "packageVersionReference": "https://pypi.org/project/typing-inspection/0.4.5/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/pydantic/typing-inspection"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://pydantic.github.io/typing-inspection/dev/"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/pydantic/typing-inspection"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://github.com/pydantic/typing-inspection/blob/main/HISTORY.md"
+        }
+      ]
+    },
+    {
+      "distribution": "typing_extensions",
+      "version": "4.16.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "PSF-2.0",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        }
+      ],
+      "installedMetadataSha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
+      "packageVersionReference": "https://pypi.org/project/typing_extensions/4.16.0/",
+      "projectReferences": [
+        {
+          "relation": "Bug Tracker",
+          "url": "https://github.com/python/typing_extensions/issues"
+        },
+        {
+          "relation": "Changes",
+          "url": "https://github.com/python/typing_extensions/blob/main/CHANGELOG.md"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://typing-extensions.readthedocs.io/"
+        },
+        {
+          "relation": "Home",
+          "url": "https://github.com/python/typing_extensions"
+        },
+        {
+          "relation": "Q & A",
+          "url": "https://github.com/python/typing/discussions"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/python/typing_extensions"
+        }
+      ]
+    },
+    {
+      "distribution": "tzdata",
+      "version": "2026.6",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache-2.0",
+        "bytes": 10,
+        "sha256": "2af71558e438db0b73a20beab92dc278a94e1bbe974c00c1a33e3ab62d53a608",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "tzdata-2026.6.dist-info/licenses/LICENSE",
+          "bytes": 625,
+          "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46"
+        },
+        {
+          "distributionRelativePath": "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "installedMetadataSha256": "8173da8700dd125e60c9caf7663d02ee3318851ee60d387b2b080f23a74a86a8",
+      "packageVersionReference": "https://pypi.org/project/tzdata/2026.6/",
+      "projectReferences": [
+        {
+          "relation": "Bug Reports",
+          "url": "https://github.com/python/tzdata/issues"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/python/tzdata"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://tzdata.python.org"
+        }
+      ]
+    },
+    {
+      "distribution": "ujson",
+      "version": "5.13.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "BSD-3-Clause AND TCL",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "ujson-5.13.0.dist-info/licenses/LICENSE.txt",
+          "bytes": 5975,
+          "sha256": "36866344f0a486541bd9800f1a407a056c0c214a82c658f059694daf3dc394d2"
+        }
+      ],
+      "installedMetadataSha256": "2975ffa43ab60fdcb5120a476fff43cc78cf35eacc284b7bd88dbec6294936bc",
+      "packageVersionReference": "https://pypi.org/project/ujson/5.13.0/",
+      "projectReferences": [
+        {
+          "relation": "Download",
+          "url": "https://github.com/ultrajson/ultrajson"
+        },
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/ultrajson/ultrajson"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/ultrajson/ultrajson"
+        }
+      ]
+    },
+    {
+      "distribution": "urllib3",
+      "version": "1.26.20",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "urllib3-1.26.20.dist-info/LICENSE.txt",
+          "bytes": 1115,
+          "sha256": "c37bf186e27cf9dbe9619e55edfe3cea7b30091ceb3da63c7dacbe0e6d77907b"
+        }
+      ],
+      "installedMetadataSha256": "7c01339f31eda983b7292add19608afe2db7dcbebc7ed29152537b2a4689179f",
+      "packageVersionReference": "https://pypi.org/project/urllib3/1.26.20/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://urllib3.readthedocs.io/"
+        },
+        {
+          "relation": "Code",
+          "url": "https://github.com/urllib3/urllib3"
+        },
+        {
+          "relation": "Issue tracker",
+          "url": "https://github.com/urllib3/urllib3/issues"
+        }
+      ]
+    },
+    {
+      "distribution": "wcwidth",
+      "version": "0.9.6",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "wcwidth-0.9.6.dist-info/licenses/LICENSE",
+          "bytes": 1322,
+          "sha256": "70b98a95a2144eb70af8017fa8c6d95ce247e40867436e8bc649e137fe13d21a"
+        }
+      ],
+      "installedMetadataSha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280",
+      "packageVersionReference": "https://pypi.org/project/wcwidth/0.9.6/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/jquast/wcwidth"
+        }
+      ]
+    },
+    {
+      "distribution": "web3",
+      "version": "7.16.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "MIT",
+        "bytes": 3,
+        "sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "web3-7.16.0.dist-info/licenses/LICENSE",
+          "bytes": 1095,
+          "sha256": "10d182e204a7d2461a0bf9a5697384c022a603a5bb67d31e49e99ce4eda4fa1d"
+        }
+      ],
+      "installedMetadataSha256": "e04056e2dc65a4632206103a1eccf6c13df28e500031b7cec9bd31c74c0f9c01",
+      "packageVersionReference": "https://pypi.org/project/web3/7.16.0/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/ethereum/web3.py"
+        }
+      ]
+    },
+    {
+      "distribution": "websockets",
+      "version": "15.0.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "BSD-3-Clause",
+        "bytes": 12,
+        "sha256": "118dbcd2d5c9f9b296a9ede9fcc469c5840f7b98ad2c88461055bf2ceda38037",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "websockets-15.0.1.dist-info/LICENSE",
+          "bytes": 1514,
+          "sha256": "3d6a0c050d8bec52fabad502e45fb25bd02bcadbd70dea34d447b6a0ff4e6da8"
+        }
+      ],
+      "installedMetadataSha256": "551e4ae9e806fcfa49dbe190e21c9df8293581e22544c2d0a6f841e6a7e71254",
+      "packageVersionReference": "https://pypi.org/project/websockets/15.0.1/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/python-websockets/websockets"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://websockets.readthedocs.io/en/stable/project/changelog.html"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://websockets.readthedocs.io/"
+        },
+        {
+          "relation": "Tracker",
+          "url": "https://github.com/python-websockets/websockets/issues"
+        }
+      ]
+    },
+    {
+      "distribution": "wheel",
+      "version": "0.45.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "wheel-0.45.1.dist-info/LICENSE.txt",
+          "bytes": 1107,
+          "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654"
+        },
+        {
+          "distributionRelativePath": "wheel/vendored/packaging/LICENSE",
+          "bytes": 197,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "distributionRelativePath": "wheel/vendored/packaging/LICENSE.APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "distributionRelativePath": "wheel/vendored/packaging/LICENSE.BSD",
+          "bytes": 1344,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        }
+      ],
+      "installedMetadataSha256": "98acfce07ee6ee3b31272cde21c4d53918936f434f315dfd2af3886211a09a30",
+      "packageVersionReference": "https://pypi.org/project/wheel/0.45.1/",
+      "projectReferences": [
+        {
+          "relation": "Changelog",
+          "url": "https://wheel.readthedocs.io/en/stable/news.html"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://wheel.readthedocs.io/"
+        },
+        {
+          "relation": "Issue Tracker",
+          "url": "https://github.com/pypa/wheel/issues"
+        },
+        {
+          "relation": "Source",
+          "url": "https://github.com/pypa/wheel"
+        }
+      ]
+    },
+    {
+      "distribution": "wrapt",
+      "version": "2.5.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": "BSD-2-Clause",
+      "legacyLicenseField": null,
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "wrapt-2.5.2.dist-info/licenses/LICENSE",
+          "bytes": 1304,
+          "sha256": "d4f66854a24dda2f2a5282912aedebe6b18186b86284510a433d78fadcd88e5d"
+        }
+      ],
+      "installedMetadataSha256": "ceab6c052af5f2dfe7d70e4e57521a9556c0f106a327aa897d66fd0c26e9db89",
+      "packageVersionReference": "https://pypi.org/project/wrapt/2.5.2/",
+      "projectReferences": [
+        {
+          "relation": "Homepage",
+          "url": "https://github.com/GrahamDumpleton/wrapt"
+        },
+        {
+          "relation": "Bug Tracker",
+          "url": "https://github.com/GrahamDumpleton/wrapt/issues/"
+        },
+        {
+          "relation": "Changelog",
+          "url": "https://wrapt.readthedocs.io/en/latest/changes.html"
+        },
+        {
+          "relation": "Documentation",
+          "url": "https://wrapt.readthedocs.io/"
+        }
+      ]
+    },
+    {
+      "distribution": "x25519",
+      "version": "0.0.2",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": null,
+      "licenseClassifiers": [
+        "License :: Public Domain"
+      ],
+      "licenseFiles": [],
+      "installedMetadataSha256": "a825af77600b927b3173968deccfce7efdb48921e53945e974615c2209d76a2f",
+      "packageVersionReference": "https://pypi.org/project/x25519/0.0.2/",
+      "projectReferences": [
+        {
+          "relation": "Home-page",
+          "url": "https://github.com/1ocalhost/x25519"
+        }
+      ]
+    },
+    {
+      "distribution": "xrpl-py",
+      "version": "4.1.0",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "ISC",
+        "bytes": 3,
+        "sha256": "d8d62d58d661d5ddeff06fdf1ebc08968da4743e369c74cef96eff0241eaea05",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [
+        "License :: OSI Approved"
+      ],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "LICENSE",
+          "bytes": 740,
+          "sha256": "21aab20d9f6e42505121cec6bd8636a12defffb8d0e91a9ca9e6d22a1bacacda"
+        },
+        {
+          "distributionRelativePath": "xrpl_py-4.1.0.dist-info/LICENSE",
+          "bytes": 740,
+          "sha256": "21aab20d9f6e42505121cec6bd8636a12defffb8d0e91a9ca9e6d22a1bacacda"
+        }
+      ],
+      "installedMetadataSha256": "f4cf841156d7c87dc4fbc2412d75612145bcd25f41dacbfc2acd7f8181f9340f",
+      "packageVersionReference": "https://pypi.org/project/xrpl-py/4.1.0/",
+      "projectReferences": [
+        {
+          "relation": "Documentation",
+          "url": "https://xrpl-py.readthedocs.io"
+        },
+        {
+          "relation": "Repository",
+          "url": "https://github.com/XRPLF/xrpl-py"
+        }
+      ]
+    },
+    {
+      "distribution": "yarl",
+      "version": "1.25.1",
+      "licenseMetadataStatus": "DECLARED",
+      "licenseExpression": null,
+      "legacyLicenseField": {
+        "text": "Apache-2.0",
+        "bytes": 10,
+        "sha256": "2af71558e438db0b73a20beab92dc278a94e1bbe974c00c1a33e3ab62d53a608",
+        "fullTextInDistributionMetadata": false
+      },
+      "licenseClassifiers": [],
+      "licenseFiles": [
+        {
+          "distributionRelativePath": "yarl-1.25.1.dist-info/licenses/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "distributionRelativePath": "yarl-1.25.1.dist-info/licenses/NOTICE",
+          "bytes": 609,
+          "sha256": "56d6ac6c8105c0a51304c21db060e361af9a8ea0af9a75c239c28b5d13693838"
+        }
+      ],
+      "installedMetadataSha256": "fd6baa258a11c4d7e7008272a69180d4d34aa04a6a5afda36ac5e55aa0aa4f41",
+      "packageVersionReference": "https://pypi.org/project/yarl/1.25.1/",
+      "projectReferences": [
+        {
+          "relation": "Chat: Matrix",
+          "url": "https://matrix.to/#/#aio-libs:matrix.org"
+        },
+        {
+          "relation": "Chat: Matrix Space",
+          "url": "https://matrix.to/#/#aio-libs-space:matrix.org"
+        },
+        {
+          "relation": "Code of Conduct",
+          "url": "https://github.com/aio-libs/.github/blob/master/CODE_OF_CONDUCT.md"
+        },
+        {
+          "relation": "Coverage: codecov",
+          "url": "https://codecov.io/github/aio-libs/yarl"
+        },
+        {
+          "relation": "Docs: Changelog",
+          "url": "https://yarl.aio-libs.org/en/latest/changes/"
+        },
+        {
+          "relation": "Docs: RTD",
+          "url": "https://yarl.aio-libs.org"
+        },
+        {
+          "relation": "GitHub: issues",
+          "url": "https://github.com/aio-libs/yarl/issues"
+        },
+        {
+          "relation": "GitHub: repo",
+          "url": "https://github.com/aio-libs/yarl"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "status": "FAILED",
+  "reasonCode": "CAPITAL_IDEMPOTENCY_CONFLICT",
+  "checkpoint": "CANONICAL_SNAPSHOT_RECONCILIATION",
+  "sourceHarnessSha256": "0a2ac0aee9b6d72a61b3c226b870f6c009a7407853c16863c46c0dc26f433ded",
+  "cause": "The final snapshot idempotency key matched the activation snapshot key derived by activateDemo. The coordinator correctly rejected different command payloads under the same key.",
+  "correction": "Give the final snapshot a distinct stable key, then rerun from a new disposable scenario.",
+  "financialAdmissionBypassed": false
+}

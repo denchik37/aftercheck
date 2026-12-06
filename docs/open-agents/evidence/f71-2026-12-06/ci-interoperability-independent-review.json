@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "aftercheck.interoperability-ci-independent-review.v1",
+  "status": "VERIFIED_ORIGINAL_ARTIFACTS",
+  "source": {
+    "sha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+    "tree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+    "dirty": false
+  },
+  "runId": 47637387106,
+  "artifactIds": [
+    15982503622,
+    15982239802,
+    15982384527
+  ],
+  "originalMembers": 62,
+  "originalPublicationHashesVerified": 59,
+  "acceptance": {
+    "gateway": "VERIFIED_CONTROLLED",
+    "originalF7Path": "VERIFIED_CONTROLLED",
+    "cachedNativeExecution": "VERIFIED_CONTROLLED",
+    "executorRecovery": "VERIFIED_CONTROLLED",
+    "installedClients": "VERIFIED_CONTROLLED",
+    "installedNativeForwarding": "VERIFIED_CONTROLLED_NATIVE_ARGUMENT_FORWARDING",
+    "firstRead": "PASS"
+  },
+  "originalKernelReplayPackages": {
+    "gateway": 9,
+    "originalF7Path": 5
+  },
+  "originalTamperCases": {
+    "gateway": 6,
+    "originalF7Path": 6
+  },
+  "recovery": {
+    "negativeCases": 12,
+    "actualBroadcasts": 1,
+    "freshProcess": true,
+    "knownReferenceReusedWithoutResubmission": true
+  },
+  "firstReadTiming": {
+    "setupCompletedMs": 1691,
+    "firstResponseMs": 1978,
+    "totalMs": 2981,
+    "dependencyInstallTimeIncluded": false
+  },
+  "separateDisposableInstances": 10,
+  "testsOrReplayRepeatedByThisReview": false,
+  "archive": {
+    "file": "ci-interoperability-originals.tar.xz",
+    "bytes": 185580,
+    "sha256": "a1b344e6a878bf96c20e40c033db17374ab736920ceaa105ffb377c7e6cf4383",
+    "normalization": "Sorted regular members under distinct gateway/,original-f7/,first-read/ prefixes; uid/gid/mtime zero; empty owner names; mode0644. Every original member is unchanged; this is not any original ZIP."
+  },
+  "independentContentReviews": [
+    {
+      "group": "gateway",
+      "status": "REVIEWED_PARTIAL",
+      "files": 39,
+      "totalBytes": 16866428
+    },
+    {
+      "group": "original-f7",
+      "status": "REVIEWED_PARTIAL",
+      "files": 19,
+      "totalBytes": 12845213
+    },
+    {
+      "group": "first-read",
+      "status": "REVIEWED_PARTIAL",
+      "files": 1,
+      "totalBytes": 33030
+    }
+  ]
+}

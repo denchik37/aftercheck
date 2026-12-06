@@ -1,0 +1,296 @@
+name: Open agent interoperability
+on:
+  push:
+    branches: [feat/open-agent-interoperability, main]
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'sdks/**'
+      - 'integrations/mcp/**'
+      - 'integrations/gateway/**'
+      - 'examples/hummingbot/**'
+      - 'examples/condor/**'
+      - 'scripts/open-agents/**'
+      - 'scripts/outcome-local-evm/**'
+      - 'scripts/control-tower/**'
+      - 'scripts/agent-skill/**'
+      - 'scripts/build-agent-schema.mjs'
+      - 'scripts/build-developer-reference.mjs'
+      - 'scripts/build-browser.mjs'
+      - 'scripts/build-public-release.mjs'
+      - 'scripts/check-control-tower.mjs'
+      - 'scripts/test-public-control-tower.py'
+      - 'web/**'
+      - 'docs/open-agents/**'
+      - 'docs/control-tower/**'
+      - 'test/open-agent-*.test.mjs'
+      - 'test/native-gateway.test.mjs'
+      - 'test/developer-publication.test.mjs'
+      - 'test/deployment.test.mjs'
+      - 'test/browser-requirements.txt'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/open-agents.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      AFTERCHECK_OPEN_AGENTS_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Confirm the exact source revision
+        run: |
+          test "$(git rev-parse HEAD)" = "$AFTERCHECK_OPEN_AGENTS_SOURCE_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD
+          node --version
+          python3 --version
+      - name: Install pinned local dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm --prefix integrations/mcp ci --ignore-scripts --no-audit --no-fund
+          npm --prefix integrations/gateway ci --ignore-scripts --no-audit --no-fund
+          npm --prefix scripts/outcome-local-evm ci --ignore-scripts --no-audit --no-fund
+          npm --prefix scripts/outcome-local-evm run setup
+          npm --prefix scripts/outcome-local-evm run compile
+          python3 -m venv "$RUNNER_TEMP/aftercheck-condor-python"
+          "$RUNNER_TEMP/aftercheck-condor-python/bin/pip" install -r examples/condor/requirements.txt
+          "$RUNNER_TEMP/aftercheck-condor-python/bin/pip" install ./sdks/python
+          git clone --filter=blob:none --no-checkout https://github.com/hummingbot/condor.git "$RUNNER_TEMP/aftercheck-condor"
+          git -C "$RUNNER_TEMP/aftercheck-condor" checkout --detach 2d8f563667eaa1dcadc7ed7848a29a10d095df54
+          test "$(git -C "$RUNNER_TEMP/aftercheck-condor" rev-parse HEAD)" = 2d8f563667eaa1dcadc7ed7848a29a10d095df54
+      - name: Qualify strict clients, native import and actual MCP protocol
+        run: |
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/build-agent-schema.mjs --check
+          node scripts/build-developer-reference.mjs --check
+          node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/open-agent-*.test.mjs test/native-gateway.test.mjs
+          npm --prefix integrations/gateway test
+          npm --prefix integrations/mcp test
+          npm --prefix integrations/mcp run test:evm
+          python3 -m unittest discover -s examples/hummingbot -p 'test_*.py' -v
+          "$RUNNER_TEMP/aftercheck-condor-python/bin/python" -m unittest discover -s examples/condor -p 'test_*.py' -v
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - name: Run the independent first financial read
+        id: first_read
+        run: |
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/first-read.mjs \
+            --output "$RUNNER_TEMP/aftercheck-first-read"
+      - name: Preserve original F7 adoption, transport parity and installed clients
+        run: |
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/harness.mjs \
+            --output "$RUNNER_TEMP/aftercheck-open-agents" \
+            --condor-root "$RUNNER_TEMP/aftercheck-condor" \
+            --condor-python "$RUNNER_TEMP/aftercheck-condor-python/bin/python"
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/installed-clients.mjs --native-gateway \
+            --python "$RUNNER_TEMP/aftercheck-condor-python/bin/python" \
+            --output "$RUNNER_TEMP/aftercheck-open-agents/evidence/installed-clients.json"
+          python3 scripts/open-agents/offline-replay.py --node "$(command -v node)" --evidence "$RUNNER_TEMP/aftercheck-open-agents/evidence"
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/tamper.mjs "$RUNNER_TEMP/aftercheck-open-agents/evidence"
+      - name: Qualify native Gateway preparation and shared financial admission
+        run: |
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs \
+            --output "$RUNNER_TEMP/aftercheck-gateway" \
+            --condor-root "$RUNNER_TEMP/aftercheck-condor" \
+            --condor-python "$RUNNER_TEMP/aftercheck-condor-python/bin/python"
+      - name: Qualify separate native cached execution and executor recovery
+        run: |
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-cached-qualification.mjs \
+            --output "$RUNNER_TEMP/aftercheck-gateway-cached"
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-executor-boundaries.mjs \
+            --output "$RUNNER_TEMP/aftercheck-gateway-executor"
+      - name: Collect exact separate execution evidence without replacing primary outputs
+        run: |
+          python3 - <<'PYCODE'
+          import os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          target = root / "aftercheck-gateway/evidence"
+          groups = {
+              "aftercheck-gateway-cached": [
+                  "gateway-cached-source.json", "gateway-cached-import.json", "gateway-cached-tide.json",
+                  "gateway-cached-execution.json", "gateway-cached-outcome-package.json",
+                  "gateway-cached-capital-package.json", "gateway-cached-adoption.json"],
+              "aftercheck-gateway-executor": [
+                  "gateway-executor-boundaries.json", "gateway-executor-boundary-outcome-package.json",
+                  "gateway-executor-boundary-capital-package.json"],
+          }
+          copies = []
+          for source, names in groups.items():
+              for name in names:
+                  original = root / source / name
+                  destination = target / name
+                  if original.is_symlink() or not original.is_file() or destination.exists() or destination.is_symlink():
+                      raise SystemExit("GATEWAY_EVIDENCE_COPY_REFUSED")
+                  copies.append((original, destination))
+          for original, destination in copies:
+              with destination.open("xb") as output:
+                  output.write(original.read_bytes())
+          print("Copied 10 original separate-scenario evidence files without overwrites")
+          PYCODE
+      - name: Replay all nine Gateway packages with kernel networking denied
+        run: |
+          python3 scripts/open-agents/offline-replay.py --node "$(command -v node)" \
+            --evidence "$RUNNER_TEMP/aftercheck-gateway/evidence" --include-gateway-execution
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/tamper.mjs \
+            "$RUNNER_TEMP/aftercheck-gateway/evidence"
+      - name: Review original F7 evidence
+        id: review_original
+        if: always()
+        run: |
+          node scripts/open-agents/review-evidence.mjs "$RUNNER_TEMP/aftercheck-open-agents/evidence" output/open-agents-reviewed
+      - name: Review combined Gateway evidence with distinct scenario identities
+        id: review_gateway
+        if: always()
+        run: |
+          node scripts/open-agents/review-evidence.mjs "$RUNNER_TEMP/aftercheck-gateway/evidence" output/gateway-reviewed
+      - name: Review the independent first-read result
+        id: review_first_read
+        if: ${{ always() && steps.first_read.outcome == 'success' }}
+        run: |
+          node scripts/open-agents/review-evidence.mjs "$RUNNER_TEMP/aftercheck-first-read" output/first-read-reviewed
+      - name: Upload reviewed original F7 evidence
+        if: ${{ always() && steps.review_original.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: open-agents-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            output/open-agents-reviewed/acceptance.json
+            output/open-agents-reviewed/conformance.json
+            output/open-agents-reviewed/conformance-capital-package.json
+            output/open-agents-reviewed/hummingbot-run.json
+            output/open-agents-reviewed/hummingbot-no-trigger.json
+            output/open-agents-reviewed/condor-run.json
+            output/open-agents-reviewed/condor-journal.md
+            output/open-agents-reviewed/tide-transports.json
+            output/open-agents-reviewed/execution.json
+            output/open-agents-reviewed/gap-outcome-package.json
+            output/open-agents-reviewed/outcome-package.json
+            output/open-agents-reviewed/capital-package.json
+            output/open-agents-reviewed/adoption.json
+            output/open-agents-reviewed/race-participants.json
+            output/open-agents-reviewed/race-capital-package.json
+            output/open-agents-reviewed/contention.json
+            output/open-agents-reviewed/kernel-replay.json
+            output/open-agents-reviewed/tamper-qualification.json
+            output/open-agents-reviewed/installed-clients.json
+            output/open-agents-reviewed/publication-review.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload reviewed Gateway qualification evidence
+        if: ${{ always() && steps.review_gateway.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: gateway-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            output/gateway-reviewed/acceptance.json
+            output/gateway-reviewed/conformance.json
+            output/gateway-reviewed/conformance-capital-package.json
+            output/gateway-reviewed/hummingbot-gateway.json
+            output/gateway-reviewed/gateway-gap-capture.json
+            output/gateway-reviewed/gateway-fresh-capture.json
+            output/gateway-reviewed/native-transport-parity.json
+            output/gateway-reviewed/native-boundaries.json
+            output/gateway-reviewed/native-uncertainty.json
+            output/gateway-reviewed/condor-run.json
+            output/gateway-reviewed/condor-journal.md
+            output/gateway-reviewed/condor-held-run.json
+            output/gateway-reviewed/condor-held-journal.md
+            output/gateway-reviewed/condor-observed-run.json
+            output/gateway-reviewed/condor-observed-journal.md
+            output/gateway-reviewed/condor-settled-run.json
+            output/gateway-reviewed/condor-settled-journal.md
+            output/gateway-reviewed/tide-transports.json
+            output/gateway-reviewed/execution.json
+            output/gateway-reviewed/gap-outcome-package.json
+            output/gateway-reviewed/outcome-package.json
+            output/gateway-reviewed/capital-package.json
+            output/gateway-reviewed/adoption.json
+            output/gateway-reviewed/race-gateway-capture.json
+            output/gateway-reviewed/race-participants.json
+            output/gateway-reviewed/race-capital-package.json
+            output/gateway-reviewed/contention.json
+            output/gateway-reviewed/gateway-cached-source.json
+            output/gateway-reviewed/gateway-cached-import.json
+            output/gateway-reviewed/gateway-cached-tide.json
+            output/gateway-reviewed/gateway-cached-execution.json
+            output/gateway-reviewed/gateway-cached-outcome-package.json
+            output/gateway-reviewed/gateway-cached-capital-package.json
+            output/gateway-reviewed/gateway-cached-adoption.json
+            output/gateway-reviewed/gateway-executor-boundaries.json
+            output/gateway-reviewed/gateway-executor-boundary-outcome-package.json
+            output/gateway-reviewed/gateway-executor-boundary-capital-package.json
+            output/gateway-reviewed/kernel-replay.json
+            output/gateway-reviewed/tamper-qualification.json
+            output/gateway-reviewed/publication-review.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload reviewed first-read evidence
+        if: ${{ always() && steps.review_first_read.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: developer-first-read-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            output/first-read-reviewed/first-read.json
+            output/first-read-reviewed/publication-review.json
+          if-no-files-found: warn
+          retention-days: 30
+  developer-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned isolated developer browser runtime
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 -m venv "$RUNNER_TEMP/aftercheck-developer-browser-venv"
+          "$RUNNER_TEMP/aftercheck-developer-browser-venv/bin/pip" install --disable-pip-version-check -r test/browser-requirements.txt
+          "$RUNNER_TEMP/aftercheck-developer-browser-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Verify the canonical developer reference and publication boundary
+        run: |
+          node scripts/build-developer-reference.mjs --check
+          node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/developer-publication.test.mjs
+      - name: Inspect actual desktop and mobile developer interactions
+        run: |
+          "$RUNNER_TEMP/aftercheck-developer-browser-venv/bin/python" scripts/open-agents/developer-browser.py --out "$RUNNER_TEMP/aftercheck-developer-browser"
+      - name: Review only the explicit public browser outputs
+        id: review_developer
+        if: always()
+        run: |
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/review-developer-browser.mjs "$RUNNER_TEMP/aftercheck-developer-browser" output/developer-browser-reviewed
+      - name: Upload reviewed developer screenshots and results
+        if: ${{ always() && steps.review_developer.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: developer-browser-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            output/developer-browser-reviewed/developer-browser.json
+            output/developer-browser-reviewed/developers-desktop.png
+            output/developer-browser-reviewed/developers-protection-gap.png
+            output/developer-browser-reviewed/developers-mobile-390.png
+            output/developer-browser-reviewed/developers-mobile-320.png
+            output/developer-browser-reviewed/downloaded-retained-response.json
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "aftercheck.open-agents-publication-index.v1",
+  "reviewedAtDate": "2026-12-06",
+  "functionalSource": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+  "testCorrectionSource": "992d9d41d47a8016ddfcfaf3e95a5c26edcb6147",
+  "status": "REVIEWED_FOR_SCOPED_PUBLICATION",
+  "files": [
+    {
+      "file": "acceptance.json",
+      "bytes": 118403,
+      "sha256": "666208ad9d37c7ff47cbc6801db8f87d4a970c6313b1443ed019a01c14527c7f"
+    },
+    {
+      "file": "ci-artifact-review.json",
+      "bytes": 3480,
+      "sha256": "e9bea5d49c1ceca89574cf60080aede2c7101da06c8c5d6cf093f9bbc80e4017"
+    },
+    {
+      "file": "ci-originals-manifest.json",
+      "bytes": 3780,
+      "sha256": "10907f4323ea56810725b8f6a30f6ab88a5c43b9e4256d0cd8047f95b81689e9"
+    },
+    {
+      "file": "ci-originals.tar.xz",
+      "bytes": 95904,
+      "sha256": "fb5d7f4bbf27ee911510b50ba4fd786654708638a782ddcd0d924761e73dc054"
+    },
+    {
+      "file": "development-history.json",
+      "bytes": 7078,
+      "sha256": "d7f1882ac9d859475fd1b73050a74fd905fb84a30fbd63f4eb828681821a6fab"
+    },
+    {
+      "file": "local-originals-manifest.json",
+      "bytes": 4191,
+      "sha256": "dcd00d1e2a49ea12ce50eabcf312fb96aabdd02a13890bbe41659797b3124b61"
+    },
+    {
+      "file": "local-originals.tar.xz",
+      "bytes": 114276,
+      "sha256": "529b9e4cb94bd7b431d2bf0255741333e2c03c7ca67938e2d9aa18d46753b537"
+    },
+    {
+      "file": "source-manifest.json",
+      "bytes": 12284,
+      "sha256": "2a66477dc44d32543e729e4713413f99f7abf10a2d8c11550f6f9bbb51ebffb7"
+    }
+  ],
+  "review": [
+    "Exact source/added history and public dependency notices checked.",
+    "All 25 local archive members and 20 CI archive members are regular files with safe names; original member digests match.",
+    "Original 20-file CI ZIP was downloaded and its ZIP/member digests independently checked.",
+    "Public metadata excludes actual private workspace paths, secret-bearing configuration, raw host logs and private instructions.",
+    "Financial status is separate from this content review; blocked and unsupported OA gates remain explicit."
+  ],
+  "mergeAuthorizedByThisRecord": false,
+  "deploymentPerformed": false
+}

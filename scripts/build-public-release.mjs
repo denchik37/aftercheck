@@ -46,6 +46,7 @@ function add(path,binding=null,sourcePath='web/'+path){
 const fixed=[
   'index.html','public-demo.js','public-demo.css','public-replay-worker.js','control-tower.css',
   'circuit-panel.js','circuit-panel.css','circuit-replay-worker.js',
+  'developers.html','developers.css','developers.js',
   'inspector.html','workspace.css','outcomes.html','outcomes.css','report-viewer.html',
   'evidence/sepolia.json','evidence/outcome-accepted.json','evidence/outcome-violation.json',
   'evidence/outcome-mismatch.json','evidence/outcome-unknown.json','evidence/outcome-protection-gap.json','evidence/outcome-protected-positive.json',
@@ -59,13 +60,17 @@ for(const [path,schema,prefix]of[
   ['assets/browser-build.json','aftercheck.browser-build.v1','assets/'],
   ['demo-assets/public-build.json','aftercheck.public-replay-build.v1','demo-assets/'],
   ['circuit-assets/circuit-build.json','aftercheck.circuit-replay-build.v1','circuit-assets/'],
-  ['demo-evidence/public-evidence-manifest.json','aftercheck.public-evidence-build.v1',null]
+  ['demo-evidence/public-evidence-manifest.json','aftercheck.public-evidence-build.v1',null],
+  ['developer-reference-manifest.json','aftercheck.developer-reference-build.v1',null]
 ]){
   const manifest=json('web/'+path);
   if(manifest.schemaVersion!==schema||!Array.isArray(manifest.assets)||manifest.assets.length>100)throw new Error('PUBLIC_BUILD_MANIFEST');
   for(const asset of manifest.assets){
     if(prefix&&!asset.path.startsWith(prefix))throw new Error('PUBLIC_BUILD_MANIFEST_SCOPE');
-    if(!prefix&&!/^(demo-evidence\/|evidence\/outcome-(unknown|mismatch)\.json$)/.test(asset.path))throw new Error('PUBLIC_BUILD_EVIDENCE_SCOPE');
+    if(!prefix){
+      const permitted=path==='developer-reference-manifest.json'?/^(developer-reference\.json$|developer-schemas\.json$|developer-guides\/[a-z-]+\.md$|developer-evidence\/f7-originals\.tar\.xz$)/:/^(demo-evidence\/|evidence\/outcome-(unknown|mismatch)\.json$)/;
+      if(!permitted.test(asset.path))throw new Error('PUBLIC_BUILD_EVIDENCE_SCOPE');
+    }
     if(!/^[a-f0-9]{64}$/.test(asset.sha256)||!Number.isSafeInteger(asset.bytes)||asset.bytes<0)throw new Error('PUBLIC_BUILD_MANIFEST_VALUE');
     add(asset.path,asset);
     if(path==='assets/browser-build.json')linkedCore.set(asset.path,asset);
@@ -74,6 +79,7 @@ for(const [path,schema,prefix]of[
   if(path==='assets/browser-build.json'&&sha256(sourceBytes('scripts/build-browser.mjs'))!==manifest.generatorDigest)throw new Error('PUBLIC_BUILD_GENERATOR_STALE');
   if(path==='demo-assets/public-build.json'&&sha256(sourceBytes('scripts/build-public-replay.mjs'))!==manifest.generatorDigest)throw new Error('PUBLIC_BUILD_GENERATOR_STALE');
   if(path==='circuit-assets/circuit-build.json'&&sha256(sourceBytes('scripts/build-circuit-replay.mjs'))!==manifest.generatorDigest)throw new Error('PUBLIC_BUILD_GENERATOR_STALE');
+  if(path==='developer-reference-manifest.json'&&sha256(sourceBytes('scripts/build-developer-reference.mjs'))!==manifest.generatorSha256)throw new Error('PUBLIC_BUILD_DEVELOPER_SOURCE_STALE');
   if(path==='demo-evidence/public-evidence-manifest.json'){
     for(const[file,expected]of[['scripts/public-evidence-inputs.json',manifest.inputDefinitionSha256],['scripts/build-public-evidence.mjs',manifest.generatorSha256],['src/public-demo.ts',manifest.projectionSourceSha256]]){
       if(sha256(sourceBytes(file))!==expected)throw new Error('PUBLIC_BUILD_EVIDENCE_SOURCE_STALE');

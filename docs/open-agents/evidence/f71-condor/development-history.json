@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aftercheck.condor-f71-development-history.v1",
+  "failures": [
+    {
+      "case": "MODEL_STARTUP_EXPLORATION",
+      "result": "BLOCKED_BEFORE_MODEL_INVOCATION",
+      "reasonCode": "READ_ONLY_RUNTIME_STATE",
+      "artifact": "model-startup-exploration.json"
+    },
+    {
+      "case": "MODEL_PROBE_OPERATOR_CONFIG",
+      "result": "FAILED_BEFORE_STARTUP",
+      "reasonCode": "CONDOR_MODEL_PROBE_CONFIGURATION_FAILED",
+      "cause": "Nonexistent assumed Node executable path. Corrected to actual process.execPath; no model or financial call."
+    },
+    {
+      "case": "MODEL_STARTUP_REVIEWED",
+      "result": "BLOCKED_BEFORE_MODEL_INVOCATION",
+      "reasonCode": "READ_ONLY_RUNTIME_STATE",
+      "artifact": "model-startup-earlier.json"
+    },
+    {
+      "case": "MODEL_STARTUP_FINAL",
+      "result": "BLOCKED_BEFORE_MODEL_INVOCATION",
+      "reasonCode": "READ_ONLY_RUNTIME_STATE",
+      "artifact": "model-startup.json"
+    },
+    {
+      "case": "COMPONENT_LIFECYCLE_FIRST_REUSABLE_HARNESS",
+      "result": "FAILED",
+      "reasonCode": "CAPITAL_IDEMPOTENCY_CONFLICT",
+      "artifact": "lifecycle-key-collision.json"
+    }
+  ],
+  "successes": [
+    {
+      "case": "SEPARATE_CONDOR_PATH_A_LIFECYCLE",
+      "result": "VERIFIED_CONTROLLED",
+      "artifact": "condor-lifecycle.json",
+      "scope": "Five actual native routine invocations, journal continuation across processes, no resume mutations, existing separate local executor, canonical snapshot, network-denied operation and capital replay."
+    }
+  ],
+  "modelDrivenQualified": false,
+  "nativeGatewayPreparationExercisedInThisArchive": false,
+  "originalF7ArchivesOverwritten": false,
+  "publicationReview": {
+    "textFilesInspected": 19,
+    "privateRuntimeExcluded": true,
+    "secretOrPrivatePathMatches": 0
+  }
+}

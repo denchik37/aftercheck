@@ -1,0 +1,147 @@
+name: Native Gateway and Hummingbot runtime
+on:
+  push:
+    branches: [feat/open-agent-interoperability, main]
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'sdks/**'
+      - 'integrations/gateway/**'
+      - 'integrations/mcp/**'
+      - 'examples/hummingbot/**'
+      - 'examples/condor/**'
+      - 'scripts/open-agents/**'
+      - 'scripts/outcome-local-evm/**'
+      - 'scripts/control-tower/**'
+      - 'docs/open-agents/**'
+      - 'test/open-agent-*.test.mjs'
+      - 'test/native-gateway.test.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/gateway-native-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify-native-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      AFTERCHECK_GATEWAY_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Confirm the exact source revision
+        run: |
+          test "$(git rev-parse HEAD)" = "$AFTERCHECK_GATEWAY_SOURCE_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD
+          node --version
+          python3 --version
+      - name: Install pinned financial and Gateway component dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm --prefix integrations/mcp ci --ignore-scripts --no-audit --no-fund
+          npm --prefix integrations/gateway ci --ignore-scripts --no-audit --no-fund
+          npm --prefix scripts/outcome-local-evm ci --ignore-scripts --no-audit --no-fund
+          npm --prefix scripts/outcome-local-evm run setup
+          npm --prefix scripts/outcome-local-evm run compile
+      - name: Build the exact optional native Hummingbot runtime
+        env:
+          CC: gcc
+          CXX: g++
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/hummingbot/hummingbot.git "$RUNNER_TEMP/aftercheck-native-hummingbot"
+          git -C "$RUNNER_TEMP/aftercheck-native-hummingbot" checkout --detach 1fe83f7e78c380e5a6057d7eeac1e9abeabd8578
+          test "$(git -C "$RUNNER_TEMP/aftercheck-native-hummingbot" rev-parse HEAD)" = 1fe83f7e78c380e5a6057d7eeac1e9abeabd8578
+          python3 -m venv --without-pip "$RUNNER_TEMP/aftercheck-native-hummingbot-python"
+          python3 -m pip --python "$RUNNER_TEMP/aftercheck-native-hummingbot-python/bin/python" install \
+            --no-deps -r examples/hummingbot/native-requirements.txt
+          "$RUNNER_TEMP/aftercheck-native-hummingbot-python/bin/python" examples/hummingbot/build_native.py \
+            --source "$RUNNER_TEMP/aftercheck-native-hummingbot" --workers 2
+          "$RUNNER_TEMP/aftercheck-native-hummingbot-python/bin/python" examples/hummingbot/native_dependencies.py \
+            --output "$RUNNER_TEMP/aftercheck-native-runtime-licenses.json"
+      - name: Install the separate pinned minimal Condor routine environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/aftercheck-native-condor-python"
+          "$RUNNER_TEMP/aftercheck-native-condor-python/bin/python" -m pip install -r examples/condor/requirements.txt
+          "$RUNNER_TEMP/aftercheck-native-condor-python/bin/python" -m pip install ./sdks/python
+          git clone --filter=blob:none --no-checkout https://github.com/hummingbot/condor.git "$RUNNER_TEMP/aftercheck-native-condor"
+          git -C "$RUNNER_TEMP/aftercheck-native-condor" checkout --detach 2d8f563667eaa1dcadc7ed7848a29a10d095df54
+          test "$(git -C "$RUNNER_TEMP/aftercheck-native-condor" rev-parse HEAD)" = 2d8f563667eaa1dcadc7ed7848a29a10d095df54
+      - name: Check the native preparation boundary and original strategy behavior
+        run: |
+          npm --prefix integrations/gateway test
+          node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/native-gateway.test.mjs
+          python3 -m unittest discover -s examples/hummingbot -p 'test_*.py' -v
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - name: Qualify native framework decisions and the full financial lifecycle
+        run: |
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/gateway-harness.mjs \
+            --output "$RUNNER_TEMP/aftercheck-native-runtime" \
+            --condor-root "$RUNNER_TEMP/aftercheck-native-condor" \
+            --condor-python "$RUNNER_TEMP/aftercheck-native-condor-python/bin/python" \
+            --hummingbot-python "$RUNNER_TEMP/aftercheck-native-hummingbot-python/bin/python" \
+            --native-hummingbot-root "$RUNNER_TEMP/aftercheck-native-hummingbot"
+          cp "$RUNNER_TEMP/aftercheck-native-runtime-licenses.json" \
+            "$RUNNER_TEMP/aftercheck-native-runtime/evidence/hummingbot-native-dependencies.json"
+      - name: Replay original financial packages with kernel networking denied
+        run: |
+          python3 scripts/open-agents/offline-replay.py --node "$(command -v node)" \
+            --evidence "$RUNNER_TEMP/aftercheck-native-runtime/evidence"
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/open-agents/tamper.mjs \
+            "$RUNNER_TEMP/aftercheck-native-runtime/evidence"
+      - name: Review only explicit portable native-runtime evidence
+        id: review_native
+        if: always()
+        run: |
+          node scripts/open-agents/review-evidence.mjs \
+            "$RUNNER_TEMP/aftercheck-native-runtime/evidence" output/gateway-native-runtime-reviewed
+      - name: Upload the reviewed native-runtime qualification
+        if: ${{ always() && steps.review_native.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: gateway-native-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            output/gateway-native-runtime-reviewed/acceptance.json
+            output/gateway-native-runtime-reviewed/conformance.json
+            output/gateway-native-runtime-reviewed/conformance-capital-package.json
+            output/gateway-native-runtime-reviewed/hummingbot-gateway.json
+            output/gateway-native-runtime-reviewed/hummingbot-native-dependencies.json
+            output/gateway-native-runtime-reviewed/gateway-gap-capture.json
+            output/gateway-native-runtime-reviewed/gateway-fresh-capture.json
+            output/gateway-native-runtime-reviewed/native-transport-parity.json
+            output/gateway-native-runtime-reviewed/native-boundaries.json
+            output/gateway-native-runtime-reviewed/native-uncertainty.json
+            output/gateway-native-runtime-reviewed/condor-run.json
+            output/gateway-native-runtime-reviewed/condor-journal.md
+            output/gateway-native-runtime-reviewed/condor-held-run.json
+            output/gateway-native-runtime-reviewed/condor-held-journal.md
+            output/gateway-native-runtime-reviewed/condor-observed-run.json
+            output/gateway-native-runtime-reviewed/condor-observed-journal.md
+            output/gateway-native-runtime-reviewed/condor-settled-run.json
+            output/gateway-native-runtime-reviewed/condor-settled-journal.md
+            output/gateway-native-runtime-reviewed/tide-transports.json
+            output/gateway-native-runtime-reviewed/execution.json
+            output/gateway-native-runtime-reviewed/gap-outcome-package.json
+            output/gateway-native-runtime-reviewed/outcome-package.json
+            output/gateway-native-runtime-reviewed/capital-package.json
+            output/gateway-native-runtime-reviewed/adoption.json
+            output/gateway-native-runtime-reviewed/race-gateway-capture.json
+            output/gateway-native-runtime-reviewed/race-participants.json
+            output/gateway-native-runtime-reviewed/race-capital-package.json
+            output/gateway-native-runtime-reviewed/contention.json
+            output/gateway-native-runtime-reviewed/kernel-replay.json
+            output/gateway-native-runtime-reviewed/tamper-qualification.json
+            output/gateway-native-runtime-reviewed/publication-review.json
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "aftercheck.open-agents-host-attempt.v1",
+  "recordedAt": "2026-12-06",
+  "host": {
+    "name": "Codex CLI",
+    "version": "0.172.0-alpha.2",
+    "binarySha256": "b8c20a7af7f4608bd02dea61981fa42de10e49101ae19bfa9bff1ed6bc400ec0",
+    "authenticationStatus": "Existing ChatGPT login reported by codex login status",
+    "newCredentialsCreated": false
+  },
+  "scope": "BOUNDED_READ_ONLY_HOST_STARTUP_ATTEMPT",
+  "requestedConfiguration": {
+    "ephemeral": true,
+    "ignoreUserConfig": true,
+    "sandbox": "read-only",
+    "approvalPolicy": "never",
+    "daemon": false,
+    "workingDirectory": "Fresh empty temporary directory outside the project",
+    "mcpTransport": "Local stdio with operator-supplied trusted binding",
+    "enabledMcpTools": [
+      "get_capabilities",
+      "get_capacity",
+      "get_operation_status"
+    ],
+    "webSearch": "disabled",
+    "loginMethod": "chatgpt",
+    "disabledFeatures": [
+      "shell_tool",
+      "shell_snapshot",
+      "apps",
+      "plugins",
+      "hooks",
+      "browser_use",
+      "browser_use_external",
+      "browser_use_full_cdp_access",
+      "computer_use",
+      "in_app_browser",
+      "image_generation",
+      "view_image",
+      "multi_agent",
+      "multi_agent_v2",
+      "code_mode",
+      "code_mode_host",
+      "skill_search",
+      "skill_mcp_dependency_install",
+      "sleep_tool",
+      "tool_suggest",
+      "daemon_auto_start"
+    ],
+    "trustPersisted": false,
+    "approvalBypass": false,
+    "homeRelocated": false,
+    "note": "These are requested startup restrictions, not a successfully initialized tool-catalog qualification."
+  },
+  "prompt": "Read-only local test. Call the aftercheck get_capabilities, get_capacity and get_operation_status tools once each. Use the actual returned values to report status, actor, lane, available raw capacity and the latest financial decision if present. Explain whether execution is authorized by these tools. If any call is unavailable, state that uncertainty. Do not infer a live chain outcome. Do not use any other tool or read any file. Return a brief factual report; make no changes.",
+  "observed": {
+    "exitCode": 1,
+    "elapsedSeconds": 5.926,
+    "timedOut": false,
+    "stdoutBytes": 0,
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrBytes": 780,
+    "stderrSha256": "8372ba4dc9c16cb30d68e6ab9c1c99080e0c669996eab3627d3919967616628f",
+    "failurePhase": "IN_PROCESS_APP_SERVER_INITIALIZATION",
+    "sanitizedFailure": "Existing runtime state database could not be opened; initialization returned Read-only file system (os error 30).",
+    "modelTurnQualified": false,
+    "mcpCallEventsObserved": 0,
+    "financialMutationRequested": false,
+    "executionAuthorized": false
+  },
+  "nextRequiredCondition": "Operator-provisioned supported writable Codex runtime state with the same bounded tool, approval and assignment controls; no credential copying or home substitution.",
+  "sourceReferences": [
+    {
+      "source": "Local installed CLI help",
+      "commands": [
+        "codex --help",
+        "codex exec --help",
+        "codex features list",
+        "codex --version",
+        "codex login status"
+      ]
+    },
+    {
+      "source": "Official configuration reference",
+      "url": "https://learn.chatgpt.com/docs/config-file/config-reference"
+    },
+    {
+      "source": "Official MCP documentation",
+      "url": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli"
+    }
+  ],
+  "sharing": "Reviewed summary only; raw startup logs and resolved private configuration paths are excluded."
+}

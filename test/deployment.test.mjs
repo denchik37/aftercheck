@@ -62,7 +62,7 @@ test('static publication includes only reviewed browser modules, genuine evidenc
   const approvedModules = ['browser-engine', 'json-codec', 'evidence-core', 'verify-core', 'uniswap',
     'policy', 'values', 'report', 'amounts', 'browser-export', 'browser-workspace', 'token-precision',
     'outcome-workspace','outcome-contracts','outcome-router','outcome-api-json','outcome-quote','outcome-package',
-    'outcome-engine','outcome-deployments','outcome-preflight-state','outcome-reconcile','outcome-token-boundary','outcome-feedback'];
+    'outcome-engine','outcome-deployments','outcome-preflight-state','outcome-reconcile','outcome-token-boundary','outcome-feedback','gateway-preparation'];
   const approvedAssets = approvedModules.map(name => 'assets/' + name + '.js');
   const outcomeCases=[['accepted','accepted'],['violation','policy-violation'],['mismatch','execution-mismatch'],['unknown','reserve-unknown']];
   const outcomeFiles=outcomeCases.map(([name])=>'evidence/outcome-'+name+'.json');
@@ -87,8 +87,14 @@ test('static publication includes only reviewed browser modules, genuine evidenc
   assert.deepEqual(circuitReplay.assets.map(a=>a.path).sort(),['circuit-assets/circuit-contracts.js','circuit-assets/circuit-package.js']);
   const circuitAssets=['circuit-assets/circuit-build.json',...circuitReplay.assets.map(a=>a.path)];
   const circuitUi=['circuit-panel.js','circuit-panel.css','circuit-replay-worker.js','circuit.html'];
+  const developerManifest=JSON.parse(read('web/developer-reference-manifest.json'));
+  const developerUi=['developers.html','developers.css','developers.js'];
+  const developerData=['developer-reference.json','developer-schemas.json','developer-evidence/f7-originals.tar.xz',
+    ...['quickstart','capabilities','demo','gateway','hummingbot','condor','mcp'].map(n=>'developer-guides/'+n+'.md')];
+  assert.deepEqual(developerManifest.assets.map(a=>a.path).sort(),developerData.toSorted());
   assert.equal(new Set(additive).size,additive.length,'Additive public assets have unique exact paths');
-  assert.deepEqual(published.sort(), [...legacyPublished,...additive,...publicUi,...circuitAssets,...circuitUi].sort());
+  assert.deepEqual(published.sort(), [...legacyPublished,...additive,...publicUi,...circuitAssets,...circuitUi,
+    ...developerUi,...developerData,'developer-reference-manifest.json'].sort());
   // Preserve the exact original budget and give reviewed retained data and its
   // pure replay graph separate limits; no unlisted tree becomes public.
   const bytes = legacyPublished.reduce((sum, path) => sum + readFileSync(new URL(path, web)).length, 0);
@@ -98,7 +104,9 @@ test('static publication includes only reviewed browser modules, genuine evidenc
   assert.ok(publicUi.reduce((n,p)=>n+readFileSync(new URL(p,web)).length,0)<=100_000,'Separate public presentation budget');
   assert.ok(circuitReplay.assets.reduce((n,a)=>n+a.bytes,0)<=90_000,'Separate capability-free Circuit replay budget');
   assert.ok(circuitUi.reduce((n,p)=>n+readFileSync(new URL(p,web)).length,0)<=70_000,'Separate Circuit UI budget');
-  for(const entry of [...publicReplay.assets,...publicEvidence.assets,...circuitReplay.assets]){
+  assert.ok(developerUi.reduce((n,p)=>n+readFileSync(new URL(p,web)).length,0)<=70_000,'Separate developer UI budget');
+  assert.ok(developerData.reduce((n,p)=>n+readFileSync(new URL(p,web)).length,0)<=1_200_000,'Bounded retained developer reference');
+  for(const entry of [...publicReplay.assets,...publicEvidence.assets,...circuitReplay.assets,...developerManifest.assets]){
     const data=readFileSync(new URL(entry.path,web));
     assert.equal(data.length,entry.bytes,entry.path);
     assert.equal(createHash('sha256').update(data).digest('hex'),entry.sha256,entry.path);

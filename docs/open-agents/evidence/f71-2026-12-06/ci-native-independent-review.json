@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "aftercheck.native-ci-independent-review.v1",
+  "status": "VERIFIED_ORIGINAL_ARTIFACT",
+  "source": {
+    "sha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+    "tree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+    "dirty": false
+  },
+  "runId": 47637383139,
+  "jobId": 146043599449,
+  "artifactId": 15981759356,
+  "originalManifestMembersChecked": 30,
+  "originalFiles": 31,
+  "nativeCompiledBinariesObserved": 7,
+  "pinnedOptionalDependenciesObserved": 122,
+  "runtimeDistributionsObserved": 123,
+  "additionalOwnSdk": {
+    "distribution": "aftercheck-local-client",
+    "version": "0.1.0",
+    "module": "aftercheck_client",
+    "sourceCommit": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+    "sourceFiles": [
+      {
+        "file": "sdks/python/pyproject.toml",
+        "sha256": "5fba9521fa53698a32fa85c9f2ec119727863e8b057c2c8c6e2fe5c265bce451"
+      },
+      {
+        "file": "sdks/python/src/aftercheck_client/__init__.py",
+        "sha256": "29895d9f5035d854da58258dcb16a0a72ff917cef2e82b026acdda4d767ab736"
+      },
+      {
+        "file": "sdks/python/src/aftercheck_client/client.py",
+        "sha256": "a202686553602006833725d1fdc61094e5aa964153eb15f8848a80d49a3d5f78"
+      },
+      {
+        "file": "examples/hummingbot/gateway_consumer.py",
+        "sha256": "64911f39a1b1d0f4aa07e206aec9bf6b3db2401ecc8ab1c692a50361e2fa8a66"
+      }
+    ],
+    "resolutionEvidence": "The exact-source gateway_consumer.py explicitly prepends sdks/python/src then imports aftercheck_client. CI logs confirm local package version0.1.0 built and installed in the separate Condor setup. Runtime metadata records this own SDK in addition to the122 pinned optional packages.",
+    "runtimeModuleFileHashDirectlyReported": false
+  },
+  "nativeGatewayCaptures": 2,
+  "actualInputDebitRaw": "400000000000000000000000",
+  "actualOutputCreditRaw": "398784096490231969549054",
+  "outcome": {
+    "binding": "MATCH",
+    "verdict": "PASS"
+  },
+  "actualFinalCapacity": {
+    "advisoryAvailableRaw": "0",
+    "balanceRaw": "600000000000000000000000",
+    "conservativeDoubleCountingPossible": false,
+    "deficitRaw": "0",
+    "outstandingRaw": "200000000000000000000000",
+    "reserveFloorRaw": "400000000000000000000000",
+    "signedCapacityRaw": "0"
+  },
+  "originalKernelReplayPackages": 5,
+  "originalTamperCases": 6,
+  "nativeCachedExecutionClaimedByThisArtifact": false,
+  "independentKernelReplay": {
+    "packages": 5,
+    "status": "REPRODUCED",
+    "network": "KERNEL_DENIED",
+    "file": "replay-input/kernel-replay.json",
+    "sha256": "e55235ad18846517612c952d9f5d57defaf2d0211c9cf290e65b38089ccddf81"
+  },
+  "independentPublicationReview": {
+    "files": 30,
+    "totalBytes": 13675676,
+    "status": "REVIEWED_PARTIAL",
+    "meaning": "All30 original reviewed members accepted; partial reflects other optional evidence kinds absent from this native-only artifact."
+  }
+}

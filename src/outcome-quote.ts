@@ -2,6 +2,7 @@ import {address, chainId, positiveAmount, rawAmount, requireRecord} from './valu
 import {parseJson, canonicalJson} from './json-codec.ts';
 import {parseApiJson} from './outcome-api-json.ts';
 import {dataHex, parseExecutionTransaction, type QuoteEvidence, type ExecutionTransaction, type PreparedExecution} from './outcome-contracts.ts';
+import {GATEWAY_QUOTE_SCHEMA} from './gateway-preparation.ts';
 
 export interface QuoteView {
   supported: boolean; reason: string | null; chainId: number | null; account: string | null;
@@ -43,7 +44,7 @@ export function inspectQuote(quote: QuoteEvidence): QuoteView {
     const response = requireRecord(parseApiJson(quote.responseText), 'quote response');
     rejectSensitiveEvidence(request); rejectSensitiveEvidence(response);
     if (quote.source !== 'UNISWAP_TRADING_API') {
-      if (response.schemaVersion !== 'aftercheck.local-quote.v1') return empty(quote.source, 'OUTCOME_UNSUPPORTED_LOCAL_QUOTE');
+      if (response.schemaVersion !== 'aftercheck.local-quote.v1' && response.schemaVersion !== GATEWAY_QUOTE_SCHEMA) return empty(quote.source, 'OUTCOME_UNSUPPORTED_LOCAL_QUOTE');
       const local = {
         chainId:chainId(response.chainId), account:address(response.swapper), recipient:address(response.recipient), tokenIn:address(response.tokenIn), tokenOut:address(response.tokenOut),
         amountInRaw:positiveAmount(response.amountInRaw).toString(), amountOutRaw:positiveAmount(response.amountOutRaw).toString(), pool:address(response.pool), fee:feeTier(String(response.fee)), transaction:normalizedTx(response.transaction)

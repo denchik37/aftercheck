@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aftercheck.open-agents-originals-manifest.v1",
+  "source": {
+    "sha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+    "tree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+    "dirty": false,
+    "runId": 47637387106,
+    "jobId": 146043611082,
+    "artifactId": 15982716886,
+    "originalZipSha256": "bc3d55719f1a6c1c6a1cdde257c4b4f992c02c4c888c6439c861b857c2395277"
+  },
+  "archive": {
+    "file": "developer-browser-originals.tar.xz",
+    "sha256": "16fd52b5df15afcc933dcbb272ebbd6dfcd85cfbc62987ffd00e90996d3805a2",
+    "bytes": 1066632,
+    "members": 6,
+    "metadata": "Archive ownership and timestamps normalized; original member bytes retained unchanged. SHA256SUMS is added only when explicitly listed."
+  },
+  "files": [
+    {
+      "file": "developer-browser-originals/developer-browser.json",
+      "bytes": 5491,
+      "sha256": "fbbf9360f21d56f6fef991001de76965d07fce09d2d65ba65ddd7cf4a44ad449"
+    },
+    {
+      "file": "developer-browser-originals/developers-desktop.png",
+      "bytes": 195644,
+      "sha256": "cba020cb5c545cffd74e149cc5a4427f3a82352070ed96756b50b6ff4b9553c8"
+    },
+    {
+      "file": "developer-browser-originals/developers-mobile-320.png",
+      "bytes": 383087,
+      "sha256": "7e97e71e8d45e1badd9e0ff56bd736902a1b967af3c9e5737ca4855e5c50f3fa"
+    },
+    {
+      "file": "developer-browser-originals/developers-mobile-390.png",
+      "bytes": 376315,
+      "sha256": "66d2f7610c7eb5c20a283112e7f46c35183a702ad1ae3c9591812e14711011b6"
+    },
+    {
+      "file": "developer-browser-originals/developers-protection-gap.png",
+      "bytes": 152825,
+      "sha256": "1983b8661baecab56babb52ee5cb7dc1b8e76cbbb2ddfb601b7d28310cdc6c3b"
+    },
+    {
+      "file": "developer-browser-originals/downloaded-retained-response.json",
+      "bytes": 58938,
+      "sha256": "b30e534e45f46fe8a6c549a5ffc368cde229ee9e786cffc885633c6c1c12f76c"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "aftercheck.upstream-source-manifest.v1",
+  "repository": "https://github.com/hummingbot/condor",
+  "revision": "2d8f563667eaa1dcadc7ed7848a29a10d095df54",
+  "tree": "809b51cbd664c81509e2da0314ccda6372c426b3",
+  "license": "MIT",
+  "reviewedAt": "2026-12-06",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "a809254b8a99d3b1ea974cc6bce5eaf216a6bc575778a6ef35428a09e1ec0ebf"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "2de80ecbac31e5513b513d1b660f1818318bce5a6e4a75205d4a0c9947e699e9"
+    },
+    {
+      "path": "uv.lock",
+      "sha256": "b2ac6c69d14d566e7283842aa040ce16a80b3a48cb2ddcf145be885e944e8490"
+    },
+    {
+      "path": "condor/routine_store.py",
+      "sha256": "721ed0bd30e1e7bed2f0b5c0901061ab256556f9d2ddec1cfad3c993499d93b4"
+    },
+    {
+      "path": "condor/agents/journal.py",
+      "sha256": "08a7843c05c5331d0f4ef65756e8bfd35424c3abcc05283bce33a0f02e726844"
+    },
+    {
+      "path": "condor/agents/code_trust.py",
+      "sha256": "39a0828652bf422aee7a7c5db9b90707d839eeec813a3e378d308cb139a7b830"
+    },
+    {
+      "path": "condor/runtime/code_guard.py",
+      "sha256": "6480b0b45e5425ce8605648aadcac33296be95031754eff67745576e9643512c"
+    },
+    {
+      "path": "condor/paths.py",
+      "sha256": "29a30b0f6412945ebf813d7d98a3c73060bf3c005ab7f8bedd319f53a7dbaab5"
+    },
+    {
+      "path": "routines/base.py",
+      "sha256": "6c76a0d1a665505faeb15800b99c31f96cea8b8e2e705472a2e68eba56ae17d0"
+    },
+    {
+      "path": "condor/acp/pydantic_ai_client.py",
+      "sha256": "55a94533e38addb5473606616a068358803948b2af7e1d8a8360f4765787e0ae"
+    },
+    {
+      "path": "condor/runtime/toolsets.py",
+      "sha256": "46dcfae3a297cc14337920acbc7dbbf972cb8532c79b95d80f69413a179a64a3"
+    },
+    {
+      "path": "condor/agents/risk.py",
+      "sha256": "1902f19c7e0b6dbd676ca7bc624109c31569c088b5c1e0cf1423306c72599a18"
+    },
+    {
+      "path": "condor/agents/engine.py",
+      "sha256": "4b2583d59ffca5d18fc2c827675152853ba4816900b70f395780c3e04b28bcee"
+    },
+    {
+      "path": "condor/agents/providers/positions.py",
+      "sha256": "ca8c194b36c0f9deddc22e4093c1c85925b6b20cfed732410e97ea86341bd6f6"
+    },
+    {
+      "path": "condor/agents/providers/executors.py",
+      "sha256": "95f12b63f823567304295922f53ac2c1d2f117b7ca95817e0587fe36bf430125"
+    },
+    {
+      "path": "mcp_servers/hummingbot_api/server.py",
+      "sha256": "2944db7e94387a89434210126f1efe996139581783a367b859fe708e118d8f9d"
+    },
+    {
+      "path": "mcp_servers/hummingbot_api/tools/gateway_swap.py",
+      "sha256": "75982593ff7b69541c529eb6e1389c84a672b92444ab273a95acdf5647bfc527"
+    },
+    {
+      "path": "mcp_servers/hummingbot_api/schemas.py",
+      "sha256": "f81b94bdabd32260181dfaed403e006521c419ccc78fe0ea872d37b3226663e5"
+    }
+  ],
+  "runtimeQualification": "Deterministic RoutineStore and JournalManager component; see generated condor-run.json for actual result",
+  "modelInvocationQualified": false,
+  "nativeGatewayExecutionQualified": false,
+  "documentation": {
+    "repository": "https://github.com/hummingbot/condor-docs",
+    "revision": "34ba45f8c04b26a84a2d8b725aac83b01f3c9aa5",
+    "tree": "99ff480e3d55701b536b8e55b93f77d85811f686",
+    "files": {
+      "LICENSE": "25b2b8ffd5ed7a8d2b201f215a9ca64d14db709271070d7fb5efa30894655a35",
+      "trading-agents/architecture.mdx": "2b5f2e4a5f5c8c1184ac01484af08b7a757c3799a8f122f0ade66d5958250418",
+      "trading-agents/overview.mdx": "6981feda6284eed62c975a97e3c215b2b2137e0c3489c1c93dbc58f4b33ec03d",
+      "trading-agents/inventory.mdx": "6289333fae7c419b4d4d284676d9f123aa0d01f9e377d73013ecbd7b5cf73e68",
+      "trading-agents/mcp-tools.mdx": "d34889119a2943afa51ebd97fbd3cc5951ea52b266c2d3a4fdb2573ddb476f1b"
+    }
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "schemaVersion": "aftercheck.installed-clients-development-failures.v1",
+  "scope": "LOCAL_DEVELOPMENT_FAILURES_NOT_CANDIDATE_ACCEPTANCE",
+  "attempts": [
+    {
+      "attempt": 1,
+      "file": "developer-installed-native-01.json",
+      "bytes": 7049,
+      "sha256": "3daed8017a8a3ef001a84f96426b28cb72b33c9f1c84776abc450b71af443b78",
+      "status": "FAILED",
+      "sourceRevision": "7332e9b21cbcf1db0cf9719f44d77e02026acad4",
+      "workingTreeDirty": true,
+      "sourceFiles": [
+        {
+          "path": "scripts/open-agents/installed-clients.mjs",
+          "bytes": 25498,
+          "sha256": "23bf28bae454363a9dfdcddb7e4055c55f777a8e8c259d7ed71a03abadef0dac"
+        },
+        {
+          "path": "scripts/open-agents/harness.mjs",
+          "bytes": 20394,
+          "sha256": "8c5542ade00444d09f4a589c9981cba274214bd321b84f1b88e750055b399b02"
+        },
+        {
+          "path": "scripts/open-agents/process-boundary.mjs",
+          "bytes": 1555,
+          "sha256": "1d1ea14a5feed6bc7d17b68715808ff923163046878965b7159f756166dcfcb5"
+        },
+        {
+          "path": "sdks/typescript/LICENSE",
+          "bytes": 1080,
+          "sha256": "717694d4dbef3fdbec8bfd4573326a38e7b1ee87fbf48e3d054b462706cd8e6d"
+        },
+        {
+          "path": "sdks/typescript/README.md",
+          "bytes": 3308,
+          "sha256": "d6b82df267237791328da5e6e0ad5e3c5c474ed05ae0d3c7ca4cbeff20e540fc"
+        },
+        {
+          "path": "sdks/typescript/index.d.mts",
+          "bytes": 4819,
+          "sha256": "b795ab3d20349800f5ea23c2d90144e8e48b5a5ee43ca8ceb700f5459d5ad451"
+        },
+        {
+          "path": "sdks/typescript/index.mjs",
+          "bytes": 6211,
+          "sha256": "71a8a8e1bcd707ec41bf088a9997b4b48453c9f01b50ddcf497949f86c760dc2"
+        },
+        {
+          "path": "sdks/typescript/package.json",
+          "bytes": 369,
+          "sha256": "f1543070ff61ef5b64434b429725c1a15426bac049c1a9094da0e4270ed29c0b"
+        },
+        {
+          "path": "sdks/python/pyproject.toml",
+          "bytes": 399,
+          "sha256": "5fba9521fa53698a32fa85c9f2ec119727863e8b057c2c8c6e2fe5c265bce451"
+        },
+        {
+          "path": "sdks/python/LICENSE",
+          "bytes": 1080,
+          "sha256": "717694d4dbef3fdbec8bfd4573326a38e7b1ee87fbf48e3d054b462706cd8e6d"
+        },
+        {
+          "path": "sdks/python/src/aftercheck_client/__init__.py",
+          "bytes": 214,
+          "sha256": "29895d9f5035d854da58258dcb16a0a72ff917cef2e82b026acdda4d767ab736"
+        },
+        {
+          "path": "sdks/python/src/aftercheck_client/client.py",
+          "bytes": 14909,
+          "sha256": "a202686553602006833725d1fdc61094e5aa964153eb15f8848a80d49a3d5f78"
+        },
+        {
+          "path": "sdks/python/src/aftercheck_client/py.typed",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "src/agent-tools/contract.mjs",
+          "bytes": 2880,
+          "sha256": "8c2aeceddd9f226a6d11a337c238de21b27c6d2a326242ac69202bf7ed531f6f"
+        },
+        {
+          "path": "src/agent-tools/response.mjs",
+          "bytes": 3789,
+          "sha256": "225daf7899fb83b0de6bfbff4489cfc4647f13dfb1fdc4e8c1e24a2593b2914b"
+        },
+        {
+          "path": "src/agent-tools/schemas.json",
+          "bytes": 60462,
+          "sha256": "0e8765e4f4a0984a55e51dbe2376e850efc6f18fd130394e23a7d8bb8f13ecce"
+        },
+        {
+          "path": "src/json-codec.ts",
+          "bytes": 4331,
+          "sha256": "c385f8024f444fe9af1a32463fe886c809d5aad63dc8c170b69608dc0f322638"
+        },
+        {
+          "path": "src/agent-tools/runtime.mjs",
+          "bytes": 15746,
+          "sha256": "0d09f8a474c9dd1f2be7c4063dda4d808abd62024b9ce86e5d5364dfaba91839"
+        },
+        {
+          "path": "src/gateway-preparation.ts",
+          "bytes": 8779,
+          "sha256": "0120570bc31ff184d5e20c1cdcb1251ba85e01ea04787d7a7f3dee770566aa39"
+        },
+        {
+          "path": "scripts/outcome-local-evm/gateway-import.mjs",
+          "bytes": 8768,
+          "sha256": "35ca90553c5264bf6e983ce7d1d5438f95e9a465272ead1567b79f9aa073ef84"
+        },
+        {
+          "path": "integrations/gateway/capture.mjs",
+          "bytes": 9974,
+          "sha256": "304b6f1f191830c92825e935cc51de332855ae7cec1a34a0d9116a5a92aa44c5"
+        },
+        {
+          "path": "integrations/gateway/runtime.mjs",
+          "bytes": 4412,
+          "sha256": "9802503bcc2ebd24d8ae9eb5f418ff893b40cc92143af515a9f86e8670be43c0"
+        },
+        {
+          "path": "integrations/gateway/source.json",
+          "bytes": 1536,
+          "sha256": "eaa15c00dda4525252fff111485391e5926c72ddd9530ea6826ca84db73fad8f"
+        },
+        {
+          "path": "integrations/gateway/package.json",
+          "bytes": 1032,
+          "sha256": "6051ada7724be00a4ed2b79a4452605268d2ab7d01da85818549095ed9c72669"
+        },
+        {
+          "path": "integrations/gateway/package-lock.json",
+          "bytes": 149119,
+          "sha256": "5a85a5d75270e2cde1c4d32aac94c85a564c0193a2812e8bec54c1451bdf52ef"
+        },
+        {
+          "path": "integrations/gateway/upstream/universal-router.ts",
+          "bytes": 16309,
+          "sha256": "5cf9698c8cf89c537c035b8c5364cdc4f00780aa1e1cdc2f077053f9890a513e"
+        },
+        {
+          "path": "integrations/gateway/upstream/quote-cache.ts",
+          "bytes": 1877,
+          "sha256": "32a510de4593ce126a9fe845699d694044a7e628ab4ca1a4106321cd4b49626c"
+        },
+        {
+          "path": "integrations/gateway/upstream/uniswap.contracts.ts",
+          "bytes": 37138,
+          "sha256": "d641196f7a41dbc0e0ce9ab7abf92be718ed71587a5ac034fae5f3e4ccf21221"
+        }
+      ],
+      "runners": {
+        "typescriptSha256": "d513e1bfcf0c827f6017d1a142b72b9e5048d9c4dd6d33d633ccf82f93d7ed3f",
+        "pythonSha256": "fe23f224a31711520e50d94254af60e4bf8a0b7e32b9759132944c67a8b8bed0"
+      },
+      "failure": {
+        "phase": "PROBE_INSTALLED_PYTHON",
+        "code": "OPEN_AGENTS_PROCESS_FAILED"
+      },
+      "startedAt": "2026-12-06T10:04:30.108Z",
+      "completedAt": "2026-12-06T10:04:30.925Z",
+      "nativeCaptureCountRetained": 0,
+      "nativeResponseStatusesRetained": [],
+      "explanation": "Python SDK distribution absent from the chosen isolated virtual environment; failed at setup probe before native imports."
+    },
+    {
+      "attempt": 2,
+      "file": "developer-installed-native-02.json",
+      "bytes": 9731,
+      "sha256": "158ee3cc10c7971cb8fb284a8c53e2f11e5edea58cac230867909b03c4ab44ce",
+      "status": "FAILED",
+      "sourceRevision": "7332e9b21cbcf1db0cf9719f44d77e02026acad4",
+      "workingTreeDirty": true,
+      "sourceFiles": [
+        {
+          "path": "scripts/open-agents/installed-clients.mjs",
+          "bytes": 25880,
+          "sha256": "cd1bd689075e03228309f1efc5e267f6c8c6ecca05c2d6522ea20aa8822b64ea"
+        },
+        {
+          "path": "scripts/open-agents/harness.mjs",
+          "bytes": 20394,
+          "sha256": "8c5542ade00444d09f4a589c9981cba274214bd321b84f1b88e750055b399b02"
+        },
+        {
+          "path": "scripts/open-agents/process-boundary.mjs",
+          "bytes": 1555,
+          "sha256": "1d1ea14a5feed6bc7d17b68715808ff923163046878965b7159f756166dcfcb5"
+        },
+        {
+          "path": "sdks/typescript/LICENSE",
+          "bytes": 1080,
+          "sha256": "717694d4dbef3fdbec8bfd4573326a38e7b1ee87fbf48e3d054b462706cd8e6d"
+        },
+        {
+          "path": "sdks/typescript/README.md",
+          "bytes": 4108,
+          "sha256": "70359d6cad6879f9e7b30af96e847fdf0e730a1e41c49986f5bd093c5f856a32"
+        },
+        {
+          "path": "sdks/typescript/index.d.mts",
+          "bytes": 4819,
+          "sha256": "b795ab3d20349800f5ea23c2d90144e8e48b5a5ee43ca8ceb700f5459d5ad451"
+        },
+        {
+          "path": "sdks/typescript/index.mjs",
+          "bytes": 6211,
+          "sha256": "71a8a8e1bcd707ec41bf088a9997b4b48453c9f01b50ddcf497949f86c760dc2"
+        },
+        {
+          "path": "sdks/typescript/package.json",
+          "bytes": 369,
+          "sha256": "f1543070ff61ef5b64434b429725c1a15426bac049c1a9094da0e4270ed29c0b"
+        },
+        {
+          "path": "sdks/python/pyproject.toml",
+          "bytes": 399,
+          "sha256": "5fba9521fa53698a32fa85c9f2ec119727863e8b057c2c8c6e2fe5c265bce451"
+        },
+        {
+          "path": "sdks/python/LICENSE",
+          "bytes": 1080,
+          "sha256": "717694d4dbef3fdbec8bfd4573326a38e7b1ee87fbf48e3d054b462706cd8e6d"
+        },
+        {
+          "path": "sdks/python/src/aftercheck_client/__init__.py",
+          "bytes": 214,
+          "sha256": "29895d9f5035d854da58258dcb16a0a72ff917cef2e82b026acdda4d767ab736"
+        },
+        {
+          "path": "sdks/python/src/aftercheck_client/client.py",
+          "bytes": 14909,
+          "sha256": "a202686553602006833725d1fdc61094e5aa964153eb15f8848a80d49a3d5f78"
+        },
+        {
+          "path": "sdks/python/src/aftercheck_client/py.typed",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "src/agent-tools/contract.mjs",
+          "bytes": 2880,
+          "sha256": "8c2aeceddd9f226a6d11a337c238de21b27c6d2a326242ac69202bf7ed531f6f"
+        },
+        {
+          "path": "src/agent-tools/response.mjs",
+          "bytes": 3789,
+          "sha256": "225daf7899fb83b0de6bfbff4489cfc4647f13dfb1fdc4e8c1e24a2593b2914b"
+        },
+        {
+          "path": "src/agent-tools/schemas.json",
+          "bytes": 60462,
+          "sha256": "0e8765e4f4a0984a55e51dbe2376e850efc6f18fd130394e23a7d8bb8f13ecce"
+        },
+        {
+          "path": "src/json-codec.ts",
+          "bytes": 4331,
+          "sha256": "c385f8024f444fe9af1a32463fe886c809d5aad63dc8c170b69608dc0f322638"
+        },
+        {
+          "path": "src/agent-tools/runtime.mjs",
+          "bytes": 15746,
+          "sha256": "0d09f8a474c9dd1f2be7c4063dda4d808abd62024b9ce86e5d5364dfaba91839"
+        },
+        {
+          "path": "src/gateway-preparation.ts",
+          "bytes": 8779,
+          "sha256": "0120570bc31ff184d5e20c1cdcb1251ba85e01ea04787d7a7f3dee770566aa39"
+        },
+        {
+          "path": "scripts/outcome-local-evm/gateway-import.mjs",
+          "bytes": 8768,
+          "sha256": "35ca90553c5264bf6e983ce7d1d5438f95e9a465272ead1567b79f9aa073ef84"
+        },
+        {
+          "path": "integrations/gateway/capture.mjs",
+          "bytes": 9974,
+          "sha256": "304b6f1f191830c92825e935cc51de332855ae7cec1a34a0d9116a5a92aa44c5"
+        },
+        {
+          "path": "integrations/gateway/runtime.mjs",
+          "bytes": 4412,
+          "sha256": "9802503bcc2ebd24d8ae9eb5f418ff893b40cc92143af515a9f86e8670be43c0"
+        },
+        {
+          "path": "integrations/gateway/source.json",
+          "bytes": 1536,
+          "sha256": "eaa15c00dda4525252fff111485391e5926c72ddd9530ea6826ca84db73fad8f"
+        },
+        {
+          "path": "integrations/gateway/package.json",
+          "bytes": 1032,
+          "sha256": "6051ada7724be00a4ed2b79a4452605268d2ab7d01da85818549095ed9c72669"
+        },
+        {
+          "path": "integrations/gateway/package-lock.json",
+          "bytes": 149119,
+          "sha256": "5a85a5d75270e2cde1c4d32aac94c85a564c0193a2812e8bec54c1451bdf52ef"
+        },
+        {
+          "path": "integrations/gateway/upstream/universal-router.ts",
+          "bytes": 16309,
+          "sha256": "5cf9698c8cf89c537c035b8c5364cdc4f00780aa1e1cdc2f077053f9890a513e"
+        },
+        {
+          "path": "integrations/gateway/upstream/quote-cache.ts",
+          "bytes": 1877,
+          "sha256": "32a510de4593ce126a9fe845699d694044a7e628ab4ca1a4106321cd4b49626c"
+        },
+        {
+          "path": "integrations/gateway/upstream/uniswap.contracts.ts",
+          "bytes": 37138,
+          "sha256": "d641196f7a41dbc0e0ce9ab7abf92be718ed71587a5ac034fae5f3e4ccf21221"
+        }
+      ],
+      "runners": {
+        "typescriptSha256": "9a2700edb3af71588f25da13dd8a0e5ed1716312035573f96d78ac8160d2fc0e",
+        "pythonSha256": "b3df5086d85be459ee1fe48438a4f08d131e7426348b2379af768d31006d6236"
+      },
+      "failure": {
+        "phase": "NATIVE_FORWARD_INSTALLED_TYPESCRIPT",
+        "code": "INSTALLED_CLIENTS_QUALIFICATION_FAILED"
+      },
+      "startedAt": "2026-12-06T10:10:12.284Z",
+      "completedAt": "2026-12-06T10:10:22.196Z",
+      "nativeCaptureCountRetained": 0,
+      "nativeResponseStatusesRetained": [],
+      "explanation": "Failure occurred in native TypeScript forwarding verification. This attempt did not retain the partial native transcript. The subsequent instrumented attempt03 identified the ordinary-object versus null-prototype strict JSON comparison issue; attempt02 alone does not establish a retained financial outcome."
+    },
+    {
+      "attempt": 3,
+      "file": "developer-installed-native-03.json",
+      "bytes": 113194,
+      "sha256": "909726ffdd8338f7eb35d2da3145c0e5f4549cf2c7792a624ed3809cc318f6cc",
+      "status": "FAILED",
+      "sourceRevision": "7332e9b21cbcf1db0cf9719f44d77e02026acad4",
+      "workingTreeDirty": true,
+      "sourceFiles": [
+        {
+          "path": "scripts/open-agents/installed-clients.mjs",
+          "bytes": 26632,
+          "sha256": "43b576aca071dcc7704ea7346a267d2b27a252afcc3bf5bcd869fba01d874157"
+        },
+        {
+          "path": "scripts/open-agents/harness.mjs",
+          "bytes": 20394,
+          "sha256": "8c5542ade00444d09f4a589c9981cba274214bd321b84f1b88e750055b399b02"
+        },
+        {
+          "path": "scripts/open-agents/process-boundary.mjs",
+          "bytes": 1555,
+          "sha256": "1d1ea14a5feed6bc7d17b68715808ff923163046878965b7159f756166dcfcb5"
+        },
+        {
+          "path": "sdks/typescript/LICENSE",
+          "bytes": 1080,
+          "sha256": "717694d4dbef3fdbec8bfd4573326a38e7b1ee87fbf48e3d054b462706cd8e6d"
+        },
+        {
+          "path": "sdks/typescript/README.md",
+          "bytes": 4108,
+          "sha256": "70359d6cad6879f9e7b30af96e847fdf0e730a1e41c49986f5bd093c5f856a32"
+        },
+        {
+          "path": "sdks/typescript/index.d.mts",
+          "bytes": 4819,
+          "sha256": "b795ab3d20349800f5ea23c2d90144e8e48b5a5ee43ca8ceb700f5459d5ad451"
+        },
+        {
+          "path": "sdks/typescript/index.mjs",
+          "bytes": 6211,
+          "sha256": "71a8a8e1bcd707ec41bf088a9997b4b48453c9f01b50ddcf497949f86c760dc2"
+        },
+        {
+          "path": "sdks/typescript/package.json",
+          "bytes": 369,
+          "sha256": "f1543070ff61ef5b64434b429725c1a15426bac049c1a9094da0e4270ed29c0b"
+        },
+        {
+          "path": "sdks/python/pyproject.toml",
+          "bytes": 399,
+          "sha256": "5fba9521fa53698a32fa85c9f2ec119727863e8b057c2c8c6e2fe5c265bce451"
+        },
+        {
+          "path": "sdks/python/LICENSE",
+          "bytes": 1080,
+          "sha256": "717694d4dbef3fdbec8bfd4573326a38e7b1ee87fbf48e3d054b462706cd8e6d"
+        },
+        {
+          "path": "sdks/python/src/aftercheck_client/__init__.py",
+          "bytes": 214,
+          "sha256": "29895d9f5035d854da58258dcb16a0a72ff917cef2e82b026acdda4d767ab736"
+        },
+        {
+          "path": "sdks/python/src/aftercheck_client/client.py",
+          "bytes": 14909,
+          "sha256": "a202686553602006833725d1fdc61094e5aa964153eb15f8848a80d49a3d5f78"
+        },
+        {
+          "path": "sdks/python/src/aftercheck_client/py.typed",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "src/agent-tools/contract.mjs",
+          "bytes": 2880,
+          "sha256": "8c2aeceddd9f226a6d11a337c238de21b27c6d2a326242ac69202bf7ed531f6f"
+        },
+        {
+          "path": "src/agent-tools/response.mjs",
+          "bytes": 3789,
+          "sha256": "225daf7899fb83b0de6bfbff4489cfc4647f13dfb1fdc4e8c1e24a2593b2914b"
+        },
+        {
+          "path": "src/agent-tools/schemas.json",
+          "bytes": 60462,
+          "sha256": "0e8765e4f4a0984a55e51dbe2376e850efc6f18fd130394e23a7d8bb8f13ecce"
+        },
+        {
+          "path": "src/json-codec.ts",
+          "bytes": 4331,
+          "sha256": "c385f8024f444fe9af1a32463fe886c809d5aad63dc8c170b69608dc0f322638"
+        },
+        {
+          "path": "src/agent-tools/runtime.mjs",
+          "bytes": 15746,
+          "sha256": "0d09f8a474c9dd1f2be7c4063dda4d808abd62024b9ce86e5d5364dfaba91839"
+        },
+        {
+          "path": "src/gateway-preparation.ts",
+          "bytes": 8779,
+          "sha256": "0120570bc31ff184d5e20c1cdcb1251ba85e01ea04787d7a7f3dee770566aa39"
+        },
+        {
+          "path": "scripts/outcome-local-evm/gateway-import.mjs",
+          "bytes": 8768,
+          "sha256": "35ca90553c5264bf6e983ce7d1d5438f95e9a465272ead1567b79f9aa073ef84"
+        },
+        {
+          "path": "integrations/gateway/capture.mjs",
+          "bytes": 9974,
+          "sha256": "304b6f1f191830c92825e935cc51de332855ae7cec1a34a0d9116a5a92aa44c5"
+        },
+        {
+          "path": "integrations/gateway/runtime.mjs",
+          "bytes": 4412,
+          "sha256": "9802503bcc2ebd24d8ae9eb5f418ff893b40cc92143af515a9f86e8670be43c0"
+        },
+        {
+          "path": "integrations/gateway/source.json",
+          "bytes": 1536,
+          "sha256": "eaa15c00dda4525252fff111485391e5926c72ddd9530ea6826ca84db73fad8f"
+        },
+        {
+          "path": "integrations/gateway/package.json",
+          "bytes": 1032,
+          "sha256": "6051ada7724be00a4ed2b79a4452605268d2ab7d01da85818549095ed9c72669"
+        },
+        {
+          "path": "integrations/gateway/package-lock.json",
+          "bytes": 149119,
+          "sha256": "5a85a5d75270e2cde1c4d32aac94c85a564c0193a2812e8bec54c1451bdf52ef"
+        },
+        {
+          "path": "integrations/gateway/upstream/universal-router.ts",
+          "bytes": 16309,
+          "sha256": "5cf9698c8cf89c537c035b8c5364cdc4f00780aa1e1cdc2f077053f9890a513e"
+        },
+        {
+          "path": "integrations/gateway/upstream/quote-cache.ts",
+          "bytes": 1877,
+          "sha256": "32a510de4593ce126a9fe845699d694044a7e628ab4ca1a4106321cd4b49626c"
+        },
+        {
+          "path": "integrations/gateway/upstream/uniswap.contracts.ts",
+          "bytes": 37138,
+          "sha256": "d641196f7a41dbc0e0ce9ab7abf92be718ed71587a5ac034fae5f3e4ccf21221"
+        }
+      ],
+      "runners": {
+        "typescriptSha256": "9a2700edb3af71588f25da13dd8a0e5ed1716312035573f96d78ac8160d2fc0e",
+        "pythonSha256": "b3df5086d85be459ee1fe48438a4f08d131e7426348b2379af768d31006d6236"
+      },
+      "failure": {
+        "phase": "NATIVE_FORWARD_INSTALLED_TYPESCRIPT",
+        "code": "INSTALLED_CLIENTS_QUALIFICATION_FAILED"
+      },
+      "startedAt": "2026-12-06T10:11:06.215Z",
+      "completedAt": "2026-12-06T10:11:16.185Z",
+      "nativeCaptureCountRetained": 1,
+      "nativeResponseStatusesRetained": [
+        "CURRENT"
+      ],
+      "explanation": "Native TypeScript proposal CURRENT with ALLOW_ADVISORY; no new reservation. The same test-harness object-prototype comparison failed. Complete first capture and proposal retained in this report."
+    }
+  ],
+  "resolution": "Installed the reviewed local Python SDK and changed complete transaction/envelope comparison to canonical JSON equality, preserving byte values. Fresh attempt04 passed; earlier files are unchanged."
+}

@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "aftercheck.open-agents-originals-manifest.v1",
+  "source": {
+    "sha": "1e229a12a95ab87c0242901be6a6666f2aa85ac7",
+    "tree": "1b82b21ba4704679251f6db7259c3cbafe21fa97",
+    "dirty": false
+  },
+  "archive": {
+    "file": "local-originals.tar.xz",
+    "sha256": "c04f4fbc0601abb7259153be94719a9d7f0e93d482479a89bd0ec7d83da54b48",
+    "bytes": 169396,
+    "members": 44,
+    "metadata": "Archive ownership and timestamps normalized; original member bytes retained unchanged. SHA256SUMS is added only when explicitly listed."
+  },
+  "files": [
+    {
+      "file": "native-clean-originals/acceptance.json",
+      "bytes": 343553,
+      "sha256": "a67d665af42a07d27c19b60e81b796d4409bad998f096c19a0ad998dbdb5e87a"
+    },
+    {
+      "file": "native-clean-originals/adoption.json",
+      "bytes": 16990,
+      "sha256": "acf6376ecb1c44cbfae4a136b0134f7247bdddce2ccc4c216448fdfb6c9c2774"
+    },
+    {
+      "file": "native-clean-originals/capital-package.json",
+      "bytes": 2004653,
+      "sha256": "fe4c7fb4e5ced68943f06c7785f6b93bed968cd6798bbfebafe30d1c5b71bfc9"
+    },
+    {
+      "file": "native-clean-originals/condor-held-journal.md",
+      "bytes": 550,
+      "sha256": "2134626ba1dd311c3a0a2accb98b03f30439d90cc2246ef45a72963a075ff0aa"
+    },
+    {
+      "file": "native-clean-originals/condor-held-run.json",
+      "bytes": 300959,
+      "sha256": "a4f3a87ab24e3f6b4ef3b6b1aa168c3dd9dfcb42f5bbed4bb8e95d40229cf93d"
+    },
+    {
+      "file": "native-clean-originals/condor-journal.md",
+      "bytes": 566,
+      "sha256": "14cd74be67e38bfdc8d9fee6e5b78895dfb0614d68701b103dfb48d17404a95a"
+    },
+    {
+      "file": "native-clean-originals/condor-observed-journal.md",
+      "bytes": 925,
+      "sha256": "db0d548e2a8fece246f46e8bb94465d4996416aed6e7afe68f0f80181f49d1ab"
+    },
+    {
+      "file": "native-clean-originals/condor-observed-run.json",
+      "bytes": 512794,
+      "sha256": "49dc4b565deede137106c7b4870b04d1972f5d61605e7fa48662069fc1baaf28"
+    },
+    {
+      "file": "native-clean-originals/condor-run.json",
+      "bytes": 449518,
+      "sha256": "381f6ed7683da4aea0b650ae622e7065bea16c21de909c967e77b34fe5f22db3"
+    },
+    {
+      "file": "native-clean-originals/condor-settled-journal.md",
+      "bytes": 1294,
+      "sha256": "491b5e8275daa39fa0c6d062bc91c51e8d21c62fed57cbbe500b2e4eabedf6c9"
+    },
+    {
+      "file": "native-clean-originals/condor-settled-run.json",
+      "bytes": 513832,
+      "sha256": "d4bbf8e62931f3780e9558700d0da7924db38280ec823bfe89244953c02275de"
+    },
+    {
+      "file": "native-clean-originals/conformance-capital-package.json",
+      "bytes": 2168800,
+      "sha256": "190ef0c724f5bdc8eb82c89ed7cce758f9bdfe6d7b00fc4810ad9d80e5ab5776"
+    },
+    {
+      "file": "native-clean-originals/conformance.json",
+      "bytes": 304331,
+      "sha256": "a35260cd44ca4f0aa9efffd17e1b209bcd345f91f1bcca7f68b6c6a815810e2b"
+    },
+    {
+      "file": "native-clean-originals/contention.json",
+      "bytes": 8665,
+      "sha256": "ca3b5f9db10d109ff1aeaf551f2e3e8ed09126ff8b23d2b1ef42f7d9b75bbc13"
+    },
+    {
+      "file": "native-clean-originals/execution.json",
+      "bytes": 1787,
+      "sha256": "e731e9c6b7bf07d70f228156981673b1fa6a67f7fa528a4c78390ddacb787693"
+    },
+    {
+      "file": "native-clean-originals/first-read.json",
+      "bytes": 33022,
+      "sha256": "805b7509afa33b545093bab4c44543cd0d01374bc384ae31fa963abd015bfc74"
+    },
+    {
+      "file": "native-clean-originals/gap-outcome-package.json",
+      "bytes": 194190,
+      "sha256": "fe7fb7ddf2fc9c797a7c586d6bb95d0aa11195f99b16024bd5b1d8d796732596"
+    },
+    {
+      "file": "native-clean-originals/gateway-cached-adoption.json",
+      "bytes": 10950,
+      "sha256": "31364f03bd48300874f284d3232cc006a14b481a441dc7d2d93de16fad2704de"
+    },
+    {
+      "file": "native-clean-originals/gateway-cached-capital-package.json",
+      "bytes": 1226406,
+      "sha256": "5fa8fbb95293c1ae89d4893bd8dcfecde7e017276546241d970c50640888d7cd"
+    },
+    {
+      "file": "native-clean-originals/gateway-cached-execution.json",
+      "bytes": 32960,
+      "sha256": "7c2555ff6c740742045677d43413bc32b9fc2fc0e2267a5cd03d9919fa80f367"
+    },
+    {
+      "file": "native-clean-originals/gateway-cached-import.json",
+      "bytes": 130108,
+      "sha256": "046a69cdd4e02566f375f5d3a062e8dd289aea14ebf5f164cb5aef92a7400171"
+    },
+    {
+      "file": "native-clean-originals/gateway-cached-outcome-package.json",
+      "bytes": 376384,
+      "sha256": "32e4a2c6df91045cc57c97a82d46b8ad7476b56179bd4437d73dea5c8a97b981"
+    },
+    {
+      "file": "native-clean-originals/gateway-cached-source.json",
+      "bytes": 1519,
+      "sha256": "5adca71076dbefeb6d2839ca59663e3ba85c75156a0a0c1c7bc5e1bcbb0c9415"
+    },
+    {
+      "file": "native-clean-originals/gateway-cached-tide.json",
+      "bytes": 129436,
+      "sha256": "1412dd0d4c98e35ebeddb933c1f3b1307a71ba653ba66167002eb1934f12bf06"
+    },
+    {
+      "file": "native-clean-originals/gateway-executor-boundaries.json",
+      "bytes": 41527,
+      "sha256": "b71e36f055e5207307c7e06c86f5ffd45a65fe4f87a01c3fe2ccfb666efee66e"
+    },
+    {
+      "file": "native-clean-originals/gateway-executor-boundary-capital-package.json",
+      "bytes": 1028578,
+      "sha256": "e71e4cc068e4f56cc1c81e948543272027a69f104491052b5636f30e997661bf"
+    },
+    {
+      "file": "native-clean-originals/gateway-executor-boundary-outcome-package.json",
+      "bytes": 376467,
+      "sha256": "f51db7205d32aaa4d44b52dd13fe1d7782a1ccba71a0a2137bc40b0b35bc4293"
+    },
+    {
+      "file": "native-clean-originals/gateway-fresh-capture.json",
+      "bytes": 20859,
+      "sha256": "9d291264bc3acdd9dc3c3886c64ee686ee23d14374b61554c79a41edb346850e"
+    },
+    {
+      "file": "native-clean-originals/gateway-gap-capture.json",
+      "bytes": 20859,
+      "sha256": "97126003ea30557e7cf473f471ad45d3918fb062023238c405b332688e793c3d"
+    },
+    {
+      "file": "native-clean-originals/hummingbot-gateway.json",
+      "bytes": 2121951,
+      "sha256": "653d63ad1a48ea85f9d875835ced88b9e0addb1b9a718bf5c524d39dd93a9704"
+    },
+    {
+      "file": "native-clean-originals/hummingbot-native-dependencies.json",
+      "bytes": 154641,
+      "sha256": "7f4e192b864c223c4f5780e593916972e26a254aa3314db62e9c95eb9d09164d"
+    },
+    {
+      "file": "native-clean-originals/installed-clients.json",
+      "bytes": 1499268,
+      "sha256": "3b6bc6a9f15fc584608bdcf08cec897b0f9819da6e2beb6c9d6f7a06169925f4"
+    },
+    {
+      "file": "native-clean-originals/kernel-replay.json",
+      "bytes": 3852,
+      "sha256": "4f5644a8c1ffb6a71aa71bee2563fb682b8aaf51a40620e6151244523ecbf51c"
+    },
+    {
+      "file": "native-clean-originals/native-boundaries.json",
+      "bytes": 25471,
+      "sha256": "80de325628e921af102f14d15322828c066b5a6c904027b2d0586786cb611860"
+    },
+    {
+      "file": "native-clean-originals/native-transport-parity.json",
+      "bytes": 2174562,
+      "sha256": "2cafc0bcbe7db31143f32b7ca40b3e8083f693c977371758d2eb7fb50097e8ff"
+    },
+    {
+      "file": "native-clean-originals/native-uncertainty.json",
+      "bytes": 533486,
+      "sha256": "0f79f7e82b5fc7758e2420d4cd3f30034104dd5a6d4ac7ffc451ee573ca3b15d"
+    },
+    {
+      "file": "native-clean-originals/outcome-package.json",
+      "bytes": 376469,
+      "sha256": "aefabc0925bdc4823e2ebfcde3ed50a6ecc9622b1729469a350277915af41626"
+    },
+    {
+      "file": "native-clean-originals/publication-review.json",
+      "bytes": 7421,
+      "sha256": "8e421b5412876e6e61ed9db4fb9ab02db3be80b500371ae6e4a8f0c60237088c"
+    },
+    {
+      "file": "native-clean-originals/race-capital-package.json",
+      "bytes": 654352,
+      "sha256": "74dc06f6e929ecd02885baf0cccfccfbcde351e0ac7f56becb56b87cdebde08f"
+    },
+    {
+      "file": "native-clean-originals/race-gateway-capture.json",
+      "bytes": 20859,
+      "sha256": "a45763e98e33c25a855b844c930c7645ccad6695f6339a198ebb4d5ac2529d64"
+    },
+    {
+      "file": "native-clean-originals/race-participants.json",
+      "bytes": 619501,
+      "sha256": "1c31749b98e9c219e99fed83aeb58550c5f3cb83d06fb66fe6f09c7fcf5f7cce"
+    },
+    {
+      "file": "native-clean-originals/tamper-qualification.json",
+      "bytes": 717,
+      "sha256": "74dcd75d4d07cc122c5cb36a0d1a87497d29884a7a0f295680603e92e91db5ac"
+    },
+    {
+      "file": "native-clean-originals/tide-transports.json",
+      "bytes": 129465,
+      "sha256": "78b3103478df341733a18c4021ae8ad57e39441a5ab7f645d40ff7c5ebed42ce"
+    },
+    {
+      "file": "native-clean-originals/SHA256SUMS",
+      "bytes": 3925,
+      "sha256": "e063e44d958d090fe22bbb8fdce2bacf8e2056bc755a437e2df9e169f27152ca"
+    }
+  ]
+}

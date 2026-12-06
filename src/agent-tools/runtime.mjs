@@ -11,6 +11,7 @@ import {operationFeedback} from '../outcome-feedback.ts';
 import {exportOutcomePackage} from '../outcome-package.ts';
 import {OUTCOME_PROFILE} from '../outcome-router.ts';
 import {canonicalJson} from '../json-codec.ts';
+import {GATEWAY_PREPARATION_SCHEMA, GATEWAY_PREPARATION_MODE, MAX_GATEWAY_PREPARATION_BYTES} from '../gateway-preparation.ts';
 import {privateDirectory, readPrivateJson, towerNow} from '../../scripts/control-tower/session.mjs';
 import {RESPONSE_SCHEMA, TOOLS, MAX_RESPONSE_BYTES, exactObject, isMutation, parseToolRequest, safeError} from './contract.mjs';
 
@@ -106,6 +107,10 @@ export async function invokeAgentTool(configFile, input) {
         acquisition: 'LOCAL_EVM_QUOTER', supportedEnvironment: b.configuration.environment,
         supportedProfile: OUTCOME_PROFILE,
         maximumRequestBytes: 8192, maximumReceipts: MAX_RECEIPTS, evidenceScope: 'ASSIGNED_OPERATION_ONLY',
+        extensions: {nativeGatewayPreparation: {supported: true, argument: 'preparation', value: GATEWAY_PREPARATION_MODE,
+          envelopeSchema: GATEWAY_PREPARATION_SCHEMA, maximumEnvelopeBytes: MAX_GATEWAY_PREPARATION_BYTES,
+          provenance: 'PRODUCER_CLAIM_INDEPENDENTLY_ASSESSED', scope: 'REGISTERED_LOCAL_SINGLE_V3_EXACT_INPUT',
+          broadcastProvidedByThisTool: false}},
         signing: false, approvals: false, broadcast: false, custody: false, executionAuthorized: false});
     } else if (request.tool === 'get_mandate') {
       const p = initial.policies.find(p => p.id === initial.lane.activePolicyId), {projected} = await projection(initial);
@@ -133,15 +138,33 @@ export async function invokeAgentTool(configFile, input) {
       } else if (initial.reservations.some(r => r.operationId === b.operationId && countsAgainstCapacity(r.state))) {
         response = envelope(initial, initialOp, 'REJECTED', {automaticRetryAllowed: false}, 'AGENT_OUTSTANDING_COMMITMENT');
       } else {
-        const {prepareCapitalOperation} = await import('../../scripts/outcome-local-evm/capital-read.mjs');
-        const prepared = await prepareCapitalOperation(b.configuration, initialOp.journal,
-          {protectionMode: a.preparation === 'DEFAULT' ? b.defaultPreparationMode : 'OWNER_FLOOR'});
-        const result = await store.execute(credential.token, {kind: 'UPDATE_OPERATION', journal: prepared.journal,
-          expectedLaneRevision: a.expectedLaneRevision, idempotencyKey: 'agent:' + a.idempotencyKey});
-        const current = store.read(credential.token), {op, feedback, reservations} = await projection(current);
-        response = envelope(current, op, result.idempotentReplay ? 'HISTORICAL_ONLY' : 'CURRENT', {result, feedback, reservations,
-          independent: prepared.independent, localReadRequests: prepared.localReadRequests, ownerMinimumChanged: false,
-          preparationCommitted: result.decision === 'ACCEPTED', reservationCreated: false});
+        let prepared;
+        if (a.preparation === GATEWAY_PREPARATION_MODE) {
+          // All import checks and reads finish before the atomic store command.
+          // A preparation refusal here is definitive; a later commit/response
+          // failure still follows the common durable uncertainty path below.
+          try {
+            const {importGatewayPreparation} = await import('../../scripts/outcome-local-evm/gateway-import.mjs');
+            prepared = await importGatewayPreparation(b.configuration, initialOp.journal, a.externalPreparation);
+          } catch (error) {
+            const current = store.read(credential.token), op = ownOperation(current, b);
+            response = envelope(current, op, 'REJECTED', {preparationCommitted:false,reservationCreated:false,
+              automaticRetryAllowed:false,nextActions:['READ_CURRENT_STATUS','REQUEST_FRESH_NATIVE_PREPARATION']}, safeError(error));
+          }
+        } else {
+          const {prepareCapitalOperation} = await import('../../scripts/outcome-local-evm/capital-read.mjs');
+          prepared = await prepareCapitalOperation(b.configuration, initialOp.journal,
+            {protectionMode: a.preparation === 'DEFAULT' ? b.defaultPreparationMode : 'OWNER_FLOOR'});
+        }
+        if (prepared) {
+          const result = await store.execute(credential.token, {kind: 'UPDATE_OPERATION', journal: prepared.journal,
+            expectedLaneRevision: a.expectedLaneRevision, idempotencyKey: 'agent:' + a.idempotencyKey});
+          const current = store.read(credential.token), {op, feedback, reservations} = await projection(current);
+          response = envelope(current, op, result.idempotentReplay ? 'HISTORICAL_ONLY' : 'CURRENT', {result, feedback, reservations,
+            independent: prepared.independent, localReadRequests: prepared.localReadRequests, ownerMinimumChanged: false,
+            ...(prepared.externalPreparation ? {externalPreparation:prepared.externalPreparation} : {}),
+            preparationCommitted: result.decision === 'ACCEPTED', reservationCreated: false});
+        }
       }
     } else if (request.tool === 'assess_and_reserve') {
       const result = await store.execute(credential.token, {kind: 'ASSESS_AND_HOLD', operationId: b.operationId,

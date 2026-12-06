@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "aftercheck.native-runtime-development.v1",
+  "source": "1fe83f7e78c380e5a6057d7eeac1e9abeabd8578",
+  "records": [
+    {
+      "file": "compile.log",
+      "outcome": "FAILED",
+      "description": "Original native build selected unavailable clang++; no source changes.",
+      "sha256": "b8ea872ab37c4043aea9f74007b6facb7ea380c05138428a47a27e41920e94dc",
+      "bytes": 55283
+    },
+    {
+      "file": "compile-gcc.log",
+      "outcome": "PASSED",
+      "description": "Original native extension build with GCC/G++ and two build workers.",
+      "sha256": "6bd921e2b53c2a0e39e35c8cffb0627ebd517714231d481d6e474284f5c08113",
+      "bytes": 110060
+    },
+    {
+      "file": "dependencies.log",
+      "outcome": "PASSED",
+      "description": "Installed all declared runtime requirements in an isolated Python environment.",
+      "sha256": "ac5c99130b57e44f89d9296b54a57a3f25726e636aa58b4e8057124bb7b3dd95",
+      "bytes": 4228
+    },
+    {
+      "file": "import.log",
+      "outcome": "FAILED",
+      "description": "Direct native import reached XRPL connector discovery; newest XRPL package removed an imported API.",
+      "sha256": "53152c4da7cb5b43d94604fe7263c9d6e4e3e0bf85b77daa6aba60712c0ca9ad",
+      "bytes": 2611
+    },
+    {
+      "file": "environment-pins.log",
+      "outcome": "PASSED",
+      "description": "Applied exact upstream environment pins xrpl-py4.1.0 and injective-py1.12.0.",
+      "sha256": "2c3d8b2db0a56195434edd882c6768c9722a180e6ece95446bcf4212f236a575",
+      "bytes": 654
+    },
+    {
+      "file": "import-environment-pins.log",
+      "outcome": "PASSED",
+      "description": "Direct import of unchanged DEXTrade with native compiled bases succeeded.",
+      "sha256": "9ff9ca410595948b8b1d5b1b38c2273771d243d3e0e9403e20e0d4627922aeb2",
+      "bytes": 413
+    }
+  ],
+  "gatewayFailures": [
+    {
+      "stage": "MODULE_IMPORT",
+      "outcome": "FAILED",
+      "reason": "Pinned SDK ESM export contains extensionless internal imports; use the upstream CommonJS entry via createRequire."
+    },
+    {
+      "stage": "DEPLOYMENT_PORT",
+      "outcome": "FAILED",
+      "reason": "SDK root index does not expose CHAIN_CONFIGS; pinned internal configuration module provides the declared local map."
+    },
+    {
+      "stage": "NATIVE_CACHED_EXECUTOR_MODULE_PARSE",
+      "outcome": "FAILED",
+      "reason": "An extra closing brace caused a SyntaxError before module execution. Corrected before any setup, capture or transaction."
+    }
+  ],
+  "financialSmoke": {
+    "outcome": "NATIVE_STRATEGY_COMMITTED",
+    "captures": 2,
+    "protectionGapDenied": true,
+    "ownerPolicyChanged": false,
+    "heldInputRaw": "400000000000000000000000",
+    "nativeBroadcast": false,
+    "orchestrationCleanup": "One-off smoke recorded success, then attempted nonexistent runtime.close; process exited1. No owned Anvil process remained. Final qualification uses setup.close."
+  },
+  "publication": "Original logs remain in controlled local evidence; public ledger contains reviewed descriptions and byte identities, not local paths.",
+  "nativeCachedQualification": {
+    "outcome": "VERIFIED_CONTROLLED",
+    "scope": "ADAPTED_UPSTREAM_NATIVE_CACHED_EXECUTE_QUOTE",
+    "transactionHash": "0x31a283f7eb214812dacc0b146a4faddb759ea5043ecea3eec2c24b42b5713ca2",
+    "workingTreeDirty": true,
+    "exactNativeBytesExecuted": true,
+    "actualInputDebitRaw": "400000000000000000000000",
+    "actualOutputCreditRaw": "398784096490231969549054",
+    "binding": "MATCH",
+    "verdict": "PASS",
+    "snapshotSettled": true,
+    "otherAgentHoldRaw": "200000000000000000000000",
+    "replays": "REPRODUCED"
+  },
+  "executorBoundaries": {
+    "outcome": "VERIFIED_CONTROLLED",
+    "rejectedCases": 12,
+    "actualBroadcasts": 1,
+    "transactionHash": "0x00db153351596267023f0c789911473091db240f19eeb717693777c6138423ff",
+    "workingTreeDirty": true,
+    "postSendFailure": "DELIBERATELY_INJECTED_COMPONENT_FAILURE",
+    "knownHashPersistedBeforeFailure": true,
+    "restart": "ALREADY_RECORDED_NO_RESUBMISSION",
+    "binding": "MATCH",
+    "verdict": "PASS",
+    "snapshotSettled": true,
+    "replays": "REPRODUCED"
+  },
+  "publicationFailures": [
+    {
+      "stage": "NATIVE_HUMMINGBOT_DEPENDENCY_METADATA",
+      "outcome": "REJECTED",
+      "file": "hummingbot-gateway.json",
+      "sha256": "6d7001b6f10ce8bf188ea5d77c1d0e155a11863c46af4f84cecff33d0ba5b0a2",
+      "bytes": 2115409,
+      "reason": "The actual dependency distribution mnemonic was represented as an object key and matched the unchanged sensitive-key publication rule. No credential value was present. Original development evidence remains byte-exact.",
+      "correction": "Emit sorted distribution/version records instead of dependency-name object keys; preserve all 122 package identities and requirement pins. Final source-bound runs must produce new evidence and pass the same reviewer."
+    }
+  ]
+}

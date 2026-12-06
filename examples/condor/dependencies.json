@@ -1,0 +1,201 @@
+{
+  "scope": "Pinned minimal Condor routine component and official Python MCP client; not the complete upstream uv environment",
+  "packages": [
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": [
+        "MIT License"
+      ]
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "licenseExpression": "MIT-0",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "licenseExpression": "BSD-3-Clause",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "licenseExpression": "Apache-2.0 OR BSD-3-Clause",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": [
+        "MIT License"
+      ]
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.18.0",
+      "licenseExpression": "BSD-3-Clause",
+      "licenseClassifiers": [
+        "BSD License"
+      ]
+    },
+    {
+      "name": "httpx2",
+      "version": "2.18.0",
+      "licenseExpression": "BSD-3-Clause",
+      "licenseClassifiers": [
+        "BSD License"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.21",
+      "licenseExpression": "BSD-3-Clause",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "mcp",
+      "version": "2.2.0",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": [
+        "MIT License"
+      ]
+    },
+    {
+      "name": "mcp-types",
+      "version": "2.2.0",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": [
+        "MIT License"
+      ]
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "licenseExpression": "Apache-2.0",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "licenseExpression": "BSD-3-Clause",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "PyJWT",
+      "version": "2.15.1",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.2",
+      "licenseExpression": "BSD-3-Clause",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "licenseExpression": "Apache-2.0",
+      "licenseClassifiers": [
+        "Apache Software License"
+      ]
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": [
+        "MIT License"
+      ]
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "sse-starlette",
+      "version": "3.7.1",
+      "licenseExpression": "BSD-3-Clause",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "licenseExpression": "BSD-3-Clause",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "licenseExpression": "MIT",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "licenseExpression": "PSF-2.0",
+      "licenseClassifiers": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.55.0",
+      "licenseExpression": "BSD-3-Clause",
+      "licenseClassifiers": []
+    }
+  ]
+}

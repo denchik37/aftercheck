@@ -1,8 +1,8 @@
 {
   "schemaVersion": "aftercheck.public-replay-build.v1",
-  "sourceDigest": "8e20c726844f706a64b04f1c1a2e46970bb3876d6ba31e4ac965e57fd2fab55f",
+  "sourceDigest": "633bd8b524e70c5a02fbf8e6b70c408d6e37aff7b40d51211533634d0b19fd65",
   "typescript": "5.9.3",
-  "generatorDigest": "f6628746d0b4fe22f8bb0b0be65479cf18d671faaad5d85904e3aad973683541",
+  "generatorDigest": "4c03048f23e508410bbe603044a857d9dfc5ff53b32d449a375a043680b391b3",
   "sources": [
     {
       "path": "src/capital-contracts.ts",
@@ -50,7 +50,7 @@
     },
     {
       "path": "src/outcome-lineage.ts",
-      "sha256": "a3e7cb7484ec5d54186d00f9343b5914d08fff712ca7a56fb4c4d33ebdd147aa"
+      "sha256": "89aeab0c76fb843ae52e0d9ebf452c08e8dfe1ce57589bebe726f45360bf879b"
     },
     {
       "path": "src/public-demo.ts",
@@ -64,6 +64,11 @@
       "sha256": "53c20e5ac3bf40678dd7b61758b8f6237d5ed8d2c64d893bd18a0fe25b72da79"
     },
     {
+      "path": "assets/gateway-preparation.js",
+      "bytes": 7765,
+      "sha256": "0940ac99eb940263d6a25091875f15f3385934ccbaa29da1d1940579e777bee8"
+    },
+    {
       "path": "assets/json-codec.js",
       "bytes": 5320,
       "sha256": "e767ef7410cb7c866a4cb00ac36f557d556e24d9baa1619a1991d1a6af9b586f"
@@ -75,8 +80,8 @@
     },
     {
       "path": "assets/outcome-contracts.js",
-      "bytes": 18283,
-      "sha256": "ff4931dc79121bba23f9fdffb5d2d382cdb9fd35b90600e1b08eb74e9211a6c7"
+      "bytes": 18404,
+      "sha256": "2b3d669b66db54715992defa24510a9f7390348ee20d4d2c073d08ff3ce1e01a"
     },
     {
       "path": "assets/outcome-deployments.js",
@@ -105,8 +110,8 @@
     },
     {
       "path": "assets/outcome-quote.js",
-      "bytes": 11483,
-      "sha256": "59ef74e85bdc1f07e141f7d0fea39c798f8c6f816d901fa433c3f028678e512f"
+      "bytes": 11599,
+      "sha256": "986822a61d0a9eb6fb538f5296e3840d21d1240e4fe423014e2f51a40ec9129b"
     },
     {
       "path": "assets/outcome-router.js",
@@ -189,8 +194,8 @@
     },
     {
       "path": "demo-assets/outcome-lineage.js",
-      "bytes": 32657,
-      "sha256": "324b7120828ea70397588ac6af6408fa2228267f6ce9200fc0cea4b3ad17b432"
+      "bytes": 33269,
+      "sha256": "84bb1cf1d791d08a55cc0da698e2c4adebc5038225e828d1034474a206863f45"
     },
     {
       "path": "demo-assets/public-demo.js",

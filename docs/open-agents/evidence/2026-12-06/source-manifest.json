@@ -1,0 +1,370 @@
+{
+  "schemaVersion": "aftercheck.open-agents-source-manifest.v1",
+  "repository": "https://github.com/denchik37/aftercheck",
+  "baseline": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+  "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+  "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+  "files": [
+    {
+      "path": ".github/workflows/open-agents.yml",
+      "bytes": 3838,
+      "sha256": "1be6a27896eb00b69281bb43fef6d2ae0cec462ceb6d2b02f09792998ecda0f7"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 378,
+      "sha256": "16196a1201edaec23c733fe5ddfbba88e9a61d97f7849e2e3c06e6ff5c354648"
+    },
+    {
+      "path": "AI_USAGE.md",
+      "bytes": 25683,
+      "sha256": "e175a998d202cfd06cc551412426587603aa060b771cded2ec4cfb25f30e11bc"
+    },
+    {
+      "path": "README.md",
+      "bytes": 32182,
+      "sha256": "689586daafecbee2033054017d9c69e0bacc4de91e0fc230fe8e0658fdf66764"
+    },
+    {
+      "path": "docs/open-agents/ARCHITECTURE.md",
+      "bytes": 5837,
+      "sha256": "19beec83bfb8d8e0d720f323be34de573baf2e6e436bd03b05342b605d8dbe96"
+    },
+    {
+      "path": "docs/open-agents/CONDOR.md",
+      "bytes": 14540,
+      "sha256": "9e447830d4bfe554e6bba4b87ca81c298f2c51377de9fc543acc6ac696a9b40a"
+    },
+    {
+      "path": "docs/open-agents/HANDOFF.md",
+      "bytes": 4960,
+      "sha256": "fa9b159ef4e29550b2368772a6b7913d45e11fc2d89920f8d6056ffcf5838b74"
+    },
+    {
+      "path": "docs/open-agents/HUMMINGBOT.md",
+      "bytes": 17453,
+      "sha256": "a9f487a273bb1af6d064cff6eee5f4191a972bcc6c4232d65a34e81bfb496b34"
+    },
+    {
+      "path": "docs/open-agents/MCP.md",
+      "bytes": 10166,
+      "sha256": "4e886fba431bb50a1f67c4fed17b94f4d8c66e6e91ec5c2603b8e5892d41a885"
+    },
+    {
+      "path": "docs/open-agents/README.md",
+      "bytes": 11473,
+      "sha256": "9da2e0de681c563e1b4145180e012b7fcd21b744af99c3f0a47140ae7ffb192e"
+    },
+    {
+      "path": "docs/open-agents/ROADMAP.md",
+      "bytes": 10134,
+      "sha256": "7b862630181b0d1aa6a20b22eeaa4be3571ac88097f9195f41a3e58d3539d7a0"
+    },
+    {
+      "path": "docs/open-agents/SECURITY.md",
+      "bytes": 7696,
+      "sha256": "03d12b3bfdcd0847751937b95f4dd0d9f65c40bfe616e37848259ef1dd99672a"
+    },
+    {
+      "path": "docs/open-agents/evidence/development-codex.json",
+      "bytes": 3618,
+      "sha256": "e15155bdf53f84e38def4429aa6862513334b830e54bd1bd2d9debaa3f3f16f5"
+    },
+    {
+      "path": "docs/open-agents/evidence/development-condor.json",
+      "bytes": 6645,
+      "sha256": "9538f84b46aa8d8b0f1ced01c68cfd6437b011dfafd06fbec089d7e53e3d8872"
+    },
+    {
+      "path": "docs/open-agents/hummingbot-source-manifest.json",
+      "bytes": 5545,
+      "sha256": "2dee0bf9c77f5d64b24eeeb37cf3ef9fdf33730206ec1953a97002d6f5f20b60"
+    },
+    {
+      "path": "examples/condor/condor_control_tower.py",
+      "bytes": 13243,
+      "sha256": "b6fd1fc2deedb9097f6ae4954bfeed030ae28f3e931c33ae561c5c517356bd13"
+    },
+    {
+      "path": "examples/condor/dependencies.json",
+      "bytes": 4492,
+      "sha256": "17ebf5703f0b370143cf2af2f10be9b5cfcdae8163bd4fa81d20e86364a0b900"
+    },
+    {
+      "path": "examples/condor/qualify.py",
+      "bytes": 8675,
+      "sha256": "2dac821a5fc692fcaf36b8c507e3994261e11660002282d146dba28041df12fc"
+    },
+    {
+      "path": "examples/condor/requirements.txt",
+      "bytes": 554,
+      "sha256": "9528c546e75d96d0a7ecb5ecb9a50f6511109a8873d0c48637c83a4f6abac031"
+    },
+    {
+      "path": "examples/condor/routine.py",
+      "bytes": 788,
+      "sha256": "8b36db8832e3a78fe7336e60d9d303c345ccda8e2d8364913ed90052ddfe57d0"
+    },
+    {
+      "path": "examples/condor/test_condor.py",
+      "bytes": 8450,
+      "sha256": "467fe7ab04970138eedde7470b25e79e95ef47c0791694ee268d65881702ae0f"
+    },
+    {
+      "path": "examples/condor/upstream.json",
+      "bytes": 3758,
+      "sha256": "bb7e248413290140d7373db6ada6ce9ac25210fbd180c7914127689afd647522"
+    },
+    {
+      "path": "examples/hummingbot/consumer.py",
+      "bytes": 20555,
+      "sha256": "b8583a22cdf044880880820703fda988b89c870421f9d4caaa9dd98d9f5a1931"
+    },
+    {
+      "path": "examples/hummingbot/provenance.json",
+      "bytes": 1234,
+      "sha256": "08dd209b7461442473824b65a1de6347019d087ad032576c3d947d6f40b3193a"
+    },
+    {
+      "path": "examples/hummingbot/test_strategy.py",
+      "bytes": 5621,
+      "sha256": "a6dae95de498444753d22afa7bdfe423272f4be8631ca547eba63971e3a0eefd"
+    },
+    {
+      "path": "examples/hummingbot/upstream/LICENSE",
+      "bytes": 11352,
+      "sha256": "f0dd03c14db3dfbce03c166645f88fda96599ad1a5d217fddb49134de8c72a29"
+    },
+    {
+      "path": "examples/hummingbot/upstream/amm_trade_example.py",
+      "bytes": 14214,
+      "sha256": "6203da1faf57c57cd4830c0d6d9a54dcbfd0c64435aefd284cf2b0aec95f0faa"
+    },
+    {
+      "path": "examples/hummingbot/upstream_runtime.py",
+      "bytes": 4085,
+      "sha256": "0cd6bb0374dda9eb55a3330f22f3e7148650aa951add684e456b827883bfaedc"
+    },
+    {
+      "path": "integrations/mcp/DEPENDENCIES.json",
+      "bytes": 3922,
+      "sha256": "a2c76b6f90fc0f02ba6f3ba69786ce8a89bdca672c16cb41eda1031cb625c143"
+    },
+    {
+      "path": "integrations/mcp/client.mjs",
+      "bytes": 2494,
+      "sha256": "a725b0a4fb4d1553f1161dc3ba7406566cd7a5a2263c8fee29e2de63b71cb670"
+    },
+    {
+      "path": "integrations/mcp/package-lock.json",
+      "bytes": 6332,
+      "sha256": "0ac110640de8f8d25c9e8ba4d9eadbc36269c15e54c8add84fce7a6beb4841a9"
+    },
+    {
+      "path": "integrations/mcp/package.json",
+      "bytes": 669,
+      "sha256": "9ac6d47e588476267eed78e2c40e09e4d7cf866d17b1019af8824ee9a9216f81"
+    },
+    {
+      "path": "integrations/mcp/server.mjs",
+      "bytes": 4668,
+      "sha256": "a5b28764bb3c2c7f20cb9185bf0084f7036765f2432286fb6f1208a69bb9f92f"
+    },
+    {
+      "path": "integrations/mcp/strict-transport.mjs",
+      "bytes": 3627,
+      "sha256": "bfcbbca079f84e04cca8765e23517cc54184e21183ee6f5132c124d3cea7348e"
+    },
+    {
+      "path": "integrations/mcp/test/transport.test.mjs",
+      "bytes": 3662,
+      "sha256": "2b52da4310f1c5aa764f5ab400de3e6cca70e86de3495fc7fb26d16a4142d44d"
+    },
+    {
+      "path": "package.json",
+      "bytes": 5372,
+      "sha256": "5144c061ef3113c569ae66c9ead67b2090967e64291436e31cb1ed92a6dfb7ab"
+    },
+    {
+      "path": "scripts/open-agents/contention.mjs",
+      "bytes": 6431,
+      "sha256": "e2396e234400231ed9e1e210de971f5dbb94a916ba32c09d133f11d711bae45e"
+    },
+    {
+      "path": "scripts/open-agents/harness.mjs",
+      "bytes": 19859,
+      "sha256": "bce4e6bff0f2d693f39a659fe386e837f0c0f5276fa7f3de6c5cb9a3bc04ebc1"
+    },
+    {
+      "path": "scripts/open-agents/installed-clients.mjs",
+      "bytes": 18168,
+      "sha256": "2b79cd475a1986590106e3dc485417b10449f2732705b1c9879152e6466b97af"
+    },
+    {
+      "path": "scripts/open-agents/mcp-qualification.test.mjs",
+      "bytes": 19192,
+      "sha256": "838c21291a18c9962fafcb4632568e1bcc38b02689c94dd38671e6c70ad7e431"
+    },
+    {
+      "path": "scripts/open-agents/mcp-request.mjs",
+      "bytes": 1501,
+      "sha256": "1a486113d00d81c9f8025de5892dcbc09215f951b4882bb53dd223ea9b7d46fe"
+    },
+    {
+      "path": "scripts/open-agents/offline-replay.py",
+      "bytes": 2819,
+      "sha256": "bccd610cc0d75faed1269f628dbaf82b4c68561c452eac0765e3d8f20d4adf6a"
+    },
+    {
+      "path": "scripts/open-agents/process-boundary.mjs",
+      "bytes": 1555,
+      "sha256": "1d1ea14a5feed6bc7d17b68715808ff923163046878965b7159f756166dcfcb5"
+    },
+    {
+      "path": "scripts/open-agents/python-call.py",
+      "bytes": 1246,
+      "sha256": "65ccc09d186da3996bbfced7c82077138b5c2ef7e11b3b9790d0a411f964eabb"
+    },
+    {
+      "path": "scripts/open-agents/race-client.mjs",
+      "bytes": 2658,
+      "sha256": "5a43917431dfdd94a0f52bf450baccece0df817501998af92443738493cc4df2"
+    },
+    {
+      "path": "scripts/open-agents/review-evidence.mjs",
+      "bytes": 5516,
+      "sha256": "244b3f06b91d99b490be9aaca8ccfc616fbc30aa0abc3c9bab37da3b3f81ef0c"
+    },
+    {
+      "path": "scripts/open-agents/tamper.mjs",
+      "bytes": 3803,
+      "sha256": "333a5f6618ecc1f32100c3fbf8dabfc20ede477953e7fc229a6b0a22680e7d3b"
+    },
+    {
+      "path": "scripts/open-agents/typescript-call.mjs",
+      "bytes": 1112,
+      "sha256": "7d011fa213828bda4c7b4149be41996b5a06705a1f1c28055c649f43fc8151bb"
+    },
+    {
+      "path": "sdks/python/LICENSE",
+      "bytes": 1080,
+      "sha256": "717694d4dbef3fdbec8bfd4573326a38e7b1ee87fbf48e3d054b462706cd8e6d"
+    },
+    {
+      "path": "sdks/python/README.md",
+      "bytes": 3207,
+      "sha256": "7bc80c29059ac821a8f8d1a00d0b2c96774d0224a57f6e36065451870ad3decd"
+    },
+    {
+      "path": "sdks/python/pyproject.toml",
+      "bytes": 399,
+      "sha256": "5fba9521fa53698a32fa85c9f2ec119727863e8b057c2c8c6e2fe5c265bce451"
+    },
+    {
+      "path": "sdks/python/src/aftercheck_client/__init__.py",
+      "bytes": 214,
+      "sha256": "29895d9f5035d854da58258dcb16a0a72ff917cef2e82b026acdda4d767ab736"
+    },
+    {
+      "path": "sdks/python/src/aftercheck_client/client.py",
+      "bytes": 14909,
+      "sha256": "a202686553602006833725d1fdc61094e5aa964153eb15f8848a80d49a3d5f78"
+    },
+    {
+      "path": "sdks/python/src/aftercheck_client/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sdks/typescript/LICENSE",
+      "bytes": 1080,
+      "sha256": "717694d4dbef3fdbec8bfd4573326a38e7b1ee87fbf48e3d054b462706cd8e6d"
+    },
+    {
+      "path": "sdks/typescript/README.md",
+      "bytes": 3308,
+      "sha256": "d6b82df267237791328da5e6e0ad5e3c5c474ed05ae0d3c7ca4cbeff20e540fc"
+    },
+    {
+      "path": "sdks/typescript/index.d.mts",
+      "bytes": 3779,
+      "sha256": "180791376a6a33021526cfab067694ed5d3924c865c577de872f0ecc12f0d6fa"
+    },
+    {
+      "path": "sdks/typescript/index.mjs",
+      "bytes": 6211,
+      "sha256": "71a8a8e1bcd707ec41bf088a9997b4b48453c9f01b50ddcf497949f86c760dc2"
+    },
+    {
+      "path": "sdks/typescript/package.json",
+      "bytes": 369,
+      "sha256": "f1543070ff61ef5b64434b429725c1a15426bac049c1a9094da0e4270ed29c0b"
+    },
+    {
+      "path": "src/agent-tools/response.mjs",
+      "bytes": 3789,
+      "sha256": "225daf7899fb83b0de6bfbff4489cfc4647f13dfb1fdc4e8c1e24a2593b2914b"
+    },
+    {
+      "path": "src/agent-tools/schemas.json",
+      "bytes": 13091,
+      "sha256": "ba4c50f1952547be54701029c37e000797a99233a106d039a1e3249903d9244a"
+    },
+    {
+      "path": "test/open-agent-client.test.mjs",
+      "bytes": 12717,
+      "sha256": "f5f19e3523fbc30ca68b88188f0ba575484b8a360293549a63c69662e4715e19"
+    },
+    {
+      "path": "test/open-agent-process.test.mjs",
+      "bytes": 2407,
+      "sha256": "9bdd552d0e7d0a1e5c9e9cf15f56d13daa8b277488e6930d2958e90fbf68bc35"
+    },
+    {
+      "path": "test/open-agent-publication.test.mjs",
+      "bytes": 2312,
+      "sha256": "0892f156e58e4854c4ba1f6bf3dd6ce426507afb2648dded8774f7480d4ebcb9"
+    },
+    {
+      "path": "test/open-agent-security.test.mjs",
+      "bytes": 5083,
+      "sha256": "0d43eead636afe31becceb126bd4d5491ef8ed39f4e0eca65bb8b079e73f52c9"
+    }
+  ],
+  "preservation": {
+    "comparedPaths": [
+      "src/outcome-*.ts",
+      "src/capital-*.ts",
+      "src/uniswap*.ts",
+      "src/control-tower",
+      "src/agent-tools/contract.mjs",
+      "src/agent-tools/runtime.mjs",
+      "bin/control-tower-agent.mjs",
+      "web",
+      "src/circuit",
+      "scripts/release",
+      ".github/workflows/ci.yml",
+      ".do",
+      "src/circuit*",
+      "scripts/circuit",
+      "integrations/circuit",
+      "src/cre*",
+      "integrations/cre"
+    ],
+    "changedPaths": [],
+    "meaning": "Financial engines, existing CLI/runtime, UI, Circuit runtime and deployment configuration byte-identical to baseline in these paths."
+  },
+  "testOnlyCorrection": {
+    "sha": "992d9d41d47a8016ddfcfaf3e95a5c26edcb6147",
+    "tree": "fefb10767fae755dd876399267320cc04c96ec45",
+    "parent": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+    "changedFiles": [
+      {
+        "path": "test/open-agent-client.test.mjs",
+        "bytes": 14543,
+        "sha256": "b85ddc8005bb4a088da17028df2c75543866b8f7d6d2995b1a8216aabb030aff"
+      }
+    ],
+    "functionalRuntimeSourceUnchanged": true
+  }
+}

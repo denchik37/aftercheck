@@ -16,7 +16,7 @@ const allowed = new Set([
   'values', 'report', 'amounts', 'token-precision', 'browser-export', 'browser-workspace',
   'outcome-workspace','outcome-contracts','outcome-router','outcome-api-json','outcome-quote','outcome-package',
   'outcome-engine','outcome-deployments','outcome-preflight-state','outcome-reconcile','outcome-token-boundary',
-  'outcome-feedback'
+  'outcome-feedback', 'gateway-preparation'
 ]);
 
 function compile(name) {
@@ -102,5 +102,6 @@ if (failures.length) throw new Error(`Browser assets are stale or unreviewed: ${
 const total = [...outputs.values()].reduce((sum, text) => sum + Buffer.byteLength(text, 'utf8'), 0);
 // Two separately loaded workflows now share this publication. The historical
 // inspector still loads its original graph; the new graph is loaded by outcomes.
-if (total > 320_000) throw new Error('Browser assets exceed the 320,000-byte two-workflow publication budget');
+// The strict native Gateway attachment parser adds a shared offline verification module.
+if (total > 330_000) throw new Error('Browser assets exceed the 330,000-byte publication budget');
 console.log(`${check ? 'Verified' : 'Built'} ${outputs.size} browser assets, ${total} bytes; source digest ${manifest.sourceDigest}`);

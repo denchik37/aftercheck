@@ -3,13 +3,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {mkdir, mkdtemp, writeFile} from 'node:fs/promises';
+import {mkdir, mkdtemp, writeFile, readFile} from 'node:fs/promises';
+import {createContext, Script} from 'node:vm';
 import {resolve, join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createTowerApp, parseTowerCommand} from '../../src/control-tower/app.mjs';
 import {TowerAuthoringStore} from '../../src/control-tower/authoring.ts';
 import {openTowerRuntime} from '../../src/control-tower/runtime.mjs';
 import {setupTowerSession} from './setup.mjs';
+import {activateDemo} from '../agent-skill/demo.mjs';
+import {prepareCapitalOperation} from '../outcome-local-evm/capital-read.mjs';
+import {importGatewayPreparation} from '../outcome-local-evm/gateway-import.mjs';
+import {projectOperationJournal} from '../../src/outcome-lineage.ts';
+import {decodeOutcomeRouter} from '../../src/outcome-router.ts';
+import {GATEWAY_SOURCE, gatewayPreparationDigest} from '../../src/gateway-preparation.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), units = 10n ** 18n;
 const raw = value => (BigInt(value) * units).toString();
@@ -22,6 +29,81 @@ test('operator command grammar rejects executor, arbitrary endpoint/path, role, 
     {operatorToken: 'value'}, {role: 'OPERATOR'}, {ownerMinimumRaw: '0'}, {now: 1}, {expectedJournalHead: 'caller'}, {actorId: 'operator'},
     {protectionMode: 'EDIT_CALL'}, {idempotencyKey: '../request'}, {expectedLaneRevision: -1}, {expectedLaneRevision: 1.5}]) assert.throws(() => parseTowerCommand({...valid, ...patch}));
   assert.throws(() => parseTowerCommand({...valid, expectedLaneRevision: Number.MAX_SAFE_INTEGER + 1}));
+});
+
+test('native preparation presentation preserves active versus historical provenance and escapes untrusted display text', {timeout:180000}, async()=>{
+  // The financial reads and coordinator are actual local components. Producer
+  // attachments in this UI regression are explicitly synthetic; this test is
+  // not native Gateway construction or execution qualification.
+  await mkdir(join(root,'output'),{recursive:true});
+  const output=await mkdtemp(join(root,'output/tower-native-presentation-'));
+  const setup=await setupTowerSession(join(output,'private-session'));let app;
+  try{
+    const runtime=await openTowerRuntime(setup.directory);await activateDemo(runtime,'ui-native');
+    app=await createTowerApp(setup.directory);
+    const captures=[];
+    for(const [name,mode]of [['gap','GAP'],['fresh','OWNER_FLOOR']]){
+      const current=await runtime.readState(),operation=current.operations.find(row=>row.actorId==='clock');
+      const acquired=await prepareCapitalOperation(runtime.configuration,operation.journal,{protectionMode:mode});
+      const record=(await projectOperationJournal(acquired.journal)).active.record;
+      const action=decodeOutcomeRouter(record.prepared.transaction.data,record.operation.intent.account).action;
+      const quoted=JSON.parse(record.quote.responseText),block=acquired.independent.quoteBlock;
+      const payload={schemaVersion:'aftercheck.gateway-preparation.v1',captureId:'synthetic-ui-'+name,source:GATEWAY_SOURCE,
+        operationId:record.operation.intent.operationId,policyDigest:record.operation.policyDigest,intentDigest:record.operation.intentDigest,
+        environment:runtime.configuration.environment,capturedAt:record.quote.acquiredAt,
+        quote:{block:{hash:block.hash,number:block.number,timestamp:block.timestamp},tokenIn:{address:action.tokenIn,decimals:18},
+          tokenOut:{address:action.tokenOut,decimals:18},amountInRaw:action.amountInRaw,amountOutRaw:quoted.amountOutRaw,
+          pool:quoted.pool,fee:action.fee,slippageBps:mode==='GAP'?300:50,deadline:action.deadline},transaction:record.prepared.transaction};
+      const envelope={...payload,digest:await gatewayPreparationDigest(payload)};
+      const imported=await importGatewayPreparation(runtime.configuration,operation.journal,envelope);
+      assert.equal(imported.externalPreparation.broadcastPerformedByImport,false);
+      assert.equal(Object.hasOwn(imported.externalPreparation,'nativeGatewayBroadcastQualified'),false);
+      assert.equal((await runtime.execute('UPDATE_OPERATION',current.revision,'synthetic-ui-'+name,{journal:imported.journal})).decision,'ACCEPTED');
+      captures.push(envelope);
+    }
+    const state=await app.state(),active=state.operations.find(row=>row.actorId==='clock');
+    assert.equal(active.preparationSource.captureId,captures[1].captureId);
+    assert.equal(active.preparationSource.digest,captures[1].digest);
+    assert.deepEqual(active.preparationSource.transaction,captures[1].transaction);
+    assert.equal(active.preparationSource.classification,'PRODUCER_RECORDED_PROVENANCE');
+    assert.equal(active.preparationSource.authenticityEstablishedByDigest,false);
+    assert.equal(active.preparationSource.executionAuthority,'SEPARATE_EXTERNAL_EXECUTOR');
+    assert.equal(active.history.length,2);
+    const earlier=active.history.find(row=>!row.currentPrepared),latest=active.history.find(row=>row.currentPrepared);
+    assert.equal(earlier.preparationSource.captureId,captures[0].captureId);
+    assert.equal(earlier.preparationSource.digest,captures[0].digest);
+    assert.equal(earlier.feedback.reports.preflight.decision,'DENY');
+    assert.equal(latest.preparationSource.digest,captures[1].digest);
+    assert.equal(latest.feedback.reports.preflight.decision,'ALLOW_ADVISORY');
+    assert.equal(state.capital.capacity.outstandingRaw,'0');
+
+    // Exercise the real browser rendering functions without browser bootstrap.
+    // No browser acceptance is inferred from this defense-in-depth regression.
+    const browserSource=await readFile(join(root,'web/control-tower.js'),'utf8'),boundary=browserSource.indexOf("document.addEventListener('click'");
+    assert(boundary>0);
+    const slots=new Map(),node=id=>{if(!slots.has(id))slots.set(id,{textContent:'',replaceChildren(child){this.child=child;},showModal(){this.open=true;},
+      set innerHTML(_value){throw new Error('Untrusted detail must use textContent');}});return slots.get(id);};
+    const context=createContext({document:{getElementById:node,createElement:tag=>({tag,textContent:''})}});
+    new Script(browserSource.slice(0,boundary)+'\nglobalThis.renderOperation=operationHtml;globalThis.renderDetail=showDetail;').runInContext(context);
+    const injection='<img src=x onerror="untrusted()"><script>untrusted()</script>';
+    const hostile={...active,preparationSource:{...active.preparationSource,source:{component:injection,version:injection}}};
+    const rendered=context.renderOperation(hostile);
+    assert(!rendered.includes('<img'));assert(!rendered.includes('<script>'));assert(rendered.includes('&lt;img'));
+    context.renderDetail('Producer record',hostile.preparationSource);
+    assert.equal(slots.get('detail-content').child.tag,'pre');
+    assert.equal(JSON.parse(slots.get('detail-content').child.textContent).source.component,injection);
+
+    // A later ordinary Path A preparation clears the active native label while
+    // leaving both earlier native producer records unchanged in history.
+    const current=await runtime.readState(),operation=current.operations.find(row=>row.actorId==='clock');
+    const ordinary=await prepareCapitalOperation(runtime.configuration,operation.journal,{protectionMode:'OWNER_FLOOR'});
+    assert.equal((await runtime.execute('UPDATE_OPERATION',current.revision,'ui-ordinary-after-native',{journal:ordinary.journal})).decision,'ACCEPTED');
+    const final=(await app.state()).operations.find(row=>row.actorId==='clock');
+    assert.equal(final.preparationSource,null);
+    assert.equal(final.history.filter(row=>row.preparationSource).length,2);
+    assert.equal(final.history.find(row=>row.currentPrepared).preparationSource,null);
+    assert.deepEqual(final.history.filter(row=>row.preparationSource).map(row=>row.preparationSource.digest),captures.map(row=>row.digest));
+  }finally{app?.close();await setup.close();}
 });
 
 test('CT-02/03/10 actual app authoring, selected actors, duplicate/lost responses, restart and busy storage preserve financial authority', {timeout: 180000}, async () => {

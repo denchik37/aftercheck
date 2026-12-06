@@ -12,6 +12,8 @@ import { qualifiedOutcomeDeployment } from "../assets/outcome-deployments.js";
 import { isPublicOutcomeProfileRevision } from "../assets/outcome-token-boundary.js";
 import { parseOutcomeRecord, evaluateRecord } from "../assets/outcome-package.js";
 import { evaluatePreflight } from "../assets/outcome-engine.js";
+import { GATEWAY_QUOTE_SCHEMA, parseGatewayPreparation } from "../assets/gateway-preparation.js";
+import { parseApiJson } from "../assets/outcome-api-json.js";
 export const MAX_JOURNAL_BYTES = 8_000_000;
 export const MAX_JOURNAL_EVENTS = 64;
 export const OUTCOME_INTERPRETER = 'aftercheck-ur-2.1.2-single-v3/1';
@@ -61,6 +63,13 @@ function assertEnvironment(record, environment) {
         throw new TypeError('OUTCOME_ENVIRONMENT_QUOTE_MISMATCH');
     if (record.quote?.source === 'UNISWAP_TRADING_API' && environment.kind !== 'PUBLIC_TESTNET')
         throw new TypeError('OUTCOME_ENVIRONMENT_QUOTE_MISMATCH');
+    if (record.quote?.source === 'LOCAL_EVM_SIMULATION') {
+        const body = parseApiJson(record.quote.responseText);
+        if (body && typeof body === 'object' && !Array.isArray(body) &&
+            body.schemaVersion === GATEWAY_QUOTE_SCHEMA &&
+            canonicalJson(parseGatewayPreparation(body.externalPreparation).environment) !== canonicalJson(environment))
+            throw new TypeError('OUTCOME_ENVIRONMENT_GATEWAY_MISMATCH');
+    }
     if (record.executionEvidence && record.executionEvidence.environment !== environment.kind)
         throw new TypeError('OUTCOME_ENVIRONMENT_EVIDENCE_MISMATCH');
 }

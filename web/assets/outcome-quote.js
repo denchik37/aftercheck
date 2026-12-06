@@ -3,6 +3,7 @@ import { address, chainId, positiveAmount, rawAmount, requireRecord } from "./va
 import { canonicalJson } from "./json-codec.js";
 import { parseApiJson } from "./outcome-api-json.js";
 import { dataHex, parseExecutionTransaction } from "./outcome-contracts.js";
+import { GATEWAY_QUOTE_SCHEMA } from "./gateway-preparation.js";
 const empty = (source, reason) => ({ supported: false, reason, chainId: null, account: null, recipient: null, tokenIn: null, tokenOut: null, amountInRaw: null, amountOutRaw: null, pool: null, fee: null, transaction: null, approvalPrerequisite: false, source });
 /** Refuse reusable spending signatures and secrets, including unknown nested fields. */
 export function rejectSensitiveEvidence(value) {
@@ -43,7 +44,7 @@ export function inspectQuote(quote) {
         rejectSensitiveEvidence(request);
         rejectSensitiveEvidence(response);
         if (quote.source !== 'UNISWAP_TRADING_API') {
-            if (response.schemaVersion !== 'aftercheck.local-quote.v1')
+            if (response.schemaVersion !== 'aftercheck.local-quote.v1' && response.schemaVersion !== GATEWAY_QUOTE_SCHEMA)
                 return empty(quote.source, 'OUTCOME_UNSUPPORTED_LOCAL_QUOTE');
             const local = {
                 chainId: chainId(response.chainId), account: address(response.swapper), recipient: address(response.recipient), tokenIn: address(response.tokenIn), tokenOut: address(response.tokenOut),

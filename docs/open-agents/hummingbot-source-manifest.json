@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "aftercheck.open-agent-source-review.v1",
+  "reviewedAt": "2026-12-06",
+  "scope": "SOURCE_INSPECTION_AND_SELECTED_STRATEGY_COMPONENT; not native Gateway execution",
+  "repositories": [
+    {
+      "repository": "https://github.com/hummingbot/hummingbot",
+      "revision": "3351adad0a09f6a57a202219d3e52fe794672421",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "controllers/generic/examples/basic_order_example.py",
+          "sha256": "8b8fe5ef38d0e158e19699b912d84012ef6c69e78fdf4150b135be3bea538fd1"
+        },
+        {
+          "path": "hummingbot/strategy_v2/executors/order_executor/order_executor.py",
+          "sha256": "7ba680564d3b68edf78f8d80a885d599598035c7c6748abd9a37c89c293a4b09"
+        },
+        {
+          "path": "hummingbot/strategy_v2/executors/order_executor/data_types.py",
+          "sha256": "ff62fbd7c774754ba872d9692129f06e473821638277d850d80480f1cd67b409"
+        },
+        {
+          "path": "hummingbot/strategy_v2/executors/executor_orchestrator.py",
+          "sha256": "bc026ea13f71e8ef02e96a8c93818269a6c7788cad309c72630cc23ca6796d6c"
+        },
+        {
+          "path": "scripts/v2_with_controllers.py",
+          "sha256": "3de6403017eef1f6053ab2e92a6fd2f933304b6344bcbdb0033831cae20e13ad"
+        },
+        {
+          "path": "hummingbot/connector/gateway/gateway_base.py",
+          "sha256": "f120162ada95e6b5df33ca22f4b7c938be26520db8522422e6ef1b81284b4262"
+        },
+        {
+          "path": "hummingbot/core/gateway/gateway_http_client.py",
+          "sha256": "cd16faf8b48ea8444e8ad92e7f897c45fe5e6472be3c22ea4c27808c0e4f4fd5"
+        },
+        {
+          "path": "setup.py",
+          "sha256": "5ba81093b7eee5e2c024e1bb6a7fc6700a05de3929af1c2f75efa0103e7e2514"
+        },
+        {
+          "path": "setup/environment.yml",
+          "sha256": "db3199e5391973c914d2707693ab44e3e7444843551e0957dd84a0f71ee508a8"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "f0dd03c14db3dfbce03c166645f88fda96599ad1a5d217fddb49134de8c72a29"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/hummingbot/hummingbot",
+      "revision": "1fe83f7e78c380e5a6057d7eeac1e9abeabd8578",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "scripts/amm_trade_example.py",
+          "sha256": "6203da1faf57c57cd4830c0d6d9a54dcbfd0c64435aefd284cf2b0aec95f0faa"
+        },
+        {
+          "path": "scripts/utility/dca_example.py",
+          "sha256": "ed18ca9f7d3390e1ab692aee35ac308093ff15b65686f8b15d2d44c0a6953716"
+        },
+        {
+          "path": "hummingbot/strategy/script_strategy_base.py",
+          "sha256": "5a6674c49cc0671946a5ab79593bc7362a8a381a5f58e995ef3ddfbc57d57825"
+        },
+        {
+          "path": "hummingbot/strategy/strategy_py_base.pyx",
+          "sha256": "f8e9da05d5d9062b8ffb5083b10173721ec0d28c33df031b618f6fd580cdef99"
+        },
+        {
+          "path": "setup.py",
+          "sha256": "c407e7093ff3f1b66b83a46cb1e94c80f120b852605f20b7f0a307bb8c6c0d5c"
+        },
+        {
+          "path": "setup/environment.yml",
+          "sha256": "a0269454d1d97af13aaf123e199be91a1a4be4b1a791c8beffa9fa26a0c13025"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "f0dd03c14db3dfbce03c166645f88fda96599ad1a5d217fddb49134de8c72a29"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/hummingbot/gateway",
+      "revision": "72d3938bd5aee723c9ce607813f572b6444d34d9",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "src/connectors/uniswap/router-routes/quoteSwap.ts",
+          "sha256": "b03bc58d41dddca2375cad2a5e2d921b4084053c207b9f447616e1e7e78fcfec"
+        },
+        {
+          "path": "src/connectors/uniswap/router-routes/executeQuote.ts",
+          "sha256": "6938814b3304e21ff398fb3fdf154775c0086719d296be421b4bb669960c5dac"
+        },
+        {
+          "path": "src/connectors/uniswap/router-routes/executeSwap.ts",
+          "sha256": "64602ea0a3ff8ae0a11620b041601c85ffdb97a02e8d0dc298a0d58bbd9d1063"
+        },
+        {
+          "path": "src/connectors/uniswap/clmm-routes/executeSwap.ts",
+          "sha256": "6fdc3c8ad8265329bfda9ea3acc4a9b0037cb27301f1fc9752d448d0dfbdaf54"
+        },
+        {
+          "path": "src/connectors/uniswap/alpha-router.ts",
+          "sha256": "02ccf5308d8500c7de5fa8ab085be9995d26d75d107e9a1a25bc98cb73db6595"
+        },
+        {
+          "path": "src/connectors/uniswap/universal-router.ts",
+          "sha256": "5cf9698c8cf89c537c035b8c5364cdc4f00780aa1e1cdc2f077053f9890a513e"
+        },
+        {
+          "path": "src/connectors/uniswap/uniswap.contracts.ts",
+          "sha256": "d641196f7a41dbc0e0ce9ab7abf92be718ed71587a5ac034fae5f3e4ccf21221"
+        },
+        {
+          "path": "src/connectors/uniswap/uniswap.ts",
+          "sha256": "6f94887dd93b7b6c5ce2ef08f2a4f27210f4db25d8450ac9ee8b5cb44db5a93a"
+        },
+        {
+          "path": "src/services/quote-cache.ts",
+          "sha256": "32a510de4593ce126a9fe845699d694044a7e628ab4ca1a4106321cd4b49626c"
+        },
+        {
+          "path": "package.json",
+          "sha256": "1833652ccd70804197b57d7d3eb67eaa791ac8c1b90c753eed95d1a3ebc76135"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "sha256": "a9c759bcb3b41c2f7005048ab84456efd92f0f0a386bbddee7a6f244815089f9"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "2c6cefe56c039f3b8deca102f1a801d444f759682af5401e39245e2b67dd8820"
+        }
+      ]
+    }
+  ]
+}

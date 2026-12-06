@@ -1,8 +1,8 @@
 {
   "schemaVersion": "aftercheck.browser-build.v1",
-  "sourceDigest": "905ac7dd818fd00a8af576d61127a657ae09e28e2fcaac6b2d2abf4d5ef84283",
+  "sourceDigest": "aabebbafcaa9e4710894ec04c78934b1cf78a78a674770fbce16564065e3100d",
   "typescript": "5.9.3",
-  "generatorDigest": "2cc89417b98327f6b5c1b162a9b180c183285d92c9ab552cfebdf1ce18ab4922",
+  "generatorDigest": "92330597d53409a078c8157081ace06930a1ec82a02b558b8497524876252a64",
   "sources": [
     {
       "path": "src/amounts.ts",
@@ -25,6 +25,10 @@
       "sha256": "e33548d04f8780afc0f6c4865adeb6773d19c4c2b93b6046040e9edf8959e7a1"
     },
     {
+      "path": "src/gateway-preparation.ts",
+      "sha256": "1404c9393bba97d092339caae4e787566ba9a4614831e711b473f3a16ce25941"
+    },
+    {
       "path": "src/json-codec.ts",
       "sha256": "c385f8024f444fe9af1a32463fe886c809d5aad63dc8c170b69608dc0f322638"
     },
@@ -34,7 +38,7 @@
     },
     {
       "path": "src/outcome-contracts.ts",
-      "sha256": "cd4bc21a2e5dfe66851398ff5eee412f6a82db4f534639875961f16849760bd2"
+      "sha256": "e55874af571ec10dda8cb1a65c5b2c7f1c3502dab4c88634584125fa9a7a8d4c"
     },
     {
       "path": "src/outcome-deployments.ts",
@@ -58,7 +62,7 @@
     },
     {
       "path": "src/outcome-quote.ts",
-      "sha256": "dfeac822c6a679d164eeb2735337b88030c5236d3a524ee96a73aceff3ad00c1"
+      "sha256": "13d154813db48ed7e6377923b443400a066987c6d80bc230fbbcccd373717f90"
     },
     {
       "path": "src/outcome-reconcile.ts",
@@ -128,6 +132,11 @@
       "sha256": "53c20e5ac3bf40678dd7b61758b8f6237d5ed8d2c64d893bd18a0fe25b72da79"
     },
     {
+      "path": "assets/gateway-preparation.js",
+      "bytes": 7765,
+      "sha256": "0940ac99eb940263d6a25091875f15f3385934ccbaa29da1d1940579e777bee8"
+    },
+    {
       "path": "assets/json-codec.js",
       "bytes": 5320,
       "sha256": "e767ef7410cb7c866a4cb00ac36f557d556e24d9baa1619a1991d1a6af9b586f"
@@ -139,8 +148,8 @@
     },
     {
       "path": "assets/outcome-contracts.js",
-      "bytes": 18283,
-      "sha256": "ff4931dc79121bba23f9fdffb5d2d382cdb9fd35b90600e1b08eb74e9211a6c7"
+      "bytes": 18404,
+      "sha256": "2b3d669b66db54715992defa24510a9f7390348ee20d4d2c073d08ff3ce1e01a"
     },
     {
       "path": "assets/outcome-deployments.js",
@@ -169,8 +178,8 @@
     },
     {
       "path": "assets/outcome-quote.js",
-      "bytes": 11483,
-      "sha256": "59ef74e85bdc1f07e141f7d0fea39c798f8c6f816d901fa433c3f028678e512f"
+      "bytes": 11599,
+      "sha256": "986822a61d0a9eb6fb538f5296e3840d21d1240e4fe423014e2f51a40ec9129b"
     },
     {
       "path": "assets/outcome-reconcile.js",

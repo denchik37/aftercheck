@@ -1,0 +1,191 @@
+{
+  "scope": "Optional Condor ACP startup probe. The qualified attempt uses the existing Codex CLI, not the bundled optional runtime.",
+  "bridge": {
+    "name": "@agentclientprotocol/codex-acp",
+    "version": "2.13.0",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/agentclientprotocol/codex-acp"
+  },
+  "packages": [
+    {
+      "path": "node_modules/@agentclientprotocol/codex-acp",
+      "version": "2.13.0",
+      "license": "Apache-2.0",
+      "optional": false
+    },
+    {
+      "path": "node_modules/@agentclientprotocol/sdk",
+      "version": "2.12.1",
+      "license": "Apache-2.0",
+      "optional": false
+    },
+    {
+      "path": "node_modules/@openai/codex",
+      "version": "0.172.0",
+      "license": "Apache-2.0",
+      "optional": false
+    },
+    {
+      "path": "node_modules/@openai/codex-darwin-arm64",
+      "version": "0.172.0-darwin-arm64",
+      "license": "Apache-2.0",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@openai/codex-darwin-x64",
+      "version": "0.172.0-darwin-x64",
+      "license": "Apache-2.0",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@openai/codex-linux-arm64",
+      "version": "0.172.0-linux-arm64",
+      "license": "Apache-2.0",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@openai/codex-linux-x64",
+      "version": "0.172.0-linux-x64",
+      "license": "Apache-2.0",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@openai/codex-win32-arm64",
+      "version": "0.172.0-win32-arm64",
+      "license": "Apache-2.0",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@openai/codex-win32-x64",
+      "version": "0.172.0-win32-x64",
+      "license": "Apache-2.0",
+      "optional": true
+    },
+    {
+      "path": "node_modules/bundle-name",
+      "version": "4.1.1",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/cross-spawn",
+      "version": "7.1.2",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/default-browser",
+      "version": "5.5.1",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/default-browser-id",
+      "version": "5.0.1",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/define-lazy-prop",
+      "version": "3.0.0",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/diff",
+      "version": "9.0.0",
+      "license": "BSD-3-Clause",
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-docker",
+      "version": "3.0.0",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-in-ssh",
+      "version": "1.0.0",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-inside-container",
+      "version": "1.0.0",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-wsl",
+      "version": "3.1.1",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/isexe",
+      "version": "2.0.0",
+      "license": "ISC",
+      "optional": false
+    },
+    {
+      "path": "node_modules/open",
+      "version": "11.0.4",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/path-key",
+      "version": "3.1.1",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/powershell-utils",
+      "version": "0.2.1",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/run-applescript",
+      "version": "7.1.0",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/shebang-command",
+      "version": "2.0.0",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/shebang-regex",
+      "version": "3.0.0",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/vscode-jsonrpc",
+      "version": "9.0.3",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/which",
+      "version": "2.0.2",
+      "license": "ISC",
+      "optional": false
+    },
+    {
+      "path": "node_modules/wsl-utils",
+      "version": "1.0.1",
+      "license": "MIT",
+      "optional": false
+    },
+    {
+      "path": "node_modules/zod",
+      "version": "4.6.7",
+      "license": "MIT",
+      "optional": false
+    }
+  ]
+}

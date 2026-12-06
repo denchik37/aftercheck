@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "aftercheck.condor-model-startup.v1",
+  "modelInvocation": false,
+  "financialToolCalls": 0,
+  "nativeTradingToolsMounted": false,
+  "runtime": {
+    "name": "Condor",
+    "repository": "https://github.com/hummingbot/condor",
+    "commit": "2d8f563667eaa1dcadc7ed7848a29a10d095df54",
+    "component": "ACPClient.start",
+    "bridge": "@agentclientprotocol/codex-acp",
+    "bridgeVersion": "2.13.0",
+    "codexVersion": "codex-cli 0.172.0-alpha.2"
+  },
+  "controls": {
+    "existingChatGPTLogin": true,
+    "noModelApiKeyPassed": true,
+    "readOnlySandboxRequested": true,
+    "permissionsDenied": true,
+    "mcpServers": [],
+    "documentedWritableSqliteAndLogDirectories": true,
+    "authLocationUnchanged": true,
+    "credentialsReadOrCopied": false
+  },
+  "source": {
+    "probeSha256": "92412d0f476e93e31eb4696098c763209287d85546e5029b8adc030a514ca2ab",
+    "bridgeSha256": "a1c465ed2667750c1edf30dd459889bb975f7e011a48ea5f64463687ffe4a23b",
+    "bridgeLicense": "Apache-2.0",
+    "condorLicense": "MIT",
+    "condorFiles": {
+      "condor/acp/client.py": "ecb7b6c4f04f12476365b656733a768aef50b9f5fa3edd334aa8fb8a2149ee14",
+      "condor/acp/jsonrpc.py": "a4af851ec778792a1b6d2a280be334e049e1694359335d7d36f852eec135b4a9",
+      "condor/runtime/timeouts.py": "1ab806568a069244f6e6080fca49230bb9c03a0b90b68aad6b408dbe830db03f",
+      "condor/agents/journal.py": "08a7843c05c5331d0f4ef65756e8bfd35424c3abcc05283bce33a0f02e726844"
+    }
+  },
+  "qualification": "STARTUP_PROBE_ONLY_NOT_OA16",
+  "status": "BLOCKED_BEFORE_MODEL_INVOCATION",
+  "errorType": "JSONRPCError",
+  "reasonCodes": [
+    "READ_ONLY_RUNTIME_STATE"
+  ],
+  "errorSha256": "377ca7f5b95a149d9ae5255d33ab1d5a8722ea6081731af3dc5373a8c856ca41",
+  "observedDiagnostic": "Error: Read-only file system (os error 30)",
+  "elapsedSeconds": 4.446,
+  "journalSha256": "9fda947c1ee2a8fa54bb9f1531afe754bfacd2e10ec53074473e06bf24d9d126"
+}

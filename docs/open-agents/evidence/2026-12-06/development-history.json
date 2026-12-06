@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "aftercheck.open-agents-development-history.v1",
+  "recordedAt": "2026-12-06",
+  "qualificationSource": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+  "interpretation": "Development failures remain failures. Subsequent source-bound results are separate evidence. Hash-only references do not imply that excluded private logs are publicly reproducible.",
+  "records": [
+    {
+      "id": "DEV-PARITY-CLOCK",
+      "status": "Failed",
+      "sourceBaseline": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+      "sourceDirty": true,
+      "exactWorkingTreeSnapshotRetained": false,
+      "cause": "Read-equivalence compared an invocation-clock observation across different seconds. Financial bounds and results agreed; the overly strict comparison failed.",
+      "correction": "Validate that each operation-expiry observation equals its own evaluation time, then normalize only invocation time and its dependent report identity. Preserve actual bounds/results.",
+      "originals": [
+        {
+          "label": "failed local harness log",
+          "bytes": 1405,
+          "sha256": "35ad07616301d2d480ecfea477188105dcf2ed247b544b296b8ddf863fe7b0f1"
+        },
+        {
+          "label": "failed acceptance summary",
+          "bytes": 435,
+          "sha256": "945f17c91aa0c0d71bd4c2db731f6d3e8a467ac5f006918e95a0683a2679c3ee"
+        }
+      ]
+    },
+    {
+      "id": "DEV-DYNAMIC-IMPORT",
+      "status": "Failed",
+      "sourceBaseline": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+      "sourceDirty": true,
+      "exactWorkingTreeSnapshotRetained": false,
+      "cause": "After conformance and ordered adoption completed, circular dynamic imports prevented race loading; Node exited 13 with unsettled top-level await. No complete combined acceptance was produced.",
+      "correction": "Pass shared harness helpers into contention explicitly; rerun the separate race and then the complete experiment.",
+      "originals": [
+        {
+          "label": "failed orchestration log",
+          "bytes": 311,
+          "sha256": "616a88e0f671c3359251e00311175922f3f2e71776863c7126ca959c780b47af"
+        }
+      ]
+    },
+    {
+      "id": "DEV-MCP",
+      "status": "Failed",
+      "sourceBaseline": "a6183dd896b7eca25a5e6b21909c95efb169f3fc",
+      "sourceDirty": true,
+      "cause": "Test expected INSUFFICIENT_CAPACITY rather than existing INSUFFICIENT_CAPITAL, and client cancellation options were passed in the older SDK argument position.",
+      "correction": "Use the authoritative reason and reviewed SDK v2 second-argument options; fresh actual cancellation/hard-kill/restart qualification passed.",
+      "originals": [
+        {
+          "label": "failed MCP qualification",
+          "bytes": 1703,
+          "sha256": "e2fbbded404d231ea00c1d78181e7033e827c8b5186517b7c880304e9edc9758"
+        },
+        {
+          "label": "corrected MCP development qualification",
+          "bytes": 2828,
+          "sha256": "040d0bb3f63a7d8e28b5f9870fb852b5fbe5816add63ccb39b01a1ba20bada06"
+        }
+      ]
+    },
+    {
+      "id": "DEV-CONDOR",
+      "status": "Failed",
+      "detailsRef": "../development-condor.json",
+      "cause": "Preserved smoke expectation and SDK field-naming errors are recorded in the existing sanitized development record.",
+      "correction": "Use actual runtime field names and fail-closed response interpretation; fresh actual routine and 13 consumer tests passed."
+    },
+    {
+      "id": "DEV-HUMMINGBOT-FRAMEWORK",
+      "status": "Blocked",
+      "detailsRef": "../../HUMMINGBOT.md",
+      "cause": "Full framework import requires compiled connector modules absent from this minimal environment.",
+      "decision": "Run the complete unchanged pinned upstream strategy class with explicit adapted local ports; do not claim a full upstream installation."
+    },
+    {
+      "id": "DEV-CODEX-HOST",
+      "status": "Blocked",
+      "detailsRef": "../development-codex.json",
+      "cause": "Existing host runtime state was read-only; startup failed before a model turn or MCP call.",
+      "decision": "Retain a sanitized report and log hashes; no home relocation, credential copy, sandbox bypass or fabricated model transcript."
+    },
+    {
+      "id": "REVIEW-DESCENDANT-CLEANUP",
+      "status": "Implemented",
+      "cause": "Independent review found descendant-held pipes could outlive a direct subprocess leader and hang a timeout or leave an owned descendant running.",
+      "correction": "Bound POSIX group termination and pipe draining, including failed Python calls after leader exit; actual descendant regressions pass.",
+      "testFiles": [
+        "test/open-agent-client.test.mjs",
+        "test/open-agent-process.test.mjs"
+      ]
+    },
+    {
+      "id": "LOCAL-REPLAY-COMMAND",
+      "status": "Failed",
+      "cause": "A local invocation supplied a nonexistent assumed Node path. The replay did not start.",
+      "correction": "Use the resolved current Node executable, as the documented and CI commands do; kernel-restricted replay then passed.",
+      "originalLogRetained": false
+    },
+    {
+      "id": "CI-ROOT-ONLY-OPTIONAL-RUNTIME",
+      "status": "Failed",
+      "sourceSha": "7f3415a8bf212e90cedc4dca38956ae4ff65a669",
+      "sourceTree": "84c2cfbe2ae94abdbd44182ed6ddb679689dff0c",
+      "runs": [
+        {
+          "runId": 47589615293,
+          "jobId": 145892651060,
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47589615293",
+          "logBytes": 178213,
+          "decodedLogSha256": "cca8e249fbf59ed639b06a5f0ca3cfb2cf36f1e2e54663122470dc5e47285b92"
+        },
+        {
+          "runId": 47589637546,
+          "jobId": 145892721683,
+          "url": "https://github.com/denchik37/aftercheck/actions/runs/47589637546",
+          "logBytes": 179702,
+          "decodedLogSha256": "f51c5ec989ab7e59c166de31ac1d12ac6cdc19e2a25a56ad8c135c9a78977ea0"
+        }
+      ],
+      "actualCounts": {
+        "passed": 994,
+        "failed": 2,
+        "skipped": 1
+      },
+      "cause": "Two new tests expected canonical missing-binding REJECTED JSON in the root-only environment. The existing CLI statically imports optional isolated ethers before its handler; without that package it exits1 with empty stdout. Both SDKs correctly sanitize the startup failure as AGENT_CLIENT_INVALID_RESPONSE.",
+      "correction": "Test-only commit992d9d41d47a8016ddfcfaf3e95a5c26edcb6147 first requires exact ERR_MODULE_NOT_FOUND / missing ethers / exit1 / empty stdout when the package is absent, then checks sanitized read uncertainty false and no retry. With the optional runtime installed, canonical missing-binding rejection remains required.",
+      "functionalCodeChanged": false,
+      "rootDependenciesChanged": false,
+      "focusedVerification": {
+        "withRuntime": {
+          "passed": 12,
+          "skipped": 1
+        },
+        "isolatedWithoutAnyNodeModules": {
+          "passed": 12,
+          "skipped": 1
+        }
+      },
+      "isolatedFailureSha256": "82596000c9da9944f80d936fe71e8d31b65b957061db72ec3ed8e25a278e9f69"
+    }
+  ]
+}

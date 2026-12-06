@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "aftercheck.open-agents-development-history.v1",
+  "classification": "DEVELOPMENT_NOT_FINAL_SOURCE_ACCEPTANCE",
+  "recordedDate": "2026-12-06",
+  "sourceBinding": "Experiments retain their actual base SHA and dirty-state flag. Dirty runs are not assigned to a later clean commit. Final qualification uses separate new original evidence.",
+  "experiments": [
+    {
+      "experiment": "f71-gateway-development-1",
+      "outcome": "FAILED",
+      "sourceSha": "7332e9b21cbcf1db0cf9719f44d77e02026acad4",
+      "sourceTree": "ddfda6f398ca8dcda40c5b63c434357c9c8dd004",
+      "workingTreeDirty": true,
+      "originalAcceptance": "f71-gateway-development-1/acceptance.json",
+      "sha256": "80cae5549894022522b60641e1cf497ff521fd890735f6fbf627cc288244586b",
+      "bytes": 485,
+      "description": "Complete local execution reached the final Condor resume, which incorrectly pointed at an intermediate evidence directory lacking the original runtime. Resume now uses the original held-routine directory.",
+      "originalLog": {
+        "name": "f71-gateway-development-1.log",
+        "sha256": "503e5f13476cb889d2a3264feeb2ae53ac2d5eb295224fddf46aa32203fc13b9",
+        "bytes": 295,
+        "published": false,
+        "reason": "Raw process diagnostics remain local; reviewed descriptions and byte identities are published."
+      }
+    },
+    {
+      "experiment": "f71-gateway-development-2",
+      "outcome": "VERIFIED_CONTROLLED",
+      "sourceSha": "7332e9b21cbcf1db0cf9719f44d77e02026acad4",
+      "sourceTree": "ddfda6f398ca8dcda40c5b63c434357c9c8dd004",
+      "workingTreeDirty": true,
+      "originalAcceptance": "f71-gateway-development-2/acceptance.json",
+      "sha256": "280f2773c1ccde49909ec72017bf7f78905d1d4d461bb9003e50428d1038e68b",
+      "bytes": 27284,
+      "description": "Adapted Hummingbot class, genuine Gateway captures, separate execution, observation, settlement, Condor follow-up and contention completed.",
+      "originalLog": {
+        "name": "f71-gateway-development-2.log",
+        "sha256": "f5b2a78483171b053368a7150b3ce10b74869c969d062c6a9ff9e803260a14e5",
+        "bytes": 365,
+        "published": false,
+        "reason": "Raw process diagnostics remain local; reviewed descriptions and byte identities are published."
+      }
+    },
+    {
+      "experiment": "f71-gateway-native-development-3",
+      "outcome": "FAILED",
+      "sourceSha": "7332e9b21cbcf1db0cf9719f44d77e02026acad4",
+      "sourceTree": "ddfda6f398ca8dcda40c5b63c434357c9c8dd004",
+      "workingTreeDirty": true,
+      "originalAcceptance": "f71-gateway-native-development-3/acceptance.json",
+      "sha256": "3ab63212e2153380deba27cb573fedd32f17abfda3202f577787a2993394795b",
+      "bytes": 485,
+      "description": "Conformance harness treated an intentional canonical refusal exit as a process failure before the native framework lifecycle.",
+      "originalLog": {
+        "name": "f71-gateway-native-development-3.log",
+        "sha256": "52c60c8607b1aef6933b4fbaa6f2fd7beda7ba52326322ae461a5f4eb27f43b0",
+        "bytes": 295,
+        "published": false,
+        "reason": "Raw process diagnostics remain local; reviewed descriptions and byte identities are published."
+      }
+    },
+    {
+      "experiment": "f71-gateway-native-development-4",
+      "outcome": "FAILED",
+      "sourceSha": "7332e9b21cbcf1db0cf9719f44d77e02026acad4",
+      "sourceTree": "ddfda6f398ca8dcda40c5b63c434357c9c8dd004",
+      "workingTreeDirty": true,
+      "originalAcceptance": "f71-gateway-native-development-4/acceptance.json",
+      "sha256": "e25e1d17150436563fa2ccc3f560786209e80ce2a14a0cd49eae26e7f1d6989b",
+      "bytes": 485,
+      "description": "The same nonzero canonical-refusal transport handling remained; no successful acceptance was claimed.",
+      "originalLog": {
+        "name": "f71-gateway-native-development-4.log",
+        "sha256": "52c60c8607b1aef6933b4fbaa6f2fd7beda7ba52326322ae461a5f4eb27f43b0",
+        "bytes": 295,
+        "published": false,
+        "reason": "Raw process diagnostics remain local; reviewed descriptions and byte identities are published."
+      }
+    },
+    {
+      "experiment": "f71-gateway-native-development-5",
+      "outcome": "FAILED",
+      "sourceSha": "7332e9b21cbcf1db0cf9719f44d77e02026acad4",
+      "sourceTree": "ddfda6f398ca8dcda40c5b63c434357c9c8dd004",
+      "workingTreeDirty": true,
+      "originalAcceptance": "f71-gateway-native-development-5/acceptance.json",
+      "sha256": "02d21fd28419a7cd3beaa60208bf3223ea632ee73f2233d6f1bbf13c2fd50dcb",
+      "bytes": 485,
+      "description": "Bounded diagnostics confirmed AGENT_IDEMPOTENCY_CONFLICT was the expected refusal. The check now consumes the official persistent MCP client response directly.",
+      "originalLog": {
+        "name": "f71-gateway-native-development-5.log",
+        "sha256": "636c687a6ff3502e36262970a4e8abe1773a879ec0610a59e6c194c34546cb54",
+        "bytes": 369,
+        "published": false,
+        "reason": "Raw process diagnostics remain local; reviewed descriptions and byte identities are published."
+      }
+    },
+    {
+      "experiment": "f71-gateway-native-development-6",
+      "outcome": "VERIFIED_CONTROLLED",
+      "sourceSha": "7332e9b21cbcf1db0cf9719f44d77e02026acad4",
+      "sourceTree": "ddfda6f398ca8dcda40c5b63c434357c9c8dd004",
+      "workingTreeDirty": true,
+      "originalAcceptance": "f71-gateway-native-development-6/acceptance.json",
+      "sha256": "e444759881121e5508ec6963781afc9ac760d1174e3386d6f655585b10428b9f",
+      "bytes": 343563,
+      "description": "Compiled native Hummingbot bases, four native import transports, 22 envelope adversaries, cancellation/process loss, complete financial lifecycle, Condor follow-up and contention completed. Publication initially rejected a dependency-name object key; original evidence was retained and the producer schema corrected.",
+      "originalLog": {
+        "name": "f71-gateway-native-development-6.log",
+        "sha256": "f5b2a78483171b053368a7150b3ce10b74869c969d062c6a9ff9e803260a14e5",
+        "bytes": 365,
+        "published": false,
+        "reason": "Raw process diagnostics remain local; reviewed descriptions and byte identities are published."
+      }
+    }
+  ],
+  "regressionAndBuildHistory": [
+    {
+      "name": "f71-native-unit-1.log",
+      "sha256": "8092b84024531867fcb5c608276712312a19a09e43f27d33059dbf59bdb75af4",
+      "bytes": 1394,
+      "description": "Test file parse failed before execution due to a nested await in a non-async callback; corrected, nine native tests subsequently passed.",
+      "rawLogPublished": false
+    },
+    {
+      "name": "f71-verify-1.log",
+      "sha256": "d310d6bd1d07dafaec23b9b9a6387e6584ce484e90d4a0599715d743272a8476",
+      "bytes": 3805,
+      "description": "Generated Circuit build manifest was stale after shared parser rebuild; regenerated.",
+      "rawLogPublished": false
+    },
+    {
+      "name": "f71-verify-2.log",
+      "sha256": "6e57ecf737e42543b887ee9422414c8ea6300f0dc21584f44ef7baeaeac0e983",
+      "bytes": 127941,
+      "description": "Bounded Circuit runtime import and static release allowlists needed the new pure offline validator and explicit developer assets. Approved lists and budgets were updated; focused20regressions passed.",
+      "rawLogPublished": false
+    },
+    {
+      "name": "f71-verify-3.log",
+      "sha256": "63356bd9ed6502bc943885c585aed1e3e36f747905cf85977ba74d1cdd541f40",
+      "bytes": 3828,
+      "description": "Verification stopped before tests because the generated Gateway guide copy was stale while documentation edits were still in progress. Final generation waits for source freeze.",
+      "rawLogPublished": false
+    },
+    {
+      "name": "f71-publication-regression.log",
+      "sha256": "3fd7c4e5a4274b8d98ca037318c4627f7aa46ddc970bf346f29257ab3b4a1778",
+      "bytes": 2472,
+      "description": "Twenty existing deployment and bounded Circuit build/container regression tests passed after explicit source/asset allowlist updates.",
+      "rawLogPublished": false
+    },
+    {
+      "name": "f71-mcp-unit.log",
+      "sha256": "f68307d041d34d58a3cabf5223e7c59d9c14ffb592d41ab20507177e2a574600",
+      "bytes": 780,
+      "description": "Four protocol/framing tests passed.",
+      "rawLogPublished": false
+    },
+    {
+      "name": "f71-mcp-evm.log",
+      "sha256": "28be6c2448361a534e134d736c50cff656e85d9a2d534e8282dabbb5710285b1",
+      "bytes": 1685,
+      "description": "Ten actual MCP qualification tests passed, including canonical finance, cancellation, hard process loss and restart.",
+      "rawLogPublished": false
+    },
+    {
+      "name": "f71-unit-final-development.log",
+      "sha256": "6087c67b7a5cc1cf008f67cbda3841810736e30ed20fb11abeb1e4ee78c27a49",
+      "bytes": 109501,
+      "description": "1010 tests ran:1008 passed,1 failed,1 Windows-only skip. The sole failure was PUBLIC_BUILD_SOURCE_GRAPH_STALE while developer guide sources changed before final regeneration; no financial test failed. Final source qualification follows regenerated assets.",
+      "rawLogPublished": false
+    },
+    {
+      "name": "f71-verify-final-development.log",
+      "sha256": "2666b8188814ddb2fba5889897e9bed81de1c7692203dd980fa2afc3be6d9ea7",
+      "bytes": 111913,
+      "description": "Full npm run verify passed on the identical precommit staged tree 1b82b21ba4704679251f6db7259c3cbafe21fa97: 1010 total, 1009 passed, zero failed, one Windows-only skip. This is not relabeled a clean postcommit execution; exact-source CI and later clean financial evidence are separate.",
+      "rawLogPublished": false
+    }
+  ],
+  "relatedHistories": [
+    "../../../../integrations/gateway/development.json",
+    "../f71-condor/manifest.json",
+    "installed-client-failures.json"
+  ],
+  "archive": {
+    "file": "originals.tar.xz",
+    "sha256": "b887a418c55a0ced580241a53c593a18aa57b39467d1831c1fb7e009be6095b7",
+    "bytes": 15076,
+    "metadata": "Archive timestamps and ownership normalized; each original JSON member byte sequence is unchanged.",
+    "members": [
+      {
+        "file": "f71-gateway-development-1/acceptance.json",
+        "sha256": "80cae5549894022522b60641e1cf497ff521fd890735f6fbf627cc288244586b",
+        "bytes": 485
+      },
+      {
+        "file": "f71-gateway-development-2/acceptance.json",
+        "sha256": "280f2773c1ccde49909ec72017bf7f78905d1d4d461bb9003e50428d1038e68b",
+        "bytes": 27284
+      },
+      {
+        "file": "f71-gateway-native-development-3/acceptance.json",
+        "sha256": "3ab63212e2153380deba27cb573fedd32f17abfda3202f577787a2993394795b",
+        "bytes": 485
+      },
+      {
+        "file": "f71-gateway-native-development-4/acceptance.json",
+        "sha256": "e25e1d17150436563fa2ccc3f560786209e80ce2a14a0cd49eae26e7f1d6989b",
+        "bytes": 485
+      },
+      {
+        "file": "f71-gateway-native-development-5/acceptance.json",
+        "sha256": "02d21fd28419a7cd3beaa60208bf3223ea632ee73f2233d6f1bbf13c2fd50dcb",
+        "bytes": 485
+      },
+      {
+        "file": "f71-gateway-native-development-6/acceptance.json",
+        "sha256": "e444759881121e5508ec6963781afc9ac760d1174e3386d6f655585b10428b9f",
+        "bytes": 343563
+      },
+      {
+        "file": "f71-executor-fresh-process-setup-failures.json",
+        "sha256": "4947f6a47c9cc66c30659f5e71e20c86534dde13564622be3d5d9c2403c6559f",
+        "bytes": 933
+      },
+      {
+        "file": "projection-manifest.json",
+        "sha256": "3641d9e94f41858191fb353f8b95fe5ea1d4ff7f15ba2d2b5474ea5f45d9da68",
+        "bytes": 996
+      }
+    ]
+  }
+}
