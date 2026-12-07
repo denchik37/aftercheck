@@ -1,30 +1,47 @@
-# Aftercheck
+# 📡 Control Tower
 
-**Experimental, read-only financial verification for supported Uniswap swaps.** Aftercheck connects financial instructions with observed execution and produces exact, reproducible PASS / VIOLATION / UNKNOWN findings. The shared browser/Node engine supports a historical transaction inspector and a separately versioned prospective operation workflow. It is not audited and does not establish safety for real funds.
+### Many agents. One treasury. One mandate.
 
-**Integrated local release — 4 December 2026:** [source, CI, financial acceptance and running instructions](docs/releases/INTEGRATED_RELEASE_2026-12-04.md). All four feature PRs are merged; Control Tower runs locally on the integrated main.
+**Financial accountability and capital coordination for autonomous DeFi agents.**
 
-**Public retained-evidence application — 5 December 2026:** the new static build
-provides all five Control Tower views, selectable original checkpoints, unchanged
-evidence downloads and complete browser recomputation using the existing shared
-evaluators. [Open Control Tower](https://aftercheck-control-tower-p5fhe.ondigitalocean.app/) ·
-[Judge quickstart and scope](docs/control-tower/PUBLIC_DEMO.md) ·
-[DigitalOcean release operations](docs/DIGITALOCEAN_DEPLOYMENT.md).
-The [original Aftercheck app](https://aftercheck-g4nsb.ondigitalocean.app/) remains
-at its historical submission URL. The two apps have separate provider identities;
-Control Tower delivery never targets the historical app. Inspect the new site's
-`release.json` and the matching external acceptance record for its actual source
-and verified scope. The local operator application remains available.
+Control Tower gives treasury operators a common financial mandate for independently operating DeFi strategies. It evaluates supported Uniswap proposals against that mandate, coordinates shared capital commitments among cooperating agents, and independently verifies supported execution outcomes.
 
-**F6 workspace candidate — 6 December 2026:** this source adds a persistent
-Alex-first treasury context, state-qualified attention, scoped strategy
-onboarding, contextual operation history and three direct verification paths.
-It also adds one narrow scheduled Clock composition using official Uniswap
-guidance and the existing independent financial consumer. Read the
-[workspace contract and qualification commands](docs/control-tower/F6_WORKSPACE.md)
-and [composition scope](docs/agent-skill/F6_COMPOSITION.md). This candidate's
-source does not establish that the revised public experience is deployed;
-publication remains subject to exact-source owner review and external acceptance.
+Built on **Aftercheck**, an open-source, execution-neutral financial verification and coordination engine.
+
+**[Open Control Tower](https://aftercheck-control-tower-p5fhe.ondigitalocean.app/)** · [Public demo guide](docs/control-tower/PUBLIC_DEMO.md) · [Connect an agent](docs/open-agents/QUICKSTART.md) · [Run locally](docs/control-tower/README.md) · [Developer documentation](docs/open-agents/README.md)
+
+![Control Tower treasury overview in the original qualified local EVM demonstration](docs/control-tower/evidence/2026-12-04/screenshots/desktop-overview.png)
+
+*Original local demonstration screenshot, 4 December 2026. Amounts are test-token units; obligations are fictional. The current public interface uses retained evidence.*
+
+## Why Control Tower
+
+A transaction can succeed without meeting its owner's financial requirements. Independently reasonable agent proposals can also overcommit the same treasury. Control Tower addresses both problems while leaving strategy, wallet authority and execution with external systems.
+
+- **One mandate:** define obligations, liquidity reserve and operation-level financial constraints.
+- **Outcome Contracts:** compare the quote, owner minimum, encoded protection and observed outcome; distinguish PASS, VIOLATION and UNKNOWN.
+- **Capital Coordinator:** atomically admit advisory commitments against a shared balance and reconcile them with qualified settlement evidence.
+- **Integration Conformance:** inspect supported execution profiles and compatibility findings without treating missing or incompatible evidence as success.
+- **Open agent interoperability:** use the same local financial tools through JSON CLI, MCP, Python and TypeScript, including the qualified native Gateway preparation path.
+- **Independent verification:** download actual operation and capital evidence and recompute supported findings offline.
+
+## Try it
+
+| Environment | What you can do |
+| --- | --- |
+| [Public Control Tower](https://aftercheck-control-tower-p5fhe.ondigitalocean.app/) | Explore **Tomorrow Is Payday**, navigate recorded treasury checkpoints, inspect financial findings, and download and recompute original evidence. The Developers view documents the scoped agent integration. |
+| [Local operator application](docs/control-tower/README.md) | Author a mandate, run independent reference strategies, coordinate capital through the persistent local ledger, observe separately invoked disposable EVM execution, and reconcile supported outcomes. |
+| [Developer quickstart](docs/open-agents/QUICKSTART.md) | Connect an existing strategy to the same local financial authority through the supported transports. |
+| [Original Aftercheck inspector](https://aftercheck-g4nsb.ondigitalocean.app/) | Inspect historical transaction evidence against a supplied financial policy at the preserved original application URL. |
+
+**Scope:** the public application is a static retained-evidence experience, not a hosted mutable treasury, live Trading API gateway or executor. The local coordinator provides cooperative advisory accounting, not an onchain spending restriction. Aftercheck does not sign, broadcast or custody funds; this experimental software is not audited or qualified to protect production funds.
+
+## Release and verification
+
+- **6 December 2026 — verified public Control Tower release:** [PR #59](https://github.com/denchik37/aftercheck/pull/59), source [`062e49556006fb2aed57f1b5254a3fb34207c66e`](https://github.com/denchik37/aftercheck/commit/062e49556006fb2aed57f1b5254a3fb34207c66e). The merged-source [Verify and public delivery workflow](https://github.com/denchik37/aftercheck/actions/runs/47662381860) passed, including local execution, browser checks and verified external public delivery; the accepted and DigitalOcean release references advanced to that source. This establishes the retained-evidence release, not a hosted coordinator or production execution service. Inspect the served [release manifest](https://aftercheck-control-tower-p5fhe.ondigitalocean.app/release.json) for the actual deployed source and the [delivery guide](docs/releases/PUBLIC_DELIVERY.md) for the acceptance protocol.
+- **6 December 2026 — open agent interoperability:** [PR #58](https://github.com/denchik37/aftercheck/pull/58) qualified scoped native Gateway preparation, Hummingbot and deterministic Condor participation on the disposable local profile. External Condor ACP/Codex startup remains unqualified. See [F7 acceptance](docs/open-agents/ACCEPTANCE.md), [workspace contract](docs/control-tower/F6_WORKSPACE.md) and [Clock composition scope](docs/agent-skill/F6_COMPOSITION.md).
+- **5 December 2026 — first public retained-evidence application:** the dedicated static Control Tower site preserves the original application separately. [Public demo and scope](docs/control-tower/PUBLIC_DEMO.md) · [DigitalOcean release operations](docs/DIGITALOCEAN_DEPLOYMENT.md).
+- **4 December 2026 — integrated local release:** all four initial feature PRs merged; see [source, CI, financial acceptance and running instructions](docs/releases/INTEGRATED_RELEASE_2026-12-04.md).
 
 ## Product entry points
 
@@ -60,8 +77,9 @@ the explicitly invoked local executor run as separate processes.
 [Click-through](docs/control-tower/DEMO.md) · [Acceptance](docs/control-tower/ACCEPTANCE.md) ·
 [Source/evidence](docs/control-tower/EVIDENCE.md) · [Security](docs/control-tower/SECURITY.md) ·
 [Integrated release PR #50](https://github.com/denchik37/aftercheck/pull/50).
-The supported application runs locally on Linux. Hosted deployment and public
-prospective execution remain separate release decisions.
+The full operator application runs locally on Linux. The dedicated public site
+supports retained-evidence verification only; hosted mutable coordination and
+public prospective execution remain separate release decisions.
 
 ## Circuit external-agent integration — 5 December 2026
 
@@ -98,7 +116,8 @@ actual two-process oversubscription race after the documented isolated-tool setu
 It exports both F1 and coordinator evidence for independent offline replay.
 This is cooperative advisory accounting, not custody or onchain spending
 enforcement. The dated F3 record remains separate from the newer Control Tower
-application acceptance linked above; public deployment remains unclaimed.
+application acceptance linked above. The public viewer replays retained capital
+records; the mutable coordinator is not publicly deployed.
 
 [Source-bound acceptance and evidence](docs/capital/ACCEPTANCE_2026-12-04.md) ·
 [F4 API and event handoff](docs/capital/F4_HANDOFF.md) ·
@@ -152,8 +171,9 @@ identities. The explicit public v2 profile includes USDC proxy continuity and th
 observed quote-ID trailer; default SAFE sweep output remains unsupported.
 [Durable operation lineage](docs/agentic/LINEAGE.md) and an
 [owner-input preparation command](docs/agentic/TESTNET_PREPARATION.md) expose
-stable coordination interfaces. **The new feature has not been deployed.**
-The linked public feasibility records do not themselves establish an
+stable coordination interfaces. The dedicated Control Tower public build includes
+retained Outcome Contracts verification; credential-bearing acquisition remains
+local. The linked public feasibility records do not themselves establish an
 owner-controlled prospective public-testnet outcome.
 
 ```bash
@@ -332,12 +352,12 @@ generated `report.json`; it displays saved findings without recomputing them.
 Malformed imports clear the old result and imported text stays inert. It remains
 self-contained, with no backend, remote assets, analytics or wallet.
 
-The currently deployed public root is still this older viewer. Its historical
+An earlier public release used this saved-report viewer as its root. Its historical
 [production HTTPS run 42234449518](https://github.com/denchik37/aftercheck/actions/runs/42234449518)
 passed **45 checks**, including **36 browser checks**, against expected source
 `d5414cb43c6d31cc66afd070d14dca4ab9921a75`. Those results validate that prior release;
-they do not validate or deploy the new browser evaluator. The provider record and
-remaining manual release step are in [deployment and rollback](docs/DIGITALOCEAN_DEPLOYMENT.md).
+they do not validate or deploy subsequent browser evaluators. The historical
+provider record and manual release instructions are in [deployment and rollback](docs/DIGITALOCEAN_DEPLOYMENT.md).
 
 **Historical example:** transaction [`0x608ca58e…98d5e9`](https://sepolia.etherscan.io/tx/0x608ca58e7d01dbe0c7fe48af8c0bb9f2bddcf07ccc36f5c28d033bc8d198d5e9), executed by a third party on **12 February 2025**, was captured read-only on **5 November 2026**. Its unchanged receipt and 12 historical observations are retained in [examples/sepolia](examples/sepolia/README.md), with exact quantities, independent checks and capture provenance. It is not a newly executed Aftercheck transaction.
 
